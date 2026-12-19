@@ -131,7 +131,7 @@ def run_single_goose_episode(
             "--model",
             arm_name,
             "--max-turns",
-            str(DECODER_PIN["goose_max_turns"]),
+            str(case.get("max_turns", DECODER_PIN["goose_max_turns"])),
             "--max-tool-repetitions",
             str(DECODER_PIN["goose_max_tool_repetitions"]),
             "--output-format",

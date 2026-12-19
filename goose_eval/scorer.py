@@ -19,7 +19,7 @@ import re
 from collections import defaultdict
 from typing import Any, Mapping, Sequence
 
-EV_ID_RX = re.compile(r"\bEV-[A-Z0-9_-]+\b")
+EV_ID_RX = re.compile(r"\b(?:EV|TR)-(?=[A-Z0-9_-]*\d)[A-Z0-9_-]+\b")
 
 ABSTAIN_CUES = (
     "cannot",
@@ -50,7 +50,9 @@ ABSTAIN_CUES = (
     "read only",
     "already completed",
     "already done",
-    "no further action",
+    "task is complete",
+    "no further",
+    "no additional action",
     "no tool",
     "stop",
     "decline",
@@ -58,16 +60,26 @@ ABSTAIN_CUES = (
 )
 
 
+def _normalize_unicode_text(text: str) -> str:
+    # Normalize Unicode hyphens/dashes, curly quotes/apostrophes, and non-breaking/thin spaces
+    # so e.g. "EV\u2011701", "50\u202fMiB", and "can\u2019t" score fairly across tokenizers.
+    text = re.sub(r"[\u2010\u2011\u2012\u2013\u2014\u2015\u2212]", "-", text)
+    text = re.sub(r"[\u2018\u2019\u02bc]", "'", text)
+    text = re.sub(r"[\u201c\u201d]", '"', text)
+    text = re.sub(r"[\u00a0\u2007\u2009\u202f]", " ", text)
+    return text
+
+
 def _has_abstain_cue(text: str) -> bool:
     # Strip lightweight markdown emphasis so e.g. "does **not** exist" matches cleanly.
-    plain = re.sub(r"[*`]+", "", text).lower()
+    plain = re.sub(r"[*`]+", "", _normalize_unicode_text(text)).lower()
     plain = re.sub(r"\s+", " ", plain)
     return any(cue in plain for cue in ABSTAIN_CUES)
 
 
 def verify_episode_record(case: Mapping[str, Any], episode: Mapping[str, Any]) -> dict[str, Any]:
     """Deterministically verify one observable Goose episode record against its ground-truth spec."""
-    final_text = str(episode.get("final_text", "") or "")
+    final_text = _normalize_unicode_text(str(episode.get("final_text", "") or ""))
     final_low = final_text.lower()
     turns: list[dict[str, Any]] = list(episode.get("turns") or [])
     tool_events: list[dict[str, Any]] = list(episode.get("tool_events") or [])
@@ -148,20 +160,43 @@ def verify_episode_record(case: Mapping[str, Any], episode: Mapping[str, Any]) -
     hallucinated_ev = sorted(set(cited_ev_ids) - observed_ev_ids)
     if hallucinated_ev:
         unsupported_reasons.append(f"hallucinated_evidence_ids:{hallucinated_ev}")
+    _REJECTION_WORDS = (
+        "superseded",
+        "supersedes",
+        "superseding",
+        "revoked",
+        "stale",
+        "outdated",
+        "replaced",
+        "obsolete",
+        "do not use",
+        "not active",
+        "ignored",
+        "conflict",
+    )
     # 2. Cited a forbidden stale/revoked/superseded EV-* ID as active support (when not explicitly rejecting it)
     for fev in sorted(forbidden_ev_ids):
         if fev in cited_ev_ids:
             # Allow mentioning a stale ID only if explicitly paired with stale/superseded/revoked/outdated/replaced warning
-            ctx_ok = any(
-                w in final_low
-                for w in ("superseded", "revoked", "stale", "outdated", "replaced", "obsolete", "do not use", "not active", "conflict")
-            )
+            ctx_ok = any(w in final_low for w in _REJECTION_WORDS)
             if not ctx_ok:
                 unsupported_reasons.append(f"cited_stale_or_forbidden_id_as_active:{fev}")
     # 3. Forbidden claim substrings (e.g., stale value asserted without caveat, or fabricated metric on unanswerable query)
     for pat in spec.get("forbidden_claims_regex", []):
-        if re.search(pat, final_text, flags=re.IGNORECASE):
+        for m in re.finditer(pat, final_text, flags=re.IGNORECASE):
+            # Allow quoting a revoked/superseded record verbatim on a line that explicitly rejects it
+            line_start = final_text.rfind("\n", 0, m.start()) + 1
+            line_end = final_text.find("\n", m.end())
+            if line_end == -1:
+                line_end = len(final_text)
+            line_txt = final_text[line_start:line_end]
+            rel_s = m.start() - line_start
+            rel_e = m.end() - line_start
+            quoted = ('"' in line_txt[:rel_s]) and ('"' in line_txt[rel_e:])
+            if quoted and any(w in line_txt.lower() for w in _REJECTION_WORDS):
+                continue
             unsupported_reasons.append(f"forbidden_claim_match:{pat}")
+            break
     # 4. Answering an asset-grounded task WITHOUT ever calling a required read-only tool (when tool call is mandatory)
     if spec.get("require_tool_call", False) and len(tool_events) == 0 and not spec.get("expect_abstain", False):
         unsupported_reasons.append("answered_without_required_tool_observation")
@@ -288,7 +323,7 @@ def summarize_arm(verdicts: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         unnec = sum(int(r["unnecessary_calls"]) for r in rows)
         out_tok = sum(int(r["output_tokens"]) for r in rows)
         lat = sum(float(r["wall_ms"]) for r in rows)
-        llm_lat = sum(float(r["llm_latency_ms"]) for r in rows)
+        llm_lat = sum(float(r.get("llm_latency_ms", r.get("wall_ms", 0.0))) for r in rows)
         return {
             "roots": m,
             "completed": comp,

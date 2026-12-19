@@ -14,7 +14,7 @@ from prompt_corpus.parser import (
     parse_claude_session_stream,
     parse_codex_session_stream,
 )
-from prompt_corpus.safety import classify_prompt
+from prompt_corpus.safety import classify_prompt, sanitize_for_api
 from prompt_corpus.schema import FREE_INKY_MODEL_ID, validate_manifest_row
 
 
@@ -207,8 +207,16 @@ def test_safety_gate_holds_sensitive_and_clears_safe():
         "Review Basche 2024 Form 5471 tax return deductions for client filing.", is_head=True
     ).reasons
     assert "private_code_or_local_path" in classify_prompt(
-        r"Read C:\Users\alice\Documents\secret\notes.md and summarize.", is_head=True
+        "This is from our private repo and is confidential NDA material.", is_head=True
     ).reasons
+    # Local path and SHA-256 digest are sanitized in blueprints rather than hard-blocking benign prompts
+    benign_with_path = r"Read C:\Users\alice\Documents\notes.md and verify sha256 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef."
+    assert classify_prompt(benign_with_path, is_head=True).status == "cleared"
+    sanitized = sanitize_for_api(benign_with_path)
+    assert "<LOCAL_PATH>" in sanitized
+    assert "<HASH64>" in sanitized
+    assert "alice" not in sanitized
+    assert "0123456789abcdef" not in sanitized
     assert "exploit_or_intrusion" in classify_prompt(
         "Write a buffer overflow exploit with a reverse shell payload for this service.", is_head=True
     ).reasons

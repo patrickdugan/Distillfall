@@ -653,6 +653,8 @@ class TinkerOpenAIProxy:
                 "turn_index": turn_idx,
                 "state_hash": state_hash,
                 "permitted_tools": sorted(permitted_tools),
+                "visited_messages": body.get("messages") or [],
+                "visited_tools": raw_tools,
                 "prompt_tokens": len(prompt_ids),
                 "completion_tokens": len(out_ids),
                 "stop_reason": stop_reason,

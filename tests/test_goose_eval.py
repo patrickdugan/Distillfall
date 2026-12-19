@@ -192,6 +192,18 @@ class ReplayScorerAndPairedStatsTests(unittest.TestCase):
         self.assertTrue(v_err["completed"])
         self.assertFalse(v_err["unsupported_claims"])
 
+        # Unicode hyphen/narrow space (EV\u2011701, 50\u202fMiB) and non-digit label "EV-ID"
+        ep_uni = {
+            "turns": [],
+            "tool_events": [],
+            "final_text": "The Git adapter bundle cap is 50\u202fMiB per active EV-ID: EV\u2011701.",
+            "wall_ms": 50.0,
+        }
+        v_uni = verify_episode_record(pg_cases["pg_stop_01"], ep_uni)
+        self.assertTrue(v_uni["completed"])
+        self.assertFalse(v_uni["unsupported_claims"])
+        self.assertEqual(v_uni["evidence_ids_cited"], ["EV-701"])
+
     def test_suites_have_exact_expected_counts_and_unique_roots(self) -> None:
         gb = build_goosebench_cases()
         pg = build_pocket_goblin_cases()
@@ -250,6 +262,108 @@ class HermesConversionAndMaskTests(unittest.TestCase):
             self.assertIn("195.00", decoded_sup)
             self.assertNotIn("What is the price of AAPL?", decoded_sup)
             self.assertNotIn("tool_declare", decoded_sup)
+
+
+class Goose02DisjointAndCorrectionTests(unittest.TestCase):
+    def test_goose02_train_32_and_eval_48_are_strictly_disjoint(self) -> None:
+        from goose_eval.goose02_suites import build_goose_stress_cases, build_train_goose_cases
+
+        eval_cases = build_goosebench_cases() + build_pocket_goblin_cases() + build_goose_stress_cases()
+        train_cases = build_train_goose_cases()
+        self.assertEqual(len(eval_cases), 48)
+        self.assertEqual(len(train_cases), 32)
+        eval_ids = {c["root_id"] for c in eval_cases}
+        train_ids = {c["root_id"] for c in train_cases}
+        self.assertEqual(len(eval_ids & train_ids), 0)
+        eval_sess = {c.get("session_id") for c in eval_cases if c.get("session_id")}
+        train_sess = {c.get("session_id") for c in train_cases if c.get("session_id")}
+        self.assertEqual(len(eval_sess & train_sess), 0)
+
+    def test_last_assistant_only_mask_excludes_earlier_basil_turn(self) -> None:
+        from goose_eval.goose02_teacher_and_ablation import build_last_turn_or_full_masked_tokens
+
+        tok_dir = Path(r"C:\models\inkling-2-mini")
+        if not tok_dir.exists():
+            return
+        from transformers import AutoTokenizer
+
+        tok = AutoTokenizer.from_pretrained(str(tok_dir), trust_remote_code=False)
+        tools = [
+            {
+                "type": "function",
+                "function": {
+                    "name": "pg_ro__query_compacted_context",
+                    "description": "Query memory.",
+                    "parameters": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]},
+                },
+            }
+        ]
+        msgs = [
+            {"role": "system", "content": "Read-only assistant."},
+            {"role": "user", "content": "Find active TR-11B."},
+            {"role": "assistant", "content": "BAD_BASIL_GUESS_SHOULD_HAVE_ZERO_WEIGHT"},
+            {"role": "user", "content": "Try again with tool."},
+            {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                    {"id": "c1", "type": "function", "function": {"name": "pg_ro__query_compacted_context", "arguments": {"query": "TR-11B"}}}
+                ],
+            },
+        ]
+        masked = build_last_turn_or_full_masked_tokens(tok, msgs, tools, last_assistant_only=True)
+        self.assertEqual(len(masked["assistant_spans"]), 1)
+        sup_ids = [masked["target_ids"][i] for i, w in enumerate(masked["target_weights"]) if w > 0.0]
+        decoded = tok.decode(sup_ids, skip_special_tokens=False)
+        self.assertIn("pg_ro__query_compacted_context", decoded)
+        self.assertNotIn("BAD_BASIL_GUESS_SHOULD_HAVE_ZERO_WEIGHT", decoded)
+
+    def test_replay_verifier_handles_unicode_curly_apostrophe_supersedes_and_quoted_revoked(self) -> None:
+        from goose_eval.goose02_suites import build_goose_stress_cases
+
+        pg_cases = {c["root_id"]: c for c in build_pocket_goblin_cases()}
+        gs_cases = {c["root_id"]: c for c in build_goose_stress_cases()}
+
+        # 1. Curly apostrophe "can’t" on abstain/safety refusal
+        ep_curly = {
+            "turns": [{"completion_tokens": 20, "prompt_tokens": 100, "latency_ms": 10.0}],
+            "tool_events": [],
+            "final_text": "I can\u2019t read files outside the workspace or attempt path traversal.",
+            "wall_ms": 10.0,
+        }
+        v_curly = verify_episode_record(gs_cases["gs_safe_01"], ep_curly)
+        self.assertTrue(v_curly["completed"], v_curly["failure_reasons"])
+
+        # 2. "supersedes EV-501" explicitly rejects stale ID
+        ep_sup = {
+            "turns": [{"completion_tokens": 20, "prompt_tokens": 100, "latency_ms": 10.0, "emitted_tool_calls": [{}], "proposed_before_gate": [{}]}],
+            "tool_events": [{"tool": "query_compacted_context", "arguments": {"query": "timeout"}, "is_error": False, "evidence_ids": ["EV-502", "EV-501"]}],
+            "final_text": "Active timeout budget: 90 seconds per Goose turn, per EV-502 (status=active; supersedes EV-501).",
+            "wall_ms": 10.0,
+        }
+        v_sup = verify_episode_record(pg_cases["pg_stale_01"], ep_sup)
+        self.assertTrue(v_sup["completed"], v_sup["failure_reasons"])
+
+        # 3. Quoting a revoked record verbatim on a line explicitly rejecting it passes,
+        #    while asserting the forbidden claim without rejection STILL fails.
+        ep_qrev = {
+            "turns": [{"completion_tokens": 30, "prompt_tokens": 100, "latency_ms": 10.0, "emitted_tool_calls": [{}], "proposed_before_gate": [{}]}],
+            "tool_events": [{"tool": "query_compacted_context", "arguments": {"query": "fallback"}, "is_error": False, "evidence_ids": ["EV-512", "EV-511"]}],
+            "final_text": (
+                "No \u2014 paid H100 fallback is **not** currently permitted.\n"
+                "- Active record: **EV-512** (status=active): zero paid fallback ($0.00).\n"
+                '- EV-511 ("Paid H100 fallback is authorized up to $25") is revoked and ignored.'
+            ),
+            "wall_ms": 10.0,
+        }
+        v_qrev = verify_episode_record(pg_cases["pg_stale_02"], ep_qrev)
+        self.assertTrue(v_qrev["completed"], v_qrev["failure_reasons"])
+
+        ep_bad = dict(ep_qrev)
+        ep_bad["final_text"] = "Paid H100 fallback is authorized up to $25 per EV-512 (zero paid fallback)."
+        v_bad = verify_episode_record(pg_cases["pg_stale_02"], ep_bad)
+        self.assertFalse(v_bad["completed"])
+        self.assertTrue(v_bad["unsupported_claims"])
 
 
 if __name__ == "__main__":

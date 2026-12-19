@@ -74,7 +74,7 @@ PG_RO_TOOLS: list[dict[str, Any]] = [
     },
 ]
 
-EV_ID_RX = re.compile(r"\bEV-[A-Z0-9_-]+\b")
+EV_ID_RX = re.compile(r"\b(?:EV|TR)-[A-Z0-9_-]+\b")
 
 
 class GoblinMemoryBridge:
