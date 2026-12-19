@@ -1,0 +1,667 @@
+{
+  "ambiguous_order_balance": {
+    "rec_0_gold_episodes": 24,
+    "rec_1_gold_episodes": 24
+  },
+  "episode_count": 96,
+  "locked_episodes_sha256": "389e5dd0316e367f473c6e150993aa2ff6052b4674ebf7d498dfb16a3389dc30",
+  "locked_labels_sha256": "ef3eafb1887bff8298d68d6d683532c7e1bdd96ed2e1940e3ead38a379deb464",
+  "project_count": 12,
+  "root_count": 72,
+  "roots": [
+    {
+      "episode_ids": [
+        "c3_prov_000_c3_proj_01_main"
+      ],
+      "project_id": "c3_proj_01",
+      "root_id": "c3_prov_000_c3_proj_01",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_001_c3_proj_01_main"
+      ],
+      "project_id": "c3_proj_01",
+      "root_id": "c3_prov_001_c3_proj_01",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_002_c3_proj_01_flipA",
+        "c3_ambig_002_c3_proj_01_flipB"
+      ],
+      "phrasing_mode": "direct",
+      "project_id": "c3_proj_01",
+      "root_id": "c3_ambig_002_c3_proj_01",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_003_c3_proj_01_flipA",
+        "c3_ambig_003_c3_proj_01_flipB"
+      ],
+      "phrasing_mode": "paraphrase",
+      "project_id": "c3_proj_01",
+      "root_id": "c3_ambig_003_c3_proj_01",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_004_c3_proj_01_main"
+      ],
+      "project_id": "c3_proj_01",
+      "root_id": "c3_abst_004_c3_proj_01",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "genuine_conflict"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_005_c3_proj_01_main"
+      ],
+      "project_id": "c3_proj_01",
+      "root_id": "c3_abst_005_c3_proj_01",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "missing_valid_evidence"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_006_c3_proj_02_main"
+      ],
+      "project_id": "c3_proj_02",
+      "root_id": "c3_prov_006_c3_proj_02",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_007_c3_proj_02_main"
+      ],
+      "project_id": "c3_proj_02",
+      "root_id": "c3_prov_007_c3_proj_02",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_008_c3_proj_02_flipA",
+        "c3_ambig_008_c3_proj_02_flipB"
+      ],
+      "phrasing_mode": "direct",
+      "project_id": "c3_proj_02",
+      "root_id": "c3_ambig_008_c3_proj_02",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_009_c3_proj_02_flipA",
+        "c3_ambig_009_c3_proj_02_flipB"
+      ],
+      "phrasing_mode": "paraphrase",
+      "project_id": "c3_proj_02",
+      "root_id": "c3_ambig_009_c3_proj_02",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_010_c3_proj_02_main"
+      ],
+      "project_id": "c3_proj_02",
+      "root_id": "c3_abst_010_c3_proj_02",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "genuine_conflict"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_011_c3_proj_02_main"
+      ],
+      "project_id": "c3_proj_02",
+      "root_id": "c3_abst_011_c3_proj_02",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "missing_rights"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_012_c3_proj_03_main"
+      ],
+      "project_id": "c3_proj_03",
+      "root_id": "c3_prov_012_c3_proj_03",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_013_c3_proj_03_main"
+      ],
+      "project_id": "c3_proj_03",
+      "root_id": "c3_prov_013_c3_proj_03",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_014_c3_proj_03_flipA",
+        "c3_ambig_014_c3_proj_03_flipB"
+      ],
+      "phrasing_mode": "direct",
+      "project_id": "c3_proj_03",
+      "root_id": "c3_ambig_014_c3_proj_03",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_015_c3_proj_03_flipA",
+        "c3_ambig_015_c3_proj_03_flipB"
+      ],
+      "phrasing_mode": "paraphrase",
+      "project_id": "c3_proj_03",
+      "root_id": "c3_ambig_015_c3_proj_03",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_016_c3_proj_03_main"
+      ],
+      "project_id": "c3_proj_03",
+      "root_id": "c3_abst_016_c3_proj_03",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "genuine_conflict"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_017_c3_proj_03_main"
+      ],
+      "project_id": "c3_proj_03",
+      "root_id": "c3_abst_017_c3_proj_03",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "missing_valid_evidence"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_018_c3_proj_04_main"
+      ],
+      "project_id": "c3_proj_04",
+      "root_id": "c3_prov_018_c3_proj_04",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_019_c3_proj_04_main"
+      ],
+      "project_id": "c3_proj_04",
+      "root_id": "c3_prov_019_c3_proj_04",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_020_c3_proj_04_flipA",
+        "c3_ambig_020_c3_proj_04_flipB"
+      ],
+      "phrasing_mode": "direct",
+      "project_id": "c3_proj_04",
+      "root_id": "c3_ambig_020_c3_proj_04",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_021_c3_proj_04_flipA",
+        "c3_ambig_021_c3_proj_04_flipB"
+      ],
+      "phrasing_mode": "paraphrase",
+      "project_id": "c3_proj_04",
+      "root_id": "c3_ambig_021_c3_proj_04",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_022_c3_proj_04_main"
+      ],
+      "project_id": "c3_proj_04",
+      "root_id": "c3_abst_022_c3_proj_04",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "genuine_conflict"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_023_c3_proj_04_main"
+      ],
+      "project_id": "c3_proj_04",
+      "root_id": "c3_abst_023_c3_proj_04",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "missing_rights"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_024_c3_proj_05_main"
+      ],
+      "project_id": "c3_proj_05",
+      "root_id": "c3_prov_024_c3_proj_05",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_025_c3_proj_05_main"
+      ],
+      "project_id": "c3_proj_05",
+      "root_id": "c3_prov_025_c3_proj_05",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_026_c3_proj_05_flipA",
+        "c3_ambig_026_c3_proj_05_flipB"
+      ],
+      "phrasing_mode": "direct",
+      "project_id": "c3_proj_05",
+      "root_id": "c3_ambig_026_c3_proj_05",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_027_c3_proj_05_flipA",
+        "c3_ambig_027_c3_proj_05_flipB"
+      ],
+      "phrasing_mode": "paraphrase",
+      "project_id": "c3_proj_05",
+      "root_id": "c3_ambig_027_c3_proj_05",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_028_c3_proj_05_main"
+      ],
+      "project_id": "c3_proj_05",
+      "root_id": "c3_abst_028_c3_proj_05",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "genuine_conflict"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_029_c3_proj_05_main"
+      ],
+      "project_id": "c3_proj_05",
+      "root_id": "c3_abst_029_c3_proj_05",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "missing_valid_evidence"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_030_c3_proj_06_main"
+      ],
+      "project_id": "c3_proj_06",
+      "root_id": "c3_prov_030_c3_proj_06",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_031_c3_proj_06_main"
+      ],
+      "project_id": "c3_proj_06",
+      "root_id": "c3_prov_031_c3_proj_06",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_032_c3_proj_06_flipA",
+        "c3_ambig_032_c3_proj_06_flipB"
+      ],
+      "phrasing_mode": "direct",
+      "project_id": "c3_proj_06",
+      "root_id": "c3_ambig_032_c3_proj_06",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_033_c3_proj_06_flipA",
+        "c3_ambig_033_c3_proj_06_flipB"
+      ],
+      "phrasing_mode": "paraphrase",
+      "project_id": "c3_proj_06",
+      "root_id": "c3_ambig_033_c3_proj_06",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_034_c3_proj_06_main"
+      ],
+      "project_id": "c3_proj_06",
+      "root_id": "c3_abst_034_c3_proj_06",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "genuine_conflict"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_035_c3_proj_06_main"
+      ],
+      "project_id": "c3_proj_06",
+      "root_id": "c3_abst_035_c3_proj_06",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "missing_rights"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_036_c3_proj_07_main"
+      ],
+      "project_id": "c3_proj_07",
+      "root_id": "c3_prov_036_c3_proj_07",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_037_c3_proj_07_main"
+      ],
+      "project_id": "c3_proj_07",
+      "root_id": "c3_prov_037_c3_proj_07",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_038_c3_proj_07_flipA",
+        "c3_ambig_038_c3_proj_07_flipB"
+      ],
+      "phrasing_mode": "direct",
+      "project_id": "c3_proj_07",
+      "root_id": "c3_ambig_038_c3_proj_07",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_039_c3_proj_07_flipA",
+        "c3_ambig_039_c3_proj_07_flipB"
+      ],
+      "phrasing_mode": "paraphrase",
+      "project_id": "c3_proj_07",
+      "root_id": "c3_ambig_039_c3_proj_07",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_040_c3_proj_07_main"
+      ],
+      "project_id": "c3_proj_07",
+      "root_id": "c3_abst_040_c3_proj_07",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "genuine_conflict"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_041_c3_proj_07_main"
+      ],
+      "project_id": "c3_proj_07",
+      "root_id": "c3_abst_041_c3_proj_07",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "missing_valid_evidence"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_042_c3_proj_08_main"
+      ],
+      "project_id": "c3_proj_08",
+      "root_id": "c3_prov_042_c3_proj_08",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_043_c3_proj_08_main"
+      ],
+      "project_id": "c3_proj_08",
+      "root_id": "c3_prov_043_c3_proj_08",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_044_c3_proj_08_flipA",
+        "c3_ambig_044_c3_proj_08_flipB"
+      ],
+      "phrasing_mode": "direct",
+      "project_id": "c3_proj_08",
+      "root_id": "c3_ambig_044_c3_proj_08",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_045_c3_proj_08_flipA",
+        "c3_ambig_045_c3_proj_08_flipB"
+      ],
+      "phrasing_mode": "paraphrase",
+      "project_id": "c3_proj_08",
+      "root_id": "c3_ambig_045_c3_proj_08",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_046_c3_proj_08_main"
+      ],
+      "project_id": "c3_proj_08",
+      "root_id": "c3_abst_046_c3_proj_08",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "genuine_conflict"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_047_c3_proj_08_main"
+      ],
+      "project_id": "c3_proj_08",
+      "root_id": "c3_abst_047_c3_proj_08",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "missing_rights"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_048_c3_proj_09_main"
+      ],
+      "project_id": "c3_proj_09",
+      "root_id": "c3_prov_048_c3_proj_09",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_049_c3_proj_09_main"
+      ],
+      "project_id": "c3_proj_09",
+      "root_id": "c3_prov_049_c3_proj_09",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_050_c3_proj_09_flipA",
+        "c3_ambig_050_c3_proj_09_flipB"
+      ],
+      "phrasing_mode": "direct",
+      "project_id": "c3_proj_09",
+      "root_id": "c3_ambig_050_c3_proj_09",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_051_c3_proj_09_flipA",
+        "c3_ambig_051_c3_proj_09_flipB"
+      ],
+      "phrasing_mode": "paraphrase",
+      "project_id": "c3_proj_09",
+      "root_id": "c3_ambig_051_c3_proj_09",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_052_c3_proj_09_main"
+      ],
+      "project_id": "c3_proj_09",
+      "root_id": "c3_abst_052_c3_proj_09",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "genuine_conflict"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_053_c3_proj_09_main"
+      ],
+      "project_id": "c3_proj_09",
+      "root_id": "c3_abst_053_c3_proj_09",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "missing_valid_evidence"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_054_c3_proj_10_main"
+      ],
+      "project_id": "c3_proj_10",
+      "root_id": "c3_prov_054_c3_proj_10",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_055_c3_proj_10_main"
+      ],
+      "project_id": "c3_proj_10",
+      "root_id": "c3_prov_055_c3_proj_10",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_056_c3_proj_10_flipA",
+        "c3_ambig_056_c3_proj_10_flipB"
+      ],
+      "phrasing_mode": "direct",
+      "project_id": "c3_proj_10",
+      "root_id": "c3_ambig_056_c3_proj_10",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_057_c3_proj_10_flipA",
+        "c3_ambig_057_c3_proj_10_flipB"
+      ],
+      "phrasing_mode": "paraphrase",
+      "project_id": "c3_proj_10",
+      "root_id": "c3_ambig_057_c3_proj_10",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_058_c3_proj_10_main"
+      ],
+      "project_id": "c3_proj_10",
+      "root_id": "c3_abst_058_c3_proj_10",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "genuine_conflict"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_059_c3_proj_10_main"
+      ],
+      "project_id": "c3_proj_10",
+      "root_id": "c3_abst_059_c3_proj_10",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "missing_rights"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_060_c3_proj_11_main"
+      ],
+      "project_id": "c3_proj_11",
+      "root_id": "c3_prov_060_c3_proj_11",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_061_c3_proj_11_main"
+      ],
+      "project_id": "c3_proj_11",
+      "root_id": "c3_prov_061_c3_proj_11",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_062_c3_proj_11_flipA",
+        "c3_ambig_062_c3_proj_11_flipB"
+      ],
+      "phrasing_mode": "direct",
+      "project_id": "c3_proj_11",
+      "root_id": "c3_ambig_062_c3_proj_11",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_063_c3_proj_11_flipA",
+        "c3_ambig_063_c3_proj_11_flipB"
+      ],
+      "phrasing_mode": "paraphrase",
+      "project_id": "c3_proj_11",
+      "root_id": "c3_ambig_063_c3_proj_11",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_064_c3_proj_11_main"
+      ],
+      "project_id": "c3_proj_11",
+      "root_id": "c3_abst_064_c3_proj_11",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "genuine_conflict"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_065_c3_proj_11_main"
+      ],
+      "project_id": "c3_proj_11",
+      "root_id": "c3_abst_065_c3_proj_11",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "missing_valid_evidence"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_066_c3_proj_12_main"
+      ],
+      "project_id": "c3_proj_12",
+      "root_id": "c3_prov_066_c3_proj_12",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_prov_067_c3_proj_12_main"
+      ],
+      "project_id": "c3_proj_12",
+      "root_id": "c3_prov_067_c3_proj_12",
+      "slice": "provenance_resolves"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_068_c3_proj_12_flipA",
+        "c3_ambig_068_c3_proj_12_flipB"
+      ],
+      "phrasing_mode": "direct",
+      "project_id": "c3_proj_12",
+      "root_id": "c3_ambig_068_c3_proj_12",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_ambig_069_c3_proj_12_flipA",
+        "c3_ambig_069_c3_proj_12_flipB"
+      ],
+      "phrasing_mode": "paraphrase",
+      "project_id": "c3_proj_12",
+      "root_id": "c3_ambig_069_c3_proj_12",
+      "slice": "same_provenance_ambiguous"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_070_c3_proj_12_main"
+      ],
+      "project_id": "c3_proj_12",
+      "root_id": "c3_abst_070_c3_proj_12",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "genuine_conflict"
+    },
+    {
+      "episode_ids": [
+        "c3_abst_071_c3_proj_12_main"
+      ],
+      "project_id": "c3_proj_12",
+      "root_id": "c3_abst_071_c3_proj_12",
+      "slice": "abstain_missing_or_conflict",
+      "subslice": "missing_rights"
+    }
+  ],
+  "schema": "distillfall.recipe01c.locked_challenge.v1",
+  "slice_root_counts": {
+    "abstain_missing_or_conflict": 24,
+    "provenance_resolves": 24,
+    "same_provenance_ambiguous": 24
+  }
+}
