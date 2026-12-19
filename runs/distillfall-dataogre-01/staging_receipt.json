@@ -1,0 +1,257 @@
+{
+  "distillfall_summary": {
+    "admitted": {
+      "by_action": {
+        "abstain": 20,
+        "route": 100
+      },
+      "roots": 120,
+      "rows": 120
+    },
+    "lineage_join_enforced": true,
+    "mixed_split_families": 0,
+    "rejected": {}
+  },
+  "eligible_pg02_episodes": 3977,
+  "isolation": {
+    "dataflow_excluded": [
+      {
+        "id": "fable5-traces-sft",
+        "reason": "not_approved_train"
+      },
+      {
+        "id": "fable-5-coding-and-debugging-traces",
+        "reason": "not_approved_train"
+      },
+      {
+        "id": "pcb-fable-runs-local",
+        "reason": "not_approved_train"
+      },
+      {
+        "id": "pg-bonsai07-dev-heldout",
+        "reason": "not_approved_train"
+      },
+      {
+        "id": "pg-bonsai07-random-audit",
+        "reason": "not_approved_train"
+      }
+    ],
+    "dev_heldout_in_staged_train": false,
+    "fable_shards_in_staged_train": false,
+    "random_audit_in_staged_train": false,
+    "review_ledger_in_staged_train": false,
+    "staged_train_files": [
+      "pg_bonsai07_train_approved.jsonl"
+    ]
+  },
+  "non_pg02_collapsed_episodes_held": 562,
+  "prefix_collapse": {
+    "collapsed_by_track": {
+      "pg02": 3977,
+      "pg06": 256,
+      "pg07": 306
+    },
+    "collapsed_episodes": 4539,
+    "max_prefixes_per_root": 32,
+    "multi_prefix_roots": 548,
+    "prefixes_collapsed": 3175,
+    "raw_by_track": {
+      "pg02": 3977,
+      "pg06": 1996,
+      "pg07": 1741
+    },
+    "raw_rows": 7714
+  },
+  "privacy_scrub": {
+    "patterns_checked": [
+      "windows_user_path",
+      "posix_home_path",
+      "email",
+      "pem_private_key",
+      "openai_or_anthropic_key",
+      "hf_token",
+      "github_token",
+      "aws_key",
+      "bearer_token"
+    ],
+    "private_material_leaks": 0,
+    "redactions_applied": {}
+  },
+  "private_artifact_sha256": {
+    "distillfall_out/candidates_for_curate.jsonl": "09bb294ad8dfd43a7e0f045cb913c556989767c2f37936e53e8f58af94d427d4",
+    "distillfall_out/excluded.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "distillfall_out/manifest.json": "cac268bbfe8e0ad477c69b2cf560b00afe1c26c1d2912b46ad1a1931d985e42a",
+    "operator_private/dev_heldout_eval.jsonl": "8dbcdead7dd421569cc997ab5a9937ba0a32b651610649a0a2884a5f7ff4af94",
+    "operator_private/random_audit.jsonl": "777836f1123be62c02cce4bdba37bdac2af554c255f432ce60dcc072b7360573",
+    "operator_private/review_ledger.jsonl": "6a8a773852a43089bc439e23821a39aab9d20e8c6b6fa698f8bb688dd8e7a357",
+    "pg_bonsai07_train_approved.jsonl": "2e493430f2197b0ba7604f8f6f16c51bb4f7c11b83d3d453af32075d31b355f7",
+    "proposer_input/candidates.jsonl": "d01a12850c1e097e8e6aafb97ab36de7f3bd7177f5d19ba2b8d133acb7432144",
+    "source_lock.json": "18f7608145b1ce38bc7ce916c9b2f090dadee16e9f0264c9b42d3281cc4fccec",
+    "staged_train/manifest.json": "eaa0078c4a907f54f9ef319ad560a96ff687176053164e930c6eede0807f8d54"
+  },
+  "project_family_splits": {
+    "cross_split_family_overlap": 0,
+    "cross_split_root_overlap": 0,
+    "dev": {
+      "by_action": {
+        "abstain": 8,
+        "route": 40
+      },
+      "by_family": {
+        "experiment_registry": 24,
+        "proof_benchmark_registry": 24
+      },
+      "by_task_family": {
+        "conflict": 4,
+        "difference": 4,
+        "lookup": 4,
+        "maximum": 4,
+        "minimum": 4,
+        "missing": 4,
+        "product": 4,
+        "revoked": 4,
+        "stale": 4,
+        "sum": 4,
+        "units": 4,
+        "unknown": 4
+      },
+      "episodes": 48,
+      "families": [
+        "experiment_registry",
+        "proof_benchmark_registry"
+      ]
+    },
+    "random_audit": {
+      "by_action": {
+        "abstain": 4,
+        "route": 20
+      },
+      "by_family": {
+        "lab_notebook": 24
+      },
+      "by_task_family": {
+        "conflict": 2,
+        "difference": 2,
+        "lookup": 2,
+        "maximum": 2,
+        "minimum": 2,
+        "missing": 2,
+        "product": 2,
+        "revoked": 2,
+        "stale": 2,
+        "sum": 2,
+        "units": 2,
+        "unknown": 2
+      },
+      "episodes": 24,
+      "families": [
+        "lab_notebook"
+      ]
+    },
+    "train": {
+      "by_action": {
+        "abstain": 20,
+        "route": 100
+      },
+      "by_family": {
+        "financial_ledger": 24,
+        "game_state_archive": 24,
+        "inventory_register": 24,
+        "sensor_archive": 24,
+        "simulation_log": 24
+      },
+      "by_task_family": {
+        "conflict": 10,
+        "difference": 10,
+        "lookup": 10,
+        "maximum": 10,
+        "minimum": 10,
+        "missing": 10,
+        "product": 10,
+        "revoked": 10,
+        "stale": 10,
+        "sum": 10,
+        "units": 10,
+        "unknown": 10
+      },
+      "episodes": 120,
+      "families": [
+        "financial_ledger",
+        "game_state_archive",
+        "inventory_register",
+        "sensor_archive",
+        "simulation_log"
+      ]
+    }
+  },
+  "review_ref": "review:pocketgoblin-v2-deterministic-verifier-v1",
+  "rights_ref": "repo:MoralityLabAI/HybridTRMLDT@49aaf4d06fee5a56248287d2a377bc7897c50789#MCP/pg_bonsai07/corpus",
+  "schema": "distillfall.dataogre-staging-receipt.v1",
+  "source_id": "pg-bonsai07-evidence-routing-v1",
+  "source_shards": [
+    {
+      "bytes": 7998093,
+      "file": "train-000.jsonl",
+      "rows": 2317,
+      "sha256": "2caa97115d3dc4c5fc13412a2509869792784b7dc5a4114b9311ebb114963efa"
+    },
+    {
+      "bytes": 7338240,
+      "file": "train-001.jsonl",
+      "rows": 4000,
+      "sha256": "a761bb963fad47afda348608b85332da71402e802100b0dcb16fc53d3a1622ec"
+    },
+    {
+      "bytes": 1323356,
+      "file": "train-002.jsonl",
+      "rows": 1397,
+      "sha256": "781f79bf0229675d4c1f8cfc6d4cc7fd2e36074a82b1beefa8f9800b5310442c"
+    }
+  ],
+  "source_uri": "https://github.com/MoralityLabAI/HybridTRMLDT/tree/49aaf4d06fee5a56248287d2a377bc7897c50789/MCP/pg_bonsai07/corpus",
+  "token_counts": {
+    "dev_heldout": {
+      "accepted_assistant_content_tokens": 2910,
+      "accepted_assistant_mask_tokens": 3102,
+      "chat_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+      "max_seq_tokens": 1165,
+      "mean_assistant_mask_tokens": 64.62,
+      "mean_total_tokens": 737.46,
+      "prompt_tokens": 32296,
+      "reasoning_effort": 0.0,
+      "rows": 48,
+      "tokenizer_json_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+      "tokenizer_used": "thinkingmachines/Inkling-2-Mini",
+      "total_tokens": 35398
+    },
+    "random_audit": {
+      "accepted_assistant_content_tokens": 1436,
+      "accepted_assistant_mask_tokens": 1532,
+      "chat_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+      "max_seq_tokens": 1038,
+      "mean_assistant_mask_tokens": 63.83,
+      "mean_total_tokens": 707.62,
+      "prompt_tokens": 15451,
+      "reasoning_effort": 0.0,
+      "rows": 24,
+      "tokenizer_json_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+      "tokenizer_used": "thinkingmachines/Inkling-2-Mini",
+      "total_tokens": 16983
+    },
+    "train_admitted": {
+      "accepted_assistant_content_tokens": 7226,
+      "accepted_assistant_mask_tokens": 7706,
+      "chat_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+      "max_seq_tokens": 1182,
+      "mean_assistant_mask_tokens": 64.22,
+      "mean_total_tokens": 725.98,
+      "prompt_tokens": 79412,
+      "reasoning_effort": 0.0,
+      "rows": 120,
+      "tokenizer_json_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+      "tokenizer_used": "thinkingmachines/Inkling-2-Mini",
+      "total_tokens": 87118
+    }
+  },
+  "training_ready": false
+}

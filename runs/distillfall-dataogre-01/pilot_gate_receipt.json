@@ -1,0 +1,85 @@
+{
+  "schema": "distillfall.pilot-gate-receipt.v1",
+  "run_id": "distillfall-dataogre-01",
+  "captured_utc": "2026-12-19T09:53:00Z",
+  "status": "STOPPED_AT_PREFLIGHT_GATE",
+  "pilot_executed": false,
+  "adapter_produced": false,
+  "cloud_calls_made": 0,
+  "paid_spend_usd": 0.0,
+  "gates": {
+    "rights_cleared_data": {
+      "status": "READY_IN_PRIVATE_STAGING",
+      "fable_sources_staged": 0,
+      "fable_sources_held_in_inventory": 3,
+      "pocket_goblin_admitted_train_rows": 120,
+      "pocket_goblin_admitted_train_roots": 120,
+      "pocket_goblin_dev_heldout_rows": 48,
+      "pocket_goblin_random_audit_rows": 24,
+      "accepted_train_assistant_mask_tokens": 7706,
+      "accepted_train_assistant_content_tokens": 7226,
+      "accepted_train_total_tokens": 87118,
+      "lineage_join_verified": true,
+      "cross_split_family_overlap": 0,
+      "review_and_audit_isolated_from_staging": true
+    },
+    "local_dataogre_base": {
+      "status": "BLOCKED",
+      "intended_base": "thinkingmachines/Inkling-2-Mini",
+      "pinned_revisions": {
+        "local_metadata_snapshot": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+        "hf_main": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"
+      },
+      "blockers": [
+        "UNTOUCHED_BASE_WEIGHTS_MISSING_LOCALLY: /root/models/inkling-2-mini/model-00001-of-00001.safetensors is a broken symlink to a deleted D-drive base folder. The only two local 19.53 GB SafeTensors files are already-merged Data Ogre v1 (sha256 2b81643c...) and v3 (sha256 0e83420a...), not the untouched base (sha256 65e60f51...).",
+        "ONLY_UNTOUCHED_LOCAL_BASE_IS_GGUF: Inkling-2-Mini-UD-IQ4_XS.gguf (15.73 GB, sha256 ea8ac560...) is inference-only GGUF, cannot run PEFT SafeTensors LoRA training, and is barred from adapter releases.",
+        "LOCAL_TRANSFORMERS_CANNOT_LOAD_MODELOPT_NVFP4: thinkingmachines/Inkling-2-Mini is distributed upstream only in mixed modelopt NVFP4/MXFP8 (~30B MoE, 19.53 GB). Local transformers 5.24.1 recognizes Inkling2LoopConfig (trust_remote_code=False) but fails AutoHfQuantizer with ValueError: Unknown quantization type, got modelopt; NVFP4HfQuantizer also rejects pre-quantized NVFP4 and CPU/disk offload.",
+        "INSUFFICIENT_LOCAL_VRAM_FOR_PEFT_TRAINING_AND_UNMERGED_SMOKE: NVFP4 inference alone consumes 13.75 GiB weights / 15,590 MiB peak VRAM on the 16,003 MiB RTX 5080 Laptop GPU, leaving <420 MiB headroom (no room for autograd/LoRA optimizer state, and BF16 weights would require ~60 GiB). Local squid5080 does not support unmerged runtime PEFT attachment."
+      ],
+      "excluded_substitutions_enforced": [
+        "AlephFunk/inkling-2-mini-bdb-lora (unrelated BDB adapter — NOT substituted)",
+        "AlephFunk/inkling-2-mini-storyworld-writer-lora (unrelated Storyworld adapter — NOT substituted)",
+        "AlephFunk/inkling-2-mini-capspike01-lora / capspike03-rl-lora / capspike05-iter2 (unrelated CAPSPIKE specialists — NOT substituted)",
+        "neon-midnight-goblin (Qwen3.5-0.8B) & neon-midnight-goblin-bonsai2b (Bonsai-2-2B) (downstream DataGoblin/Bonsai student lane — NOT substituted)"
+      ]
+    },
+    "vramorama_lease": {
+      "status": "BLOCKED_NO_AUTHORIZED_LEASE",
+      "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "vram_total_mib": 16003,
+      "vram_used_mib": 0,
+      "vram_available_mib": 15491,
+      "gpu_power_status": "ok (23 W, enforced limit 110 W, 0 resets in 24 h)",
+      "active_leases_count": 0,
+      "blocker": "NO_ALREADY_AUTHORIZED_VRAMORAMA_LEASE: vramorama leases returned '(no leases)' and docs/TEACHER_CASCADE.md authorizes no GPU job or adapter fit. Per goal constraints, no new GPU lease or cloud training job was requested."
+    }
+  },
+  "eval_results": {
+    "status": "NOT_RUN_BLOCKED_ON_BASE_AND_LEASE",
+    "scorer_module": "eval_decision.py",
+    "metrics_implemented_and_unit_tested": [
+      "held_out_next_decision_nats",
+      "correct_evidence_selection_rate",
+      "wrong_route_rate",
+      "abstention_at_matched_coverage"
+    ]
+  },
+  "adapter_release": {
+    "status": "NOT_PRODUCED_BLOCKED",
+    "unmerged_smoke_load": "NOT_RUN",
+    "adapters_dir_created": false,
+    "existing_dataogre_adapters_note": "Prior Tinker-trained DataOgre adapters (data-ogre-02 @ b12a5a0e, data-ogre-03 @ 50eaa598) are 1,484,522,693 B (>50 MiB Git cap), contain 144 3D MoE LoRA tensors, and have base_model_name_or_path=null; none were copied into Git."
+  },
+  "compute_used": {
+    "gpu_seconds": 0.0,
+    "gpu_vram_peak_mib": 0,
+    "cloud_api_calls": 0,
+    "cloud_spend_usd": 0.0,
+    "cpu_private_staging_and_tokenization_seconds": 15.055,
+    "cpu_unit_tests_seconds": 1.033
+  },
+  "unblock_requirements": [
+    "Either (A) authorize a trainable DataOgre base that fits local RTX 5080 16 GiB PEFT + unmerged smoke-load (with an explicitly authorized VRAMorama lease), OR (B) explicitly authorize the free Tinker PEFT endpoint (thinkingmachines/Inkling-2-Mini:peft:65536:free) for DataOgre-01 LoRA training on the prepared private batch, and supply a verified unmerged base+adapter runtime (or re-download untouched thinkingmachines/Inkling-2-Mini model-00001-of-00001.safetensors sha256 65e60f51... if converting/verifying against the exact base).",
+    "Keep Fable shards out of staging until explicit written upstream provider rights clearance and an operator privacy scrub audit are recorded."
+  ]
+}

@@ -121,6 +121,80 @@ class DistillfallTests(unittest.TestCase):
             self.assertEqual(combined["admitted"]["rows"], 1)
             self.assertEqual(combined["rejected"], {"duplicate_root": 1})
 
+    def test_staged_manifest_lineage_join_enforced(self) -> None:
+        from dataflow import file_hash, stage_data
+
+        with TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            src = work / "src"
+            src.mkdir()
+            shard = src / "approved.jsonl"
+            shard.write_text('{"root_id":"ref-routing"}\n', encoding="utf-8")
+            shard_sha = file_hash(shard)
+
+            lock = work / "lock.json"
+            lock.write_text(
+                json.dumps(
+                    {
+                        "schema": "distillfall.sources.v1",
+                        "entries": [
+                            {
+                                "id": "synthetic-routing-fixture-v1",
+                                "file": shard.name,
+                                "rights": "approved",
+                                "split": "train",
+                                "source_uri": "example:synthetic",
+                                "rights_ref": "repo:synthetic-distillfall-fixture",
+                                "review_ref": "review:synthetic-v1",
+                                "sha256": shard_sha,
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            staged_dir = work / "staged"
+            stage_data(lock, file_hash(lock), src, staged_dir)
+            staged_manifest = staged_dir / "manifest.json"
+            staged_sha = file_hash(staged_manifest)
+
+            # Build a review ledger matching the staged shard digest + a mismatched digest row
+            rows = [json.loads(line) for line in REVIEW.read_text(encoding="utf-8").splitlines() if line.strip()]
+            rows[0]["source_sha256"] = shard_sha
+            rows[0]["review_ref"] = "review:synthetic-v1"
+            # Leave rows[1] (ref-abstain) with its original mismatched source_sha256
+            review_joined = work / "review_joined.jsonl"
+            review_joined.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+
+            # Bad staged manifest SHA fails closed
+            with self.assertRaisesRegex(ValueError, "staged manifest"):
+                build(
+                    CANDIDATES,
+                    review_joined,
+                    digest(review_joined),
+                    work / "bad_pin",
+                    staged_manifest_path=staged_manifest,
+                    staged_manifest_sha256="0" * 64,
+                )
+            self.assertFalse((work / "bad_pin").exists())
+
+            # Matching row admits; mismatched source_sha256 is rejected as lineage_mismatch
+            out = work / "joined"
+            result = build(
+                CANDIDATES,
+                review_joined,
+                digest(review_joined),
+                out,
+                staged_manifest_path=staged_manifest,
+                staged_manifest_sha256=staged_sha,
+            )
+            self.assertEqual(result["admitted"], {"rows": 1, "roots": 1, "by_action": {"route": 1}})
+            self.assertEqual(result["rejected"].get("lineage_mismatch"), 1)
+            self.assertEqual(result["input_sha256"]["staged_manifest"], staged_sha)
+            admitted_row = json.loads((out / "candidates_for_curate.jsonl").read_text(encoding="utf-8"))
+            self.assertEqual(admitted_row["distillfall"]["staged_manifest_sha256"], staged_sha)
+            self.assertEqual(admitted_row["distillfall"]["review_ref"], "review:synthetic-v1")
+
     def test_cli_smoke(self) -> None:
         with TemporaryDirectory() as tmp:
             out = Path(tmp) / "draft"
