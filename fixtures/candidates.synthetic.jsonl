@@ -1,0 +1,10 @@
+{"action":"route","evidence_ids":["old"],"root_id":"ref-routing","teacher_id":"fixture-teacher"}
+{"action":"route","evidence_ids":["current"],"root_id":"ref-routing","teacher_id":"fixture-reviewer"}
+{"action":"route","evidence_ids":["current"],"root_id":"ref-routing","teacher_id":"fixture-teacher"}
+{"action":"route","evidence_ids":["current"],"root_id":"ref-routing","teacher_id":"another-fixture-teacher"}
+{"action":"abstain","evidence_ids":[],"root_id":"ref-abstain","teacher_id":"fixture-teacher"}
+{"action":"route","evidence_ids":["current"],"root_id":"ref-rights","teacher_id":"fixture-teacher"}
+{"action":"route","evidence_ids":["current"],"root_id":"ref-heldout","teacher_id":"fixture-teacher"}
+{"action":"route","evidence_ids":["current"],"root_id":"ref-train-collision","teacher_id":"fixture-teacher"}
+{"action":"route","evidence_ids":["current"],"root_id":"unknown","teacher_id":"fixture-teacher","verified":true}
+{"action":"route","evidence_ids":["current"],"root_id":"unknown","teacher_id":"fixture-teacher"}
