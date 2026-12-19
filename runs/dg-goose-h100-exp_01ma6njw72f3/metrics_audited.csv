@@ -1,0 +1,8 @@
+arm_id,interaction_mode,is_dyad_or_triad,solo_decode_tps,agg_decode_tps,output_tps_arm_wall,output_tps_incl_cold_load,p95_latency_ms,peak_vram_mib,arm_wall_s,cold_load_s,prefill_s,decode_s,tool_wait_s,api_wait_s,api_cost_usd
+arm_1_dg_solo_gauntlet,solo,false,453.1,436.1,151.5,93.53,575.5,13159,65.69,40.71,38.30,22.82,0.0206,0,0
+arm_2_peer_isolated_basil,isolated_peer,false,18.74,24.12,23.50,15.45,3822,13691,45.19,23.53,,44.03,0.0004,0,0
+arm_3_peer_isolated_nanbeige,isolated_peer,false,17.41,16.00,15.98,7.247,11220,14061,136.2,164.1,,136.0,0.0004,0,0
+arm_4_coresident_indep_plus1,independent_coresident,false,,9.84,19.04,19.04,2438,14269,2.521,0,0.0209,4.879,0,0,0
+arm_5_coresident_indep_plus2,independent_coresident,false,,6.76,14.45,14.45,24560,14407,25.68,0,0.0100,54.87,0,0,0
+arm_6_interacting_dyad,interacting_dyad,true,,22.17,20.38,20.38,1030,14407,3.238,0,0.0217,2.976,0,0,0
+arm_7_interacting_triad,interacting_triad,true,,16.99,16.82,16.82,12080,14419,34.25,0,0.0211,33.91,0,0,0

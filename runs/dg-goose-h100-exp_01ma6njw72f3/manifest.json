@@ -1,0 +1,109 @@
+{
+  "schema": "distillfall.dg_goose_h100.negative_results_manifest.v1",
+  "experiment_id": "exp_01ma6njw72f3yvpgzykxtack04",
+  "classification": "negative_harness_result",
+  "training_ready": false,
+  "scripted_vs_live_separated": true,
+  "coresident_vs_dyad_separated": true,
+  "runtime": {
+    "image": "nvcr.io/nvidia/pytorch:25.06-py3@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1",
+    "python": "3.12.3",
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "glibc": "2.39",
+    "numpy": "1.26.4",
+    "llama_server_build": 12686,
+    "llama_server_commit": "82dd97047",
+    "armA_slot_ctx": 4096,
+    "combined_gpu_minutes_approx": 23,
+    "hard_limit_minutes": 60
+  },
+  "models": {
+    "dg_armA": {
+      "repo_id": "AlephFunk/aleph-10b-stage-100m-checkpoints",
+      "revision": "e6921b3adafb8f9a1ec87d18d8b8f6b4f7e60dcc",
+      "file": "exports/shard_104_bpd_dg_gym_20261219/aleph-s104-gym-armA-control-q8_0.gguf",
+      "bytes": 1780307840,
+      "sha256": "fb31c54ed1435707f43a9d5e5f8b7a83d21a02cf54ba3a66ae8bc18df70fc552",
+      "precision": "q8_0"
+    },
+    "basil_1b": {
+      "repo_id": "Rhine-AI/basil-1b",
+      "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+      "weights_sha256": "6de4d8a5f77c4c9dcd3ea210d21dc51c39626ec64b863f559763ff7ec31f0b92",
+      "precision": "bfloat16"
+    },
+    "nanbeige_4_3_3b": {
+      "repo_id": "Nanbeige/Nanbeige4.3-3B",
+      "revision": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+      "shard_1_sha256": "77c7bb12fccd97c6a8df862029a2433519b4d183222450f8f0627dcd7420fe5f",
+      "shard_2_sha256": "eb7d0fdba95d4491c6da9473099b5143964d398a0c68510def3ac0c3027b2405",
+      "precision": "bfloat16"
+    }
+  },
+  "token_accounting": {
+    "matched_pairs": 244,
+    "prompt_tokens": 136632,
+    "completion_tokens": 14250,
+    "total_tokens": 150882,
+    "by_model": {
+      "aleph-s104-gym-armA-control-q8_0": {"calls": 189, "prompt_tokens": 123270, "completion_tokens": 10010, "total_tokens": 133280},
+      "basil-1b": {"calls": 30, "prompt_tokens": 6688, "completion_tokens": 1231, "total_tokens": 7919},
+      "nanbeige4.3-3b": {"calls": 25, "prompt_tokens": 6674, "completion_tokens": 3009, "total_tokens": 9683}
+    }
+  },
+  "warmup_vs_steady_state_dg_armA": {
+    "warmup_outlier_calls": 3,
+    "warmup_outlier_prefill_s": [22.8005, 8.9241, 4.4113],
+    "warmup_prefill_fraction_pct": 94.4,
+    "steady_state_calls": 186,
+    "steady_state_total_prefill_s": 2.24,
+    "steady_state_mean_prefill_ms": 12.0,
+    "steady_state_mean_decode_tps": 453.5,
+    "peak_decode_tps": 489.9
+  },
+  "gb5_armA_tool_audit": {
+    "gb5_turns": 97,
+    "valid_native_tool_calls": 76,
+    "failed_tool_calls": 0,
+    "tool_counts": {"list_files": 19, "read_file": 57},
+    "episodes_total": 40,
+    "terminal_reasons": {"model_stopped": 40},
+    "submit_report_calls": 0,
+    "root_cause": "runner/evaluators.py omitted canonical GB-V5 SYSTEM_PROMPT and capped max_turns=4"
+  },
+  "storyworld_format_audit": {
+    "basil-1b": {"n": 12, "strict_json_cand_hit": 12, "fenced_json_cand_hit": 12, "prose_cand_mention": 12},
+    "nanbeige4.3-3b": {"n": 12, "strict_json_cand_hit": 0, "fenced_json_cand_hit": 12, "prose_cand_mention": 12},
+    "aleph-s104-gym-armA-control-q8_0": {"n": 60, "strict_json_cand_hit": 1, "fenced_json_cand_hit": 1, "prose_cand_mention": 41}
+  },
+  "cause_attribution_counts": {
+    "harness_limit": 76,
+    "format_noncompliance": 40,
+    "ungraded_throughput_slice": 25,
+    "harness_eval_only": 22,
+    "ambiguous_prompt_or_model": 21,
+    "model_or_format_failure": 19,
+    "harness_omission": 16,
+    "pass": 13,
+    "parser_strictness": 12
+  },
+  "external_artifacts": {
+    "hf_dataset_repo": "AlephFunk/dg-goose-h100-results-20261219-njw72f3",
+    "hf_dataset_private": true,
+    "hf_dataset_revision": "5835cbf2134aea52712faac8557020b106c17213",
+    "source_results_tar_gz": {
+      "bytes": 275393,
+      "sha256": "03f6eacf9d7274915d33f73b37d6a79d7e11071e57818fb42496a7018c0e768d"
+    },
+    "negative_results_annotated_jsonl": {
+      "bytes": 858008,
+      "sha256": "36bbb05d162b8b9f57153ee42a5b8d886555446851b12a8199c0b9a2cb62c882",
+      "resolve_uri": "https://huggingface.co/datasets/AlephFunk/dg-goose-h100-results-20261219-njw72f3/resolve/5835cbf2134aea52712faac8557020b106c17213/annotated/negative_results_annotated.jsonl"
+    },
+    "negative_results_analysis_md": {
+      "bytes": 4681,
+      "sha256": "8d9cdd72237bc5681ac4bb222a16ad9dd4efd3154fe8ad3afa04af8a741b2d09",
+      "resolve_uri": "https://huggingface.co/datasets/AlephFunk/dg-goose-h100-results-20261219-njw72f3/resolve/5835cbf2134aea52712faac8557020b106c17213/annotated/NEGATIVE_RESULTS_ANALYSIS.md"
+    }
+  }
+}
