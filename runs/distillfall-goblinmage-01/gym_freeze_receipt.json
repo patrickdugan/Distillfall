@@ -1,0 +1,63 @@
+{
+  "captured_utc": "2026-12-19T10:26:24Z",
+  "cross_split_project_overlap": 0,
+  "cross_split_root_overlap": 0,
+  "gym_version": "distillfall.rollout_gym.v1",
+  "schema": "distillfall.rollout_gym.freeze_receipt.v1",
+  "sealed_before_tuning": true,
+  "sha256_commitments": {
+    "audit_public_sha256": "1d4aa93887792f9422ee97a4c163c12d3fb61de60b32424b0b815ffd1977025c",
+    "audit_witnesses_sha256": "9a5e25a1fcb0a22a70718a49bb7d7e1750d09661373fe4001d4e53f36196df46",
+    "dev_public_sha256": "ee1f129514db4120a4095bd6cd629a2c624b0f91808f9b3dbbb2409aa38eaf37",
+    "dev_witnesses_sha256": "cce25056bc35ec5aa3ea8e98607e11011b222daffc3e48f4e2fdcaf7308f20b1",
+    "train_public_sha256": "29c92a64440323755378f7f5fe4c7a5d7df8c9d6e94a9bebc6d371cbca9fa2b7",
+    "train_witnesses_sha256": "86d5cbb91f72b1c92082b41f1c3be387b919c505e631d89d3b28bf8c2e15e3ac"
+  },
+  "splits": {
+    "audit": {
+      "by_family": {
+        "bounded_worker_delegation": 8,
+        "evidence_retrieval_conflict": 8,
+        "interrupted_research_continuation": 8
+      },
+      "episodes": 24,
+      "projects": [
+        "proj_jade",
+        "proj_kestrel"
+      ],
+      "unique_base_roots": 24
+    },
+    "dev": {
+      "by_family": {
+        "bounded_worker_delegation": 12,
+        "evidence_retrieval_conflict": 12,
+        "interrupted_research_continuation": 12
+      },
+      "episodes": 36,
+      "projects": [
+        "proj_glacier",
+        "proj_harbor",
+        "proj_ivory"
+      ],
+      "unique_base_roots": 36
+    },
+    "train": {
+      "by_family": {
+        "bounded_worker_delegation": 32,
+        "evidence_retrieval_conflict": 36,
+        "interrupted_research_continuation": 28
+      },
+      "episodes": 96,
+      "projects": [
+        "proj_atlas",
+        "proj_beryl",
+        "proj_cinder",
+        "proj_delta",
+        "proj_ember",
+        "proj_fjord"
+      ],
+      "unique_base_roots": 72
+    }
+  },
+  "zero_witness_leakage_verified": true
+}
