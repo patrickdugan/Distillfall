@@ -26,7 +26,7 @@ try:
 except ImportError:  # pragma: no cover
     zstd = None
 
-from .safety import classify_prompt, is_boilerplate
+from .safety import classify_prompt, is_boilerplate, sanitize_for_api
 from .schema import (
     BLUEPRINT_SCHEMA_VERSION,
     MANIFEST_SCHEMA_VERSION,
@@ -473,7 +473,7 @@ class CorpusIndexer:
                     "is_head": is_head,
                     "parent_head_id": parent_head_id,
                     "lane": lane,
-                    "prompt": turn.text,
+                    "prompt": sanitize_for_api(turn.text),
                 }
                 blueprint_fh.write(json.dumps(bp, ensure_ascii=False) + "\n")
                 self.cleared_by_lane[lane] += 1

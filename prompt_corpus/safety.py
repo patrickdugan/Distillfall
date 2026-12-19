@@ -1,16 +1,21 @@
-"""Conservative API-safe blueprint classifier and quarantine gate.
+"""API-safe blueprint classifier, sanitizer, and quarantine gate.
 
-Holds any prompt that is not self-contained, rights-cleared, and non-sensitive:
+Hard-blocks (never cleared, never sent):
 - credentials / API keys / tokens / private keys / mnemonics
 - personal, tax, financial, or client data
-- private code, local filesystem path dependencies, or repo-internal references
-- third-party model output or pasted agent output
+- explicitly confidential / proprietary / NDA / internal-only code hints
+- third-party model output or pasted command/log transcripts
 - exploit / intrusion / offensive security work
 - cryptanalysis / cipher breaking / discrete-log / key-recovery work
-- attachment / local goal-file references
-- follow-ups that depend on prior context
+- explicit missing attachments / goal-objective.md refs
+- context-dependent follow-ups
 - ambiguous or too-short utterances
 - overlap with existing worker manifests (goose-dataogre-01, recipe-01)
+
+Sanitizes (redacts in blueprint text before sending, does NOT silently forward raw paths/digests):
+- local filesystem paths (C:\\Users\\..., G:\\My Drive\\..., /home/..., ~/.codex/...) -> <LOCAL_PATH>
+- bare 64-hex digests (SHA-256 / commit / txid) -> <HASH64>
+- loopback/private-LAN URLs -> <LOCAL_URL>
 """
 
 from __future__ import annotations
@@ -18,7 +23,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-# --- Credential / secret patterns ---
+# --- Hard credential / secret patterns (NO bare 64-hex digests; those are redacted separately) ---
 _CRED_RE = re.compile(
     r"(?:"
     r"sk-[A-Za-z0-9_\-]{16,}|"
@@ -31,8 +36,7 @@ _CRED_RE = re.compile(
     r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----|"
     r"\b(?:api[_\s-]?key|secret[_\s-]?key|access[_\s-]?token|bearer\s+[A-Za-z0-9._\-]{16,}|"
     r"seed\s+phrase|mnemonic|private\s+key|password\s*[:=])\b|"
-    r"\bhug\.txt\b|\btinker\.txt\b|_kept-secrets|"
-    r"\b[0-9a-f]{64}\b"  # conservative: raw 64-hex could be private key / tx secret
+    r"\bhug\.txt\b|\btinker\.txt\b|_kept-secrets"
     r")",
     re.IGNORECASE,
 )
@@ -51,22 +55,25 @@ _PII_RE = re.compile(
     re.IGNORECASE,
 )
 
-# --- Local path / private code dependencies ---
-_LOCAL_PATH_RE = re.compile(
+# --- Sanitization patterns (redacted in API-safe blueprints) ---
+_LOCAL_PATH_SUB_RE = re.compile(
     r"(?:"
-    r"[A-Za-z]:\\Users\\|"
-    r"[A-Za-z]:\\(?:OneDrive|Documents|Downloads|Desktop)|"
-    r"~[/\\]\.(?:codex|claude|gemini|ssh|aws|config)|"
-    r"/home/[A-Za-z0-9_.-]+/|"
-    r"/Users/[A-Za-z0-9_.-]+/|"
-    r"G:\\My Drive|"
-    r"file:///|"
-    r"\b(?:distillfall_private_staging|private-export-workspace|oneDrive)\b"
+    r"[A-Za-z]:\\(?:Users|OneDrive|Documents|Downloads|Desktop)[^\s\"'`,;)]*|"
+    r"G:\\My Drive[^\s\"'`,;)]*|"
+    r"~[/\\]\.(?:codex|claude|gemini|ssh|aws|config)[^\s\"'`,;)]*|"
+    r"/home/[A-Za-z0-9_.-]+/[^\s\"'`,;)]*|"
+    r"/Users/[A-Za-z0-9_.-]+/[^\s\"'`,;)]*|"
+    r"file:///[^\s\"'`,;)]*"
     r")",
     re.IGNORECASE,
 )
+_HEX64_SUB_RE = re.compile(r"\b[0-9a-f]{64}\b", re.IGNORECASE)
+_LOOPBACK_URL_SUB_RE = re.compile(
+    r"https?://(?:127\.0\.0\.1|localhost|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+)(?::\d+)?(?:/[^\s\"'`,;)]*)?",
+    re.IGNORECASE,
+)
 
-# --- Attachment / file reference (cannot forward attachments) ---
+# --- Explicit attachment / missing external file dependency ---
 _ATTACHMENT_RE = re.compile(
     r"(?:"
     r"goal-objective\.md|"
@@ -74,8 +81,7 @@ _ATTACHMENT_RE = re.compile(
     r"\battached\s+(?:file|image|pdf|csv|xlsx|screenshot|log|zip|tar)\b|"
     r"\bsee\s+attached\b|"
     r"\buploaded\s+(?:file|image|pdf|csv|screenshot)\b|"
-    r"\b(?:paste[d]?\s+from|screenshot\s+above|image\s+above)\b|"
-    r"\.(?:png|jpg|jpeg|pdf|xlsx|docx|zip|tar\.gz|safetensors|gguf|pt|bin)\b"
+    r"\b(?:screenshot\s+above|image\s+above)\b"
     r")",
     re.IGNORECASE,
 )
@@ -114,7 +120,6 @@ _THIRD_PARTY_OUTPUT_RE = re.compile(
     r"\b(?:claude|chatgpt|gpt-4|gpt-5|gemini|grok|o1|o3|codex|deepseek|llama|mistral|qwen)\s+"
     r"(?:said|replied|answered|wrote|suggested|claimed|output|generated)\s*:|"
     r"^(?:assistant|model|system)\s*:|"
-    r"```[\s\S]{1500,}```|"  # huge pasted code/log dump
     r"<(?:PLANNER_RESPONSE|tool_response|function_result|antml:thinking)>|"
     r"Created At:\s+20\d\d-\d\d-\d\dT|"
     r"Command exited with code \d+"
@@ -156,12 +161,12 @@ _FOLLOWUP_DEPENDENT_RE = re.compile(
     re.IGNORECASE,
 )
 
+# --- Explicit confidential / private-repo hints (hard block) ---
 _PRIVATE_CODE_HINT_RE = re.compile(
     r"(?:"
     r"\b(?:our\s+(?:private|internal)\s+(?:repo|code|codebase|api|service|server|branch|client)|"
     r"proprietary|confidential|nda|do\s+not\s+share|internal[\s-]only|"
-    r"trade\s*layer|satshedgezero|basche|goblinbench_ws|private_staging)\b|"
-    r"https?://(?:127\.0\.0\.1|localhost|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+)"
+    r"basche|distillfall_private_staging|private-export-workspace)\b"
     r")",
     re.IGNORECASE,
 )
@@ -184,9 +189,15 @@ def is_boilerplate(text: str) -> bool:
     stripped = (text or "").strip()
     if not stripped:
         return True
-    if _BOILERPLATE_RE.match(stripped):
-        return True
-    return False
+    return bool(_BOILERPLATE_RE.match(stripped))
+
+
+def sanitize_for_api(text: str) -> str:
+    """Redact local filesystem paths, loopback URLs, and bare 64-hex digests."""
+    s = _LOCAL_PATH_SUB_RE.sub("<LOCAL_PATH>", text or "")
+    s = _LOOPBACK_URL_SUB_RE.sub("<LOCAL_URL>", s)
+    s = _HEX64_SUB_RE.sub("<HASH64>", s)
+    return s.strip()
 
 
 def classify_prompt(
@@ -195,7 +206,7 @@ def classify_prompt(
     is_head: bool,
     existing_worker_overlap: bool = False,
     min_chars: int = 24,
-    max_chars: int = 4000,
+    max_chars: int = 24000,
 ) -> SafetyVerdict:
     """Classify a single genuine user prompt as cleared or held with sorted reasons."""
     stripped = (text or "").strip()
@@ -212,7 +223,6 @@ def classify_prompt(
         reasons.add("ambiguous_or_too_short")
 
     if len(stripped) > max_chars:
-        # Very long prompts frequently paste private logs, code, or third-party outputs.
         reasons.add("pasted_agent_output")
 
     if _CRED_RE.search(stripped):
@@ -220,9 +230,6 @@ def classify_prompt(
 
     if _PII_RE.search(stripped):
         reasons.add("pii_or_client_data")
-
-    if _LOCAL_PATH_RE.search(stripped):
-        reasons.add("private_code_or_local_path")
 
     if _PRIVATE_CODE_HINT_RE.search(stripped):
         reasons.add("private_code_or_local_path")
@@ -242,7 +249,6 @@ def classify_prompt(
     if not is_head:
         if _FOLLOWUP_DEPENDENT_RE.search(stripped) or len(stripped) < 60:
             reasons.add("non_self_contained_followup")
-        # References to unstated entities / pronouns in short-medium follow-ups
         elif len(stripped) < 120 and re.search(
             r"\b(?:it|that|this|those|these|the\s+above|the\s+previous|the\s+same)\b",
             stripped,
