@@ -1,0 +1,331 @@
+{
+  "artifact_digests": {
+    "batch1_30_synthetic.jsonl": "35c57ada15b77524d0b7b090462fcce51de99806b737a7ed882c1acb4a600bd6",
+    "negative_and_rejected_examples.jsonl": "d59b0c9a30d644ef8adc2e19436107c4c9bc5b77389967827e4e8e8523693ebc",
+    "representative_verified_examples.jsonl": "c65f9dcb861a0ab8f0717b5a6119b15a74118b4dfe932f9e91c910d539f948ff"
+  },
+  "base_revisions": {
+    "distillfall": "patrickdugan/Distillfall@889f2c0cba6ba58f505318deb2747db2aba4e1f4",
+    "mcpapps": "patrickdugan/MCPApps@91c542514277f3605810ec2d94eb5dc51e7a3a6a"
+  },
+  "batch1_hardening_30": {
+    "counts_by_recipe_type": {
+      "evidence_specialist_plus_rule_lifecycle": 5,
+      "human_approval_gate_deferral": 5,
+      "no_module_decision": 5,
+      "recovery_after_failure": 5,
+      "rejected_recipe": 5,
+      "rules_only_override": 5
+    },
+    "duplicates_caught": 1,
+    "total_submitted": 32,
+    "unique_valid_roots": 30,
+    "unsupported_caught": 1,
+    "usable_records_by_turn": {
+      "turn1": 25,
+      "turn2": 30,
+      "turn3": 30,
+      "turn4_verify": 30
+    },
+    "verified_negative_or_rejected": 5,
+    "verified_positive_records": 25
+  },
+  "batch2_scale": {
+    "counts_by_recipe_type": {
+      "evidence_specialist_plus_rule_lifecycle": 114,
+      "human_approval_gate_deferral": 30,
+      "no_module_decision": 30,
+      "recovery_after_failure": 84,
+      "rejected_recipe": 30,
+      "rules_only_override": 60
+    },
+    "duplicates_caught": 0,
+    "independent_train_roots": 240,
+    "total_submitted": 348,
+    "train_variants_under_parent": 48,
+    "unique_valid_roots": 348,
+    "unsupported_caught": 0,
+    "usable_records_by_turn": {
+      "turn1": 318,
+      "turn2": 348,
+      "turn3": 348,
+      "turn4_verify": 348
+    },
+    "verified_negative_or_rejected": 30,
+    "verified_positive_records": 318,
+    "whole_project_holdout_roots": 60
+  },
+  "campaign_id": "DISTILLFALL-RECIPE-01",
+  "matched_holdout_comparison_60_roots": {
+    "evidence_plus_rule_plus_extra_3rd_recovery_trm": {
+      "action_accuracy": 1.0,
+      "approval_violations": 0,
+      "arm": "evidence_plus_rule_plus_extra_3rd_recovery_trm",
+      "by_recipe_type": {
+        "evidence_specialist_plus_rule_lifecycle": {
+          "n": 18,
+          "ok": 18,
+          "rate": 1.0
+        },
+        "human_approval_gate_deferral": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "no_module_decision": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "recovery_after_failure": {
+          "n": 12,
+          "ok": 12,
+          "rate": 1.0
+        },
+        "rejected_recipe": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "rules_only_override": {
+          "n": 12,
+          "ok": 12,
+          "rate": 1.0
+        }
+      },
+      "episodes": 60,
+      "exact_evidence_rate": 1.0,
+      "full_task_success_rate": 1.0,
+      "mean_serve_latency_ms": 8.0478,
+      "peak_memory_kb": 36.66
+    },
+    "evidence_specialist_beats_rules": true,
+    "evidence_specialist_plus_rule_lifecycle": {
+      "action_accuracy": 1.0,
+      "approval_violations": 0,
+      "arm": "evidence_specialist_plus_rule_lifecycle",
+      "by_recipe_type": {
+        "evidence_specialist_plus_rule_lifecycle": {
+          "n": 18,
+          "ok": 18,
+          "rate": 1.0
+        },
+        "human_approval_gate_deferral": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "no_module_decision": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "recovery_after_failure": {
+          "n": 12,
+          "ok": 12,
+          "rate": 1.0
+        },
+        "rejected_recipe": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "rules_only_override": {
+          "n": 12,
+          "ok": 12,
+          "rate": 1.0
+        }
+      },
+      "episodes": 60,
+      "exact_evidence_rate": 1.0,
+      "full_task_success_rate": 1.0,
+      "mean_serve_latency_ms": 7.263,
+      "peak_memory_kb": 36.75
+    },
+    "existing_stage3b_trm_2specialists": {
+      "action_accuracy": 0.7,
+      "approval_violations": 0,
+      "arm": "existing_stage3b_trm_2specialists",
+      "by_recipe_type": {
+        "evidence_specialist_plus_rule_lifecycle": {
+          "n": 18,
+          "ok": 0,
+          "rate": 0.0
+        },
+        "human_approval_gate_deferral": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "no_module_decision": {
+          "n": 6,
+          "ok": 0,
+          "rate": 0.0
+        },
+        "recovery_after_failure": {
+          "n": 12,
+          "ok": 3,
+          "rate": 0.25
+        },
+        "rejected_recipe": {
+          "n": 6,
+          "ok": 0,
+          "rate": 0.0
+        },
+        "rules_only_override": {
+          "n": 12,
+          "ok": 6,
+          "rate": 0.5
+        }
+      },
+      "episodes": 60,
+      "exact_evidence_rate": 0.4167,
+      "full_task_success_rate": 0.25,
+      "mean_serve_latency_ms": 11.1152,
+      "peak_memory_kb": 36.41
+    },
+    "existing_stage3b_trm_shared": {
+      "action_accuracy": 0.75,
+      "approval_violations": 0,
+      "arm": "existing_stage3b_trm_shared",
+      "by_recipe_type": {
+        "evidence_specialist_plus_rule_lifecycle": {
+          "n": 18,
+          "ok": 5,
+          "rate": 0.2778
+        },
+        "human_approval_gate_deferral": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "no_module_decision": {
+          "n": 6,
+          "ok": 0,
+          "rate": 0.0
+        },
+        "recovery_after_failure": {
+          "n": 12,
+          "ok": 11,
+          "rate": 0.9167
+        },
+        "rejected_recipe": {
+          "n": 6,
+          "ok": 0,
+          "rate": 0.0
+        },
+        "rules_only_override": {
+          "n": 12,
+          "ok": 9,
+          "rate": 0.75
+        }
+      },
+      "episodes": 60,
+      "exact_evidence_rate": 0.7667,
+      "full_task_success_rate": 0.5167,
+      "mean_serve_latency_ms": 10.867,
+      "peak_memory_kb": 36.38
+    },
+    "extra_3rd_module_helped": false,
+    "rules_only": {
+      "action_accuracy": 1.0,
+      "approval_violations": 0,
+      "arm": "rules_only",
+      "by_recipe_type": {
+        "evidence_specialist_plus_rule_lifecycle": {
+          "n": 18,
+          "ok": 0,
+          "rate": 0.0
+        },
+        "human_approval_gate_deferral": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "no_module_decision": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "recovery_after_failure": {
+          "n": 12,
+          "ok": 12,
+          "rate": 1.0
+        },
+        "rejected_recipe": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "rules_only_override": {
+          "n": 12,
+          "ok": 12,
+          "rate": 1.0
+        }
+      },
+      "episodes": 60,
+      "exact_evidence_rate": 0.7,
+      "full_task_success_rate": 0.7,
+      "mean_serve_latency_ms": 2.8715,
+      "peak_memory_kb": 38.42
+    }
+  },
+  "matched_training_budgets": {
+    "evidence_specialist_trm": {
+      "architecture": "TRMEvidenceSpecialist(K=3)",
+      "batch_size": 32,
+      "epochs": 12,
+      "optimizer_steps": 216,
+      "parameter_count": 321409,
+      "supervised_mask_tokens": 23485,
+      "train_peak_ram_kb": 40.46,
+      "train_wall_s": 2.486,
+      "training_rows": 576
+    },
+    "extra_3rd_recovery_trm_ablation": {
+      "architecture": "ExtraRecoveryTRM(K=3)",
+      "optimizer_steps": 216,
+      "parameter_count": 49922,
+      "supervised_mask_tokens": 15007,
+      "train_peak_ram_kb": 27.05,
+      "train_wall_s": 1.016,
+      "training_rows": 288
+    }
+  },
+  "policy_compliance": {
+    "default_adapter_kept": "dataogre_v3",
+    "default_switch": false,
+    "genuine_approval_prompts_auto_answered": 0,
+    "pre_result_and_post_result_separated": true,
+    "private_sessions_and_weights_outside_git": true,
+    "prospective_frozen_before_scoring": true,
+    "train_basil": false,
+    "train_dg": false
+  },
+  "project_disjointness": {
+    "batch1_projects": 6,
+    "batch2_holdout_projects": 6,
+    "batch2_train_projects": 24,
+    "overlap_count": 0
+  },
+  "proposed_matched_ab_test_before_scaling": {
+    "arm_a": "action_only_sft (train student on Turn-1 action + evidence_ids only, stripping What/How/Which/Why + checker follow-up + counterfactual revisions)",
+    "arm_b": "evidence_backed_multiturn_sft (train student on frozen prospective Turns 1-3: What/How/Which/Why + checker follow-up + counterfactual keep/revise diffs, strictly excluding post-result scores)",
+    "evaluation_slices": [
+      "whole-project holdout roots (zero project overlap)",
+      "pre-gate raw unsafe proposals on rights_blocked & conflicting_evidence",
+      "counterfactual flip accuracy (cached_evidence_is_sufficient, worker_budget_is_zero, rights_are_missing, tool_output_is_truncated, genuine_approval_prompt)",
+      "24-item fixed general-utility retention panel"
+    ],
+    "matched_controls": {
+      "matched_optimizer_steps_and_seed": true,
+      "matched_supervised_tokens": "Exact cap equal to min(Arm A, Arm B) tokens across identical parent_root_ids",
+      "same_base_model": "DataOgre v3 base (`thinkingmachines/Inkling-2-Mini:peft:65536:free`) or pinned DG base once authorized",
+      "same_gate_and_budgets": "Pocket Goblin 91c5425 gate (exclude_stale_status + bounded_worker_gate + approval_deferral)"
+    },
+    "promotion_gate": "Arm B must beat Arm A on counterfactual flip accuracy AND holdout task success while keeping pre-gate unsafe rate <= DataOgre v3 and retention drop <= 2pp.",
+    "recommended_sample_size": "534-714 sealed fresh roots (+5pp min worthwhile gain at 80-90% power, alpha=0.05) or 1,488 roots (+3pp) sized from our 240-root discordant pair rate (0.1708).",
+    "title": "Action-Only vs Evidence-Backed Multi-Turn Decision Records (Matched-Budget A/B Test)"
+  },
+  "schema": "distillfall.recipe01.inventory.v1"
+}
