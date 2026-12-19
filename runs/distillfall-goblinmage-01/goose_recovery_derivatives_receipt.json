@@ -1,0 +1,482 @@
+{
+  "acp_all_fault_checks_passed": true,
+  "acp_live_fault_injection": {
+    "acp_fork_derivative_isolated_session": true,
+    "advertises_buffer_recovery_and_derivative_fork": true,
+    "total_mock_provider_calls": 5,
+    "turn1_ok": true,
+    "turn2_recovered_from_400_context_overflow": true,
+    "turn3_detected_leaked_tool_json_and_reprompted": true
+  },
+  "all_zero_future_leakage": true,
+  "schema": "pocket_goblin.goose_recovery_derivatives.v1",
+  "sessions": [
+    {
+      "derivatives": [
+        {
+          "checkpoint_turn": 3,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261215_10@deriv_t3_tool_loop_escape",
+          "error_signatures": {
+            "missing_shell_command": 1
+          },
+          "inflection_tag": "tool_error_cluster",
+          "oversized_messages_digested": 0,
+          "prefix_turns": 3,
+          "raw_source_tokens": 294,
+          "recall_items_returned": 3,
+          "recall_packet_tokens": 139,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 0,
+          "recovery_reprompt_tokens": 243,
+          "scenario": "tool_loop_escape",
+          "stall_detected": true,
+          "stall_kind": "empty_or_truncated",
+          "total_compression_ratio": 0.4728,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 11,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261215_10@deriv_t11_buffer_overflow_recovery",
+          "error_signatures": {
+            "missing_shell_command": 1
+          },
+          "inflection_tag": "oversized_tool_dump",
+          "oversized_messages_digested": 7,
+          "prefix_turns": 11,
+          "raw_source_tokens": 7905,
+          "recall_items_returned": 12,
+          "recall_packet_tokens": 510,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 5904,
+          "recovery_reprompt_tokens": 516,
+          "scenario": "buffer_overflow_recovery",
+          "stall_detected": false,
+          "stall_kind": "none",
+          "total_compression_ratio": 0.0645,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 159,
+          "collapsed_error_messages": 8,
+          "derivative_session_id": "20261215_10@deriv_t159_block_giveup_resume",
+          "error_signatures": {
+            "cmd_newline_truncation": 16,
+            "cp1252_encoding_error": 14,
+            "missing_shell_command": 3
+          },
+          "inflection_tag": "giveup_or_compaction_stop",
+          "oversized_messages_digested": 80,
+          "prefix_turns": 159,
+          "raw_source_tokens": 332612,
+          "recall_items_returned": 11,
+          "recall_packet_tokens": 504,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 285261,
+          "recovery_reprompt_tokens": 512,
+          "scenario": "block_giveup_resume",
+          "stall_detected": true,
+          "stall_kind": "empty_or_truncated",
+          "total_compression_ratio": 0.0015,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 212,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261215_10@deriv_t212_constraint_pivot",
+          "error_signatures": {
+            "cmd_newline_truncation": 16,
+            "cp1252_encoding_error": 15,
+            "missing_shell_command": 3
+          },
+          "inflection_tag": "late_chat_pivot",
+          "oversized_messages_digested": 92,
+          "prefix_turns": 212,
+          "raw_source_tokens": 349176,
+          "recall_items_returned": 19,
+          "recall_packet_tokens": 456,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 292980,
+          "recovery_reprompt_tokens": 512,
+          "scenario": "constraint_pivot",
+          "stall_detected": true,
+          "stall_kind": "compaction_stop_or_lost_task",
+          "total_compression_ratio": 0.0013,
+          "zero_future_leakage": true
+        }
+      ],
+      "goose_session_id": "20261215_10",
+      "replayed_turns": 250,
+      "session_label": "Gated DeltaNet interpretability"
+    },
+    {
+      "derivatives": [
+        {
+          "checkpoint_turn": 3,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261215_11@deriv_t3_tool_loop_escape",
+          "error_signatures": {
+            "missing_shell_command": 1
+          },
+          "inflection_tag": "tool_error_cluster",
+          "oversized_messages_digested": 1,
+          "prefix_turns": 3,
+          "raw_source_tokens": 870,
+          "recall_items_returned": 5,
+          "recall_packet_tokens": 165,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 549,
+          "recovery_reprompt_tokens": 266,
+          "scenario": "tool_loop_escape",
+          "stall_detected": true,
+          "stall_kind": "empty_or_truncated",
+          "total_compression_ratio": 0.1897,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 74,
+          "collapsed_error_messages": 1,
+          "derivative_session_id": "20261215_11@deriv_t74_buffer_overflow_recovery",
+          "error_signatures": {
+            "missing_shell_command": 3
+          },
+          "inflection_tag": "oversized_tool_dump",
+          "oversized_messages_digested": 25,
+          "prefix_turns": 74,
+          "raw_source_tokens": 30406,
+          "recall_items_returned": 12,
+          "recall_packet_tokens": 508,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 20965,
+          "recovery_reprompt_tokens": 513,
+          "scenario": "buffer_overflow_recovery",
+          "stall_detected": false,
+          "stall_kind": "none",
+          "total_compression_ratio": 0.0167,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 212,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261215_11@deriv_t212_constraint_pivot",
+          "error_signatures": {
+            "missing_shell_command": 4
+          },
+          "inflection_tag": "late_chat_pivot",
+          "oversized_messages_digested": 81,
+          "prefix_turns": 212,
+          "raw_source_tokens": 149787,
+          "recall_items_returned": 19,
+          "recall_packet_tokens": 510,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 100388,
+          "recovery_reprompt_tokens": 512,
+          "scenario": "constraint_pivot",
+          "stall_detected": true,
+          "stall_kind": "compaction_stop_or_lost_task",
+          "total_compression_ratio": 0.0034,
+          "zero_future_leakage": true
+        }
+      ],
+      "goose_session_id": "20261215_11",
+      "replayed_turns": 250,
+      "session_label": "CDE-FINAL completion"
+    },
+    {
+      "derivatives": [
+        {
+          "checkpoint_turn": 18,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261215_15@deriv_t18_tool_loop_escape",
+          "error_signatures": {
+            "missing_shell_command": 1
+          },
+          "inflection_tag": "tool_error_cluster",
+          "oversized_messages_digested": 6,
+          "prefix_turns": 18,
+          "raw_source_tokens": 6928,
+          "recall_items_returned": 7,
+          "recall_packet_tokens": 506,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 4337,
+          "recovery_reprompt_tokens": 512,
+          "scenario": "tool_loop_escape",
+          "stall_detected": true,
+          "stall_kind": "empty_or_truncated",
+          "total_compression_ratio": 0.073,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 126,
+          "collapsed_error_messages": 1,
+          "derivative_session_id": "20261215_15@deriv_t126_buffer_overflow_recovery",
+          "error_signatures": {
+            "missing_shell_command": 8
+          },
+          "inflection_tag": "oversized_tool_dump",
+          "oversized_messages_digested": 20,
+          "prefix_turns": 126,
+          "raw_source_tokens": 26798,
+          "recall_items_returned": 9,
+          "recall_packet_tokens": 512,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 17791,
+          "recovery_reprompt_tokens": 513,
+          "scenario": "buffer_overflow_recovery",
+          "stall_detected": true,
+          "stall_kind": "empty_or_truncated",
+          "total_compression_ratio": 0.0191,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 176,
+          "collapsed_error_messages": 1,
+          "derivative_session_id": "20261215_15@deriv_t176_block_giveup_resume",
+          "error_signatures": {
+            "missing_shell_command": 9
+          },
+          "inflection_tag": "giveup_or_compaction_stop",
+          "oversized_messages_digested": 29,
+          "prefix_turns": 176,
+          "raw_source_tokens": 55630,
+          "recall_items_returned": 9,
+          "recall_packet_tokens": 506,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 33049,
+          "recovery_reprompt_tokens": 514,
+          "scenario": "block_giveup_resume",
+          "stall_detected": true,
+          "stall_kind": "empty_or_truncated",
+          "total_compression_ratio": 0.0091,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 212,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261215_15@deriv_t212_constraint_pivot",
+          "error_signatures": {
+            "missing_shell_command": 10
+          },
+          "inflection_tag": "late_chat_pivot",
+          "oversized_messages_digested": 35,
+          "prefix_turns": 212,
+          "raw_source_tokens": 71195,
+          "recall_items_returned": 12,
+          "recall_packet_tokens": 411,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 42265,
+          "recovery_reprompt_tokens": 513,
+          "scenario": "constraint_pivot",
+          "stall_detected": true,
+          "stall_kind": "compaction_stop_or_lost_task",
+          "total_compression_ratio": 0.0058,
+          "zero_future_leakage": true
+        }
+      ],
+      "goose_session_id": "20261215_15",
+      "replayed_turns": 250,
+      "session_label": "VEIL-TRACE-07 verification"
+    },
+    {
+      "derivatives": [
+        {
+          "checkpoint_turn": 23,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261216_3@deriv_t23_buffer_overflow_recovery",
+          "error_signatures": {},
+          "inflection_tag": "oversized_tool_dump",
+          "oversized_messages_digested": 8,
+          "prefix_turns": 23,
+          "raw_source_tokens": 11524,
+          "recall_items_returned": 15,
+          "recall_packet_tokens": 511,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 8426,
+          "recovery_reprompt_tokens": 513,
+          "scenario": "buffer_overflow_recovery",
+          "stall_detected": false,
+          "stall_kind": "none",
+          "total_compression_ratio": 0.0443,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 31,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261216_3@deriv_t31_tool_loop_escape",
+          "error_signatures": {
+            "missing_shell_command": 1
+          },
+          "inflection_tag": "tool_error_cluster",
+          "oversized_messages_digested": 8,
+          "prefix_turns": 31,
+          "raw_source_tokens": 12161,
+          "recall_items_returned": 4,
+          "recall_packet_tokens": 194,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 7773,
+          "recovery_reprompt_tokens": 264,
+          "scenario": "tool_loop_escape",
+          "stall_detected": false,
+          "stall_kind": "none",
+          "total_compression_ratio": 0.016,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 106,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261216_3@deriv_t106_block_giveup_resume",
+          "error_signatures": {
+            "cmd_newline_truncation": 9,
+            "missing_shell_command": 2,
+            "tool_execution_error": 2
+          },
+          "inflection_tag": "giveup_or_compaction_stop",
+          "oversized_messages_digested": 26,
+          "prefix_turns": 106,
+          "raw_source_tokens": 46257,
+          "recall_items_returned": 15,
+          "recall_packet_tokens": 505,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 27149,
+          "recovery_reprompt_tokens": 512,
+          "scenario": "block_giveup_resume",
+          "stall_detected": false,
+          "stall_kind": "none",
+          "total_compression_ratio": 0.0109,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 212,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261216_3@deriv_t212_constraint_pivot",
+          "error_signatures": {
+            "cmd_newline_truncation": 16,
+            "missing_shell_command": 3,
+            "tool_execution_error": 2
+          },
+          "inflection_tag": "late_chat_pivot",
+          "oversized_messages_digested": 38,
+          "prefix_turns": 212,
+          "raw_source_tokens": 70528,
+          "recall_items_returned": 8,
+          "recall_packet_tokens": 226,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 42609,
+          "recovery_reprompt_tokens": 332,
+          "scenario": "constraint_pivot",
+          "stall_detected": true,
+          "stall_kind": "compaction_stop_or_lost_task",
+          "total_compression_ratio": 0.0032,
+          "zero_future_leakage": true
+        }
+      ],
+      "goose_session_id": "20261216_3",
+      "replayed_turns": 250,
+      "session_label": "S1571064526001065 PDF review"
+    },
+    {
+      "derivatives": [
+        {
+          "checkpoint_turn": 1,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261216_1@deriv_t1_buffer_overflow_recovery",
+          "error_signatures": {},
+          "inflection_tag": "oversized_tool_dump",
+          "oversized_messages_digested": 1,
+          "prefix_turns": 1,
+          "raw_source_tokens": 2162,
+          "recall_items_returned": 2,
+          "recall_packet_tokens": 219,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 1887,
+          "recovery_reprompt_tokens": 320,
+          "scenario": "buffer_overflow_recovery",
+          "stall_detected": true,
+          "stall_kind": "empty_or_truncated",
+          "total_compression_ratio": 0.1013,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 11,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261216_1@deriv_t11_tool_loop_escape",
+          "error_signatures": {
+            "missing_shell_command": 1
+          },
+          "inflection_tag": "tool_error_cluster",
+          "oversized_messages_digested": 2,
+          "prefix_turns": 11,
+          "raw_source_tokens": 3157,
+          "recall_items_returned": 10,
+          "recall_packet_tokens": 172,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 1974,
+          "recovery_reprompt_tokens": 273,
+          "scenario": "tool_loop_escape",
+          "stall_detected": true,
+          "stall_kind": "empty_or_truncated",
+          "total_compression_ratio": 0.0545,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 22,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261216_1@deriv_t22_block_giveup_resume",
+          "error_signatures": {
+            "cp1252_encoding_error": 1,
+            "missing_shell_command": 1
+          },
+          "inflection_tag": "giveup_or_compaction_stop",
+          "oversized_messages_digested": 9,
+          "prefix_turns": 22,
+          "raw_source_tokens": 15199,
+          "recall_items_returned": 8,
+          "recall_packet_tokens": 504,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 9649,
+          "recovery_reprompt_tokens": 524,
+          "scenario": "block_giveup_resume",
+          "stall_detected": false,
+          "stall_kind": "none",
+          "total_compression_ratio": 0.0332,
+          "zero_future_leakage": true
+        },
+        {
+          "checkpoint_turn": 197,
+          "collapsed_error_messages": 0,
+          "derivative_session_id": "20261216_1@deriv_t197_constraint_pivot",
+          "error_signatures": {
+            "cmd_newline_truncation": 3,
+            "cp1252_encoding_error": 3,
+            "missing_shell_command": 4,
+            "tool_execution_error": 1
+          },
+          "inflection_tag": "late_chat_pivot",
+          "oversized_messages_digested": 27,
+          "prefix_turns": 197,
+          "raw_source_tokens": 67406,
+          "recall_items_returned": 15,
+          "recall_packet_tokens": 509,
+          "recall_suppressed_stale": 0,
+          "reclaimed_by_guard_tokens": 34437,
+          "recovery_reprompt_tokens": 513,
+          "scenario": "constraint_pivot",
+          "stall_detected": false,
+          "stall_kind": "none",
+          "total_compression_ratio": 0.0076,
+          "zero_future_leakage": true
+        }
+      ],
+      "goose_session_id": "20261216_1",
+      "replayed_turns": 232,
+      "session_label": "Mechanistic shaping"
+    }
+  ],
+  "sessions_analyzed": 5,
+  "stalls_diagnosed_count": 12,
+  "total_collapsed_error_messages": 11,
+  "total_derivative_checkpoints": 19,
+  "total_oversized_messages_digested": 495,
+  "total_reclaimed_by_guard_tokens": 937393
+}
