@@ -1,0 +1,99 @@
+{
+  "drive_offload_note": "Drive-mounted tar/tar.gz archives (claude-data-offload-20261213, Codex-Archive, codex-docs-offload-*, D-drive-codex-archive-offload-*) were inventoried; streaming multi-GB Google Drive VM/workspace tars was deferred after initial probe timeout. Local ~/.codex/sessions (.jsonl + .jsonl.zst), ~/.claude/projects (.jsonl excluding subagents/ and tool-results/), and ~/.gemini/antigravity/brain transcripts were indexed in full with zero sample cap.",
+  "indexing": {
+    "by_source_kind": {
+      "agy_transcript": 1923,
+      "claude_project": 3025,
+      "codex_session": 22557
+    },
+    "cleared_by_lane": {
+      "followup_standalone": 3599,
+      "head_primary": 343
+    },
+    "counts": {
+      "files_read": 2121,
+      "followups_deduped": 24698,
+      "followups_total": 25927,
+      "heads_deduped": 1485,
+      "heads_total": 1578,
+      "rows_cleared": 3942,
+      "rows_deduped_away": 1322,
+      "rows_held": 23563,
+      "rows_total": 27505,
+      "sessions_read": 1625
+    },
+    "drive_archives": {
+      "tars_indexed": 0,
+      "tars_inventoried": 0
+    },
+    "hold_reasons": {
+      "ambiguous_or_too_short": 1649,
+      "attachment_or_file_ref": 6604,
+      "credential_or_secret": 6451,
+      "cryptanalysis": 299,
+      "duplicate_exact_prompt": 605,
+      "duplicate_mirrored_session": 717,
+      "exploit_or_intrusion": 63,
+      "non_self_contained_followup": 3921,
+      "pasted_agent_output": 16232,
+      "pii_or_client_data": 727,
+      "private_code_or_local_path": 14221,
+      "third_party_model_output": 7507
+    },
+    "overlap_hashes_checked": 0,
+    "overlap_ids_checked": 759,
+    "schema": "distillfall.prompt_corpus.aggregate_manifest.v1",
+    "wall_s": 589.44
+  },
+  "inky_generation": {
+    "head_primary_queued_total": 343,
+    "lanes_completed": [
+      "head_primary"
+    ],
+    "lanes_pending": [
+      "followup_standalone (3,599 cleared rows queued in private staging)"
+    ],
+    "model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "paid_fallback_allowed": false,
+    "postflight_billing": {
+      "billing_events_count": 55,
+      "billing_window": [
+        "2026-12-18",
+        "2026-12-20"
+      ],
+      "captured_utc": "2026-12-19T13:28:53Z",
+      "estimated_cost_usd": 0.0
+    },
+    "preflight_billing": {
+      "billing_events_count": 55,
+      "billing_window": [
+        "2026-12-18",
+        "2026-12-20"
+      ],
+      "captured_utc": "2026-12-19T13:26:13Z",
+      "estimated_cost_usd": 0.0
+    },
+    "receipts_by_lane": {
+      "head_primary": 343
+    },
+    "receipts_by_status": {
+      "completed": 343
+    },
+    "spend_delta_usd": 0.0,
+    "total_output_tokens": 87808,
+    "total_prompt_tokens": 204654,
+    "total_retries": 0,
+    "verified_zero_spend": true
+  },
+  "label_note": "Generated outputs are candidate_task_decision only; NOT Goose traces until verified execution in the read-only harness.",
+  "privacy_attestation": {
+    "keys_committed": false,
+    "model_commands_executed": false,
+    "model_switch": false,
+    "per_row_outputs_committed": false,
+    "private_paths_committed": false,
+    "raw_prompts_committed": false,
+    "training_run": false
+  },
+  "schema": "distillfall.prompt_corpus.aggregate_manifest.v1"
+}

@@ -1,0 +1,180 @@
+{
+  "anti_leakage_filter_stats": {
+    "eligible_pool": 320,
+    "excluded_duplicate_prompt": 4,
+    "excluded_keyword_overlap": 2,
+    "excluded_mask_error": 0,
+    "excluded_too_long": 269,
+    "excluded_trigram_near_duplicate": 0,
+    "excluded_unconvertible_or_no_tools": 551,
+    "scanned_rows": 1146
+  },
+  "billing": {
+    "delta_usd": 0.0,
+    "postflight": {
+      "billing_events_count": 55,
+      "billing_window": [
+        "2026-12-18",
+        "2026-12-20"
+      ],
+      "billing_window_estimated_cost_usd": 0.0,
+      "captured_utc": "2026-12-19T13:10:25Z",
+      "storage_rate_usd_per_gb_month": 0.0
+    },
+    "preflight": {
+      "billing_events_count": 55,
+      "billing_window": [
+        "2026-12-18",
+        "2026-12-20"
+      ],
+      "billing_window_estimated_cost_usd": 0.0,
+      "captured_utc": "2026-12-19T13:07:40Z",
+      "storage_rate_usd_per_gb_month": 0.0
+    },
+    "verified_zero_spend": true
+  },
+  "captured_utc": "2026-12-19T13:10:25Z",
+  "checkpoint": {
+    "name": "distillfall-goose01-hermes-r8-ep1-s20261219",
+    "saved_outside_git": true,
+    "unmerged_tinker_sampler_uri": "tinker://865d902b-249c-5e5e-9ec5-e7a69da6a484:train:0/sampler_weights/distillfall-goose01-hermes-r8-ep1-s20261219"
+  },
+  "counts": {
+    "diag_manifest_sha256": "dde9685dc0f52d141095f3a16275771f6aab8df564a82af054dcb8f9321751cd",
+    "diag_rows": 24,
+    "diag_supervised_tokens": 6568,
+    "optimizer_steps": 8,
+    "train_manifest_sha256": "ea02df1d7d652c460c79efeefbdfb695a6c1e2b77dc90a834763ac625b0227db",
+    "train_rows": 128,
+    "train_rows_no_call": 0,
+    "train_rows_with_tool_call": 128,
+    "train_supervised_tokens": 33879,
+    "train_total_tokens": 127086
+  },
+  "dataset_pin": {
+    "coverage_audit": {
+      "func_calling_real_tool_error_rows": 8,
+      "func_calling_rows": 1893,
+      "func_calling_tool_declared_rows": 1832,
+      "func_calling_tool_error_retry_rows": 0,
+      "func_calling_tool_present_no_call_rows": 10,
+      "gap_summary": "Zero multi-turn tool-error retry/recovery trajectories across all 8,995 audited rows (17 error-explanation turns only, 0.19%), only 10 tool-present no-call rows out of 6,176 tool-declared conversations (0.16%), and 0 stale/conflicting-evidence abstention rows.",
+      "glaive_real_tool_error_rows": 9,
+      "glaive_rows": 5209,
+      "glaive_tool_declared_rows": 4344,
+      "glaive_tool_error_retry_rows": 0,
+      "glaive_tool_present_no_call_rows": 0,
+      "stale_or_conflicting_evidence_rows": 0
+    },
+    "hf_dataset_repo": "NousResearch/hermes-function-calling-v1",
+    "hf_dataset_revision": "dae3e1d28cfbcf4b915c04ea1e072030529b4bda",
+    "license": "Apache-2.0"
+  },
+  "free_model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "hyperparameters": {
+    "batch_size": 16,
+    "epochs": 1,
+    "learning_rate": 5e-05,
+    "lora_rank": 8,
+    "loss_mask": "assistant_tokens_only_verified_exact",
+    "optimizer": "AdamW",
+    "reasoning_effort": 0.2,
+    "seed": 20261219,
+    "target_modules": {
+      "train_attn": true,
+      "train_mlp": true,
+      "train_unembed": true
+    }
+  },
+  "incumbent_arm": "dataogre_v3",
+  "init_mode": "base-initialized",
+  "init_note": "DataOgre v3 Tinker state (AlephFunk/inkling-2-mini-data-ogre-03@50eaa5981f6e) is lora_rank=32, whereas this bounded pilot specifies lora_rank=8. Tinker create_training_client_from_state restores saved rank-32 state without rank projection; therefore this pilot is explicitly base-initialized from frozen Inkling-2-Mini with DataOgre v3 retained as the incumbent.",
+  "paid_fallback_allowed": false,
+  "schema": "distillfall.goose01.challenger_train.v1",
+  "smoke_sample_verification": {
+    "completion_tokens": 75,
+    "emitted_calls": [
+      {
+        "arguments": {
+          "path": "."
+        },
+        "name": "ro_bench__list_files",
+        "source": "native"
+      }
+    ],
+    "native_parse_ok": true,
+    "ok": true
+  },
+  "step_logs": [
+    {
+      "batch_rows": 16,
+      "loss_sum": 2953.5095,
+      "mean_loss_per_token": 0.632172,
+      "step": 1,
+      "supervised_tokens": 4672,
+      "wall_s": 34.88
+    },
+    {
+      "batch_rows": 16,
+      "loss_sum": 2600.2838,
+      "mean_loss_per_token": 0.548699,
+      "step": 2,
+      "supervised_tokens": 4739,
+      "wall_s": 10.52
+    },
+    {
+      "batch_rows": 16,
+      "loss_sum": 2485.9635,
+      "mean_loss_per_token": 0.564863,
+      "step": 3,
+      "supervised_tokens": 4401,
+      "wall_s": 12.39
+    },
+    {
+      "batch_rows": 16,
+      "loss_sum": 2282.9432,
+      "mean_loss_per_token": 0.579427,
+      "step": 4,
+      "supervised_tokens": 3940,
+      "wall_s": 11.02
+    },
+    {
+      "batch_rows": 16,
+      "loss_sum": 2590.8893,
+      "mean_loss_per_token": 0.615267,
+      "step": 5,
+      "supervised_tokens": 4211,
+      "wall_s": 13.04
+    },
+    {
+      "batch_rows": 16,
+      "loss_sum": 2165.2972,
+      "mean_loss_per_token": 0.519754,
+      "step": 6,
+      "supervised_tokens": 4166,
+      "wall_s": 12.17
+    },
+    {
+      "batch_rows": 16,
+      "loss_sum": 1494.1243,
+      "mean_loss_per_token": 0.40349,
+      "step": 7,
+      "supervised_tokens": 3703,
+      "wall_s": 10.81
+    },
+    {
+      "batch_rows": 16,
+      "loss_sum": 1675.191,
+      "mean_loss_per_token": 0.413934,
+      "step": 8,
+      "supervised_tokens": 4047,
+      "wall_s": 12.85
+    }
+  ],
+  "throttling": {
+    "events_count": 0,
+    "total_backoff_s": 0.0
+  },
+  "train_supervised_tps": 287.87,
+  "train_wall_s": 117.69
+}
