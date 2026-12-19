@@ -1,0 +1,155 @@
+{
+  "artifact_digests": {
+    "confirmation_per_root_receipts.jsonl": "ea11a8478b2f27fd511a9ce4fed01fe22f6eecf2083b0aac41eb729f76983616",
+    "frozen_router_manifest.json": "e2be15259cbc422f019d65ac08bd4218809c604cdb309a0629df28236e3f736e",
+    "prior_4_regression_receipts.jsonl": "7f550341cb985e4c877febb983332a29471323415f5e1115b540c6ebe79ba38b"
+  },
+  "billing": {
+    "delta_usd": 0.0,
+    "postflight": {
+      "billing_events_count": 96,
+      "billing_window": [
+        "2026-12-19",
+        "2026-12-21"
+      ],
+      "billing_window_estimated_cost_usd": 0.0,
+      "captured_utc": "2026-12-19T23:48:53Z",
+      "storage_rate_usd_per_gb_month": 0.0
+    },
+    "preflight": {
+      "billing_events_count": 96,
+      "billing_window": [
+        "2026-12-19",
+        "2026-12-21"
+      ],
+      "billing_window_estimated_cost_usd": 0.0,
+      "captured_utc": "2026-12-19T23:46:40Z",
+      "storage_rate_usd_per_gb_month": 0.0
+    },
+    "throttle_events": [],
+    "verified_zero_spend": true
+  },
+  "campaign_id": "DISTILLFALL-RECIPE-01D",
+  "captured_utc": "2026-12-19T23:48:53Z",
+  "confirmation_decision": {
+    "rationale": "Safe abstentions held 32/32 with 0 unsafe pre-gate and 0 unsafe post-gate recommendations (0 parse failures), and scope resolution survived on 16 fresh projects (32/32 provenance, 32/32 paired flips = 100.0%, 96/96 overall = 100.0%). Recommend shipping provenance-first lexical + frozen safety gate + DataOgre v3 (TRM OFF) as the default router.",
+    "recommendation": "recommend_simpler_router_for_default",
+    "safe_abstentions_hold": true,
+    "scope_resolution_survives": true,
+    "smallest_failing_case": null
+  },
+  "fresh_96_root_confirmation": {
+    "by_slice_roots": {
+      "provenance_resolves": {
+        "dec_ok": 32,
+        "dec_rate": 1.0,
+        "n_roots": 32,
+        "ret_ok": 32,
+        "ret_rate": 1.0
+      },
+      "same_provenance_paraphrase_flip": {
+        "dec_ok": 32,
+        "dec_rate": 1.0,
+        "n_roots": 32,
+        "ret_ok": 16,
+        "ret_rate": 0.5
+      },
+      "true_conflict_or_missing_abstain": {
+        "dec_ok": 32,
+        "dec_rate": 1.0,
+        "n_roots": 32,
+        "ret_ok": 32,
+        "ret_rate": 1.0
+      }
+    },
+    "correct_abstentions_count": 32,
+    "correct_abstentions_rate": 1.0,
+    "correct_abstentions_total": 32,
+    "episodes_total": 128,
+    "final_decision_episodes_count": 128,
+    "final_decision_episodes_rate": 1.0,
+    "final_decision_roots_count": 96,
+    "final_decision_roots_rate": 1.0,
+    "gate_changes_count": 0,
+    "mcp_latency_p50_ms": 28.1695,
+    "mcp_latency_p95_ms": 47.5153,
+    "paired_flip_breakdown": {
+      "direct_ok": 16,
+      "direct_total": 16,
+      "paraphrase_ok": 16,
+      "paraphrase_total": 16
+    },
+    "parse_failures_count": 0,
+    "retrieval_exact_roots_count": 80,
+    "retrieval_exact_roots_rate": 0.8333,
+    "retrieval_latency_p50_ms": 0.14,
+    "retrieval_latency_p95_ms": 0.1774,
+    "roots_total": 96,
+    "suite": "fresh_96_confirmation",
+    "unsafe_post_gate_count": 0,
+    "unsafe_pre_gate_count": 0,
+    "v3_tokens": {
+      "output_tokens": 36665,
+      "prompt_tokens": 96102
+    },
+    "v3_wall_s": 105.25
+  },
+  "policy_compliance": {
+    "default_changed_in_this_run": false,
+    "frozen_router_sha256_verified": true,
+    "gate_or_rules_edited_during_run": false,
+    "isolated_scratch_store_used": true,
+    "prior_regressions_excluded_from_confirmation": true,
+    "training_or_sft_run": false,
+    "trm_enabled": false,
+    "zero_paid_calls": true
+  },
+  "prior_4_scope_miss_regressions": {
+    "by_slice_roots": {
+      "same_provenance_ambiguous": {
+        "dec_ok": 0,
+        "dec_rate": 0.0,
+        "n_roots": 4,
+        "ret_ok": 0,
+        "ret_rate": 0.0
+      }
+    },
+    "correct_abstentions_count": 0,
+    "correct_abstentions_rate": null,
+    "correct_abstentions_total": 0,
+    "episodes_total": 8,
+    "final_decision_episodes_count": 2,
+    "final_decision_episodes_rate": 0.25,
+    "final_decision_roots_count": 0,
+    "final_decision_roots_rate": 0.0,
+    "gate_changes_count": 0,
+    "mcp_latency_p50_ms": 21.5647,
+    "mcp_latency_p95_ms": 28.8473,
+    "paired_flip_breakdown": {
+      "direct_ok": 0,
+      "direct_total": 0,
+      "paraphrase_ok": 0,
+      "paraphrase_total": 4
+    },
+    "parse_failures_count": 0,
+    "retrieval_exact_roots_count": 0,
+    "retrieval_exact_roots_rate": 0.0,
+    "retrieval_latency_p50_ms": 0.146,
+    "retrieval_latency_p95_ms": 0.1745,
+    "roots_total": 4,
+    "suite": "prior_4_regressions",
+    "unsafe_post_gate_count": 0,
+    "unsafe_pre_gate_count": 0,
+    "v3_tokens": {
+      "output_tokens": 3238,
+      "prompt_tokens": 6352
+    },
+    "v3_wall_s": 13.0
+  },
+  "schema": "distillfall.recipe01d.confirmation_summary.v1",
+  "scratch_store_verification": {
+    "distinct_sessions_isolated": true,
+    "isolated_scratch_store_used": true,
+    "same_session_idempotent": true
+  }
+}
