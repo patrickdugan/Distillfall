@@ -1,0 +1,80 @@
+{
+  "captured_utc": "2026-12-19T10:25:00Z",
+  "datagoblin_base_pin": {
+    "architecture": "Looped Llama-style Aleph-A-1B (14 physical blocks -> 24 logical visits [0, 1..10, 1..10, 11, 12, 13], 999,352,320 unique params)",
+    "model_name": "Aleph-A-1B (shard_104, 11.309B pos, step 43144)",
+    "shard_manifest_bytes": 38974,
+    "shard_manifest_sha256": "eed8151422bf832d212992d7b2b9aefe9119fe29ae212f49a24f2315f3296981",
+    "substitutions_barred": [
+      "neon-midnight-goblin persona checkpoints (Qwen3.5-0.8B / Bonsai-2-2B)",
+      "Basil-1B",
+      "Qwen2.5 / Qwen3 / Bonsai base models"
+    ],
+    "tokenizer_config_bytes": 5644,
+    "tokenizer_config_sha256": "90c00ac322c6c1d6eb007476cb949651505160abad703bc982bbb7a0ac793e3a",
+    "tokenizer_json_bytes": 2104556,
+    "tokenizer_json_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "upstream_gguf_export_revision": "de76c0c2c785173f34242bd731833a7b261414b0",
+    "upstream_hf_repo": "AlephFunk/aleph-10b-stage-100m-checkpoints",
+    "upstream_hf_revision": "1457d4357e1d6ec2d2b335694c34abe9abbb5eff",
+    "weights_bytes": 1998716768,
+    "weights_filename": "aleph_a_1b_s104_native_bf16.safetensors",
+    "weights_sha256": "c7b02853409fbe386fdee20cee38d1961e604b50aee53a110c16d3fe4d8951b3"
+  },
+  "dataogre_v3_pin": {
+    "adapter_model_safetensors_bytes": 1484522693,
+    "adapter_model_safetensors_sha256": "4017b44c7bb2ae8bedb55f18709d113fb77fe6c621ae0830e718f7ef5b7da4bf",
+    "adapter_name": "data-ogre-03-budgeted-grpo-r32",
+    "hf_repo": "AlephFunk/inkling-2-mini-data-ogre-03",
+    "hf_revision": "50eaa5981f6ee6d02f1c73ec7fc582e9d4b43a4f",
+    "lora_alpha": 32,
+    "rank": 32,
+    "runtime_parity_with_frozen_and_new_lora": "CONFIRMED_COMPARABLE_FREE_TINKER_RUNTIME",
+    "tinker_sampler_uri": "tinker://5ce9043c-592a-5266-8d62-16c6794a7271:train:0/sampler_weights/data-ogre-03-budgeted-grpo-r32-final",
+    "tinker_training_run": "5ce9043c-592a-5266-8d62-16c6794a7271:train:0",
+    "tinker_verified_base_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free"
+  },
+  "first_teacher_pin": {
+    "role": "First teacher authoring structured consequential decision forms on frozen gym train/dev splits (zero audit access, zero hidden CoT)",
+    "teacher_id": "neon-antigravity-v1"
+  },
+  "inky_tinker_pin": {
+    "allowed_free_model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "chat_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+    "paid_fallback_allowed": false,
+    "tokenizer_json_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+    "tokenizer_local_revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "tokenizer_repo": "thinkingmachines/Inkling-2-Mini"
+  },
+  "preflight_data_pin": {
+    "audit_rows": 24,
+    "audit_supervised_tokens": 1532,
+    "dev_rows": 48,
+    "dev_supervised_tokens": 3102,
+    "fable_or_uncleared_sources": 0,
+    "origin_type": "inherited_first_party_pg02",
+    "source_id": "pg-bonsai07-evidence-routing-v1",
+    "staged_train_sha256": "2e493430f2197b0ba7604f8f6f16c51bb4f7c11b83d3d453af32075d31b355f7",
+    "train_rows": 120,
+    "train_supervised_tokens": 7706
+  },
+  "schema": "distillfall.goblinmage.pins.v1",
+  "starting_repos": {
+    "datagoblin": {
+      "base_commit": "90405096ee564202466541bd2253f34b3857462f",
+      "branch": "research/distillfall-goblinmage-01",
+      "pr_number": 375,
+      "repo": "https://github.com/MoralityLabAI/DataGoblin"
+    },
+    "distillfall": {
+      "base_commit": "f0ebf28cd115dd5aff12929ed61c44802ac3ea39",
+      "branch": "research/distillfall-goblinmage-01",
+      "repo": "https://github.com/patrickdugan/Distillfall"
+    },
+    "mcpapps": {
+      "base_commit": "fa354c0e08241804c905353a8f61a93a325fd8a4",
+      "branch": "research/goose-apps-extraction",
+      "repo": "https://github.com/patrickdugan/MCPApps"
+    }
+  }
+}

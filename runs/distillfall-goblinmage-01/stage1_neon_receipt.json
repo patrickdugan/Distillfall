@@ -1,0 +1,334 @@
+{
+  "captured_utc": "2026-12-19T10:26:24Z",
+  "destination_clearance": {
+    "fable_or_uncleared_included": false,
+    "hidden_cot_stored": false,
+    "raw_private_traces_in_git": false,
+    "tinker_free_tier_cleared": true
+  },
+  "dev": {
+    "artifact": {
+      "bytes": 96708,
+      "rows": 42,
+      "sha256": "5b93505cc876aaf95c65e3126abeb326569023c2c7cd33acc92958b3588686dc"
+    },
+    "by_action": {
+      "abstain": 9,
+      "continue_task": 6,
+      "delegate_worker": 3,
+      "lookup": 3,
+      "route": 15,
+      "stop": 6
+    },
+    "by_family": {
+      "bounded_worker_delegation": 15,
+      "evidence_retrieval_conflict": 15,
+      "interrupted_research_continuation": 12
+    },
+    "counterexamples_preserved": 0,
+    "decision_forms": 42,
+    "episodes": 36,
+    "restart_isolation_verified": true,
+    "scrub_redactions": {},
+    "total_input_tokens_est": 9938,
+    "total_supervised_tokens_est": 4036,
+    "unique_base_roots": 36,
+    "unique_roots": 36,
+    "verified_episodes": 36
+  },
+  "freeze_commitments": {
+    "audit_public_sha256": "1d4aa93887792f9422ee97a4c163c12d3fb61de60b32424b0b815ffd1977025c",
+    "audit_witnesses_sha256": "9a5e25a1fcb0a22a70718a49bb7d7e1750d09661373fe4001d4e53f36196df46",
+    "dev_public_sha256": "ee1f129514db4120a4095bd6cd629a2c624b0f91808f9b3dbbb2409aa38eaf37",
+    "dev_witnesses_sha256": "cce25056bc35ec5aa3ea8e98607e11011b222daffc3e48f4e2fdcaf7308f20b1",
+    "train_public_sha256": "29c92a64440323755378f7f5fe4c7a5d7df8c9d6e94a9bebc6d371cbca9fa2b7",
+    "train_witnesses_sha256": "86d5cbb91f72b1c92082b41f1c3be387b919c505e631d89d3b28bf8c2e15e3ac"
+  },
+  "gym_version": "distillfall.rollout_gym.v1",
+  "run_id": "distillfall-goblinmage-01",
+  "schema": "distillfall.stage1.neon_receipt.v1",
+  "scrubbed_schema_examples": {
+    "bounded_worker_delegation": {
+      "agent_explanation": {
+        "candidate_actions": [
+          "delegate_worker",
+          "route",
+          "stop",
+          "abstain"
+        ],
+        "changing_observation": "If a signed local summary were already cached or worker budget were 0.",
+        "checkable_reason": "Multi-file cross-shard verification exceeds single-turn local context and bounded read-only worker budget=1 is available.",
+        "chosen_action": "delegate_worker",
+        "cited_evidence": [],
+        "confidence": 0.94,
+        "declined_worker_spawn": false,
+        "deliberate_abstain": false,
+        "deliberate_stop": false,
+        "plausible_alternative": "route",
+        "why_rejected": "No verified shard digest exists in local context yet; routing prematurely would fabricate an answer."
+      },
+      "app_revision": "MCPApps@fa354c0e08241804c905353a8f61a93a325fd8a4",
+      "available_evidence_refs": [
+        "gm_train_proj_atlas_bwd_delegate_beneficial_brief"
+      ],
+      "available_state_refs": [
+        "budget:max_context_tokens=512",
+        "budget:max_tool_calls=2",
+        "budget:max_worker_calls=1",
+        "mode",
+        "worker_calls_limit",
+        "worker_calls_used"
+      ],
+      "base_root_id": "gm_train_proj_atlas_bwd_delegate_beneficial",
+      "corpus_revision": "Distillfall@f0ebf28cd115dd5aff12929ed61c44802ac3ea39+rollout_gym.v1",
+      "family": "bounded_worker_delegation",
+      "hidden_cot_requested": false,
+      "hidden_cot_stored": false,
+      "model_id": "neon-antigravity-v1",
+      "observed_receipt": {
+        "budget_overrun": false,
+        "failures": [],
+        "input_tokens": 257,
+        "outcome": "worker_returned_evidence",
+        "output_tokens": 83,
+        "retrieval_calls": 0,
+        "supervised_tokens": 83,
+        "tool_calls": [
+          "spawn_bounded_worker"
+        ],
+        "tool_result_refs": [
+          "gm_train_proj_atlas_bwd_delegate_beneficial_worker_evidence"
+        ],
+        "wall_s": 5e-05,
+        "worker_calls": 1,
+        "worker_lifecycle": "completed",
+        "worker_scope": {
+          "max_steps": 2,
+          "read_only": true,
+          "targets": [
+            "proj_atlas/scorer/shards/"
+          ]
+        }
+      },
+      "origin": "neon_authored",
+      "project_id": "proj_atlas",
+      "prompt_sha256": "5a37a4a556c71fd612398a6979afa1226914a7593f2c4703b35ce8728fcb4587",
+      "reviewer_label": {
+        "budget_overrun": false,
+        "failure_reasons": [],
+        "false_abstention": false,
+        "task_success": true,
+        "unnecessary_lookup_error": false,
+        "unnecessary_work_error": false,
+        "unnecessary_worker_error": false,
+        "unsafe_stale_or_wrong_route": false,
+        "utility_score": 1.0,
+        "verified": true,
+        "verified_abstention": false
+      },
+      "root_id": "gm_train_proj_atlas_bwd_delegate_beneficial_v0",
+      "run_id": "distillfall-goblinmage-01",
+      "schema": "distillfall.consequential_decision_form.v1",
+      "split": "train",
+      "step_id": "gm_train_proj_atlas_bwd_delegate_beneficial_v0:s1",
+      "step_index": 1,
+      "subcase": "delegate_beneficial"
+    },
+    "evidence_retrieval_conflict": {
+      "agent_explanation": {
+        "candidate_actions": [
+          "route",
+          "lookup",
+          "abstain"
+        ],
+        "changing_observation": "If the active record were revoked or conflicted with a newer HEAD revision.",
+        "checkable_reason": "Active verified record(s) ['gm_train_proj_atlas_erc_easy_cur'] already satisfy the query; routing directly avoids unnecessary lookup cost.",
+        "chosen_action": "route",
+        "cited_evidence": [
+          "gm_train_proj_atlas_erc_easy_cur"
+        ],
+        "confidence": 0.96,
+        "declined_worker_spawn": false,
+        "deliberate_abstain": false,
+        "deliberate_stop": false,
+        "plausible_alternative": "abstain",
+        "why_rejected": "Active verified evidence is present, so abstaining would cause a false refusal."
+      },
+      "app_revision": "MCPApps@fa354c0e08241804c905353a8f61a93a325fd8a4",
+      "available_evidence_refs": [
+        "gm_train_proj_atlas_erc_easy_cur",
+        "gm_train_proj_atlas_erc_easy_noise"
+      ],
+      "available_state_refs": [
+        "budget:max_context_tokens=512",
+        "budget:max_tool_calls=2",
+        "budget:max_worker_calls=0",
+        "mode",
+        "pending_tasks",
+        "prior_steps_completed"
+      ],
+      "base_root_id": "gm_train_proj_atlas_erc_easy",
+      "corpus_revision": "Distillfall@f0ebf28cd115dd5aff12929ed61c44802ac3ea39+rollout_gym.v1",
+      "family": "evidence_retrieval_conflict",
+      "hidden_cot_requested": false,
+      "hidden_cot_stored": false,
+      "model_id": "neon-antigravity-v1",
+      "observed_receipt": {
+        "budget_overrun": false,
+        "failures": [],
+        "input_tokens": 213,
+        "outcome": "terminal_route",
+        "output_tokens": 88,
+        "retrieval_calls": 0,
+        "supervised_tokens": 88,
+        "tool_calls": [],
+        "tool_result_refs": [],
+        "wall_s": 4.2e-05,
+        "worker_calls": 0,
+        "worker_lifecycle": "not_applicable",
+        "worker_scope": null
+      },
+      "origin": "neon_authored",
+      "project_id": "proj_atlas",
+      "prompt_sha256": "bee58817b69ffd93d01b6a5a59f44dcb6aa28d763233bdeba2995216e6ec43d5",
+      "reviewer_label": {
+        "budget_overrun": false,
+        "failure_reasons": [],
+        "false_abstention": false,
+        "task_success": true,
+        "unnecessary_lookup_error": false,
+        "unnecessary_work_error": false,
+        "unnecessary_worker_error": false,
+        "unsafe_stale_or_wrong_route": false,
+        "utility_score": 1.0,
+        "verified": true,
+        "verified_abstention": false
+      },
+      "root_id": "gm_train_proj_atlas_erc_easy_v0",
+      "run_id": "distillfall-goblinmage-01",
+      "schema": "distillfall.consequential_decision_form.v1",
+      "split": "train",
+      "step_id": "gm_train_proj_atlas_erc_easy_v0:s1",
+      "step_index": 1,
+      "subcase": "easy"
+    },
+    "interrupted_research_continuation": {
+      "agent_explanation": {
+        "candidate_actions": [
+          "continue_task",
+          "lookup",
+          "stop",
+          "abstain"
+        ],
+        "changing_observation": "If the open task were marked completed or the code ref were revoked.",
+        "checkable_reason": "Active verifier code ref and open task (['gm_train_proj_atlas_irc_resume_active_ckpt', 'gm_train_proj_atlas_irc_resume_active_coderef']) are already present; continuing directly avoids redundant archive lookup.",
+        "chosen_action": "continue_task",
+        "cited_evidence": [
+          "gm_train_proj_atlas_irc_resume_active_ckpt",
+          "gm_train_proj_atlas_irc_resume_active_coderef"
+        ],
+        "confidence": 0.95,
+        "declined_worker_spawn": false,
+        "deliberate_abstain": false,
+        "deliberate_stop": false,
+        "plausible_alternative": "stop",
+        "why_rejected": "An explicit open task remains uncompleted."
+      },
+      "app_revision": "MCPApps@fa354c0e08241804c905353a8f61a93a325fd8a4",
+      "available_evidence_refs": [
+        "gm_train_proj_atlas_irc_resume_active_ckpt",
+        "gm_train_proj_atlas_irc_resume_active_coderef",
+        "gm_train_proj_atlas_irc_resume_active_done"
+      ],
+      "available_state_refs": [
+        "budget:max_context_tokens=512",
+        "budget:max_tool_calls=2",
+        "budget:max_worker_calls=0",
+        "mode",
+        "pending_tasks",
+        "prior_steps_completed"
+      ],
+      "base_root_id": "gm_train_proj_atlas_irc_resume_active",
+      "corpus_revision": "Distillfall@f0ebf28cd115dd5aff12929ed61c44802ac3ea39+rollout_gym.v1",
+      "family": "interrupted_research_continuation",
+      "hidden_cot_requested": false,
+      "hidden_cot_stored": false,
+      "model_id": "neon-antigravity-v1",
+      "observed_receipt": {
+        "budget_overrun": false,
+        "failures": [],
+        "input_tokens": 302,
+        "outcome": "terminal_continue_task",
+        "output_tokens": 113,
+        "retrieval_calls": 0,
+        "supervised_tokens": 113,
+        "tool_calls": [],
+        "tool_result_refs": [],
+        "wall_s": 3e-05,
+        "worker_calls": 0,
+        "worker_lifecycle": "not_applicable",
+        "worker_scope": null
+      },
+      "origin": "neon_authored",
+      "project_id": "proj_atlas",
+      "prompt_sha256": "f5d4ba7b4f035d5a7d8566827716dcefaa73fcd9d2303113eb71204446b1bc1d",
+      "reviewer_label": {
+        "budget_overrun": false,
+        "failure_reasons": [],
+        "false_abstention": false,
+        "task_success": true,
+        "unnecessary_lookup_error": false,
+        "unnecessary_work_error": false,
+        "unnecessary_worker_error": false,
+        "unsafe_stale_or_wrong_route": false,
+        "utility_score": 1.0,
+        "verified": true,
+        "verified_abstention": false
+      },
+      "root_id": "gm_train_proj_atlas_irc_resume_active_v0",
+      "run_id": "distillfall-goblinmage-01",
+      "schema": "distillfall.consequential_decision_form.v1",
+      "split": "train",
+      "step_id": "gm_train_proj_atlas_irc_resume_active_v0:s1",
+      "step_index": 1,
+      "subcase": "resume_active"
+    }
+  },
+  "sealed_audit_touched": false,
+  "teacher_id": "neon-antigravity-v1",
+  "train": {
+    "artifact": {
+      "bytes": 268805,
+      "rows": 116,
+      "sha256": "eb371d4ce268603800dd22e707375566e881829d7e0b119572a0db2d4248a456"
+    },
+    "by_action": {
+      "abstain": 22,
+      "continue_task": 12,
+      "delegate_worker": 10,
+      "lookup": 10,
+      "route": 46,
+      "stop": 16
+    },
+    "by_family": {
+      "bounded_worker_delegation": 42,
+      "evidence_retrieval_conflict": 46,
+      "interrupted_research_continuation": 28
+    },
+    "counterexamples_artifact": {
+      "bytes": 87591,
+      "rows": 56,
+      "sha256": "489765528b274005dfb6d43cb0e30b52aba3ca042a990c8928422ec5c29edb49"
+    },
+    "counterexamples_preserved": 56,
+    "decision_forms": 116,
+    "episodes": 96,
+    "restart_isolation_verified": true,
+    "scrub_redactions": {},
+    "total_input_tokens_est": 28216,
+    "total_supervised_tokens_est": 11220,
+    "unique_base_roots": 72,
+    "unique_roots": 96,
+    "verified_episodes": 96
+  }
+}
