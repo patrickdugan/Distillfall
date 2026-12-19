@@ -1,0 +1,150 @@
+{
+  "schema": "distillfall.source-inventory.v1",
+  "captured_utc": "2026-12-19T09:50:00Z",
+  "policy": "Inventory Fable-derived shards by revision, collection route, upstream terms, and SHA-256 without copying or staging any shard lacking verified training rights and privacy scrub. Stage only rights-cleared, scrubbed Pocket Goblin research-decision traces.",
+  "fable_derived_sources_held_out_of_staging": [
+    {
+      "id": "fable5-traces-sft",
+      "source_uri": "https://huggingface.co/datasets/Swarm-AI-Research/fable5-traces-sft",
+      "source_revision": "1a0b6c7ef24e225cce73496b4e1880a709b87777",
+      "inspection_mode": "metadata_and_card_only_not_downloaded",
+      "collection_route": "18 Claude Code raw agentic sessions + 4,665 CoT distillation records generated from Claude Fable 5 (4,683 unique conversations; 4,442 train / 241 validation).",
+      "dataset_card_license": "agpl-3.0",
+      "upstream_terms": "Anthropic Commercial Terms Section D restricts using Anthropic model outputs to train competing AI models without explicit authorization; AGPL-3.0 dataset-card license does not clear upstream provider collection terms.",
+      "privacy_scrub_verified_by_operator": false,
+      "rights_status": "pending",
+      "staged": false,
+      "files": [
+        {
+          "path": "data/train.jsonl",
+          "bytes": 47538354,
+          "lfs_sha256": "b3d2f127aa8224b620609b9e10e4382a89aab46392c0a39e88f578d5ceb83af6",
+          "git_blob_oid": "176705405a3d0630b747f8526a14d1080ec44161"
+        },
+        {
+          "path": "data/val.jsonl",
+          "bytes": 2562220,
+          "lfs_sha256": null,
+          "git_blob_oid": "5259564832b36f14608a972d1b3e1ae06c531479",
+          "hash_note": "Stored as non-LFS Git blob on HF; SHA-256 intentionally not computed because shard was not downloaded."
+        }
+      ]
+    },
+    {
+      "id": "fable-5-coding-and-debugging-traces",
+      "source_uri": "https://huggingface.co/datasets/siddharth0713/fable-5-coding-and-debugging-traces",
+      "source_revision": "6f1104f1fda44a32ef7d32ac9d5c3ce48ecbb679",
+      "inspection_mode": "metadata_and_card_only_not_downloaded",
+      "collection_route": "Moonshiner harness cumulative-prefix agent trajectories (2,161 trajectories expanded to 11,235 next-step rows) from anthropic/claude-fable-5.",
+      "dataset_card_license": "cc-by-4.0",
+      "upstream_terms": "Anthropic Commercial Terms Section D restricts using Anthropic model outputs to train competing AI models without explicit authorization; CC-BY-4.0 card license does not override upstream provider terms.",
+      "privacy_scrub_verified_by_operator": false,
+      "rights_status": "pending",
+      "staged": false,
+      "files": [
+        {
+          "path": "data/train-00000.parquet",
+          "bytes": 11814512,
+          "lfs_sha256": "f7d779e18b757ae2c79f43f2ba949bef82f81a6d3798de9e5a2567b4184c19be",
+          "git_blob_oid": "0e6451705b73a00c83868a02af730fa9cbcde537"
+        },
+        {
+          "path": "traces.jsonl",
+          "bytes": 656235022,
+          "lfs_sha256": "b0401a58564dd3e54d0715309bec78215e5e260617b7e6089a5d909d1286c75f",
+          "git_blob_oid": "e0b3445349adc51c386ad20ab476d66269a86161"
+        },
+        {
+          "path": "dataset-manifest.json",
+          "bytes": 83072,
+          "lfs_sha256": null,
+          "git_blob_oid": "140e5e575e14a01d2a516e66a1edd1f78169016e"
+        }
+      ]
+    },
+    {
+      "id": "pcb-fable-runs-local",
+      "source_uri": "local-scratch:pcb-fable-runs (ProofCompactBench claude-fable-5-2 pilot)",
+      "source_revision": "seed_commitment:9502c1a7f5f1e68a576b8a21198e720dc22147f5eadc3dbb881579da4d63cce4",
+      "inspection_mode": "local_manifest_and_hash_only_not_staged",
+      "collection_route": "Direct Anthropic API calls to claude-fable-5-2 (api_version 2026-10-21; 24 initial + 6 repair = 22 optimal ProofCompactBench traces; $3.51 prior spend).",
+      "dataset_card_license": "none",
+      "upstream_terms": "Explicitly marked BLOCKED_PENDING_EXPLICIT_ANTHROPIC_WRITTEN_AUTHORIZATION in local campaign_summary.json (training_ready=false, admitted_tokens=0).",
+      "privacy_scrub_verified_by_operator": false,
+      "rights_status": "blocked_provider_terms",
+      "staged": false,
+      "files": [
+        {
+          "path": "datagoblin-intake/collator_candidates_verified.jsonl",
+          "bytes": 84804,
+          "sha256": "b6e42517f270b797c44adf3b4a0e9ec3a36a596092250fcc1c92b4c37f6fd5f1"
+        },
+        {
+          "path": "datagoblin-intake/collator_candidates_full.jsonl",
+          "bytes": 182771,
+          "sha256": "cc7850262ef601e62dbb61ecd837a5d113fa51862d44a0a7cb47455afa59ab3c"
+        },
+        {
+          "path": "fable-run-24/visible_responses.jsonl",
+          "bytes": 96711,
+          "sha256": "e6d62c38d19e23f9c61d03c06309b464517d7a8eaa018111844b3e63d3840860"
+        },
+        {
+          "path": "fable-repair-6/visible_responses.jsonl",
+          "bytes": 17203,
+          "sha256": "96a3760992a59a9a991c8d34d51e516d82df90301af4ab41984da805d9191f70"
+        },
+        {
+          "path": "datagoblin-intake/campaign_summary.json",
+          "bytes": 4608,
+          "sha256": "46ad596e4c9d4946343f19764ed60cdded5aa4df0e1a2000493bf5959f84a770"
+        }
+      ]
+    }
+  ],
+  "cleared_pocket_goblin_sources_staged": [
+    {
+      "id": "pg-bonsai07-evidence-routing-v1",
+      "source_uri": "https://github.com/MoralityLabAI/HybridTRMLDT/tree/49aaf4d06fee5a56248287d2a377bc7897c50789/MCP/pg_bonsai07/corpus",
+      "source_revision": "49aaf4d06fee5a56248287d2a377bc7897c50789",
+      "collection_route": "First-party deterministic Pocket Goblin fixture v2 & PG-BONSAI-07 exact oracle traces generated offline inside MoralityLabAI/HybridTRMLDT (zero third-party closed-model API outputs).",
+      "upstream_terms": "First-party MoralityLabAI repository; cleared for internal DataOgre training and evaluation.",
+      "privacy_scrub_verified_by_operator": true,
+      "rights_status": "approved",
+      "staged": true,
+      "raw_input_shards": [
+        {
+          "path": "MCP/pg_bonsai07/corpus/train-000.jsonl",
+          "bytes": 7998093,
+          "rows": 2317,
+          "sha256": "2caa97115d3dc4c5fc13412a2509869792784b7dc5a4114b9311ebb114963efa"
+        },
+        {
+          "path": "MCP/pg_bonsai07/corpus/train-001.jsonl",
+          "bytes": 7338240,
+          "rows": 4000,
+          "sha256": "a761bb963fad47afda348608b85332da71402e802100b0dcb16fc53d3a1622ec"
+        },
+        {
+          "path": "MCP/pg_bonsai07/corpus/train-002.jsonl",
+          "bytes": 1323356,
+          "rows": 1397,
+          "sha256": "781f79bf0229675d4c1f8cfc6d4cc7fd2e36074a82b1beefa8f9800b5310442c"
+        }
+      ]
+    }
+  ],
+  "other_local_sources_held_out": [
+    {
+      "id": "pockettl0n-gym-tasks-frozen",
+      "source_uri": "local:MCP/PocketTl0n/results/gym_tasks_frozen.json",
+      "sha256": "a224ac17339c88c621c893cbf337e4fd7c7ab07b897de182fcd7b18a5d8aa592",
+      "reason": "Frozen cross-repo PocketTl0n evaluation benchmark (160 tasks); kept out of DataOgre training to prevent cross-project evaluation contamination."
+    },
+    {
+      "id": "receipt-goblin-gold",
+      "source_uri": "MoralityLabAI/HybridTRMLDT@49aaf4d06fee5a56248287d2a377bc7897c50789#MCP/receipt_goblin",
+      "reason": "87-claim gold labels were authored by Claude Opus 5.5 per README; held out pending upstream provider terms review."
+    }
+  ]
+}

@@ -120,8 +120,63 @@ def _dump_rows(path: Path, rows: list[dict[str, Any]]) -> str:
     return _digest(payload)
 
 
-def build(candidates_path: Path, review_path: Path, review_sha256: str, out: Path) -> dict[str, Any]:
+def _load_staged_sources(manifest_path: Path, manifest_sha256: str) -> dict[str, dict[str, str]]:
+    """Pin an operator-approved dataflow staged-sources manifest and index approved train shards."""
+    raw = _read(manifest_path)
+    if not SHA.fullmatch(manifest_sha256) or _digest(raw) != manifest_sha256:
+        raise ValueError("staged manifest does not match its operator-supplied SHA-256")
+    try:
+        doc = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant)
+    except ValueError as exc:
+        raise ValueError("staged manifest: invalid JSON") from exc
+    if not isinstance(doc, dict) or doc.get("schema") != "distillfall.staged-sources.v1":
+        raise ValueError("staged manifest: invalid schema")
+    files = doc.get("files")
+    if not isinstance(files, list) or not files:
+        raise ValueError("staged manifest: no approved staged files")
+    approved: dict[str, dict[str, str]] = {}
+    for entry in files:
+        if not isinstance(entry, dict):
+            raise ValueError("staged manifest: invalid file entry")
+        sid = entry.get("id")
+        sha = entry.get("sha256")
+        rights_ref = entry.get("rights_ref")
+        review_ref = entry.get("review_ref")
+        split = entry.get("split")
+        if (
+            not _identifier(sid)
+            or sid in approved
+            or split != "train"
+            or not isinstance(sha, str)
+            or SHA.fullmatch(sha) is None
+            or not _text(rights_ref)
+            or not _text(review_ref)
+        ):
+            raise ValueError("staged manifest: incomplete or duplicate approved train entry")
+        approved[sid] = {
+            "sha256": sha,
+            "rights_ref": rights_ref,
+            "review_ref": review_ref,
+        }
+    return approved
+
+
+def build(
+    candidates_path: Path,
+    review_path: Path,
+    review_sha256: str,
+    out: Path,
+    *,
+    staged_manifest_path: Path | None = None,
+    staged_manifest_sha256: str | None = None,
+) -> dict[str, Any]:
     """Require the operator's pinned review and custody ledger, separate from proposer input."""
+    if (staged_manifest_path is None) != (staged_manifest_sha256 is None):
+        raise ValueError("staged manifest path and SHA-256 must be provided together")
+    staged_sources: dict[str, dict[str, str]] | None = None
+    if staged_manifest_path is not None and staged_manifest_sha256 is not None:
+        staged_sources = _load_staged_sources(staged_manifest_path, staged_manifest_sha256)
+
     trusted_bytes = _read(review_path)
     if not SHA.fullmatch(review_sha256) or _digest(trusted_bytes) != review_sha256:
         raise ValueError("review ledger does not match its operator-supplied SHA-256")
@@ -171,6 +226,16 @@ def build(candidates_path: Path, review_path: Path, review_sha256: str, out: Pat
             reason = "review_mismatch"
         elif root in seen:
             reason = "duplicate_root"
+        elif staged_sources is not None:
+            staged = staged_sources.get(reference["source_id"])
+            ref_review = reference.get("review_ref")
+            if (
+                staged is None
+                or staged["sha256"] != reference["source_sha256"]
+                or staged["rights_ref"] != reference["rights_ref"]
+                or (ref_review is not None and ref_review != staged["review_ref"])
+            ):
+                reason = "lineage_mismatch"
         if reason is not None:
             counts[reason] += 1
             # No prompt, label, source pathname, or free-form teacher output in reject receipts.
@@ -183,6 +248,18 @@ def build(candidates_path: Path, review_path: Path, review_sha256: str, out: Pat
         by_action[action] += 1
         prompt = canonical({"task": reference["prompt"], "evidence": reference["evidence"]})
         completion = canonical({"action": action, "evidence_ids": evidence_ids, "reason": reference["reason"]})
+        meta: dict[str, Any] = {
+            "teacher_id": teacher,
+            "reviewer_id": reference["reviewer_id"],
+            "review_sha256": review_sha256,
+            "source_id": reference["source_id"],
+            "source_sha256": reference["source_sha256"],
+            "rights_ref": reference["rights_ref"],
+            "sample_lane": "hard_case",
+        }
+        if staged_manifest_sha256 is not None and staged_sources is not None:
+            meta["staged_manifest_sha256"] = staged_manifest_sha256
+            meta["review_ref"] = staged_sources[reference["source_id"]]["review_ref"]
         evidence_rows.append(
             {
                 "root_id": root,
@@ -191,23 +268,18 @@ def build(candidates_path: Path, review_path: Path, review_sha256: str, out: Pat
                 "source_rights_review_required": False,
                 "training_ready": False,
                 "messages": [{"role": "user", "content": prompt}, {"role": "assistant", "content": completion}],
-                "distillfall": {
-                    "teacher_id": teacher,
-                    "reviewer_id": reference["reviewer_id"],
-                    "review_sha256": review_sha256,
-                    "source_id": reference["source_id"],
-                    "source_sha256": reference["source_sha256"],
-                    "rights_ref": reference["rights_ref"],
-                    "sample_lane": "hard_case",
-                },
+                "distillfall": meta,
             }
         )
 
     out.mkdir(parents=True, exist_ok=False)
+    input_sha256: dict[str, str] = {"review": review_sha256, "candidates": _digest(proposer_bytes)}
+    if staged_manifest_sha256 is not None:
+        input_sha256["staged_manifest"] = staged_manifest_sha256
     manifest = {
         "schema": SCHEMA,
         "training_ready": False,
-        "input_sha256": {"review": review_sha256, "candidates": _digest(proposer_bytes)},
+        "input_sha256": input_sha256,
         "input_rows": {"review": len(reviewed), "candidates": len(proposals)},
         "admitted": {"rows": len(evidence_rows), "roots": len(seen), "by_action": dict(by_action)},
         "rejected": dict(counts),
@@ -228,9 +300,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--review-sha256", required=True)
     parser.add_argument("--candidates", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--staged-manifest", type=Path, default=None)
+    parser.add_argument("--staged-manifest-sha256", default=None)
     args = parser.parse_args(argv)
     try:
-        manifest = build(args.candidates, args.review, args.review_sha256, args.out)
+        manifest = build(
+            args.candidates,
+            args.review,
+            args.review_sha256,
+            args.out,
+            staged_manifest_path=args.staged_manifest,
+            staged_manifest_sha256=args.staged_manifest_sha256,
+        )
     except (OSError, ValueError) as exc:
         print(canonical({"error": "distillfall_error", "detail": str(exc)}), file=sys.stderr)
         return 2

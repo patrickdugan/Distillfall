@@ -1,0 +1,230 @@
+{
+  "schema": "distillfall.dataogre-base-adapter-pin.v1",
+  "captured_utc": "2026-12-19T09:50:00Z",
+  "intended_base": {
+    "repo_id": "thinkingmachines/Inkling-2-Mini",
+    "license": "apache-2.0",
+    "local_pinned_revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "hf_main_revision_checked": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "architecture": "Inkling2LoopForConditionalGeneration",
+    "model_type": "inkling2_loop",
+    "text_config_summary": {
+      "hidden_size": 2304,
+      "num_hidden_layers": 24,
+      "loop_core_layers": [6, 18],
+      "loop_num_passes": 3,
+      "loop_gate_rank": 64,
+      "n_routed_experts": 128,
+      "num_experts_per_tok": 8,
+      "intermediate_size": 1152,
+      "vocab_size": 201024,
+      "unpadded_vocab_size": 200058,
+      "eos_token_id": 200006
+    },
+    "upstream_distribution_format": {
+      "quant_method": "modelopt",
+      "quant_algo": "NVFP4",
+      "mixed_precisions": ["NVFP4", "MXFP8", "BF16", "F32"],
+      "weights_file": "model-00001-of-00001.safetensors",
+      "weights_bytes": 19526019168,
+      "weights_sha256": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1",
+      "bf16_checkpoint_available_upstream": false
+    },
+    "tokenizer_and_chat_template_local_pin": {
+      "local_dir_role": "pinned_local_metadata_and_tokenizer_snapshot",
+      "trust_remote_code_required": false,
+      "transformers_verified_class": "TokenizersBackend",
+      "assistant_mask_supported": true,
+      "files": {
+        "config.json": {
+          "bytes": 2722,
+          "sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2"
+        },
+        "hf_quant_config.json": {
+          "bytes": 67924,
+          "sha256": "7c656207d3ce37879c7be209a036b0dde43bf01f78159bff06880b868ed57143"
+        },
+        "tokenizer.json": {
+          "bytes": 26178678,
+          "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+          "matches_hf_lfs_sha256": true
+        },
+        "tokenizer_config.json": {
+          "bytes": 13235,
+          "sha256": "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636"
+        },
+        "chat_template.jinja": {
+          "bytes": 6868,
+          "sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc"
+        },
+        "mtp.safetensors": {
+          "bytes": 635801416,
+          "sha256": "7c3b651317f01f73bcf4e1dceba66ef8b7e1a1eac6bc171e882e690a4b10a1d2",
+          "matches_hf_lfs_sha256": true
+        }
+      }
+    },
+    "target_module_namespace_divergence": {
+      "hf_transformers_5_24_1": {
+        "attention_linears": [
+          "Inkling2LoopQueryProjection.linear",
+          "Inkling2LoopKeyValueProjection.linear",
+          "Inkling2LoopGatedOutputProjection.gate_proj",
+          "Inkling2LoopGatedOutputProjection.linear"
+        ],
+        "moe_parameters_3d": [
+          "Inkling2LoopExperts.gate_up_proj",
+          "Inkling2LoopExperts.down_proj"
+        ]
+      },
+      "tinker_exported_peft": {
+        "attention_modules": [
+          "language_model.layers.*.attn.wq_du",
+          "language_model.layers.*.attn.wk_dv",
+          "language_model.layers.*.attn.wv_dv",
+          "language_model.layers.*.attn.wo_ud",
+          "language_model.layers.*.attn.wr_du",
+          "language_model.layers.*.attn.gate_attn"
+        ],
+        "moe_3d_lora_tensors": [
+          "language_model.layers.*.mlp.experts.w1.lora_{A,B}.weight",
+          "language_model.layers.*.mlp.experts.w2.lora_{A,B}.weight",
+          "language_model.layers.*.mlp.experts.w3.lora_{A,B}.weight"
+        ],
+        "compatibility_note": "Tinker exports 434 F32 tensors including 144 3D MoE tensors and sets base_model_name_or_path=null; standard HF PEFT 2D linear loading and dataflow.py 50 MiB / 2D-matrix adapter checks do not accept these unadapted."
+      }
+    }
+  },
+  "local_weight_audit": {
+    "untouched_base_safetensors_present_locally": false,
+    "untouched_base_expected_sha256": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1",
+    "broken_wsl_symlink": "/root/models/inkling-2-mini/model-00001-of-00001.safetensors -> missing D-drive base directory",
+    "local_weight_files_found": [
+      {
+        "label": "merged-data-ogre-v1-nvfp4",
+        "format": "safetensors_nvfp4_merged",
+        "bytes": 19526019168,
+        "sha256": "2b81643c4938378df6df33ecd1ab9b608488f0e63cb83c1a6b98adf5494153d0",
+        "matches_untouched_base": false,
+        "trainable_locally": false,
+        "notes": "Merged Data Ogre v1 NVFP4 weights for squid5080 inference only."
+      },
+      {
+        "label": "merged-data-ogre-v3-nvfp4",
+        "format": "safetensors_nvfp4_merged",
+        "bytes": 19526019168,
+        "sha256": "0e83420a00914a611f9d9964e6bfbb1eebf3e3c8aa407af9573540321fa106dd",
+        "matches_untouched_base": false,
+        "trainable_locally": false,
+        "notes": "Merged Data Ogre v3 NVFP4 weights for squid5080 inference only."
+      },
+      {
+        "label": "inkling-2-mini-ud-iq4-xs-gguf",
+        "format": "gguf_inference_only",
+        "bytes": 15733756512,
+        "sha256": "ea8ac560b2e008f49069c3d9a1605959fae0dee7b318dc8f1fedf3e1e00f0842",
+        "matches_untouched_base": false,
+        "trainable_locally": false,
+        "notes": "Inference-only GGUF quantization for llama-server; not a PyTorch/PEFT-trainable checkpoint and barred from adapter release locks."
+      }
+    ],
+    "local_runtime_compatibility": {
+      "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "gpu_vram_mib": 16003,
+      "nvfp4_inference_peak_vram_mib": 15590,
+      "transformers_version_with_inkling2_loop": "5.24.1",
+      "peft_version": "0.21.1",
+      "torch_cuda_version": "2.11.0+cu128",
+      "auto_config_trust_remote_code_false": "PASS (Inkling2LoopConfig)",
+      "auto_hf_quantizer_modelopt_nvfp4": "FAIL (ValueError: Unknown quantization type, got modelopt; NVFP4HfQuantizer also raises ValueError: Loading pre-quantized NVFP4 checkpoints is not supported yet and forbids CPU/disk offload)",
+      "squid5080_unmerged_peft_support": false,
+      "local_peft_training_feasible_on_16gib_gpu": false
+    }
+  },
+  "existing_dataogre_adapter_receipts": [
+    {
+      "name": "data-ogre-01-answer-c7273262f199",
+      "training_origin": "cloud_tinker_free_peft",
+      "rank": 8,
+      "lora_alpha": 32,
+      "archive_repo": "AlephFunk/Inky-Checkpoint-Archive (private)",
+      "local_gguf_conversion": {
+        "file": "data-ogre-01-answer-f16.gguf",
+        "bytes": 406170816,
+        "sha256": "c5462d1f3fec19bcaa5438c1fe0c38c2df915c6f54b69361b4e4a50c0e55473f"
+      },
+      "fits_git_50mib_cap": false,
+      "dataflow_adapter_eligible": false
+    },
+    {
+      "name": "data-ogre-02-r32-sft-grpo",
+      "training_origin": "cloud_tinker_free_peft",
+      "rank": 32,
+      "lora_alpha": 32,
+      "hf_repo": "AlephFunk/inkling-2-mini-data-ogre-02",
+      "hf_commit": "b12a5a0eba7215dbab1169f3700d7b28ed749ca6",
+      "immutable_uri": "https://huggingface.co/AlephFunk/inkling-2-mini-data-ogre-02/tree/b12a5a0eba7215dbab1169f3700d7b28ed749ca6",
+      "adapter_safetensors_bytes": 1484522693,
+      "adapter_safetensors_sha256": "da40864e5fc54244d40e23722dc1c5a40b8ddd19d1a5eba444ebcd253599d666",
+      "fits_git_50mib_cap": false,
+      "dataflow_adapter_eligible": false,
+      "notes": "SFT degraded MATH-500 (82.5% -> 57.5%); adapter_config.json has base_model_name_or_path=null."
+    },
+    {
+      "name": "data-ogre-03-budgeted-grpo-r32",
+      "training_origin": "cloud_tinker_free_peft",
+      "rank": 32,
+      "lora_alpha": 32,
+      "hf_repo": "AlephFunk/inkling-2-mini-data-ogre-03",
+      "hf_commit": "50eaa5981f6ee6d02f1c73ec7fc582e9d4b43a4f",
+      "immutable_uri": "https://huggingface.co/AlephFunk/inkling-2-mini-data-ogre-03/tree/50eaa5981f6ee6d02f1c73ec7fc582e9d4b43a4f",
+      "adapter_config_bytes": 934,
+      "adapter_config_sha256": "7c4821f8f443de1d52d092093c5bdb57bafcfe431bd83b0c28b51852283a86bd",
+      "adapter_safetensors_bytes": 1484522693,
+      "adapter_safetensors_sha256": "4017b44c7bb2ae8bedb55f18709d113fb77fe6c621ae0830e718f7ef5b7da4bf",
+      "tensor_count": 434,
+      "tensor_3d_moe_count": 144,
+      "fits_git_50mib_cap": false,
+      "dataflow_adapter_eligible": false,
+      "notes": "Present locally as unmerged Tinker PEFT export; base_model_name_or_path=null, 1.48 GB (>50 MiB cap), 3D MoE LoRA tensors."
+    }
+  ],
+  "excluded_unrelated_adapters": [
+    {
+      "repo_or_label": "AlephFunk/inkling-2-mini-bdb-lora",
+      "revision": "de9f4e3cd72cf4605003cf46ccfbe1b75b519fc9",
+      "adapter_bytes": 729277058,
+      "adapter_sha256": "6f21c6739a3c186b016ae6440b6ba5306eb802e49bba546b7883e13af7c414d2",
+      "reason": "Unrelated Inkling BDB adapter; explicitly barred from substitution."
+    },
+    {
+      "repo_or_label": "AlephFunk/inkling-2-mini-storyworld-writer-lora",
+      "revision": "108f03e2a27298032f4fbee41fb038599ea81e60",
+      "adapter_bytes": 2093448952,
+      "adapter_sha256": "9c05c6bdd7e1c6984ac283858da1c7490b4a018d71bdd237016aa2edabe267b4",
+      "reason": "Unrelated Storyworld adapter; not a DataOgre checkpoint."
+    },
+    {
+      "repo_or_label": "AlephFunk/inkling-2-mini-capspike01-lora",
+      "revision": "6adc78b2cb7249ada978b2defdcd58c5a716086d",
+      "reason": "CAPSPIKE-01 specialist; not a DataOgre checkpoint."
+    },
+    {
+      "repo_or_label": "AlephFunk/inkling-2-mini-capspike03-rl-lora",
+      "revision": "d43ce525c4b8fbc1f32a059606523adf1715851e",
+      "adapter_bytes": 1484522693,
+      "adapter_sha256": "42eb08550f761d4cfe4c7c37f9cc30d72b9efc39190e69ed82375ded8ae5b7fa",
+      "reason": "CAPSPIKE-03 specialist; not a DataOgre checkpoint."
+    },
+    {
+      "repo_or_label": "capspike05-iter2-f16.gguf",
+      "adapter_bytes": 1675361600,
+      "adapter_sha256": "f9e95c25f786582b356328e7faecc39920bc205bacc4449415f18e5db589ed5c",
+      "reason": "CAPSPIKE-05 specialist GGUF; not a DataOgre checkpoint."
+    },
+    {
+      "repo_or_label": "neon-midnight-goblin (Qwen3.5-0.8B) & neon-midnight-goblin-bonsai2b (Bonsai-2-2B)",
+      "reason": "Downstream student adapters (DataGoblin / Bonsai), out of scope for DataOgre lane."
+    }
+  ]
+}
