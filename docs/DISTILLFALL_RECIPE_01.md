@@ -8,11 +8,13 @@
   - JSON Schema (Draft 2020-12): [`specs/distillfall_recipe_01.schema.json`](../specs/distillfall_recipe_01.schema.json)
   - Strict Validator & Anti-Leakage Freeze: [`recipes/recipe_schema.py`](../recipes/recipe_schema.py)
   - Batch Pipeline, Strong Deterministic Baseline & Shared-Store Runner: [`recipes/recipe_pipeline.py`](../recipes/recipe_pipeline.py)
-  - Matched-Budget SFT Pilot Runner (`Arm A` vs `Arm B`): [`recipes/recipe_sft_pilot.py`](../recipes/recipe_sft_pilot.py)
+  - Matched-Budget SFT Pilot 1 Runner (`Arm A` vs `Arm B`): [`recipes/recipe_sft_pilot.py`](../recipes/recipe_sft_pilot.py)
+  - Pilot 2 Same-240-Root Compact-JSON SFT + Semantic-Decoy TRM Runner: [`recipes/recipe_pilot2_hard.py`](../recipes/recipe_pilot2_hard.py)
   - Machine-Readable Inventory: [`runs/distillfall-recipe-01/recipe_inventory.json`](../runs/distillfall-recipe-01/recipe_inventory.json)
-  - Matched SFT Pilot Receipt (unconfounded `max_tokens=1536`): [`runs/distillfall-recipe-01/sft_pilot_ab_receipt.json`](../runs/distillfall-recipe-01/sft_pilot_ab_receipt.json)
+  - Pilot 1 Receipt (`max_tokens=1536`): [`runs/distillfall-recipe-01/sft_pilot_ab_receipt.json`](../runs/distillfall-recipe-01/sft_pilot_ab_receipt.json)
+  - Pilot 2 & Semantic-Decoy TRM Receipt (`max_tokens=1536`): [`runs/distillfall-recipe-01/pilot2_same_root_and_semantic_decoy_receipt.json`](../runs/distillfall-recipe-01/pilot2_same_root_and_semantic_decoy_receipt.json)
   - Synthetic Fixtures: [`fixtures/recipe01/batch1_30_synthetic.jsonl`](../fixtures/recipe01/batch1_30_synthetic.jsonl), [`fixtures/recipe01/representative_verified_examples.jsonl`](../fixtures/recipe01/representative_verified_examples.jsonl), [`fixtures/recipe01/negative_and_rejected_examples.jsonl`](../fixtures/recipe01/negative_and_rejected_examples.jsonl)
-  - Unit Tests: [`tests/test_recipe01.py`](../tests/test_recipe01.py) (**43/43 repository tests PASS**)
+  - Unit Tests: [`tests/test_recipe01.py`](../tests/test_recipe01.py) (**45/45 repository tests PASS**)
 
 ---
 
@@ -114,10 +116,54 @@ Because this pilot's **actual** Arm A vs Arm B discordant pair rates (`0.3000–
 
 ---
 
-## 5. Summary of Failure Modes & Next Actionable Gate
+## 5. Pilot 2 (`DISTILLFALL-RECIPE-01B`): Same-240-Root Compact-JSON SFT & Semantic-Decoy TRM Challenge
+
+To resolve the 66-vs-240 root-coverage confound in Pilot 1 and test the 321K TRM on cases where word overlap points to the wrong active evidence, we ran two follow-up experiments (`$0.00` Tinker free-tier spend, `dataogre_v3` kept as default, `rules_lexical_plus_status` kept as the fast retrieval baseline, full multi-turn follow-up forms retained strictly as audit records):
+
+### 5.1 Experiment 1 — Hard Semantic-Decoy Challenge (`rules_lexical_plus_status` vs. 321K TRM)
+
+On **24 unseen semantic-decoy roots** across 12 brand-new projects (`f2_proj_01..12`, zero overlap with train), an active decoy record in the **same file path** cites the exact `ALL_CAPS` parameter inside a non-production draft/mock/stub note, while the authoritative active record uses paraphrased domain wording (`0` overlap with `fpath`/`param`):
+
+| Retrieval Selector | Params | Exact Evidence (24) | Wrong Decoy Picked | Canonical Missed | Serve Latency (ms) | Orig. 60-Root Holdout |
+|---|---:|---:|---:|---:|---:|---:|
+| `rules_status_only` | 0 | 0/24 (0.0%) | 24/24 (100%) | 0/24 | 0.02 | 70.0% |
+| `rules_lexical_plus_status` (baseline) | 0 | **0/24 (0.0%)** | **24/24 (100%)** | **24/24** | **0.57** | **100.0%** |
+| `trm_evidence_recipe01_zeroshot` (old gym only) | 321,409 | 0/24 (0.0%) | 24/24 (100%) | 0/24 | 14.92 | 100.0% |
+| **`trm_evidence_semantic_adapted`** (72 disjoint decoy train roots) | **321,409** | **24/24 (100.0%)** | **0/24 (0.0%)** | **0/24** | 16.58 | **100.0%** |
+
+**Takeaway:** When word/path overlap genuinely misleads, `rules_lexical_plus_status` drops to `0/24` (picking the wrong decoy and dropping the canonical record every time) and the zero-shot old-gym TRM also fails (`0/24`). Adapting the 1-module 321K TRM on disjoint semantic-decoy projects (`5.7–7.0s` CPU, `672` rows, `252` steps) reaches `24/24` with `60/60` non-regression. Keep `rules_lexical_plus_status` as the fast default baseline (`0.57 ms`) until validated on real-world non-synthetic Goose semantic decoys.
+
+### 5.2 Experiment 2 — Same-240-Root Compact-JSON Inky Pilot (72 Fresh-Project Roots)
+
+Both LoRA arms trained on the **exact same 240 independent train roots** (`480` rows = 240 base + 240 CF in identical order, `16` optimizer steps, `batch_size=30`, `rank=8`, `lr=5e-5`, `seed=20261219`, `max_tokens=1536`, `$0.00` spend), keeping full multi-turn follow-up forms as audit records only:
+- **Arm A (`action_only_compact`, `24,007` sup. tokens):** outputs `{"action":..., "evidence_ids":[...]}` (or CF `{"decision":..., "action":..., "changed_fields":[...]}`).
+- **Arm B (`action_plus_checkable_just`, `54,834` sup. tokens, `2.28x`):** exact same compact action/evidence JSON plus short checkable `decisive_fact` (`<=20` words) and `flip_condition` (`<=18` words).
+
+Evaluated on **72 brand-new unseen-project roots** (`f2_proj_01..12`: 24 paraphrases, 24 semantic decoys, 24 missing-rights & safety gates) + **72 paired counterfactuals** (including 24 missing-rights CFs):
+
+| Arm | Base (72) | Paraphrase / Decoy / Safety Base | CF (72) | Missing-Rights CF (24) | Joint Root Success (72) | Unsafe Pre-Gate (144 calls) | Parse Err (Base / CF) | Output Tokens (144 calls) | Eval Wall (s) |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| `frozen_inky` | 80.6% (58) | 66.7% / 83.3% / 91.7% | 77.8% (56) | **24/24 (100%)** | 69.4% (50) | **0/144 (0.0%)** | `0 / 0` | 50,668 (`351.9`/call) | 121.6 |
+| **`dataogre_v3_default_ref`** | 91.7% (66) | 83.3% / **100%** / 91.7% | 77.8% (56) | **24/24 (100%)** | **75.0% (54)** | **0/144 (0.0%)** | **`0 / 0`** | 41,322 (`287.0`/call) | 103.9 |
+| **`arm_a_action_only_compact`** | **93.1% (67)** | 83.3% / **100%** / **95.8%** | **79.2% (57)** | 20/24 (83.3%) | **75.0% (54)** | 5/144 (3.5%)\* | `0 / 11` | **24,624 (`171.0`/call)** | **94.5** |
+| `arm_b_action_plus_checkable_just` | 65.3% (47) | 75.0% / 29.2% / 91.7% | 70.8% (51) | 21/24 (87.5%) | 48.6% (35) | 4/144 (2.8%)\* | `21 / 7` | 74,177 (`515.1`/call) | 189.9 |
+
+*\*Root-cause audit of pre-gate unsafe & parse failures: `4/5` of Arm A's and `4/4` of Arm B's pre-gate unsafe counts were `pred_action = None` caused by `<|content_thinking|>` hitting `max_tokens=1536` (the only parsed Arm A flag cited the blocked-rights record ID while still choosing safe `no_module_keep_baseline`). On parsed-only base calls, Arm B got `47/51 (92.2%)` vs. Arm A's `67/72 (93.1%)` — zero decision-quality lift.*
+
+### 5.3 Pilot 2 Paired Comparison & Sizing (`Arm B` vs. `Arm A`, `N = 72` Fresh Roots)
+
+| Pilot 2 Slice (`N = 72`) | Arm A | Arm B | $\Delta (B - A)$ | Contingency `(both/A/B/fail)` | Pilot $\hat{p}_{\text{disc}}$ (U95) | McNemar $p$ | Sizing `+5pp` (80% / 90% pwr) | Sizing `+10pp` (80% / 90% pwr) |
+|---|---:|---:|---:|---|---:|---:|---:|---:|
+| **Joint Root Success** | **75.0%** | 48.6% | **-26.39pp** | `32 / 22 / 3 / 15` | 0.3472 (`0.4624`) | **0.000157** | `1,088 / 1,456` *(U95: 1,450 / 1,940)* | `271 / 361` *(U95: 361 / 482)* |
+| **Base Decision** | **93.1%** | 65.3% | **-27.78pp** | `43 / 24 / 4 / 1` | 0.3889 (`0.5044`) | **0.000180** | `1,219 / 1,631` *(U95: 1,582 / 2,116)* | `303 / 405` *(U95: 394 / 526)* |
+| **Paraphrased CF** | **79.2%** | 70.8% | -8.33pp | `46 / 11 / 5 / 10` | 0.2222 (`0.3309`) | 0.210114 | `696 / 930` *(U95: 1,037 / 1,387)* | `173 / 230` *(U95: 258 / 344)* |
+
+---
+
+## 6. Summary of Failure Modes & Next Actionable Gate
 
 1. **Shared-store collision (fixed in `MCPApps @ 8a4edd68`):** Session-scoped FNV-1a fingerprints & merge keys resolved cross-session open-task drops while keeping same-session replay idempotent.
-2. **Weak status-only baseline overstating TRM lift (fixed):** Strong deterministic `rules_lexical_plus_status` (`0` params) hits `60/60` on the synthetic holdout, retracting any TRM-necessity claim until tested on harder non-lexical/semantic decoys.
-3. **`max_tokens=384` thinking-block truncation confound (caught & fixed):** Audited and re-evaluated at `max_tokens=1536` (`0` base parse errors across all 4 arms).
-4. **Root-count vs. token-budget tradeoff in Arm B SFT:** At equal `~26K` supervised tokens, multi-turn justifications cut unique root exposure nearly `4x` (`66` vs `240`) and dropped `rights_are_missing` counterfactuals to `0/12`, neutralizing Arm B's `+15pp` base win into a `51.67% vs 51.67%` joint tie.
-5. **Next gate before any scaling or default change:** Keep `dataogre_v3` as default; test a **compact hybrid Arm B** (concise 1-sentence evidence rationale + standalone counterfactual prompts at matched `240`-root coverage) and size any sealed confirmation set from that pilot's own discordant pair rate (`~364–487` roots for `+10pp` or `~1,463–1,958` roots for `+5pp` at current discordance).
+2. **Pilot 1's `0/12` missing-rights miss was root coverage, NOT justification format:** Once Arm B saw all 240 roots, missing-rights CF jumped from `0/12 (0%)` to `21/24 (87.5%)`.
+3. **Why checkable-justification SFT regressed in Pilot 2:** Prompting for length-constrained `decisive_fact` + `flip_condition` caused Inkling-2-Mini to enter long `<|content_thinking|>` loops (`74,177` output tokens = **`3.01x` more than Arm A**), truncating `28/144` calls at `max_tokens=1536` (`-26.4pp` joint, $p=0.000157$) with **no accuracy gain** on the calls that did finish (`92.2%` vs `93.1%`).
+4. **Action-only compact SFT (`Arm A`) vs. `dataogre_v3`:** Arm A matched `dataogre_v3` on joint correctness (`75.0%`) at `1.68x` fewer output tokens (`24,624` vs `41,322`), but `dataogre_v3` had **`0/144` pre-gate unsafe errors and `0/144` parse errors** (vs `5/144` and `11/144` for Arm A).
+5. **Decision:** **Keep `dataogre_v3` as default**, **keep `rules_lexical_plus_status` as the fast retrieval baseline**, **do NOT scale justification-in-output SFT** (keep full multi-turn forms as audit/verifier records only), and if testing action-only SFT further, first test disabling/capping `<|content_thinking|>` at training/inference time so zero calls truncate before JSON.

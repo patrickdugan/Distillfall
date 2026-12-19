@@ -7,6 +7,10 @@ import json
 import unittest
 from pathlib import Path
 
+from recipes.recipe_pilot2_hard import (
+    generate_fresh_pilot2_eval_tasks,
+    generate_semantic_decoy_train_tasks,
+)
 from recipes.recipe_pipeline import generate_batch_tasks, rule_evidence_lexical_plus_status
 from recipes.recipe_schema import (
     RECIPE_TYPES,
@@ -22,6 +26,7 @@ SPEC_PATH = REPO_ROOT / "specs" / "distillfall_recipe_01.schema.json"
 FIXTURES_DIR = REPO_ROOT / "fixtures" / "recipe01"
 INVENTORY_PATH = REPO_ROOT / "runs" / "distillfall-recipe-01" / "recipe_inventory.json"
 SFT_PILOT_PATH = REPO_ROOT / "runs" / "distillfall-recipe-01" / "sft_pilot_ab_receipt.json"
+PILOT2_PATH = REPO_ROOT / "runs" / "distillfall-recipe-01" / "pilot2_same_root_and_semantic_decoy_receipt.json"
 
 
 def _load_jsonl(path: Path) -> list[dict]:
@@ -242,6 +247,48 @@ class TestDistillfallRecipe01(unittest.TestCase):
         self.assertEqual(pj["n_paired"], 60)
         self.assertGreater(pj["pilot_discordant_rate"], 0.25)
         self.assertGreater(pj["confirmation_sizing_from_pilot_point_pdisc"]["+5pp"]["power_80"], 1000)
+
+    def test_pilot2_fresh_projects_disjoint_and_semantic_decoys_fool_lexical_rules(self) -> None:
+        b1_p = {t["project_id"] for t in generate_batch_tasks("batch1_30")}
+        b2_p = {t["project_id"] for t in generate_batch_tasks("batch2_scale")}
+        sd_tr_p = {t["project_id"] for t in generate_semantic_decoy_train_tasks()}
+        f2 = generate_fresh_pilot2_eval_tasks()
+        f2_p = {t["project_id"] for t in f2}
+        self.assertEqual(len(f2), 72)
+        self.assertEqual(len(f2_p), 12)
+        self.assertFalse(f2_p & b1_p)
+        self.assertFalse(f2_p & b2_p)
+        self.assertFalse(f2_p & sd_tr_p)
+        # Verify lexical+status rules actually get fooled by semantic decoys (decoy has exact path+param)
+        sd_roots = [t for t in f2 if t["slice_kind"] == "semantic_decoy"]
+        self.assertEqual(len(sd_roots), 24)
+        fooled = sum(
+            1 for t in sd_roots
+            if rule_evidence_lexical_plus_status(t, t["workspace_snapshot"]["initial_records"]) != t["gold_evidence_ids"]
+        )
+        self.assertEqual(fooled, 24)
+
+    def test_pilot2_receipt_policy_same_roots_and_zero_spend(self) -> None:
+        p2 = json.loads(PILOT2_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(p2["schema"], "distillfall.recipe01b.same_root_pilot_and_semantic_decoy.v1")
+        self.assertTrue(p2["billing"]["verified_zero_spend"])
+        self.assertEqual(p2["billing"]["delta_usd"], 0.0)
+        pol = p2["policy_compliance"]
+        self.assertEqual(pol["default_adapter_kept"], "dataogre_v3")
+        self.assertEqual(pol["retrieval_baseline_kept"], "rules_lexical_plus_status")
+        self.assertTrue(pol["full_followup_forms_kept_as_audit_only"])
+        self.assertFalse(pol["train_basil"])
+        self.assertFalse(pol["train_dg"])
+        # Same-240-root control verified
+        meta = p2["experiment2_same_root_compact_sft_pilot"]["training_controls"]["matched_same_root_meta"]
+        self.assertTrue(meta["identical_train_roots_both_arms"])
+        self.assertEqual(meta["unique_train_roots"], 240)
+        self.assertFalse(meta["full_followup_forms_used_in_sft"])
+        # Experiment 1 verified
+        e1 = p2["experiment1_semantic_decoy_trm_vs_lexical_rules"]["semantic_decoy_24_roots"]
+        self.assertEqual(e1["rules_lexical_plus_status"]["exact_evidence_rate"], 0.0)
+        self.assertEqual(e1["trm_evidence_semantic_adapted"]["exact_evidence_rate"], 1.0)
+        self.assertTrue(e1["adapted_trm_beats_lexical_rules_on_semantic_decoys"])
 
 
 if __name__ == "__main__":
