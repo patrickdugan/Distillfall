@@ -1,0 +1,42 @@
+{
+  "base_pr": "patrickdugan/Distillfall#5 (ea52f0293e68d7441c4a6ad4afb22b0b22573353)",
+  "confirmation_suite_lock": {
+    "episode_count": 128,
+    "flip_order_balance": {
+      "rec_0_gold_episodes": 32,
+      "rec_1_gold_episodes": 32
+    },
+    "locked_episodes_sha256": "3ef5d9c17a50d652e8f25db0ef25c138a61f939857f15c527b8fdb5d93291453",
+    "locked_labels_sha256": "eb3ad218b8e27bef21fa882b8ecbf4cf5ebb6f9baf4d61c76efae67a9f55c2a2",
+    "project_count": 16,
+    "root_count": 96,
+    "slice_root_counts": {
+      "provenance_resolves": 32,
+      "same_provenance_paraphrase_flip": 32,
+      "true_conflict_or_missing_abstain": 32
+    }
+  },
+  "frozen_assets": {
+    "dataogre_v3_hf_pin": {
+      "adapter_sha256": "4017b44c7bb2ae8bedb55f18709d113fb77fe6c621ae0830e718f7ef5b7da4bf",
+      "lora_alpha": 32,
+      "rank": 32,
+      "repo": "AlephFunk/inkling-2-mini-data-ogre-03",
+      "revision": "50eaa5981f6ee6d02f1c73ec7fc582e9d4b43a4f",
+      "tinker_base_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free"
+    },
+    "dataogre_v3_sampler_uri": "tinker://5ce9043c-592a-5266-8d62-16c6794a7271:train:0/sampler_weights/data-ogre-03-budgeted-grpo-r32-final",
+    "goblin_gdk_sha256": "c62072da26f2509ed75824147e492ebfe98419ac90779f1e65cd3d42ed4eba9f",
+    "router_and_gate_file": "recipes/recipe01c_eval.py",
+    "router_and_gate_sha256": "888fef315c0d8594647dcf26fbca32352bb78ae1349e536a6f2ab94dc6a61a7b"
+  },
+  "frozen_before_eval_utc": "2026-12-19T23:45:43Z",
+  "prior_4_regression_roots": [
+    "c3_ambig_009_c3_proj_02",
+    "c3_ambig_027_c3_proj_05",
+    "c3_ambig_045_c3_proj_08",
+    "c3_ambig_063_c3_proj_11"
+  ],
+  "schema": "distillfall.recipe01d.frozen_router_manifest.v1",
+  "trm_enabled": false
+}
