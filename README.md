@@ -21,7 +21,7 @@ Use a new output directory. The synthetic smoke should admit two rows (one route
 
 ## The teacher cascade
 
-See [the first controlled pilot](docs/TEACHER_CASCADE.md). Keep the large-teacher arm, adapted relay, and tiny-student test separate. Pocket Goblin can supply approved examples of selecting current evidence, ignoring stale evidence, and abstaining when receipts are missing. It does not become DataGoblin’s inference engine.
+Start with the [DataOgre adapter lane](docs/DATAOGRE_ADAPTER_LANE.md). See [the first controlled pilot](docs/TEACHER_CASCADE.md). Keep the large-teacher arm, adapted relay, and tiny-student test separate. Pocket Goblin can supply approved examples of selecting current evidence, ignoring stale evidence, and abstaining when receipts are missing. It does not become DataGoblin’s inference engine.
 
 ## Original project sketch
 
