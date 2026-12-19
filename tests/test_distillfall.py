@@ -95,6 +95,32 @@ class DistillfallTests(unittest.TestCase):
             build(CANDIDATES, REVIEW, digest(REVIEW), b)
             self.assertEqual({p.name: digest(p) for p in a.iterdir()}, {p.name: digest(p) for p in b.iterdir()})
 
+    def test_teacher_identity_is_not_supervised_content(self) -> None:
+        with TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            proposal = {
+                "root_id": "ref-routing",
+                "teacher_id": "teacher-direct",
+                "action": "route",
+                "evidence_ids": ["current"],
+            }
+            direct, relay, together = (work / name for name in ("direct.jsonl", "relay.jsonl", "both.jsonl"))
+            direct.write_text(json.dumps(proposal) + "\n", encoding="utf-8")
+            relay.write_text(json.dumps({**proposal, "teacher_id": "teacher-relay"}) + "\n", encoding="utf-8")
+            together.write_bytes(direct.read_bytes() + relay.read_bytes())
+
+            rows = []
+            for name, candidates in (("a", direct), ("b", relay)):
+                out = work / name
+                build(candidates, REVIEW, digest(REVIEW), out)
+                rows.append(json.loads((out / "candidates_for_curate.jsonl").read_bytes()))
+            self.assertEqual(rows[0]["messages"], rows[1]["messages"])
+            self.assertNotEqual(rows[0]["distillfall"]["teacher_id"], rows[1]["distillfall"]["teacher_id"])
+
+            combined = build(together, REVIEW, digest(REVIEW), work / "both")
+            self.assertEqual(combined["admitted"]["rows"], 1)
+            self.assertEqual(combined["rejected"], {"duplicate_root": 1})
+
     def test_cli_smoke(self) -> None:
         with TemporaryDirectory() as tmp:
             out = Path(tmp) / "draft"
