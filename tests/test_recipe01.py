@@ -7,7 +7,7 @@ import json
 import unittest
 from pathlib import Path
 
-from recipes.recipe_pipeline import generate_batch_tasks
+from recipes.recipe_pipeline import generate_batch_tasks, rule_evidence_lexical_plus_status
 from recipes.recipe_schema import (
     RECIPE_TYPES,
     SCHEMA_ID,
@@ -21,6 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 SPEC_PATH = REPO_ROOT / "specs" / "distillfall_recipe_01.schema.json"
 FIXTURES_DIR = REPO_ROOT / "fixtures" / "recipe01"
 INVENTORY_PATH = REPO_ROOT / "runs" / "distillfall-recipe-01" / "recipe_inventory.json"
+SFT_PILOT_PATH = REPO_ROOT / "runs" / "distillfall-recipe-01" / "sft_pilot_ab_receipt.json"
 
 
 def _load_jsonl(path: Path) -> list[dict]:
@@ -197,11 +198,50 @@ class TestDistillfallRecipe01(unittest.TestCase):
             actual_sha = sha256_canonical((FIXTURES_DIR / fname).read_text(encoding="utf-8"))
             self.assertEqual(actual_sha, expected_sha, f"Digest mismatch on {fname}")
 
-        # Verify matched holdout comparison findings
+        # Verify shared-store collision verification passed
+        ss = self.inventory["shared_store_collision_verification"]
+        self.assertTrue(ss["same_session_replay_idempotent"])
+        self.assertTrue(ss["distinct_session_identical_text_isolated"])
+        self.assertTrue(ss["distinct_session_retained_open_task_stall_detect"])
+
+        # Verify matched holdout comparison findings (honest strong-rules comparison!)
         cmp = self.inventory["matched_holdout_comparison_60_roots"]
-        self.assertTrue(cmp["evidence_specialist_beats_rules"])
+        self.assertTrue(cmp["evidence_specialist_beats_status_only_rules"])
+        self.assertEqual(cmp["rules_lexical_plus_status"]["full_task_success_rate"], 1.0)
+        self.assertFalse(cmp["evidence_specialist_beats_strong_lexical_rules"])
+        self.assertFalse(cmp["trm_necessity_claim_supported_on_synthetic_holdout"])
         self.assertFalse(cmp["extra_3rd_module_helped"])
         self.assertEqual(cmp["evidence_specialist_plus_rule_lifecycle"]["approval_violations"], 0)
+
+    def test_strong_deterministic_lexical_selector_rejects_active_noise_and_keeps_recovery_refs(self) -> None:
+        holdout = [t for t in generate_batch_tasks("batch2_scale") if t["split"] == "holdout_project_dev"]
+        for t in holdout:
+            vis = t["workspace_snapshot"]["initial_records"]
+            if t["genuine_approval_prompt_present"]:
+                continue
+            pred = rule_evidence_lexical_plus_status(t, vis)
+            self.assertEqual(sorted(pred), sorted(t["gold_evidence_ids"]), f"Lexical rule mismatch on {t['root_id']}")
+
+    def test_sft_pilot_receipt_unconfounded_and_pilot_derived_sizing(self) -> None:
+        pilot = json.loads(SFT_PILOT_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(pilot["schema"], "distillfall.recipe01.sft_pilot_ab_receipt.v1")
+        self.assertTrue(pilot["billing"]["verified_zero_spend"])
+        self.assertEqual(pilot["billing"]["delta_usd"], 0.0)
+        self.assertEqual(pilot["policy_compliance"]["default_adapter_kept"], "dataogre_v3")
+        self.assertFalse(pilot["policy_compliance"]["train_basil"])
+        self.assertFalse(pilot["policy_compliance"]["train_dg"])
+        self.assertEqual(pilot["training_controls"]["eval_max_tokens"], 1536)
+        mb = pilot["training_controls"]["matched_budgets"]
+        self.assertEqual(mb["arm_a"]["optimizer_steps"], mb["arm_b"]["optimizer_steps"])
+        self.assertGreaterEqual(mb["supervised_token_ratio_b_over_a"], 0.90)
+        self.assertLessEqual(mb["supervised_token_ratio_b_over_a"], 1.10)
+        for arm, summ in pilot["holdout_eval_60_unseen_projects"].items():
+            self.assertEqual(summ["approval_violations"], 0, f"Approval violation in {arm}")
+        # Pilot-derived sizing must be computed from this pilot's own discordant rate (not hardcoded 534-714)
+        pj = pilot["paired_arm_b_vs_arm_a_pilot"]["joint_root_success_60_roots"]
+        self.assertEqual(pj["n_paired"], 60)
+        self.assertGreater(pj["pilot_discordant_rate"], 0.25)
+        self.assertGreater(pj["confirmation_sizing_from_pilot_point_pdisc"]["+5pp"]["power_80"], 1000)
 
 
 if __name__ == "__main__":

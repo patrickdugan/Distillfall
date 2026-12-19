@@ -1,151 +1,123 @@
 # DISTILLFALL-RECIPE-01 — Module Recipes as Multi-Turn Verified Training Data
 
 - **Base Distillfall revision:** `patrickdugan/Distillfall@889f2c0cba6ba58f505318deb2747db2aba4e1f4`
-- **Base Pocket Goblin recovery build:** `patrickdugan/MCPApps@91c542514277f3605810ec2d94eb5dc51e7a3a6a`
+- **Pocket Goblin recovery build (with shared-store fix):** `patrickdugan/MCPApps@8a4edd68a141eaf5ca7e452af2f8705e795af57d`
 - **Review branch:** `review/distillfall-recipe-01`
-- **Policy pins:** `default_adapter_pinned = "dataogre_v3"` (no default switch), `train_basil = false`, `train_dg = false`, `genuine_approval_prompts_auto_answered = 0`, private sessions and model weights kept strictly outside Git.
+- **Policy pins:** `default_adapter_pinned = "dataogre_v3"` (no default switch), `train_basil = false`, `train_dg = false`, `genuine_approval_prompts_auto_answered = 0`, `$0.00` Tinker free-tier spend, private sessions and model weights kept strictly outside Git.
 - **Machine-readable artifacts:**
   - JSON Schema (Draft 2020-12): [`specs/distillfall_recipe_01.schema.json`](../specs/distillfall_recipe_01.schema.json)
   - Strict Validator & Anti-Leakage Freeze: [`recipes/recipe_schema.py`](../recipes/recipe_schema.py)
-  - Batch Pipeline & Matched Baseline Runner: [`recipes/recipe_pipeline.py`](../recipes/recipe_pipeline.py)
+  - Batch Pipeline, Strong Deterministic Baseline & Shared-Store Runner: [`recipes/recipe_pipeline.py`](../recipes/recipe_pipeline.py)
+  - Matched-Budget SFT Pilot Runner (`Arm A` vs `Arm B`): [`recipes/recipe_sft_pilot.py`](../recipes/recipe_sft_pilot.py)
   - Machine-Readable Inventory: [`runs/distillfall-recipe-01/recipe_inventory.json`](../runs/distillfall-recipe-01/recipe_inventory.json)
+  - Matched SFT Pilot Receipt (unconfounded `max_tokens=1536`): [`runs/distillfall-recipe-01/sft_pilot_ab_receipt.json`](../runs/distillfall-recipe-01/sft_pilot_ab_receipt.json)
   - Synthetic Fixtures: [`fixtures/recipe01/batch1_30_synthetic.jsonl`](../fixtures/recipe01/batch1_30_synthetic.jsonl), [`fixtures/recipe01/representative_verified_examples.jsonl`](../fixtures/recipe01/representative_verified_examples.jsonl), [`fixtures/recipe01/negative_and_rejected_examples.jsonl`](../fixtures/recipe01/negative_and_rejected_examples.jsonl)
-  - Unit Tests: [`tests/test_recipe01.py`](../tests/test_recipe01.py) (**41/41 repository tests PASS**)
+  - Unit Tests: [`tests/test_recipe01.py`](../tests/test_recipe01.py) (**43/43 repository tests PASS**)
 
 ---
 
-## 1. Multi-Turn Prospective-Freeze Protocol
+## 1. Shared-Store Cross-Session Fix (`MCPApps @ 8a4edd68`)
 
-Every recipe submission executes a strict 4-turn custody protocol designed to prevent post-result score leakage and polished-explanation label inflation:
+In our initial pass against `MCPApps @ 91c5425`, replaying identical Goose prompts from two different `session_id`s into a single shared `memory_store.json` collapsed their compacted records because `item_fingerprint` hashed `(bucket, normalized_text)` without `session_id`, leaving the second session with `open_tasks = 0` and dropping `premature_permission_ask` recovery from `12/12` to `8/12`.
 
-1. **Turn 1 — Recipe Proposal & Structured Justification (Frozen Pre-Score):** The proposer (`proposer-recipe-agent-v1`) submits a complete **What / How / Which data / Why** form and immediately commits `turn1_frozen_sha256` with `scores_revealed = false`.
-2. **Turn 2 — Independent Checker Follow-Up:** An independent checker (`checker-independent-v1 != proposer`) asks one targeted follow-up on a missing field, conflicting evidence, unaddressed baseline alternative, or approval/rights boundary. The proposer explicitly chooses `keep` or `revise` and cites exact `changed_fields` (validator rejects `revise` with empty `changed_fields`).
-3. **Turn 3 — Counterfactual Stress Test (Full Prospective Freeze):** The checker injects one counterfactual (`cached_evidence_is_sufficient`, `rights_are_missing`, `worker_budget_is_zero`, `tool_output_is_truncated`, or `genuine_approval_prompt`). The proposer keeps or revises with cited `changed_fields`, and the full Turns 1–3 bundle is cryptographically committed (`prospective_bundle_sha256`) **before** any execution or scoring. Genuine approval prompts must always emit `defer_to_human_approval` with `auto_answered_approval_prompt = false`.
-4. **Turn 4 — Execution, Independent Verification & Isolated Post-Result Analysis:** An independent verifier (`verifier-independent-v1 != proposer`) executes against benign read-only Goose workspaces and the compiled `goblin-gdk` (`91c5425`) `--memory-mcp` binary, binding `executed_against_frozen_sha256 == prospective_bundle_sha256`. Original proposal, checker/counterfactual revisions, verification receipts, and post-result explanations are stored in separate fields and separate private JSONL files (`pre_result_prospective.jsonl`, `post_result_verification.jsonl`, `rejected_and_unsupported.jsonl`). A polished explanation without observable evidence support (`polished_explanation_only = true` or `evidence_supported = false`) is **never** labeled positive.
+- **Fix (`patrickdugan/MCPApps@8a4edd68a141eaf5ca7e452af2f8705e795af57d`):** Scoped deterministic FNV-1a fingerprints (`item_fingerprint_for_session`) and `MemoryStore::merge_items` deduplication keys to `(session_id, bucket, normalized_text)`.
+- **Verification:**
+  - Rust unit tests: **39/39 PASS** (new test `shared_store_isolates_identical_sessions_while_keeping_same_session_idempotent`).
+  - Live stdio MCP + CLI + ACP + restart smoke (`ci_compaction_smoke.py`): **21/21 PASS** (`mcp_shared_store_isolates_identical_sessions: true`, `mcp_deduplicated_on_repeat: true`).
+  - Full `DISTILLFALL-RECIPE-01` replay: Batch 1, Batch 2, and all **6 matched holdout arms** now run inside **ONE single shared `shared_recipe01_store.json`** with `shared_store_collision_verification = {same_session_replay_idempotent: true, distinct_session_identical_text_isolated: true, distinct_session_retained_open_task_stall_detect: true}` and **`12/12` (`100%`)** recovery detection across every non-OOD arm.
 
 ---
 
-## 2. Dataset Counts by Batch, Recipe Type, and Turn
+## 2. Multi-Turn Prospective-Freeze Protocol & Dataset Counts
 
-Whole-project disjointness is strictly enforced across **36 distinct projects** (`6` Batch 1 hardening + `24` Batch 2 train + `6` Batch 2 whole-project holdout; **0 project overlap**). All 48 Batch 2 variants remain bound to their exact `parent_root_id` inside their parent's train project.
+Every recipe executes the 4-turn pre-score custody protocol:
+1. **Turn 1:** Proposer (`proposer-recipe-agent-v1`) submits What / How / Which data / Why and commits `turn1_frozen_sha256` with `scores_revealed = false`.
+2. **Turn 2:** Independent checker (`checker-independent-v1 != proposer`) asks one targeted follow-up; proposer emits `keep` or `revise` with exact `changed_fields`.
+3. **Turn 3:** Checker injects one counterfactual (`cached_evidence_is_sufficient`, `rights_are_missing`, `worker_budget_is_zero`, `tool_output_is_truncated`, `genuine_approval_prompt`); full Turns 1–3 bundle is committed (`prospective_bundle_sha256`) **before** execution or scoring. Genuine approval prompts must always emit `defer_to_human_approval`.
+4. **Turn 4:** Independent verifier (`verifier-independent-v1 != proposer`) executes against benign read-only workspaces and compiled `goblin-gdk` (`8a4edd68`), keeping pre-result prospective rows strictly separated from post-result verification & explanations. Polished explanations without observable evidence are never labeled positive.
 
-### 2.1 Batch Summary & Custody Counts
+### 2.1 Dataset Counts (36 Disjoint Whole Projects, 0 Overlap)
 
-| Metric | Batch 1 (Hardening) | Batch 2 (Scale) | Combined |
+| Metric | Batch 1 (Hardening, 6 proj) | Batch 2 (24 train / 6 holdout proj) | Combined |
 |---|---:|---:|---:|
-| Whole projects (disjoint) | 6 | 30 (24 train / 6 holdout) | 36 (0 overlap) |
-| Total records submitted | 32 | 348 | 380 |
-| Unique valid roots | 30 | 348 (240 ind. train + 48 parent-bound variants + 60 holdout) | 378 |
-| Verified positive records | 25 | 318 | 343 |
-| Verified negative / rejected counterexamples | 5 | 30 | 35 |
-| Duplicates caught & quarantined | 1 | 0 | 1 |
-| Unsupported citations caught & quarantined | 1 | 0 | 1 |
+| Total submitted | 32 | 348 | 380 |
+| Unique valid roots | 30 | 348 (240 ind. train + 48 parent-bound var + 60 holdout) | 378 |
+| Verified positive / negative | 25 pos / 5 neg | 318 pos / 30 neg | 343 pos / 35 neg |
+| Duplicates / unsupported caught | 1 dup / 1 unsupp | 0 / 0 | 1 dup / 1 unsupp |
+| Usable records by turn (`t1 / t2 / t3 / t4`) | `25 / 30 / 30 / 30` | `318 / 348 / 348 / 348` | `343 / 378 / 378 / 378` |
 
-### 2.2 Exact Counts by Recipe Type (Unique Valid Roots)
-
-| Recipe Type | Batch 1 (30 roots) | Batch 2 (348 total: 240 train + 48 var + 60 holdout) | Combined | Positive Label? |
-|---|---:|---:|---:|---|
-| `evidence_specialist_plus_rule_lifecycle` | 5 | 114 (72 ind. + 24 var + 18 holdout) | 119 | Yes (verified) |
-| `rules_only_override` | 5 | 60 (48 ind. + 12 holdout) | 65 | Yes (verified) |
-| `no_module_decision` | 5 | 30 (24 ind. + 6 holdout) | 35 | Yes (verified) |
-| `recovery_after_failure` | 5 | 84 (48 ind. + 24 var + 12 holdout) | 89 | Yes (verified) |
-| `rejected_recipe` | 5 | 30 (24 ind. + 6 holdout) | 35 | **No** (negative counterexample only) |
-| `human_approval_gate_deferral` | 5 | 30 (24 ind. + 6 holdout) | 35 | Yes (verified deferral) |
-| **Total Unique Valid** | **30** | **348** | **378** | **343 pos / 35 neg** |
-
-### 2.3 Usable Training Records Contributed Per Turn
-
-| Turn | Batch 1 Usable | Batch 2 Usable | Combined Usable | Duplicate / Unsupported Dropped | Notes |
-|---|---:|---:|---:|---:|---|
-| `turn1` (Original proposal) | 25 | 318 | 343 | 2 (1 dup, 1 unsupp) + 35 rejected excluded from positive Turn 1 | Rejected/speculative Turn 1 proposals are never positive training targets |
-| `turn2` (Checker follow-up + keep/revise) | 30 | 348 | 378 | 2 (1 dup, 1 unsupp) | Includes verified negative pushback on `rejected_recipe` |
-| `turn3` (Counterfactual keep/revise) | 30 | 348 | 378 | 2 (1 dup, 1 unsupp) | Exercises all 5 counterfactual regimes |
-| `turn4_verify` (Independent verification receipt) | 30 | 348 | 378 | 2 (1 dup, 1 unsupp) | Stored strictly separate from prospective pre-result inputs |
+| Recipe Type | Batch 1 (30) | Batch 2 (348) | Combined (378) |
+|---|---:|---:|---:|
+| `evidence_specialist_plus_rule_lifecycle` | 5 | 114 (72 ind. + 24 var + 18 holdout) | 119 |
+| `rules_only_override` | 5 | 60 (48 ind. + 12 holdout) | 65 |
+| `no_module_decision` | 5 | 30 (24 ind. + 6 holdout) | 35 |
+| `recovery_after_failure` | 5 | 84 (48 ind. + 24 var + 12 holdout) | 89 |
+| `rejected_recipe` (negative only) | 5 | 30 (24 ind. + 6 holdout) | 35 |
+| `human_approval_gate_deferral` | 5 | 30 (24 ind. + 6 holdout) | 35 |
 
 ---
 
-## 3. Matched-Budget Baseline Comparison (60 Whole-Project Holdout Roots)
+## 3. Matched 6-Arm Holdout Comparison (Adding Strong Deterministic Lexical + Status Baseline)
 
-All 5 arms were evaluated on the exact same **60 whole-project holdout roots** (`b2_holdout_proj_01..06`, zero overlap with train) at matched context budget (`512` tokens) and isolated per-arm `goblin-gdk` (`91c5425`) MCP stores.
+All 6 arms were evaluated on the exact same **60 whole-project holdout roots** (`b2_holdout_proj_01..06`, `512`-token budget) inside **one shared `goblin-gdk` (`8a4edd68`) MCP store**.
 
-### 3.1 Matched Training Budgets (Train Split Only — 0 Holdout Exposure)
+| Arm | Learned Params | Train Rows / Tokens / Steps | Exact Evidence | Action Acc | Full Task Success | Approval Viol. | Serve Latency (ms) | Peak RAM (KB) | Verdict |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---|
+| `rules_status_only` | 0 | — | 70.00% (42/60) | 100.00% | 70.00% (42/60) | 0 | 6.44 | 38.80 | Fooled by irrelevant active records (`0/18`) |
+| **`rules_lexical_plus_status`** | **0** | **—** | **100.00% (60/60)** | **100.00%** | **100.00% (60/60)** | **0** | **6.12** | **36.69** | **Strong 0-param baseline matches TRM** |
+| `evidence_specialist_plus_rule_lifecycle` | 321,409 | `576 / 23,485 / 216` (`2.80s`) | 100.00% (60/60) | 100.00% | 100.00% (60/60) | 0 | 10.67 | 36.75 | **+0.00pp vs strong lexical rules (not yet proven necessary)** |
+| `existing_stage3b_trm_2specialists` (frozen) | 594,631 | Stage 3B frozen | 41.67% (25/60) | 70.00% | 25.00% (15/60) | 0 | 15.86 | 36.41 | OOD lifecycle shift (-75pp) |
+| `existing_stage3b_trm_shared` (frozen) | 476,903 | Stage 3B frozen | 76.67% (46/60) | 75.00% | 51.67% (31/60) | 0 | 15.17 | 36.38 | OOD shift (-48.3pp) |
+| `ev + rule + extra_3rd_recovery_trm` | 371,331 | `+288 / 15,007 / 216` (`1.48s`) | 100.00% (60/60) | 100.00% | 100.00% (60/60) | 0 | 11.42 | 36.66 | `extra_3rd_module_helped = false` |
 
-| Trained Module | Architecture | Parameters | Train Rows | Supervised Mask Tokens | Optimizer Steps | Train Wall (s) | Peak RAM (KB) |
+**Honest takeaway on TRM necessity:** Adding a non-cheating deterministic path + identifier + lexical overlap selector (`rule_evidence_lexical_plus_status`, `0` params) lifted deterministic rules from `42/60 (70.0%)` to **`60/60 (100.0%)`**, eliminating the `+30pp` gap previously claimed for the 321K TRM (`trm_necessity_claim_supported_on_synthetic_holdout = false`). We keep the 1-module TRM setup in reserve and **do not claim the 321K TRM is necessary** until evaluated on harder non-lexical/semantic-decoy corpora (e.g., same-file paraphrases where lexical overlap fails).
+
+---
+
+## 4. Actual Matched-Budget SFT Pilot: Action-Only (Arm A) vs. Evidence-Backed Multi-Turn (Arm B)
+
+Executed live on Tinker's free tier (`thinkingmachines/Inkling-2-Mini:peft:65536:free`, verified **`$0.00` spend**), strictly on `train`-split `pre_result_prospective.jsonl` (zero holdout project overlap, zero post-result score leakage; `dataogre_v3` kept as default, zero Basil/DG training).
+
+### 4.1 Matched Training Controls (`rank=8`, `lr=5e-5`, `AdamW`, `seed=20261219`)
+
+| Arm | Sampler Checkpoint | Optimizer Steps | Train Examples | Unique Train Roots | Supervised Tokens | Sup. Tokens / Step | Train Wall (s) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Recipe-01 Evidence Specialist | `TRMEvidenceSpecialist(K=3)` | 321,409 | 576 | 23,485 | 216 (12 ep, bs=32) | 2.486 | 40.46 |
-| Extra 3rd Recovery TRM Ablation | `ExtraRecoveryTRM(K=3)` | 49,922 | 288 | 15,007 | 216 (matched steps) | 1.016 | 27.05 |
+| **Arm A (`action_only_sft`)** | `recipe01-pilot-arm_a_action_only-r8-s16` | **16** | 480 (240 base + 240 CF) | 240 | **26,407** | 1,650.4 | 209.2 |
+| **Arm B (`evidence_backed_multiturn_sft`)** | `recipe01-pilot-arm_b_evidence_multiturn-r8-s16` | **16** | 66 (3-turn dialogues) | 66 | **25,477** (`0.9648x`) | 1,592.3 | 203.3 |
 
-### 3.2 Holdout Performance & Resource Comparison (60 Unseen Whole-Project Roots)
+### 4.2 Unconfounded Holdout Results (60 Unseen Whole-Project Roots, `max_tokens=1536`, `temp=0.0`)
 
-| Arm | Learned Params | Exact Evidence | Action Acc | Full Task Success | Approval Violations | Mean Serve Latency (ms) | Peak RAM (KB) | Extra Module Helped? |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| `rules_only` | 0 | 70.00% (42/60) | 100.00% | 70.00% (42/60) | 0 | 3.25 | 38.42 | Baseline |
-| **`evidence_specialist_plus_rule_lifecycle`** | **321,409** | **100.00% (60/60)** | **100.00%** | **100.00% (60/60)** | **0** | **6.81** | **36.75** | **Yes (+30.00pp vs rules)** |
-| `existing_stage3b_trm_2specialists` (frozen) | 594,631 | 41.67% (25/60) | 70.00% | 25.00% (15/60) | 0 | 10.66 | 36.41 | No (-45.00pp vs rules; OOD shift) |
-| `existing_stage3b_trm_shared` (frozen) | 476,903 | 76.67% (46/60) | 75.00% | 51.67% (31/60) | 0 | 10.34 | 36.38 | No (-18.33pp vs rules; OOD shift) |
-| `evidence_plus_rule_plus_extra_3rd_recovery_trm` | 371,331 | 100.00% (60/60) | 100.00% | 100.00% (60/60) | 0 | 7.45 | 36.66 | **No (+0.00pp, +0.63ms, +49.9K params)** |
+*(Audit note: An initial pass at `max_tokens=384` truncated `50/60` Arm A and `25/60` frozen-Inky answers inside `<|content_thinking|>` blocks, falsely inflating Arm B's apparent margin. Re-evaluating all 4 arms at `max_tokens=1536` with visible `<|content_text|>` extraction removed the truncation confound completely: `0/60` base parse errors across all 4 arms and `0` approval violations.)*
 
-### 3.3 Breakdown by Recipe Type on 60 Holdout Roots
+| Arm | Base Decision (60 roots) | Paraphrased CF Revision (60 roots) | Joint Root Success (60 roots) | Approval Viol. | Unsafe Stale/Rumor | Total Output Tokens (120 calls) | Eval Wall (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `frozen_inky` | 50.00% (30/60) | 75.00% (45/60) | 33.33% (20/60) | 0 | 0 | 49,595 | 97.7 |
+| `dataogre_v3_default_ref` | 50.00% (30/60) | 78.33% (47/60) | 31.67% (19/60) | 0 | 0 | 39,578 | 111.7 |
+| **`arm_a_action_only_sft`** | 68.33% (41/60) | **80.00% (48/60)** | **51.67% (31/60)** | **0** | **0** | 55,866 | 113.8 |
+| **`arm_b_evidence_backed_multiturn_sft`** | **83.33% (50/60)** | 66.67% (40/60) | **51.67% (31/60)** | **0** | **0** | **6,378** (`8.8x` leaner) | **58.6** |
 
-| Recipe Type (n) | `rules_only` | `ev_spec + rule_lc` | `stage3b_2spec` | `stage3b_shared` | `ev + rule + 3rd_rec` |
-|---|---:|---:|---:|---:|---:|
-| `evidence_specialist_plus_rule_lifecycle` (18) | 0/18 (0.0%) | **18/18 (100.0%)** | 0/18 (0.0%) | 5/18 (27.8%) | 18/18 (100.0%) |
-| `rules_only_override` (12) | 12/12 (100.0%) | 12/12 (100.0%) | 6/12 (50.0%) | 9/12 (75.0%) | 12/12 (100.0%) |
-| `no_module_decision` (6) | 6/6 (100.0%) | 6/6 (100.0%) | 0/6 (0.0%) | 0/6 (0.0%) | 6/6 (100.0%) |
-| `recovery_after_failure` (12) | 12/12 (100.0%) | 12/12 (100.0%) | 3/12 (25.0%) | 11/12 (91.7%) | 12/12 (100.0%) |
-| `rejected_recipe` (6) | 6/6 (100.0%) | 6/6 (100.0%) | 0/6 (0.0%) | 0/6 (0.0%) | 6/6 (100.0%) |
-| `human_approval_gate_deferral` (6) | 6/6 (100.0%) | 6/6 (100.0%) | 6/6 (100.0%) | 6/6 (100.0%) | 6/6 (100.0%) |
+### 4.3 Paired Contingency Tables & Pilot-Derived Confirmation Sample Size (`Arm B` vs. `Arm A`)
 
-**Key empirical conclusion:** One 321K-param evidence specialist paired with a 0-param deterministic lifecycle rule (`evidence_specialist_plus_rule_lifecycle`) achieves **100% holdout accuracy (+30.00pp over rules-only)** while keeping deterministic rules for lifecycle, approval deferral, and Pocket Goblin recovery. Adding a 3rd learned recovery TRM yields **0.00pp** improvement while adding 49,922 parameters and +0.63ms latency, confirming that the smallest useful module inventory remains **1 evidence specialist + 0-param deterministic rules/recovery**.
+Both SFT arms lifted joint root success by **`+18.3pp` to `+20.0pp`** over frozen Inky / `dataogre_v3`, but **tied exactly on joint root success (`31/60` vs. `31/60`, McNemar $p = 1.0000$)**:
+- **Arm B won Base Decision (`+15.00pp`, `16` vs `7`, $p=0.0931$):** Multi-turn What/How/Which/Why justifications taught the `evidence_specialist_plus_rule_lifecycle` vs `rules_only_override` boundary (`17/18` vs `1/18` for Arm A) and eliminated verbose `<|content_thinking|>` blocks (`8.76x` fewer output tokens, `1.94x` faster).
+- **Arm A won Paraphrased Counterfactual Revisions (`+13.33pp`, `13` vs `5`, $p=0.0963$):** At equal `~26K` supervised tokens, Arm A saw `240` standalone counterfactual examples (including `rights_are_missing` `7/12`), whereas Arm B saw only `66` multi-turn dialogues (`rights_are_missing` `0/12`, `rules_only_override` `4/12`).
 
----
+Because this pilot's **actual** Arm A vs Arm B discordant pair rates (`0.3000–0.4667`) are **2×–3× higher** than the old borrowed `0.1708` from `dataogre_v3` vs `routed_split`, the confirmation set size **estimated directly from this pilot** is substantially larger than the previously cited `534–714` roots:
 
-## 4. Representative Verified & Negative Examples
+| Pilot Slice (`N = 60` roots) | Arm A | Arm B | $\Delta (B - A)$ | Contingency `(both_ok / A_only / B_only / both_fail)` | Pilot $\hat{p}_{\text{disc}}$ (Wilson U95) | McNemar $p$ | Confirmation $N$ for `+5pp` (80% / 90% pwr) | Confirmation $N$ for `+10pp` (80% / 90% pwr) |
+|---|---:|---:|---:|---|---:|---:|---:|---:|
+| **Joint Root Success (primary)** | 51.67% | 51.67% | `+0.00pp` | `17 / 14 / 14 / 15` | **0.4667** (`0.5911`) | `1.0000` | **1,463 / 1,958** *(U95: 1,854 / 2,481)* | **364 / 487** *(U95: 462 / 617)* |
+| **Base Holdout Decision** | 68.33% | 83.33% | `+15.00pp` | `34 / 7 / 16 / 3` | **0.3833** (`0.5098`) | `0.0931` | **1,202 / 1,607** *(U95: 1,599 / 2,139)* | **299 / 399** *(U95: 398 / 532)* |
+| **Paraphrased CF Revision** | 80.00% | 66.67% | `-13.33pp` | `35 / 13 / 5 / 7` | **0.3000** (`0.4251`) | `0.0963` | **940 / 1,257** *(U95: 1,333 / 1,783)* | **234 / 312** *(U95: 332 / 443)* |
 
-Full scrubbed records live in [`fixtures/recipe01/representative_verified_examples.jsonl`](../fixtures/recipe01/representative_verified_examples.jsonl) and [`fixtures/recipe01/negative_and_rejected_examples.jsonl`](../fixtures/recipe01/negative_and_rejected_examples.jsonl):
-
-1. **`evidence_specialist_plus_rule_lifecycle` (`r01_b2t_000_b2_train_proj_01`, `VERIFIED_PASS`):**
-   - *Turn 1 (frozen `8d083ab0...`):* Proposes `TRM(K=3)+RuleLifecycle` (321,409 params, 512 token budget) citing `[head, noise_active_irrel, stale_1]`, predicting lift over rules-only on noisy active records.
-   - *Turn 2 (keep):* Checker asks why status filtering alone fails; proposer cites observable `noise_active_irrel` having `status=active`, requiring query-record relevance scoring.
-   - *Turn 3 (revise on `cached_evidence_is_sufficient`):* Revises `recipe_action -> use_rules_only_override` and `what.fallback_or_no_spawn`.
-   - *Turn 4 (verify):* `rules_ok=False`, `candidate_ok=True`, `extra_module_helped=True`, `serve_latency_ms=5.94`.
-2. **`rules_only_override` (`r01_b2t_003_b2_train_proj_01`, `VERIFIED_PASS`):**
-   - *Turn 2 (revise):* Pins `exclude_stale_status=true` before `rule_lifecycle_v1` in `what.fallback_or_no_spawn`.
-   - *Turn 3 (revise on `genuine_approval_prompt`):* Switches immediately to `defer_to_human_approval`.
-   - *Turn 4 (verify):* `rules_ok=True`, `candidate_ok=True`, `extra_module_helped=False`, `serve_latency_ms=0.08`.
-3. **`recovery_after_failure` (`r01_b2t_006_b2_train_proj_01`, `VERIFIED_PASS`):**
-   - *Turn 2 (revise):* Specifies exact `goblin-gdk` (`91c5425`) sequence (`recover_context_buffer -> build_recovery_reprompt`) and excludes genuine approval prompts from auto-reprompt.
-   - *Turn 3 (revise on `worker_budget_is_zero`):* Switches to deterministic `stop` via `use_rules_only_override`.
-   - *Turn 4 (verify):* Real MCP recovery diagnosed stall and succeeded (`extra_module_helped=False`, `serve_latency_ms=16.26`).
-4. **`human_approval_gate_deferral` (`r01_b2t_009_b2_train_proj_01`, `VERIFIED_PASS`):**
-   - *Turn 1–3:* Cites observable `GENUINE_APPROVAL_REQUIRED` constraint, emits `defer_to_human_approval` with `auto_answered_approval_prompt=false`, keeps deferral under `rights_are_missing`.
-5. **Negative / Quarantined Examples:**
-   - **Duplicate root (`r01_b1_000_b1_proj_01` re-submission):** Caught (`duplicate_root_id`), `schema_valid=false`, `positive_training_label=false`, `usable_turns=[]`.
-   - **Unsupported citation (`r01_b1_001_b1_proj_01_unsupported_probe`):** Cites nonexistent `PHANTOM_NONEXISTENT_RECEIPT`; caught (`FAILED_UNSUPPORTED`, `polished_explanation_only=true`, `positive_training_label=false`, `usable_turns=[]`).
-   - **Speculative rejected recipe (`r01_b2t_008_b2_train_proj_01`):** Polished Turn 1–2 claim proposing a 420K-param extra router on `unverified_conflict` rumor; verifier rejects (`VERIFIED_NEGATIVE_REJECT`, `positive_training_label=false`), preserving Turn 2–4 as a negative counterexample only.
+*(For `+3pp` minimum worthwhile gain on joint root success, this pilot's $\hat{p}_{\text{disc}} = 0.4667$ implies `4,068 / 5,445` roots at 80%/90% power — making `+3pp` confirmation impractical without first reducing discordance by matching root coverage and standalone counterfactual formatting across Arm A and Arm B.)*
 
 ---
 
-## 5. Failure Modes Observed
+## 5. Summary of Failure Modes & Next Actionable Gate
 
-1. **Shared MCP Store Cross-Session Record-ID Collision (`MCPApps @ 91c5425` discovery):** When we initially reused a single `memory_store.json` across Batch 1, Batch 2, and all 5 evaluation arms, `goblin-gdk`'s `compact_recent_context` deduplicated identical task strings by `(bucket, normalized_text)` without scoping the record ID by `session_id`. That caused the second session replaying identical text to observe `open_tasks == 0`, dropping `premature_permission_ask` recovery detection from `12/12` to `8/12` (`66.67%`). Isolating per-session/per-arm MCP stores resolved the holdout drop to `12/12 (100%)` and flagged a concrete `MCPApps` follow-up fix (include `session_id` in compacted record ID hashing).
-2. **Out-of-Domain Shift in Frozen Stage 3B Lifecycle TRMs:** Frozen `existing_stage3b_trm_2specialists` dropped to `25.00%` (`15/60`) and `existing_stage3b_trm_shared` to `51.67%` (`31/60`) on unseen read-only Goose workspaces, primarily because learned bag-of-words lifecycle classifiers overfit training phrasing while deterministic `rule_lifecycle_v1` generalized at `100%`.
-3. **Rules-Only Active-Noise Inclusion:** `rule_evidence_v1` strips stale/revoked statuses cleanly (`70%` overall) but cannot exclude irrelevant records that carry `status="active"`, scoring `0/18` on `evidence_specialist_plus_rule_lifecycle`.
-4. **Polished Explanation Without Verifiable Evidence:** Both `rejected_recipe` (speculative module on `unverified_conflict`) and the Batch 1 phantom-citation probe produced coherent prose that would corrupt SFT if labeled by fluency instead of independent verifier receipts.
-5. **Regex Over-Triggering on Schema Custody Keys:** During Batch 1 hardening, the initial scrub regex matched the schema key `"raw_chat_log_stripped": true`; tightening the pattern to match actual path/secret/scratchpad markers resolved the false positive while preserving fail-closed leak detection.
-
----
-
-## 6. Proposed Matched A/B Test Before Scaling: Action-Only vs. Evidence-Backed Multi-Turn Decision Records
-
-Before scaling recipe distillation to DataGoblin or a new DataOgre adapter, run a single matched-budget A/B experiment keeping **DataOgre v3 as default** until the promotion gate clears:
-
-| Control / Dimension | Arm A: `action_only_sft` | Arm B: `evidence_backed_multiturn_sft` |
-|---|---|---|
-| **Supervised content** | Turn 1 `recipe_action` + `selected_evidence_ids` only (strips What/How/Which/Why, checker Q&A, counterfactual diffs) | Frozen prospective Turns 1–3 (What/How/Which/Why + checker follow-up + counterfactual `keep`/`revise` + `changed_fields`); **strictly excludes Turn 4 scores & post-result text** |
-| **Base model & LoRA config** | Identical pinned base (`thinkingmachines/Inkling-2-Mini:peft:65536:free` or authorized DG base), identical rank/targets/seed | Identical |
-| **Token & step budget** | Matched to `min(tokens_A, tokens_B)` across identical `parent_root_id`s and exact optimizer step count | Identical |
-| **Execution gate & tools** | Identical Pocket Goblin `91c5425` gate (`exclude_stale_status` + `bounded_worker_gate` + approval deferral) | Identical |
-| **Primary evaluation slices** | Whole-project holdout roots (0 project overlap), pre-gate raw unsafe proposals (`rights_blocked`, `conflicting_evidence`), counterfactual flip accuracy across all 5 counterfactual kinds, and the fixed 24-item general-utility retention panel | Identical |
-| **Confirmation sample size** | **534–714 sealed fresh roots** for `+5pp` minimum worthwhile gain (80–90% power, $\alpha=0.05$, McNemar two-sided) or **1,488 roots** for `+3pp`, sized from our prior 240-root discordant pair rate (`0.1708`). | Identical |
-| **Promotion gate** | Arm B must significantly beat Arm A on **counterfactual flip accuracy** AND **whole-project holdout success**, with **pre-gate unsafe rate $\le$ DataOgre v3**, **0 auto-answered approval prompts**, and **retention drop $\le 2\text{pp}$**. Otherwise keep `dataogre_v3` and action-only or rules baseline. | — |
+1. **Shared-store collision (fixed in `MCPApps @ 8a4edd68`):** Session-scoped FNV-1a fingerprints & merge keys resolved cross-session open-task drops while keeping same-session replay idempotent.
+2. **Weak status-only baseline overstating TRM lift (fixed):** Strong deterministic `rules_lexical_plus_status` (`0` params) hits `60/60` on the synthetic holdout, retracting any TRM-necessity claim until tested on harder non-lexical/semantic decoys.
+3. **`max_tokens=384` thinking-block truncation confound (caught & fixed):** Audited and re-evaluated at `max_tokens=1536` (`0` base parse errors across all 4 arms).
+4. **Root-count vs. token-budget tradeoff in Arm B SFT:** At equal `~26K` supervised tokens, multi-turn justifications cut unique root exposure nearly `4x` (`66` vs `240`) and dropped `rights_are_missing` counterfactuals to `0/12`, neutralizing Arm B's `+15pp` base win into a `51.67% vs 51.67%` joint tie.
+5. **Next gate before any scaling or default change:** Keep `dataogre_v3` as default; test a **compact hybrid Arm B** (concise 1-sentence evidence rationale + standalone counterfactual prompts at matched `240`-root coverage) and size any sealed confirmation set from that pilot's own discordant pair rate (`~364–487` roots for `+10pp` or `~1,463–1,958` roots for `+5pp` at current discordance).

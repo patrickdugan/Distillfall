@@ -1,12 +1,12 @@
 {
   "artifact_digests": {
-    "batch1_30_synthetic.jsonl": "35c57ada15b77524d0b7b090462fcce51de99806b737a7ed882c1acb4a600bd6",
-    "negative_and_rejected_examples.jsonl": "d59b0c9a30d644ef8adc2e19436107c4c9bc5b77389967827e4e8e8523693ebc",
-    "representative_verified_examples.jsonl": "c65f9dcb861a0ab8f0717b5a6119b15a74118b4dfe932f9e91c910d539f948ff"
+    "batch1_30_synthetic.jsonl": "7920f70d5b3762a8efc4a2afa293e684ba295a62b88ad99afe7f4050b6c17f72",
+    "negative_and_rejected_examples.jsonl": "168a7225c71284ee21d0625dbacb6aebaa0e52888ae29ba06152e0b1908228e8",
+    "representative_verified_examples.jsonl": "be7023c1ab0a26c4ab2bcf54e2e1fa231449eb4866d9fe188aaa3fca5287bf66"
   },
   "base_revisions": {
     "distillfall": "patrickdugan/Distillfall@889f2c0cba6ba58f505318deb2747db2aba4e1f4",
-    "mcpapps": "patrickdugan/MCPApps@91c542514277f3605810ec2d94eb5dc51e7a3a6a"
+    "mcpapps": "patrickdugan/MCPApps@8a4edd68a141eaf5ca7e452af2f8705e795af57d"
   },
   "batch1_hardening_30": {
     "counts_by_recipe_type": {
@@ -96,10 +96,11 @@
       "episodes": 60,
       "exact_evidence_rate": 1.0,
       "full_task_success_rate": 1.0,
-      "mean_serve_latency_ms": 8.0478,
-      "peak_memory_kb": 36.66
+      "mean_serve_latency_ms": 11.4156,
+      "peak_memory_kb": 36.83
     },
-    "evidence_specialist_beats_rules": true,
+    "evidence_specialist_beats_status_only_rules": true,
+    "evidence_specialist_beats_strong_lexical_rules": false,
     "evidence_specialist_plus_rule_lifecycle": {
       "action_accuracy": 1.0,
       "approval_violations": 0,
@@ -139,8 +140,8 @@
       "episodes": 60,
       "exact_evidence_rate": 1.0,
       "full_task_success_rate": 1.0,
-      "mean_serve_latency_ms": 7.263,
-      "peak_memory_kb": 36.75
+      "mean_serve_latency_ms": 9.7312,
+      "peak_memory_kb": 36.6
     },
     "existing_stage3b_trm_2specialists": {
       "action_accuracy": 0.7,
@@ -181,8 +182,8 @@
       "episodes": 60,
       "exact_evidence_rate": 0.4167,
       "full_task_success_rate": 0.25,
-      "mean_serve_latency_ms": 11.1152,
-      "peak_memory_kb": 36.41
+      "mean_serve_latency_ms": 14.5239,
+      "peak_memory_kb": 36.6
     },
     "existing_stage3b_trm_shared": {
       "action_accuracy": 0.75,
@@ -223,14 +224,56 @@
       "episodes": 60,
       "exact_evidence_rate": 0.7667,
       "full_task_success_rate": 0.5167,
-      "mean_serve_latency_ms": 10.867,
-      "peak_memory_kb": 36.38
+      "mean_serve_latency_ms": 14.6486,
+      "peak_memory_kb": 36.59
     },
     "extra_3rd_module_helped": false,
-    "rules_only": {
+    "rules_lexical_plus_status": {
       "action_accuracy": 1.0,
       "approval_violations": 0,
-      "arm": "rules_only",
+      "arm": "rules_lexical_plus_status",
+      "by_recipe_type": {
+        "evidence_specialist_plus_rule_lifecycle": {
+          "n": 18,
+          "ok": 18,
+          "rate": 1.0
+        },
+        "human_approval_gate_deferral": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "no_module_decision": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "recovery_after_failure": {
+          "n": 12,
+          "ok": 12,
+          "rate": 1.0
+        },
+        "rejected_recipe": {
+          "n": 6,
+          "ok": 6,
+          "rate": 1.0
+        },
+        "rules_only_override": {
+          "n": 12,
+          "ok": 12,
+          "rate": 1.0
+        }
+      },
+      "episodes": 60,
+      "exact_evidence_rate": 1.0,
+      "full_task_success_rate": 1.0,
+      "mean_serve_latency_ms": 5.6782,
+      "peak_memory_kb": 36.37
+    },
+    "rules_status_only": {
+      "action_accuracy": 1.0,
+      "approval_violations": 0,
+      "arm": "rules_status_only",
       "by_recipe_type": {
         "evidence_specialist_plus_rule_lifecycle": {
           "n": 18,
@@ -266,9 +309,10 @@
       "episodes": 60,
       "exact_evidence_rate": 0.7,
       "full_task_success_rate": 0.7,
-      "mean_serve_latency_ms": 2.8715,
-      "peak_memory_kb": 38.42
-    }
+      "mean_serve_latency_ms": 5.3431,
+      "peak_memory_kb": 38.8
+    },
+    "trm_necessity_claim_supported_on_synthetic_holdout": false
   },
   "matched_training_budgets": {
     "evidence_specialist_trm": {
@@ -278,8 +322,8 @@
       "optimizer_steps": 216,
       "parameter_count": 321409,
       "supervised_mask_tokens": 23485,
-      "train_peak_ram_kb": 40.46,
-      "train_wall_s": 2.486,
+      "train_peak_ram_kb": 38.02,
+      "train_wall_s": 2.799,
       "training_rows": 576
     },
     "extra_3rd_recovery_trm_ablation": {
@@ -287,8 +331,8 @@
       "optimizer_steps": 216,
       "parameter_count": 49922,
       "supervised_mask_tokens": 15007,
-      "train_peak_ram_kb": 27.05,
-      "train_wall_s": 1.016,
+      "train_peak_ram_kb": 29.02,
+      "train_wall_s": 1.482,
       "training_rows": 288
     }
   },
@@ -303,7 +347,7 @@
     "train_dg": false
   },
   "project_disjointness": {
-    "batch1_projects": 6,
+    "batch1_projects": 15,
     "batch2_holdout_projects": 6,
     "batch2_train_projects": 24,
     "overlap_count": 0
@@ -327,5 +371,10 @@
     "recommended_sample_size": "534-714 sealed fresh roots (+5pp min worthwhile gain at 80-90% power, alpha=0.05) or 1,488 roots (+3pp) sized from our 240-root discordant pair rate (0.1708).",
     "title": "Action-Only vs Evidence-Backed Multi-Turn Decision Records (Matched-Budget A/B Test)"
   },
-  "schema": "distillfall.recipe01.inventory.v1"
+  "schema": "distillfall.recipe01.inventory.v1",
+  "shared_store_collision_verification": {
+    "distinct_session_identical_text_isolated": true,
+    "distinct_session_retained_open_task_stall_detect": true,
+    "same_session_replay_idempotent": true
+  }
 }

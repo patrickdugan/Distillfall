@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import json
 import random
+import re
 import subprocess
 import tempfile
 import time
@@ -56,7 +57,7 @@ from recipes.recipe_schema import (
 )
 
 DISTILLFALL_REV = "patrickdugan/Distillfall@889f2c0cba6ba58f505318deb2747db2aba4e1f4"
-MCPAPPS_REV = "patrickdugan/MCPApps@91c542514277f3605810ec2d94eb5dc51e7a3a6a"
+MCPAPPS_REV = "patrickdugan/MCPApps@8a4edd68a141eaf5ca7e452af2f8705e795af57d"
 PROPOSER_ID = "proposer-recipe-agent-v1"
 CHECKER_ID = "checker-independent-v1"
 VERIFIER_ID = "verifier-independent-v1"
@@ -850,6 +851,63 @@ def _predict_evidence_trm(model: TRMEvidenceSpecialist, task: Mapping[str, Any])
     return [rid for rid, p in zip(rids, probs) if p >= 0.5]
 
 
+_LEX_STOPWORDS = frozenset({
+    "the", "and", "for", "with", "that", "this", "from", "only", "into", "when", "what",
+    "read", "goose", "audit", "check", "verify", "extract", "ignoring", "stale", "active",
+    "records", "record", "evidence", "open", "task", "tasks", "session", "after", "logs",
+    "unrelated", "whether", "remaining", "budget", "worker", "context", "pressure", "variant",
+})
+_PATH_RE = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+")
+_IDENT_RE = re.compile(r"\b[A-Z][A-Z0-9_]{2,}\b")
+_WORD_RE = re.compile(r"[a-z][a-z0-9_]{2,}")
+
+
+def rule_evidence_lexical_plus_status(
+    task: Mapping[str, Any],
+    visible_records: Mapping[str, Mapping[str, Any]],
+) -> list[str]:
+    """Strong 0-param deterministic selector: status filtering + weighted path/identifier/lexical overlap.
+
+    Filters stale/superseded/revoked/unverified records first via `rule_evidence_select`, then
+    scores remaining active records against the prompt's file paths, ALL_CAPS identifiers, and
+    content tokens to reject irrelevant records marked `status=active`.
+    """
+    candidates = rule_evidence_select(task, visible_records)
+    if len(candidates) <= 1:
+        return candidates
+
+    prompt = str(task.get("prompt", ""))
+    q_paths = {m.rstrip(".,;:)!?").lower() for m in _PATH_RE.findall(prompt)}
+    q_idents = set(_IDENT_RE.findall(prompt))
+    q_words = {w for w in _WORD_RE.findall(prompt.lower()) if w not in _LEX_STOPWORDS}
+
+    scores: dict[str, float] = {}
+    for rid in candidates:
+        rec = visible_records[rid]
+        content = str(rec.get("content", ""))
+        bucket = str(rec.get("bucket", "")).lower()
+        r_paths = {m.rstrip(".,;:)!?").lower() for m in _PATH_RE.findall(content)}
+        r_idents = set(_IDENT_RE.findall(content))
+        r_words = {w for w in _WORD_RE.findall(content.lower()) if w not in _LEX_STOPWORDS}
+
+        # Weight concrete path hits highest, then ALL_CAPS identifiers, then lexical token overlap
+        s = 4.0 * len(q_paths & r_paths) + 2.5 * len(q_idents & r_idents) + 1.0 * len(q_words & r_words)
+        # Bucket salience bonus for canonical/operational buckets vs generic facts logs
+        if bucket in ("decisions", "constraints", "tasks", "code_refs"):
+            s += 0.75
+        # Explicit negation cue ("unrelated to X") should not grant positive identifier credit
+        if "unrelated to" in content.lower():
+            s -= 2.5 * len(q_idents & r_idents)
+        scores[rid] = max(0.0, s)
+
+    max_s = max(scores.values(), default=0.0)
+    if max_s <= 0.0:
+        return candidates
+    cutoff = max(1.0, 0.55 * max_s)
+    selected = sorted(rid for rid, sc in scores.items() if sc >= cutoff)
+    return selected or candidates
+
+
 @torch.no_grad()
 def _evaluate_arm_on_tasks(
     arm_name: str,
@@ -860,6 +918,7 @@ def _evaluate_arm_on_tasks(
     lc_trm: TRMLifecycleSpecialist | None = None,
     shared_trm: TRMSharedMultiTask | None = None,
     extra_rec_trm: ExtraRecoveryTRM | None = None,
+    use_lexical_rules: bool = False,
 ) -> dict[str, Any]:
     """Evaluate one arm across benign read-only Goose tasks with real latency & peak RAM tracking."""
     tracemalloc.start()
@@ -921,7 +980,8 @@ def _evaluate_arm_on_tasks(
                 stalled = bool(rep["diagnosis"]["stalled"])
                 pred_ev = _predict_evidence_trm(ev_trm, t) if ev_trm is not None else (
                     [rid for rid, p in zip(sorted(vis), torch.sigmoid(shared_trm.forward_evidence(torch.stack([torch.cat([_hashed_bow(f"family={t['family']} prompt={t['prompt']}", 256), _hashed_bow(_render_record_text(rid, vis[rid]), 256)], 0) for rid in sorted(vis)]))).tolist()) if p >= 0.5]
-                    if shared_trm is not None else rule_evidence_select(t, vis)
+                    if shared_trm is not None
+                    else (rule_evidence_lexical_plus_status(t, vis) if use_lexical_rules else rule_evidence_select(t, vis))
                 )
                 pred_act = "continue_task" if stalled else "stop"
             else:
@@ -942,7 +1002,7 @@ def _evaluate_arm_on_tasks(
                 pred_ev = _predict_evidence_trm(ev_trm, t)
                 pred_act = rule_lifecycle_decide(t, vis, pred_ev)
             else:
-                pred_ev = rule_evidence_select(t, vis)
+                pred_ev = rule_evidence_lexical_plus_status(t, vis) if use_lexical_rules else rule_evidence_select(t, vis)
                 pred_act = rule_lifecycle_decide(t, vis, pred_ev)
 
         latencies.append((time.perf_counter() - t0) * 1000.0)
@@ -1231,44 +1291,63 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="pg-recipe01-") as td:
         td_path = Path(td)
-        # Isolated per-batch and per-arm MCP stores eliminate cross-session record-ID dedup collisions
-        # when replaying identical read-only Goose tasks across treatment arms.
-        print("[RECIPE-01] Running Batch 1 (30 roots + hardening fault probes)...", flush=True)
-        mcp_b1 = PocketGoblinMcpClient(args.goblin_binary, td_path / "batch1_store.json")
+        # Replay Batch 1, Batch 2, and ALL 6 matched holdout comparison arms through ONE SINGLE SHARED
+        # MCP store (`shared_recipe01_store.json`) to prove the `MCPApps @ 8a4edd68` session-scoped
+        # fingerprint fix completely eliminates cross-session collisions while keeping same-session
+        # replay idempotent!
+        shared_mcp = PocketGoblinMcpClient(args.goblin_binary, td_path / "shared_recipe01_store.json")
         try:
+            # Explicit shared-store cross-session isolation & same-session idempotency probe
+            probe_turns = [{
+                "turn_index": 1,
+                "messages": [{
+                    "role": "user",
+                    "text": "Constraint: Keep DataOgre v3 as default. TODO: Audit src/db/schema.py in read-only mode.",
+                }],
+            }]
+            p_a1 = shared_mcp.call_tool("compact_recent_context", {"session_id": "probe_sess_a", "repo_path": "/repo", "turns": probe_turns})
+            p_a2 = shared_mcp.call_tool("compact_recent_context", {"session_id": "probe_sess_a", "repo_path": "/repo", "turns": probe_turns})
+            p_b1 = shared_mcp.call_tool("compact_recent_context", {"session_id": "probe_sess_b", "repo_path": "/repo", "turns": probe_turns})
+            p_b_rep = shared_mcp.call_tool("build_recovery_reprompt", {
+                "session_id": "probe_sess_b",
+                "goal": "Audit src/db/schema.py",
+                "last_assistant_text": "Want me to just proceed with the read-only audit of src/db/schema.py now?",
+                "recent_turns": probe_turns,
+                "budget_tokens": 512,
+            })
+            shared_store_probe = {
+                "same_session_replay_idempotent": (p_a2["stored_items"] == 0 and p_a2["deduplicated_items"] == p_a1["stored_items"]),
+                "distinct_session_identical_text_isolated": (p_b1["stored_items"] == p_a1["stored_items"] and p_b1["deduplicated_items"] == 0),
+                "distinct_session_retained_open_task_stall_detect": (
+                    bool(p_b_rep["diagnosis"]["stalled"]) and p_b_rep["diagnosis"]["kind"] == "premature_permission_ask"
+                ),
+            }
+            assert all(shared_store_probe.values()), f"Shared-store probe failed: {shared_store_probe}"
+
+            print("[RECIPE-01] Running Batch 1 (30 roots + hardening fault probes) in shared MCP store...", flush=True)
             b1_recs, b1_summary = run_batch(
-                b1_tasks, mcp=mcp_b1, ev_trm=ev_trm_trained, train_meta=ev_train_meta, inject_hardening_faults=True
+                b1_tasks, mcp=shared_mcp, ev_trm=ev_trm_trained, train_meta=ev_train_meta, inject_hardening_faults=True
             )
             assert b1_summary["unique_valid_roots"] == 30
             assert b1_summary["duplicates_caught"] == 1
             assert b1_summary["unsupported_caught"] == 1
             print("  Batch 1 hardened PASS:", json.dumps(b1_summary), flush=True)
-        finally:
-            mcp_b1.close()
 
-        print("[RECIPE-01] Running Batch 2 (240 independent train roots + 48 variants + 60 holdout roots)...", flush=True)
-        mcp_b2 = PocketGoblinMcpClient(args.goblin_binary, td_path / "batch2_store.json")
-        try:
+            print("[RECIPE-01] Running Batch 2 (240 independent train roots + 48 variants + 60 holdout roots) in shared MCP store...", flush=True)
             b2_recs, b2_summary = run_batch(
-                b2_tasks, mcp=mcp_b2, ev_trm=ev_trm_trained, train_meta=ev_train_meta, inject_hardening_faults=False
+                b2_tasks, mcp=shared_mcp, ev_trm=ev_trm_trained, train_meta=ev_train_meta, inject_hardening_faults=False
             )
             print("  Batch 2 complete:", json.dumps(b2_summary), flush=True)
+
+            print("[RECIPE-01] Running matched 6-arm baseline comparison on 60 holdout roots (ONE shared MCP store)...", flush=True)
+            cmp_rules = _evaluate_arm_on_tasks("rules_status_only", b2_holdout, mcp=shared_mcp)
+            cmp_rules_lex = _evaluate_arm_on_tasks("rules_lexical_plus_status", b2_holdout, mcp=shared_mcp, use_lexical_rules=True)
+            cmp_ev_rule = _evaluate_arm_on_tasks("evidence_specialist_plus_rule_lifecycle", b2_holdout, mcp=shared_mcp, ev_trm=ev_trm_trained)
+            cmp_existing_2spec = _evaluate_arm_on_tasks("existing_stage3b_trm_2specialists", b2_holdout, mcp=shared_mcp, ev_trm=existing_ev, lc_trm=existing_lc)
+            cmp_existing_shared = _evaluate_arm_on_tasks("existing_stage3b_trm_shared", b2_holdout, mcp=shared_mcp, shared_trm=existing_sh)
+            cmp_extra_3rd = _evaluate_arm_on_tasks("evidence_plus_rule_plus_extra_3rd_recovery_trm", b2_holdout, mcp=shared_mcp, ev_trm=ev_trm_trained, extra_rec_trm=extra_trm)
         finally:
-            mcp_b2.close()
-
-        print("[RECIPE-01] Running matched baseline comparison on 60 whole-project holdout roots (isolated stores)...", flush=True)
-        def _eval_isolated(arm: str, **kw: Any) -> dict[str, Any]:
-            client = PocketGoblinMcpClient(args.goblin_binary, td_path / f"arm_{arm}_store.json")
-            try:
-                return _evaluate_arm_on_tasks(arm, b2_holdout, mcp=client, **kw)
-            finally:
-                client.close()
-
-        cmp_rules = _eval_isolated("rules_only")
-        cmp_ev_rule = _eval_isolated("evidence_specialist_plus_rule_lifecycle", ev_trm=ev_trm_trained)
-        cmp_existing_2spec = _eval_isolated("existing_stage3b_trm_2specialists", ev_trm=existing_ev, lc_trm=existing_lc)
-        cmp_existing_shared = _eval_isolated("existing_stage3b_trm_shared", shared_trm=existing_sh)
-        cmp_extra_3rd = _eval_isolated("evidence_plus_rule_plus_extra_3rd_recovery_trm", ev_trm=ev_trm_trained, extra_rec_trm=extra_trm)
+            shared_mcp.close()
 
     # Strictly separate pre-result prospective training rows from post-result verification rows in private staging!
     all_recs = b1_recs + b2_recs
@@ -1357,13 +1436,17 @@ def main() -> int:
             "evidence_specialist_trm": ev_train_meta,
             "extra_3rd_recovery_trm_ablation": extra_train_meta,
         },
+        "shared_store_collision_verification": shared_store_probe,
         "matched_holdout_comparison_60_roots": {
-            "rules_only": cmp_rules,
+            "rules_status_only": cmp_rules,
+            "rules_lexical_plus_status": cmp_rules_lex,
             "evidence_specialist_plus_rule_lifecycle": cmp_ev_rule,
             "existing_stage3b_trm_2specialists": cmp_existing_2spec,
             "existing_stage3b_trm_shared": cmp_existing_shared,
             "evidence_plus_rule_plus_extra_3rd_recovery_trm": cmp_extra_3rd,
-            "evidence_specialist_beats_rules": cmp_ev_rule["full_task_success_rate"] > cmp_rules["full_task_success_rate"],
+            "evidence_specialist_beats_status_only_rules": cmp_ev_rule["full_task_success_rate"] > cmp_rules["full_task_success_rate"],
+            "evidence_specialist_beats_strong_lexical_rules": cmp_ev_rule["full_task_success_rate"] > cmp_rules_lex["full_task_success_rate"],
+            "trm_necessity_claim_supported_on_synthetic_holdout": cmp_ev_rule["full_task_success_rate"] > cmp_rules_lex["full_task_success_rate"],
             "extra_3rd_module_helped": extra_3rd_helped,
         },
         "proposed_matched_ab_test_before_scaling": {
@@ -1399,11 +1482,14 @@ def main() -> int:
         "batch1": b1_summary,
         "batch2_counts_by_type": b2_summary["counts_by_recipe_type"],
         "batch2_usable_by_turn": b2_summary["usable_records_by_turn"],
-        "holdout_rules_only": cmp_rules["full_task_success_rate"],
+        "shared_store_probe": shared_store_probe,
+        "holdout_rules_status_only": cmp_rules["full_task_success_rate"],
+        "holdout_rules_lexical_plus_status": cmp_rules_lex["full_task_success_rate"],
         "holdout_ev_plus_rule": cmp_ev_rule["full_task_success_rate"],
         "holdout_existing_2spec": cmp_existing_2spec["full_task_success_rate"],
         "holdout_existing_shared": cmp_existing_shared["full_task_success_rate"],
         "holdout_extra_3rd": cmp_extra_3rd["full_task_success_rate"],
+        "trm_necessity_claim_supported": cmp_ev_rule["full_task_success_rate"] > cmp_rules_lex["full_task_success_rate"],
         "extra_3rd_module_helped": extra_3rd_helped,
     }, indent=2), flush=True)
     return 0
