@@ -1,0 +1,118 @@
+{
+  "frozen_dg": {
+    "items": 24,
+    "correct": 8,
+    "accuracy": 0.3333,
+    "mean_gold_nats_per_token": 3.806312,
+    "by_domain": {
+      "cs": {
+        "ok": 1,
+        "n": 6
+      },
+      "logic": {
+        "ok": 1,
+        "n": 4
+      },
+      "math": {
+        "ok": 3,
+        "n": 6
+      },
+      "reading": {
+        "ok": 0,
+        "n": 2
+      },
+      "science": {
+        "ok": 3,
+        "n": 6
+      }
+    },
+    "adapter": "NONE"
+  },
+  "prior_basil_visited": {
+    "items": 24,
+    "correct": 8,
+    "accuracy": 0.3333,
+    "mean_gold_nats_per_token": 3.76491,
+    "by_domain": {
+      "cs": {
+        "ok": 1,
+        "n": 6
+      },
+      "logic": {
+        "ok": 1,
+        "n": 4
+      },
+      "math": {
+        "ok": 4,
+        "n": 6
+      },
+      "reading": {
+        "ok": 0,
+        "n": 2
+      },
+      "science": {
+        "ok": 2,
+        "n": 6
+      }
+    },
+    "adapter": "dg_basil_visited_adapter.safetensors"
+  },
+  "g04_early": {
+    "items": 24,
+    "correct": 10,
+    "accuracy": 0.4167,
+    "mean_gold_nats_per_token": 3.627978,
+    "by_domain": {
+      "cs": {
+        "ok": 4,
+        "n": 6
+      },
+      "logic": {
+        "ok": 1,
+        "n": 4
+      },
+      "math": {
+        "ok": 4,
+        "n": 6
+      },
+      "reading": {
+        "ok": 0,
+        "n": 2
+      },
+      "science": {
+        "ok": 1,
+        "n": 6
+      }
+    },
+    "adapter": "g04_text_toolshim_early_adapter.safetensors"
+  },
+  "g04_final": {
+    "items": 24,
+    "correct": 9,
+    "accuracy": 0.375,
+    "mean_gold_nats_per_token": 3.658778,
+    "by_domain": {
+      "cs": {
+        "ok": 3,
+        "n": 6
+      },
+      "logic": {
+        "ok": 1,
+        "n": 4
+      },
+      "math": {
+        "ok": 4,
+        "n": 6
+      },
+      "reading": {
+        "ok": 0,
+        "n": 2
+      },
+      "science": {
+        "ok": 1,
+        "n": 6
+      }
+    },
+    "adapter": "g04_text_toolshim_final_adapter.safetensors"
+  }
+}

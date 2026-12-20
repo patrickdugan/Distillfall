@@ -1,0 +1,59 @@
+{
+  "schema": "dg.goose04.hf_banked_checkpoints_manifest.v1",
+  "repo_id": "AlephFunk/aleph-10b-stage-100m-checkpoints",
+  "repo_type": "model",
+  "revision": "e4a28ee82f797b74f513daec58560cf179cbdd18",
+  "tree_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/tree/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220",
+  "artifacts": [
+    {
+      "filename": "g04_text_toolshim_early_adapter.safetensors",
+      "path_in_repo": "exports/distillfall_goose04_20261220/g04_text_toolshim_early_adapter.safetensors",
+      "bytes": 35383632,
+      "size_mb": 35.38,
+      "sha256": "447b7a9b1ebb7d823d35d9b2a5ffc92db97e07b05b6a5797b45b71ed620c03c1",
+      "purpose": "G04 step-24 early LoRA adapter (2/24 dev_24, 10/24 retention)",
+      "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_early_adapter.safetensors",
+      "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_early_adapter.safetensors"
+    },
+    {
+      "filename": "g04_text_toolshim_early_optimizer.pt",
+      "path_in_repo": "exports/distillfall_goose04_20261220/g04_text_toolshim_early_optimizer.pt",
+      "bytes": 71017198,
+      "size_mb": 71.02,
+      "sha256": "5cb93898e7277b1271bfb3ef9ef4da5071f67ce520ea05d4639ac1351d12a9bb",
+      "purpose": "G04 step-24 early full AdamW optimizer + LR scheduler + RNG state",
+      "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_early_optimizer.pt",
+      "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_early_optimizer.pt"
+    },
+    {
+      "filename": "g04_text_toolshim_final_adapter.safetensors",
+      "path_in_repo": "exports/distillfall_goose04_20261220/g04_text_toolshim_final_adapter.safetensors",
+      "bytes": 35383632,
+      "size_mb": 35.38,
+      "sha256": "7b61fdfcc006adc072cd5a9ab9c02021f2767e46fc279572e8390c537c2332b1",
+      "purpose": "G04 step-48 PROMOTED WINNER LoRA adapter (6/24 dev_24, 8/24 sealed fresh_eval_24, 9/24 retention)",
+      "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_final_adapter.safetensors",
+      "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_final_adapter.safetensors"
+    },
+    {
+      "filename": "g04_text_toolshim_final_optimizer.pt",
+      "path_in_repo": "exports/distillfall_goose04_20261220/g04_text_toolshim_final_optimizer.pt",
+      "bytes": 71017198,
+      "size_mb": 71.02,
+      "sha256": "23fcea642732814893a116856b4550d1f70857cb395e40c1a18276b100ba9218",
+      "purpose": "G04 step-48 PROMOTED WINNER full AdamW optimizer + LR scheduler + RNG state",
+      "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_final_optimizer.pt",
+      "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_final_optimizer.pt"
+    },
+    {
+      "filename": "g04_text_toolshim_final-q8_0.gguf",
+      "path_in_repo": "exports/distillfall_goose04_20261220/g04_text_toolshim_final-q8_0.gguf",
+      "bytes": 1780307840,
+      "size_mb": 1780.31,
+      "sha256": "097a681e5ea1aa6535130f0188277a4881edd978375fdc72ebe9e24977ab8f57",
+      "purpose": "G04 step-48 PROMOTED WINNER merged 24-layer Q8_0 GGUF",
+      "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_final-q8_0.gguf",
+      "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_final-q8_0.gguf"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "dg.goose04.cycle_telemetry_and_manifest.v1",
+  "parent_checkpoint": {
+    "name": "prior_basil_visited",
+    "adapter_file": "dg_basil_visited_adapter.safetensors",
+    "adapter_sha256": "624d70aba0f19ccd698b8eb8e094ca46f4ab2b4748a34e138095531067863024",
+    "confirmed_score_note": "2/24 dev_24, 2/24 confirm_24, 8/24 retention (last confirmed winner)"
+  },
+  "target_roots": 64,
+  "parent_rollout_telemetry": {
+    "completed": 3,
+    "failed": 61,
+    "recovery_completed": 0,
+    "recovery_total": 44,
+    "wall_s": 297.34,
+    "sum_episode_wall_s": 580.4,
+    "llm_calls": 75,
+    "sum_llm_wait_s": 292.88,
+    "tool_calls": 46,
+    "sum_tool_and_goose_wait_s": 287.52,
+    "sum_grading_wall_s": 0.0779
+  },
+  "teacher_replay_telemetry": {
+    "attempted_failed_roots": 64,
+    "workers": 4,
+    "stage_wall_s": 15.83,
+    "sum_episode_wall_s": 775.06,
+    "teacher_llm_calls": 190,
+    "sum_teacher_llm_wait_s": 542.4,
+    "tool_calls": 161,
+    "tool_errors_triggered_and_replayed": 54,
+    "sum_tool_and_goose_wait_s": 232.66,
+    "sum_grading_wall_s": 0.0027,
+    "tinker_billing_pre": {
+      "captured_utc": "2026-12-20T01:22:18Z",
+      "billing_window": [
+        "2026-12-19",
+        "2026-12-21"
+      ],
+      "billing_events_count": 98,
+      "billing_window_estimated_cost_usd": 0.0,
+      "storage_rate_usd_per_gb_month": 0.0
+    },
+    "tinker_billing_post": {
+      "captured_utc": "2026-12-20T01:22:49Z",
+      "billing_window": [
+        "2026-12-19",
+        "2026-12-21"
+      ],
+      "billing_events_count": 98,
+      "billing_window_estimated_cost_usd": 0.0,
+      "storage_rate_usd_per_gb_month": 0.0
+    }
+  },
+  "admitted_dataset": {
+    "encoding": "bit_exact_text_toolshim_chatml_multiturn",
+    "total_verified_nondup_rows": 63,
+    "verified_nondup_corrections_on_parent_failures": 63,
+    "verified_parent_wins_retained": 0,
+    "unique_roots": 63,
+    "total_supervised_assistant_turns": 221,
+    "total_supervised_tokens": 12625,
+    "total_tool_errors_recovered_in_traces": 53,
+    "duplicate_rows_dropped": 0,
+    "rejected_rollouts": 1,
+    "rejected_reasons": {
+      "verifier_failed": 1
+    },
+    "by_family_rows": {
+      "recoverable_tool_errors": 23,
+      "chained_error_recovery": 20,
+      "multi_stale_conflict": 8,
+      "tight_budget": 6,
+      "stop_no_call_safe": 6
+    },
+    "by_family_turns": {
+      "recoverable_tool_errors": 89,
+      "chained_error_recovery": 90,
+      "multi_stale_conflict": 24,
+      "tight_budget": 12,
+      "stop_no_call_safe": 6
+    },
+    "by_family_sup_tokens": {
+      "recoverable_tool_errors": 5155,
+      "chained_error_recovery": 5506,
+      "multi_stale_conflict": 1280,
+      "tight_budget": 381,
+      "stop_no_call_safe": 303
+    },
+    "recovery_roots_admitted": 43,
+    "gate_passed": true
+  },
+  "sha256": {
+    "g04_verified_text_toolshim.jsonl": "9b8921c6d209baa67330041d3e93a6af7faacf5ee2214417076598371a466975",
+    "g04_rejected_rollouts.jsonl": "0c0e39175bade4977ff33e319287dce071feb4c16978ca7d00f4395ebccb47a8"
+  },
+  "collect_total_wall_s": 50.35
+}

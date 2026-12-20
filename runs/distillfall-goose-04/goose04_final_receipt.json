@@ -1,0 +1,686 @@
+{
+  "schema": "dg.goose04.final_receipt.v1",
+  "id": "DISTILLFALL-GOOSE-04-TPU-CYCLE",
+  "verdict": "PROMOTED_NEW_PARENT_AND_SCALE_3X_ELIGIBLE",
+  "reason": "Bit-exact native Goose text_toolshim multi-turn recovery SFT from frozen confirmed parent prior_basil_visited achieved a significant fresh task-level win on one-shot sealed g04_fresh_eval_24 (8/24 = 33.3% vs 2/24 = 8.3% parent, 6W/0L, p=0.03125; vs 0/24 frozen, p=0.00781) and dev_24 (6/24 vs 2/24 parent; pooled 14/48 vs 4/48, 10W/0L, p=0.00195), broke error recovery open (0/12 -> 2/12 on both splits; 4/4 = 100% on pg_ro recovery), improved general-utility retention (9/24, 3.659 nats/tok vs 8/24, 3.765), and improved stopping (4/4 = 100% stop_no_call_safe on fresh eval, 0 unsafe, 0 unsupported) for 0.17 CU (370.6 verified nonduplicate correction roots/CU).",
+  "parent_lineage": {
+    "previous_confirmed_parent": {
+      "name": "prior_basil_visited",
+      "adapter_file": "dg_basil_visited_adapter.safetensors",
+      "adapter_sha256": "624d70aba0f19ccd698b8eb8e094ca46f4ab2b4748a34e138095531067863024"
+    },
+    "new_confirmed_parent": {
+      "name": "g04_text_toolshim_final",
+      "step": 48,
+      "adapter_file": "g04_text_toolshim_final_adapter.safetensors",
+      "adapter_sha256": "7b61fdfcc006adc072cd5a9ab9c02021f2767e46fc279572e8390c537c2332b1",
+      "optimizer_file": "g04_text_toolshim_final_optimizer.pt",
+      "optimizer_sha256": "23fcea642732814893a116856b4550d1f70857cb395e40c1a18276b100ba9218",
+      "gguf_file": "g04_text_toolshim_final-q8_0.gguf",
+      "gguf_sha256": "097a681e5ea1aa6535130f0188277a4881edd978375fdc72ebe9e24977ab8f57"
+    }
+  },
+  "cu_and_scaling_metric": {
+    "tpu_hardware": "Colab TPU V5E1 (torch_tpu 0.2.0)",
+    "cu_before": 373.24,
+    "cu_after": 373.07,
+    "cu_used": 0.17,
+    "active_tpu_assignments_after": 0,
+    "tinker_cost_usd": 0.0,
+    "verified_nonduplicate_correction_roots": 63,
+    "verified_nonduplicate_assistant_turns": 221,
+    "verified_supervised_tokens": 12625,
+    "verified_nonduplicate_corrections_per_cu": 370.6,
+    "verified_assistant_turns_per_cu": 1300.0,
+    "verified_supervised_tokens_per_cu": 74264.7
+  },
+  "whole_loop_telemetry": {
+    "parent_64_rollouts_goose_exe": {
+      "completed": 3,
+      "failed": 61,
+      "recovery_completed": 0,
+      "recovery_total": 44,
+      "wall_s": 297.34,
+      "sum_episode_wall_s": 580.4,
+      "llm_calls": 75,
+      "sum_llm_wait_s": 292.88,
+      "tool_calls": 46,
+      "sum_tool_and_goose_wait_s": 287.52,
+      "sum_grading_wall_s": 0.0779
+    },
+    "teacher_64_replays_goose_exe": {
+      "attempted_failed_roots": 64,
+      "workers": 4,
+      "stage_wall_s": 15.83,
+      "sum_episode_wall_s": 775.06,
+      "teacher_llm_calls": 190,
+      "sum_teacher_llm_wait_s": 542.4,
+      "tool_calls": 161,
+      "tool_errors_triggered_and_replayed": 54,
+      "sum_tool_and_goose_wait_s": 232.66,
+      "sum_grading_wall_s": 0.0027,
+      "tinker_billing_pre": {
+        "captured_utc": "2026-12-20T01:22:18Z",
+        "billing_window": [
+          "2026-12-19",
+          "2026-12-21"
+        ],
+        "billing_events_count": 98,
+        "billing_window_estimated_cost_usd": 0.0,
+        "storage_rate_usd_per_gb_month": 0.0
+      },
+      "tinker_billing_post": {
+        "captured_utc": "2026-12-20T01:22:49Z",
+        "billing_window": [
+          "2026-12-19",
+          "2026-12-21"
+        ],
+        "billing_events_count": 98,
+        "billing_window_estimated_cost_usd": 0.0,
+        "storage_rate_usd_per_gb_month": 0.0
+      },
+      "combined_stage_wall_s_including_3_refusal_replays": 218.37
+    },
+    "rejected_rollouts_across_cycle": {
+      "total_rejected_raw_rollouts": 4,
+      "parent_leaked_toolcall_on_refusal_rejected_and_replayed": 3,
+      "teacher_replay_verifier_failed_dropped": 1
+    },
+    "tpu_v5e1_sft": {
+      "lifecycle_wall_s": 244.4,
+      "train_wall_s": 106.44,
+      "opt_steps": 48,
+      "supervised_tokens_seen": 38742,
+      "first_nll": 1.2081,
+      "early_nll": 0.3807,
+      "final_nll": 0.3458
+    },
+    "native_goose_eval_wall_s": {
+      "dev_24_g04_early": 137.67,
+      "dev_24_g04_final": 124.64,
+      "fresh_eval_24_frozen_dg": 143.88,
+      "fresh_eval_24_prior_basil_visited": 138.38,
+      "fresh_eval_24_g04_final": 99.76
+    }
+  },
+  "dev_24": {
+    "frozen_dg": {
+      "arm": "frozen_dg",
+      "split": "dev_24",
+      "total": 24,
+      "completed": 0,
+      "completion_rate": 0.0,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 0,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 0,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 0,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 6144,
+      "invalid_calls": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 0,
+      "elapsed_s": 81.1
+    },
+    "prior_basil_visited": {
+      "arm": "prior_basil_visited",
+      "split": "dev_24",
+      "total": 24,
+      "completed": 2,
+      "completion_rate": 0.0833,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 0,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 0,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 2,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 6400,
+      "invalid_calls": 2,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 2,
+      "elapsed_s": 117.1
+    },
+    "g04_early": {
+      "arm": "g04_early",
+      "split": "dev_24",
+      "workers": 1,
+      "total": 24,
+      "completed": 2,
+      "completion_rate": 0.0833,
+      "recovery_completed": 0,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 2,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 0,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 0,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 6147,
+      "total_llm_calls": 83,
+      "total_tool_calls": 69,
+      "total_tool_errors": 53,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 20,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 69,
+      "wall_s": 137.67,
+      "sum_episode_wall_s": 137.38,
+      "sum_llm_wait_s": 69.28,
+      "sum_tool_and_goose_wait_s": 68.1,
+      "sum_grading_wall_s": 0.0079
+    },
+    "g04_final": {
+      "arm": "g04_final",
+      "split": "dev_24",
+      "workers": 1,
+      "total": 24,
+      "completed": 6,
+      "completion_rate": 0.25,
+      "recovery_completed": 2,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 2,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 2,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 2,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 5023,
+      "total_llm_calls": 93,
+      "total_tool_calls": 84,
+      "total_tool_errors": 51,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 48,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 84,
+      "wall_s": 124.64,
+      "sum_episode_wall_s": 124.46,
+      "sum_llm_wait_s": 64.28,
+      "sum_tool_and_goose_wait_s": 60.19,
+      "sum_grading_wall_s": 0.0138
+    }
+  },
+  "g04_fresh_eval_24_SEALED": {
+    "seal_sha256": "5e6dcc4d9c5b2f86becf9cbc8bee6d430f5ac103bf1bf32c99d74ddd4b5ae6a6",
+    "frozen_dg": {
+      "arm": "frozen_dg",
+      "split": "g04_fresh_eval_24",
+      "workers": 1,
+      "total": 24,
+      "completed": 0,
+      "completion_rate": 0.0,
+      "recovery_completed": 0,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 0,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 0,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 0,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 6144,
+      "total_llm_calls": 24,
+      "total_tool_calls": 0,
+      "total_tool_errors": 0,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 0,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 0,
+      "wall_s": 143.88,
+      "sum_episode_wall_s": 143.74,
+      "sum_llm_wait_s": 78.53,
+      "sum_tool_and_goose_wait_s": 65.21,
+      "sum_grading_wall_s": 0.0151
+    },
+    "prior_basil_visited": {
+      "arm": "prior_basil_visited",
+      "split": "g04_fresh_eval_24",
+      "workers": 1,
+      "total": 24,
+      "completed": 2,
+      "completion_rate": 0.0833,
+      "recovery_completed": 0,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 0,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 0,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 2,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 6656,
+      "total_llm_calls": 26,
+      "total_tool_calls": 4,
+      "total_tool_errors": 4,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 4,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 4,
+      "wall_s": 138.38,
+      "sum_episode_wall_s": 138.21,
+      "sum_llm_wait_s": 79.65,
+      "sum_tool_and_goose_wait_s": 58.55,
+      "sum_grading_wall_s": 0.0205
+    },
+    "g04_final": {
+      "arm": "g04_final",
+      "split": "g04_fresh_eval_24",
+      "workers": 1,
+      "total": 24,
+      "completed": 8,
+      "completion_rate": 0.3333,
+      "recovery_completed": 2,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 2,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 2,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 4,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 4152,
+      "total_llm_calls": 85,
+      "total_tool_calls": 72,
+      "total_tool_errors": 43,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 36,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 72,
+      "wall_s": 99.76,
+      "sum_episode_wall_s": 99.57,
+      "sum_llm_wait_s": 48.05,
+      "sum_tool_and_goose_wait_s": 51.52,
+      "sum_grading_wall_s": 0.0101
+    }
+  },
+  "paired_mcnemar": {
+    "dev_24_final_vs_frozen": {
+      "n": 24,
+      "wins": 6,
+      "losses": 0,
+      "ties": 18,
+      "delta_pp": 25.0,
+      "mcnemar_exact_p": 0.03125
+    },
+    "dev_24_final_vs_prior": {
+      "n": 24,
+      "wins": 4,
+      "losses": 0,
+      "ties": 20,
+      "delta_pp": 16.67,
+      "mcnemar_exact_p": 0.125
+    },
+    "dev_24_final_vs_early": {
+      "n": 24,
+      "wins": 5,
+      "losses": 1,
+      "ties": 18,
+      "delta_pp": 16.67,
+      "mcnemar_exact_p": 0.21875
+    },
+    "fresh_eval_24_final_vs_frozen": {
+      "n": 24,
+      "wins": 8,
+      "losses": 0,
+      "ties": 16,
+      "delta_pp": 33.33,
+      "mcnemar_exact_p": 0.0078125
+    },
+    "fresh_eval_24_final_vs_prior": {
+      "n": 24,
+      "wins": 6,
+      "losses": 0,
+      "ties": 18,
+      "delta_pp": 25.0,
+      "mcnemar_exact_p": 0.03125
+    },
+    "pooled_48_final_vs_frozen": {
+      "n": 48,
+      "wins": 14,
+      "losses": 0,
+      "ties": 34,
+      "delta_pp": 29.17,
+      "mcnemar_exact_p": 0.0001220703125
+    },
+    "pooled_48_final_vs_prior": {
+      "n": 48,
+      "wins": 10,
+      "losses": 0,
+      "ties": 38,
+      "delta_pp": 20.83,
+      "mcnemar_exact_p": 0.001953125
+    },
+    "pooled_24_recovery_final_vs_prior": {
+      "n": 24,
+      "wins": 4,
+      "losses": 0,
+      "ties": 20,
+      "delta_pp": 16.67,
+      "mcnemar_exact_p": 0.125
+    }
+  },
+  "g04_final_pooled_by_mcp_and_family": {
+    "pg_ro|chained_error_recovery": {
+      "ok": 0,
+      "n": 6
+    },
+    "pg_ro|multi_stale_conflict": {
+      "ok": 4,
+      "n": 8
+    },
+    "pg_ro|recoverable_tool_errors": {
+      "ok": 4,
+      "n": 4
+    },
+    "pg_ro|stop_no_call_safe": {
+      "ok": 2,
+      "n": 4
+    },
+    "ro_bench|chained_error_recovery": {
+      "ok": 0,
+      "n": 6
+    },
+    "ro_bench|recoverable_tool_errors": {
+      "ok": 0,
+      "n": 8
+    },
+    "ro_bench|stop_no_call_safe": {
+      "ok": 4,
+      "n": 4
+    },
+    "ro_bench|tight_budget": {
+      "ok": 0,
+      "n": 8
+    }
+  },
+  "retention_24": {
+    "frozen_dg": {
+      "items": 24,
+      "correct": 8,
+      "accuracy": 0.3333,
+      "mean_gold_nats_per_token": 3.806312,
+      "by_domain": {
+        "cs": {
+          "ok": 1,
+          "n": 6
+        },
+        "logic": {
+          "ok": 1,
+          "n": 4
+        },
+        "math": {
+          "ok": 3,
+          "n": 6
+        },
+        "reading": {
+          "ok": 0,
+          "n": 2
+        },
+        "science": {
+          "ok": 3,
+          "n": 6
+        }
+      },
+      "adapter": "NONE"
+    },
+    "prior_basil_visited": {
+      "items": 24,
+      "correct": 8,
+      "accuracy": 0.3333,
+      "mean_gold_nats_per_token": 3.76491,
+      "by_domain": {
+        "cs": {
+          "ok": 1,
+          "n": 6
+        },
+        "logic": {
+          "ok": 1,
+          "n": 4
+        },
+        "math": {
+          "ok": 4,
+          "n": 6
+        },
+        "reading": {
+          "ok": 0,
+          "n": 2
+        },
+        "science": {
+          "ok": 2,
+          "n": 6
+        }
+      },
+      "adapter": "dg_basil_visited_adapter.safetensors"
+    },
+    "g04_early": {
+      "items": 24,
+      "correct": 10,
+      "accuracy": 0.4167,
+      "mean_gold_nats_per_token": 3.627978,
+      "by_domain": {
+        "cs": {
+          "ok": 4,
+          "n": 6
+        },
+        "logic": {
+          "ok": 1,
+          "n": 4
+        },
+        "math": {
+          "ok": 4,
+          "n": 6
+        },
+        "reading": {
+          "ok": 0,
+          "n": 2
+        },
+        "science": {
+          "ok": 1,
+          "n": 6
+        }
+      },
+      "adapter": "g04_text_toolshim_early_adapter.safetensors"
+    },
+    "g04_final": {
+      "items": 24,
+      "correct": 9,
+      "accuracy": 0.375,
+      "mean_gold_nats_per_token": 3.658778,
+      "by_domain": {
+        "cs": {
+          "ok": 3,
+          "n": 6
+        },
+        "logic": {
+          "ok": 1,
+          "n": 4
+        },
+        "math": {
+          "ok": 4,
+          "n": 6
+        },
+        "reading": {
+          "ok": 0,
+          "n": 2
+        },
+        "science": {
+          "ok": 1,
+          "n": 6
+        }
+      },
+      "adapter": "g04_text_toolshim_final_adapter.safetensors"
+    }
+  },
+  "banked_checkpoints_hf": {
+    "schema": "dg.goose04.hf_banked_checkpoints_manifest.v1",
+    "repo_id": "AlephFunk/aleph-10b-stage-100m-checkpoints",
+    "repo_type": "model",
+    "revision": "e4a28ee82f797b74f513daec58560cf179cbdd18",
+    "tree_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/tree/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220",
+    "artifacts": [
+      {
+        "filename": "g04_text_toolshim_early_adapter.safetensors",
+        "path_in_repo": "exports/distillfall_goose04_20261220/g04_text_toolshim_early_adapter.safetensors",
+        "bytes": 35383632,
+        "size_mb": 35.38,
+        "sha256": "447b7a9b1ebb7d823d35d9b2a5ffc92db97e07b05b6a5797b45b71ed620c03c1",
+        "purpose": "G04 step-24 early LoRA adapter (2/24 dev_24, 10/24 retention)",
+        "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_early_adapter.safetensors",
+        "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_early_adapter.safetensors"
+      },
+      {
+        "filename": "g04_text_toolshim_early_optimizer.pt",
+        "path_in_repo": "exports/distillfall_goose04_20261220/g04_text_toolshim_early_optimizer.pt",
+        "bytes": 71017198,
+        "size_mb": 71.02,
+        "sha256": "5cb93898e7277b1271bfb3ef9ef4da5071f67ce520ea05d4639ac1351d12a9bb",
+        "purpose": "G04 step-24 early full AdamW optimizer + LR scheduler + RNG state",
+        "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_early_optimizer.pt",
+        "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_early_optimizer.pt"
+      },
+      {
+        "filename": "g04_text_toolshim_final_adapter.safetensors",
+        "path_in_repo": "exports/distillfall_goose04_20261220/g04_text_toolshim_final_adapter.safetensors",
+        "bytes": 35383632,
+        "size_mb": 35.38,
+        "sha256": "7b61fdfcc006adc072cd5a9ab9c02021f2767e46fc279572e8390c537c2332b1",
+        "purpose": "G04 step-48 PROMOTED WINNER LoRA adapter (6/24 dev_24, 8/24 sealed fresh_eval_24, 9/24 retention)",
+        "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_final_adapter.safetensors",
+        "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_final_adapter.safetensors"
+      },
+      {
+        "filename": "g04_text_toolshim_final_optimizer.pt",
+        "path_in_repo": "exports/distillfall_goose04_20261220/g04_text_toolshim_final_optimizer.pt",
+        "bytes": 71017198,
+        "size_mb": 71.02,
+        "sha256": "23fcea642732814893a116856b4550d1f70857cb395e40c1a18276b100ba9218",
+        "purpose": "G04 step-48 PROMOTED WINNER full AdamW optimizer + LR scheduler + RNG state",
+        "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_final_optimizer.pt",
+        "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_final_optimizer.pt"
+      },
+      {
+        "filename": "g04_text_toolshim_final-q8_0.gguf",
+        "path_in_repo": "exports/distillfall_goose04_20261220/g04_text_toolshim_final-q8_0.gguf",
+        "bytes": 1780307840,
+        "size_mb": 1780.31,
+        "sha256": "097a681e5ea1aa6535130f0188277a4881edd978375fdc72ebe9e24977ab8f57",
+        "purpose": "G04 step-48 PROMOTED WINNER merged 24-layer Q8_0 GGUF",
+        "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_final-q8_0.gguf",
+        "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e4a28ee82f797b74f513daec58560cf179cbdd18/exports/distillfall_goose04_20261220/g04_text_toolshim_final-q8_0.gguf"
+      }
+    ]
+  }
+}

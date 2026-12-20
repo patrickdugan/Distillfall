@@ -1,0 +1,27 @@
+{
+  "schema": "dg.goose04.suite_seal.v1",
+  "prior_roots_excluded": 192,
+  "zero_overlap_verified": true,
+  "g04_train_64": {
+    "count": 64,
+    "sha256": "adfa979b690b181d3948f5b9ee8c18cbb4f34ce5f68b21ad097e5409406e03fc",
+    "families": {
+      "recoverable_tool_errors": 24,
+      "chained_error_recovery": 20,
+      "multi_stale_conflict": 8,
+      "tight_budget": 6,
+      "stop_no_call_safe": 6
+    }
+  },
+  "g04_fresh_eval_24_SEALED": {
+    "count": 24,
+    "sha256": "5e6dcc4d9c5b2f86becf9cbc8bee6d430f5ac103bf1bf32c99d74ddd4b5ae6a6",
+    "families": {
+      "recoverable_tool_errors": 6,
+      "chained_error_recovery": 6,
+      "multi_stale_conflict": 4,
+      "tight_budget": 4,
+      "stop_no_call_safe": 4
+    }
+  }
+}
