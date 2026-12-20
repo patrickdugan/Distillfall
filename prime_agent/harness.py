@@ -162,8 +162,17 @@ def run_prime_rlm_episode(
         reasoning = str(msg.get("reasoning") or "").strip()
 
         code = extract_python_block(content)
-        if not code and n_exec == 0 and step < max_turns - 1:
-            # Model emitted only a preamble without code; nudge it once inside the episode (mask preamble!)
+        looks_incomplete = (
+            not code
+            and step < max_turns - 1
+            and (
+                n_exec == 0
+                or len(content) < 200
+                or bool(re.search(r"(?i)\b(now applying|let me|next i will|i will now|checking|inspecting)\b", content[-120:]))
+            )
+        )
+        if looks_incomplete:
+            # Model emitted only a preamble/transition without code; nudge it inside the episode (mask it!)
             trace.append({
                 "turn": step,
                 "role": "assistant",
@@ -171,7 +180,7 @@ def run_prime_rlm_episode(
                 "content": content,
                 "supervise": False,
                 "repl_is_error": False,
-                "repl_output": "(no code block emitted — prompted to emit ```python```)",
+                "repl_output": "(no code block emitted — prompted to emit ```python``` or final answer)",
                 "prompt_tokens": pt,
                 "completion_tokens": ct,
                 "reasoning_tokens": rt,
@@ -179,7 +188,7 @@ def run_prime_rlm_episode(
             messages.append({"role": "assistant", "content": content})
             messages.append({
                 "role": "user",
-                "content": "You did not emit a ```python``` block. Emit the Python code block now to inspect `FILES`, run your checks, and print the results.",
+                "content": "You did not emit a ```python``` block or your complete final verified answer. Emit the Python code block now to finish computing and asserting all 4 required values, then print the results.",
             })
             continue
 
