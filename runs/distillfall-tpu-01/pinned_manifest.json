@@ -1,0 +1,60 @@
+{
+  "code_digests": {
+    "tpu01/build_corpus_10k.py": "cf8dc05db6cc8be0cc481c43469e897949f066d57a342a4f38a2efe5dce51d25",
+    "tpu01/distillfall_tpu_01_colab.ipynb": "bd5c0d7de0111c1e6cdd7885f39f7b07c66ec28ef1b52eee6f4e1bc063d260ab",
+    "tpu01/run_comparative_bench.py": "6cc38c1aedae497bd76c2e55f6c6c5752799f486744385852443d9ac339133c6",
+    "tpu01/run_module_sweep.py": "4d2b1d3ec9919df6826c01111c3eff4b724923bbd7ca8c3647ab01a8f4708d36",
+    "tpu01/train_dg_tpu_v5e1.py": "6d0f58495d4d2b39b7e0c15937805e1e597dcf2c034179335fab7daccbd3b162"
+  },
+  "generated_utc": "2026-12-20T02:28:44Z",
+  "incumbent_untouched": {
+    "recipes_recipe01c_eval_sha256": "888fef315c0d8594647dcf26fbca32352bb78ae1349e536a6f2ab94dc6a61a7b",
+    "router": "provenance_first_lexical + frozen_safety_gate + DataOgre v3 (TRM OFF)",
+    "separate_regression_slices_untouched": [
+      "RECIPE-01D 96 fresh confirmation roots (d4_proj_01..16)",
+      "RECIPE-01C 4 prior paired scope-miss roots (c3_ambig_009, 027, 045, 063)"
+    ]
+  },
+  "pinned_models": {
+    "dg_aleph_a_1b_s104": {
+      "hf_repo": "AlephFunk/aleph-10b-stage-100m-checkpoints@de76c0c2c785173f34242bd731833a7b261414b0",
+      "native_bf16_sha256": "c7b02853409fbe386fdee20cee38d1961e604b50aee53a110c16d3fe4d8951b3",
+      "npu_runtime": "AMD Ryzen AI XDNA2 NPU (xdna2_deli_q4_1_v1, R=2 S=1, 0 MiB GPU VRAM)",
+      "params": 999352320,
+      "pretrained_tokens": 11309384704,
+      "source_step": 43144,
+      "tokenizer_json_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "train_runtime_colab_staged": "Google Cloud TPU v5e-1 TorchTPU (device='tpu') via tpu01/distillfall_tpu_01_colab.ipynb",
+      "train_runtime_local": "PyTorch 2.11.0+cu128 BF16 visit-decoupled AlephA1BLoRA via vramorama (RTX 5080)"
+    },
+    "dory_1_0_4b_frozen": {
+      "hf_repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+      "runtime": "AMD Ryzen AI XDNA2 NPU (xdna2_deli_q4_1_v1, loops=1, kv_mode=last_loop, 0 MiB GPU VRAM)",
+      "tokenizer_json_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7"
+    },
+    "inky_mini_dataogre_v3": {
+      "adapter_sha256": "4017b44c7bb2ae8bedb55f18709d113fb77fe6c621ae0830e718f7ef5b7da4bf",
+      "lora_alpha": 32,
+      "rank": 32,
+      "repo": "AlephFunk/inkling-2-mini-data-ogre-03",
+      "revision": "50eaa5981f6ee6d02f1c73ec7fc582e9d4b43a4f",
+      "runtime": "Tinker free tier ($0.00)",
+      "tinker_base_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+      "tinker_sampler_uri": "tinker://5ce9043c-592a-5266-8d62-16c6794a7271:train:0/sampler_weights/data-ogre-03-budgeted-grpo-r32-final",
+      "tokenizer_json_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6"
+    },
+    "inky_mini_unadapted": {
+      "model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+      "runtime": "Tinker free tier ($0.00)",
+      "tokenizer_json_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6"
+    }
+  },
+  "schema": "distillfall.tpu01.pinned_manifest.v1",
+  "starting_points": {
+    "distillfall_goose02_pr6": "patrickdugan/Distillfall@8f321d2096b6514d8511fef3ed178918f5c341d0",
+    "distillfall_recipe01d_pr7": "patrickdugan/Distillfall@941b840376de55f8544c41366cac692207d77abe",
+    "goblin_gdk_binary_sha256": "c62072da26f2509ed75824147e492ebfe98419ac90779f1e65cd3d42ed4eba9f",
+    "mcpapps_pocket_goblin": "patrickdugan/MCPApps@d1feddf00c8842822552552fca4eb1e4e7e1a5fe",
+    "mcpapps_shared_store_fix": "patrickdugan/MCPApps@8a4edd68a141eaf5ca7e452af2f8705e795af57d"
+  }
+}

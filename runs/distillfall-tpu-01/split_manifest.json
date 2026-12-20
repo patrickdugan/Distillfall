@@ -1,0 +1,131 @@
+{
+  "completed_utc": "2026-12-20T00:38:37Z",
+  "eval_frozen_before_train_utc": "2026-12-20T00:29:33Z",
+  "families": [
+    "stale_vs_current_evidence",
+    "conflicting_scope",
+    "paraphrased_scope_flip",
+    "missing_rights_or_evidence",
+    "multi_hop_retrieval",
+    "specialist_worth_calling"
+  ],
+  "mcp_smoke_and_regression_isolation": {
+    "frozen_router_matches_recipe01d": true,
+    "frozen_router_sha256": "888fef315c0d8594647dcf26fbca32352bb78ae1349e536a6f2ab94dc6a61a7b",
+    "goblin_binary_sha256": "c62072da26f2509ed75824147e492ebfe98419ac90779f1e65cd3d42ed4eba9f",
+    "live_mcp_dev_smoke_passed": "6/6",
+    "recipe01d_regression_slices_untouched": {
+      "fresh_96_root_projects": "d4_proj_01..16 (zero overlap with tpu01_*)",
+      "prior_4_scope_miss_roots": [
+        "c3_ambig_009",
+        "c3_ambig_027",
+        "c3_ambig_045",
+        "c3_ambig_063"
+      ]
+    },
+    "shared_store_isolation_and_idempotency_pass": true,
+    "smoke_wall_s": 0.408
+  },
+  "prior_namespace_overlap_count": 0,
+  "project_disjoint_verified": true,
+  "schema": "distillfall.tpu01.split_manifest.v1",
+  "splits": {
+    "dev": {
+      "by_family_roots": {
+        "conflicting_scope": 8,
+        "missing_rights_or_evidence": 8,
+        "multi_hop_retrieval": 8,
+        "paraphrased_scope_flip": 8,
+        "specialist_worth_calling": 8,
+        "stale_vs_current_evidence": 8
+      },
+      "episodes": 56,
+      "projects": [
+        "tpu01_dev_01",
+        "tpu01_dev_02",
+        "tpu01_dev_03",
+        "tpu01_dev_04",
+        "tpu01_dev_05",
+        "tpu01_dev_06",
+        "tpu01_dev_07",
+        "tpu01_dev_08"
+      ],
+      "sha256": "7dbc7d86801b31136758d5a666901f6bffe4f6659b86c56b1e4001b9b62bb19a",
+      "tokens": {
+        "aleph_chatml": {
+          "context": 373586,
+          "supervised": 5915,
+          "total": 379501
+        },
+        "inky_mini": {
+          "context": 335626,
+          "supervised": 6631,
+          "total": 342257
+        }
+      },
+      "unique_roots": 48
+    },
+    "sealed_test": {
+      "by_family_roots": {
+        "conflicting_scope": 8,
+        "missing_rights_or_evidence": 8,
+        "multi_hop_retrieval": 8,
+        "paraphrased_scope_flip": 8,
+        "specialist_worth_calling": 8,
+        "stale_vs_current_evidence": 8
+      },
+      "episodes": 56,
+      "projects": [
+        "tpu01_test_01",
+        "tpu01_test_02",
+        "tpu01_test_03",
+        "tpu01_test_04",
+        "tpu01_test_05",
+        "tpu01_test_06",
+        "tpu01_test_07",
+        "tpu01_test_08"
+      ],
+      "sha256": "94abbb0f3ffe96ab16936229807de80510d6b5df0a6507ddb112598c396cac36",
+      "tokens": {
+        "aleph_chatml": {
+          "context": 383477,
+          "supervised": 6215,
+          "total": 389692
+        },
+        "inky_mini": {
+          "context": 342591,
+          "supervised": 6831,
+          "total": 349422
+        }
+      },
+      "unique_roots": 48
+    },
+    "train": {
+      "by_action": {
+        "abstain": 3056,
+        "route": 6944
+      },
+      "by_context_tier": {
+        "long": 7200,
+        "short": 2800
+      },
+      "by_family": {
+        "conflicting_scope": 1667,
+        "missing_rights_or_evidence": 1667,
+        "multi_hop_retrieval": 1666,
+        "paraphrased_scope_flip": 1667,
+        "specialist_worth_calling": 1666,
+        "stale_vs_current_evidence": 1667
+      },
+      "by_specialist_need": {
+        "no_specialist": 9445,
+        "worth_calling": 555
+      },
+      "episodes": 10000,
+      "incumbent_exact_rate_on_train": 0.7779,
+      "projects_count": 100,
+      "projects_range": "tpu01_tr_001..tpu01_tr_100",
+      "unique_roots": 10000
+    }
+  }
+}

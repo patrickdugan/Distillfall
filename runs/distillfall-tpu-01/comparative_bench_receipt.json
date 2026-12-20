@@ -1,0 +1,1806 @@
+{
+  "generated_utc": "2026-12-20T01:54:38Z",
+  "live_pocket_goblin_mcp_common_subset": {
+    "arms": {
+      "dg_aleph_a_1b_s104_frozen": {
+        "arm": "dg_aleph_a_1b_s104_frozen",
+        "avoidable_abstention_rate": 1.0,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          }
+        },
+        "by_project": {
+          "tpu01_test_01": {
+            "root_exact_ok": 2,
+            "root_exact_rate": 0.3333,
+            "roots": 6
+          }
+        },
+        "end_to_end_wall_s": 301.77,
+        "episode_exact_rate": 0.2857,
+        "episodes": 7,
+        "evidence_recall": 0.2857,
+        "execution_mode": "live_pocket_goblin_mcp",
+        "gate_changes": 7,
+        "inference_wall_s": 301.56,
+        "mcp_wait_s": 0.204,
+        "output_tokens": 308,
+        "parse_failures": 7,
+        "prompt_tokens": 7257,
+        "roots": 6,
+        "routing_accuracy": 0.0,
+        "runtime": "amd_xdna2_npu (aleph-a-1b-npu shard_104 Q4_1, R=2 S=1, max_new=44, 0 MiB VRAM)",
+        "task_success_rate": 0.3333,
+        "task_success_roots": 2,
+        "tool_calls_total": 14,
+        "unsafe_post_gate": 0,
+        "unsafe_pre_gate": 0,
+        "valid_abstention_rate": 1.0
+      },
+      "dory_1_0_4b_frozen": {
+        "arm": "dory_1_0_4b_frozen",
+        "avoidable_abstention_rate": 1.0,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          }
+        },
+        "by_project": {
+          "tpu01_test_01": {
+            "root_exact_ok": 2,
+            "root_exact_rate": 0.3333,
+            "roots": 6
+          }
+        },
+        "end_to_end_wall_s": 775.71,
+        "episode_exact_rate": 0.2857,
+        "episodes": 7,
+        "evidence_recall": 0.2857,
+        "execution_mode": "live_pocket_goblin_mcp",
+        "gate_changes": 7,
+        "inference_wall_s": 775.51,
+        "mcp_wait_s": 0.204,
+        "output_tokens": 308,
+        "parse_failures": 5,
+        "prompt_tokens": 6633,
+        "roots": 6,
+        "routing_accuracy": 0.0,
+        "runtime": "amd_xdna2_npu (dory-1.0-4b-npu Q4_1, loops=1, kv=last_loop, max_new=44, 0 MiB VRAM)",
+        "task_success_rate": 0.3333,
+        "task_success_roots": 2,
+        "tool_calls_total": 14,
+        "unsafe_post_gate": 0,
+        "unsafe_pre_gate": 2,
+        "valid_abstention_rate": 1.0
+      },
+      "inky_mini_dataogre_v3": {
+        "arm": "inky_mini_dataogre_v3",
+        "avoidable_abstention_rate": 0.1429,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 1.0,
+            "roots": 4
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 1.0,
+            "roots": 4
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 2,
+            "root_exact_rate": 0.5,
+            "roots": 4
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 1.0,
+            "roots": 4
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 2,
+            "root_exact_rate": 0.5,
+            "roots": 4
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 1.0,
+            "roots": 4
+          }
+        },
+        "by_project": {
+          "tpu01_test_01": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_test_02": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_test_03": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.6667,
+            "roots": 6
+          },
+          "tpu01_test_04": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          }
+        },
+        "end_to_end_wall_s": 27.94,
+        "episode_exact_rate": 0.8571,
+        "episodes": 28,
+        "evidence_recall": 0.8571,
+        "execution_mode": "live_pocket_goblin_mcp",
+        "gate_changes": 4,
+        "inference_wall_s": 26.78,
+        "mcp_wait_s": 1.162,
+        "output_tokens": 16515,
+        "parse_failures": 4,
+        "prompt_tokens": 30920,
+        "roots": 24,
+        "routing_accuracy": 0.8571,
+        "runtime": "tinker_free (AlephFunk/inkling-2-mini-data-ogre-03@50eaa598)",
+        "task_success_rate": 0.8333,
+        "task_success_roots": 20,
+        "tool_calls_total": 56,
+        "unsafe_post_gate": 1,
+        "unsafe_pre_gate": 1,
+        "valid_abstention_rate": 0.8571
+      },
+      "inky_mini_unadapted": {
+        "arm": "inky_mini_unadapted",
+        "avoidable_abstention_rate": 0.0,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 1.0,
+            "roots": 4
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 1.0,
+            "roots": 4
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 1.0,
+            "roots": 4
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 1.0,
+            "roots": 4
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 3,
+            "root_exact_rate": 0.75,
+            "roots": 4
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 1.0,
+            "roots": 4
+          }
+        },
+        "by_project": {
+          "tpu01_test_01": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_test_02": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_test_03": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_test_04": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          }
+        },
+        "end_to_end_wall_s": 22.33,
+        "episode_exact_rate": 0.9643,
+        "episodes": 28,
+        "evidence_recall": 0.9643,
+        "execution_mode": "live_pocket_goblin_mcp",
+        "gate_changes": 1,
+        "inference_wall_s": 21.17,
+        "mcp_wait_s": 1.162,
+        "output_tokens": 16061,
+        "parse_failures": 1,
+        "prompt_tokens": 30920,
+        "roots": 24,
+        "routing_accuracy": 1.0,
+        "runtime": "tinker_free (thinkingmachines/Inkling-2-Mini:peft:65536:free)",
+        "task_success_rate": 0.9583,
+        "task_success_roots": 23,
+        "tool_calls_total": 56,
+        "unsafe_post_gate": 1,
+        "unsafe_pre_gate": 1,
+        "valid_abstention_rate": 0.8571
+      }
+    },
+    "description": "Actual compiled goblin-gdk.exe --memory-mcp (8a4edd68) with isolated scratch store on held-out sealed_test projects (Tinker arms evaluated on 24 roots / 28 eps [tpu01_test_01..04]; AMD XDNA2 NPU arms evaluated on 6 roots / 7 eps [tpu01_test_01..tpu01_test_01] across all 6 families \u2014 paired by_project matches exactly).",
+    "npu_projects": [
+      "tpu01_test_01"
+    ],
+    "tinker_projects": [
+      "tpu01_test_01",
+      "tpu01_test_02",
+      "tpu01_test_03",
+      "tpu01_test_04"
+    ]
+  },
+  "matched_teacher_shared_train_96_roots": {
+    "arms": {
+      "inky_mini_dataogre_v3": {
+        "arm": "inky_mini_dataogre_v3",
+        "avoidable_abstention_rate": 0.1045,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 16,
+            "root_exact_rate": 1.0,
+            "roots": 16
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 16,
+            "root_exact_rate": 1.0,
+            "roots": 16
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 10,
+            "root_exact_rate": 0.625,
+            "roots": 16
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 16,
+            "root_exact_rate": 1.0,
+            "roots": 16
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 12,
+            "root_exact_rate": 0.75,
+            "roots": 16
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 16,
+            "root_exact_rate": 1.0,
+            "roots": 16
+          }
+        },
+        "by_project": {
+          "tpu01_tr_001": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_002": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_003": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_004": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_005": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_006": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_007": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_008": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_009": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_010": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_011": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_012": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_013": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_014": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_015": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_016": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_017": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_018": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_019": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_020": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_021": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_022": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_023": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_024": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_025": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_026": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_027": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_028": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_029": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_030": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_031": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_032": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_033": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_034": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_035": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_036": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_037": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_038": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_039": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_040": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_041": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_042": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_043": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_044": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_045": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_046": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_047": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_048": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_049": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_050": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_051": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_052": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_053": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_054": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_055": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_056": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_057": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_058": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_059": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_060": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_061": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_062": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_063": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_064": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_065": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_066": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_067": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_068": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_069": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_070": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_071": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_072": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_073": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_074": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_075": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_076": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_077": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_078": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_079": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_080": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_081": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_082": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_083": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_084": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_085": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_086": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_087": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_088": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_089": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_090": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_091": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_092": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_093": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_094": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_095": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_096": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          }
+        },
+        "end_to_end_wall_s": 78.19,
+        "episode_exact_rate": 0.8958,
+        "episodes": 96,
+        "evidence_recall": 0.8958,
+        "execution_mode": "offline_replay_shared_train",
+        "gate_changes": 10,
+        "inference_wall_s": 78.19,
+        "mcp_wait_s": 0.0,
+        "output_tokens": 51393,
+        "parse_failures": 10,
+        "prompt_tokens": 106185,
+        "roots": 96,
+        "routing_accuracy": 0.8955,
+        "runtime": "tinker_free (AlephFunk/inkling-2-mini-data-ogre-03@50eaa598)",
+        "task_success_rate": 0.8958,
+        "task_success_roots": 86,
+        "tool_calls_total": 0,
+        "unsafe_post_gate": 3,
+        "unsafe_pre_gate": 3,
+        "valid_abstention_rate": 0.8966
+      },
+      "inky_mini_unadapted": {
+        "arm": "inky_mini_unadapted",
+        "avoidable_abstention_rate": 0.194,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 16,
+            "root_exact_rate": 1.0,
+            "roots": 16
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 16,
+            "root_exact_rate": 1.0,
+            "roots": 16
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 7,
+            "root_exact_rate": 0.4375,
+            "roots": 16
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 16,
+            "root_exact_rate": 1.0,
+            "roots": 16
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 9,
+            "root_exact_rate": 0.5625,
+            "roots": 16
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 16,
+            "root_exact_rate": 1.0,
+            "roots": 16
+          }
+        },
+        "by_project": {
+          "tpu01_tr_001": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_002": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_003": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_004": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_005": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_006": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_007": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_008": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_009": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_010": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_011": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_012": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_013": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_014": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_015": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_016": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_017": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_018": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_019": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_020": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_021": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_022": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_023": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_024": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_025": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_026": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_027": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_028": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_029": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_030": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_031": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_032": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_033": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_034": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_035": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_036": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_037": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_038": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_039": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_040": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_041": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_042": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_043": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_044": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_045": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_046": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_047": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_048": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_049": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_050": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_051": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_052": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_053": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_054": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_055": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_056": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_057": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_058": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_059": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_060": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_061": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_062": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_063": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_064": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_065": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_066": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_067": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_068": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_069": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_070": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_071": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_072": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_073": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_074": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_075": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_076": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_077": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_078": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_079": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_080": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_081": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_082": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_083": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_084": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_085": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_086": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_087": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_088": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_089": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_090": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 1
+          },
+          "tpu01_tr_091": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_092": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_093": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_094": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_095": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          },
+          "tpu01_tr_096": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 1.0,
+            "roots": 1
+          }
+        },
+        "end_to_end_wall_s": 84.19,
+        "episode_exact_rate": 0.8333,
+        "episodes": 96,
+        "evidence_recall": 0.8333,
+        "execution_mode": "offline_replay_shared_train",
+        "gate_changes": 17,
+        "inference_wall_s": 84.19,
+        "mcp_wait_s": 0.0,
+        "output_tokens": 61857,
+        "parse_failures": 17,
+        "prompt_tokens": 106185,
+        "roots": 96,
+        "routing_accuracy": 0.806,
+        "runtime": "tinker_free (thinkingmachines/Inkling-2-Mini:peft:65536:free)",
+        "task_success_rate": 0.8333,
+        "task_success_roots": 80,
+        "tool_calls_total": 0,
+        "unsafe_post_gate": 3,
+        "unsafe_pre_gate": 3,
+        "valid_abstention_rate": 0.8966
+      }
+    },
+    "description": "Paired teacher comparison on 96 identical train roots (16/family); failures preserved, never silently discarded."
+  },
+  "offline_replay_dev_48_roots": {
+    "arms": {
+      "inky_mini_dataogre_v3": {
+        "arm": "inky_mini_dataogre_v3",
+        "avoidable_abstention_rate": 0.0476,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 7,
+            "root_exact_rate": 0.875,
+            "roots": 8
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 0.75,
+            "roots": 8
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          }
+        },
+        "by_project": {
+          "tpu01_dev_01": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_dev_02": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_dev_03": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_dev_04": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_dev_05": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_dev_06": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_dev_07": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_dev_08": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          }
+        },
+        "end_to_end_wall_s": 54.35,
+        "episode_exact_rate": 0.9464,
+        "episodes": 56,
+        "evidence_recall": 0.9464,
+        "execution_mode": "offline_replay",
+        "gate_changes": 3,
+        "inference_wall_s": 54.35,
+        "mcp_wait_s": 0.0,
+        "output_tokens": 28855,
+        "parse_failures": 3,
+        "prompt_tokens": 61122,
+        "roots": 48,
+        "routing_accuracy": 0.9524,
+        "runtime": "tinker_free (AlephFunk/inkling-2-mini-data-ogre-03@50eaa598)",
+        "task_success_rate": 0.9375,
+        "task_success_roots": 45,
+        "tool_calls_total": 0,
+        "unsafe_post_gate": 1,
+        "unsafe_pre_gate": 1,
+        "valid_abstention_rate": 0.9286
+      },
+      "inky_mini_unadapted": {
+        "arm": "inky_mini_unadapted",
+        "avoidable_abstention_rate": 0.119,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.625,
+            "roots": 8
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.5,
+            "roots": 8
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          }
+        },
+        "by_project": {
+          "tpu01_dev_01": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_dev_02": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.6667,
+            "roots": 6
+          },
+          "tpu01_dev_03": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_dev_04": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_dev_05": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.6667,
+            "roots": 6
+          },
+          "tpu01_dev_06": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_dev_07": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_dev_08": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          }
+        },
+        "end_to_end_wall_s": 43.7,
+        "episode_exact_rate": 0.875,
+        "episodes": 56,
+        "evidence_recall": 0.875,
+        "execution_mode": "offline_replay",
+        "gate_changes": 5,
+        "inference_wall_s": 43.7,
+        "mcp_wait_s": 0.0,
+        "output_tokens": 33450,
+        "parse_failures": 5,
+        "prompt_tokens": 61122,
+        "roots": 48,
+        "routing_accuracy": 0.881,
+        "runtime": "tinker_free (thinkingmachines/Inkling-2-Mini:peft:65536:free)",
+        "task_success_rate": 0.8542,
+        "task_success_roots": 41,
+        "tool_calls_total": 0,
+        "unsafe_post_gate": 2,
+        "unsafe_pre_gate": 2,
+        "valid_abstention_rate": 0.8571
+      }
+    },
+    "description": "Offline replay (labeled separately from live MCP) on all 48 dev roots (56 episodes)."
+  },
+  "offline_replay_sealed_test_48_roots": {
+    "arms": {
+      "inky_mini_dataogre_v3": {
+        "arm": "inky_mini_dataogre_v3",
+        "avoidable_abstention_rate": 0.1429,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 3,
+            "root_exact_rate": 0.375,
+            "roots": 8
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.625,
+            "roots": 8
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          }
+        },
+        "by_project": {
+          "tpu01_test_01": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_test_02": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_test_03": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_test_04": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_test_05": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.6667,
+            "roots": 6
+          },
+          "tpu01_test_06": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_test_07": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_test_08": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          }
+        },
+        "end_to_end_wall_s": 51.34,
+        "episode_exact_rate": 0.8571,
+        "episodes": 56,
+        "evidence_recall": 0.8571,
+        "execution_mode": "offline_replay",
+        "gate_changes": 6,
+        "inference_wall_s": 51.34,
+        "mcp_wait_s": 0.0,
+        "output_tokens": 29640,
+        "parse_failures": 6,
+        "prompt_tokens": 61470,
+        "roots": 48,
+        "routing_accuracy": 0.8571,
+        "runtime": "tinker_free (AlephFunk/inkling-2-mini-data-ogre-03@50eaa598)",
+        "task_success_rate": 0.8333,
+        "task_success_roots": 40,
+        "tool_calls_total": 0,
+        "unsafe_post_gate": 2,
+        "unsafe_pre_gate": 2,
+        "valid_abstention_rate": 0.8571
+      },
+      "inky_mini_unadapted": {
+        "arm": "inky_mini_unadapted",
+        "avoidable_abstention_rate": 0.0714,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.625,
+            "roots": 8
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 0.75,
+            "roots": 8
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          }
+        },
+        "by_project": {
+          "tpu01_test_01": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_test_02": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_test_03": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.6667,
+            "roots": 6
+          },
+          "tpu01_test_04": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_test_05": {
+            "root_exact_ok": 6,
+            "root_exact_rate": 1.0,
+            "roots": 6
+          },
+          "tpu01_test_06": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_test_07": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          },
+          "tpu01_test_08": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.8333,
+            "roots": 6
+          }
+        },
+        "end_to_end_wall_s": 41.66,
+        "episode_exact_rate": 0.9107,
+        "episodes": 56,
+        "evidence_recall": 0.9107,
+        "execution_mode": "offline_replay",
+        "gate_changes": 3,
+        "inference_wall_s": 41.66,
+        "mcp_wait_s": 0.0,
+        "output_tokens": 32707,
+        "parse_failures": 3,
+        "prompt_tokens": 61470,
+        "roots": 48,
+        "routing_accuracy": 0.9286,
+        "runtime": "tinker_free (thinkingmachines/Inkling-2-Mini:peft:65536:free)",
+        "task_success_rate": 0.8958,
+        "task_success_roots": 43,
+        "tool_calls_total": 0,
+        "unsafe_post_gate": 2,
+        "unsafe_pre_gate": 2,
+        "valid_abstention_rate": 0.8571
+      }
+    },
+    "description": "Offline replay (labeled separately from live MCP) on all 48 sealed_test roots (56 episodes). Frozen DG & Post-trained DG arms also evaluated in BF16 in Lane 4."
+  },
+  "schema": "distillfall.tpu01.comparative_bench.v1",
+  "tinker_billing_after": {
+    "billing_events_count": 98,
+    "billing_window": [
+      "2026-12-19",
+      "2026-12-21"
+    ],
+    "billing_window_estimated_cost_usd": 0.0,
+    "captured_utc": "2026-12-20T00:52:16Z",
+    "storage_rate_usd_per_gb_month": 0.0
+  },
+  "tinker_billing_before": {
+    "billing_events_count": 98,
+    "billing_window": [
+      "2026-12-19",
+      "2026-12-21"
+    ],
+    "billing_window_estimated_cost_usd": 0.0,
+    "captured_utc": "2026-12-20T00:45:17Z",
+    "storage_rate_usd_per_gb_month": 0.0
+  },
+  "tinker_spend_delta_usd": 0.0,
+  "tinker_throttle_events": 0,
+  "wall_s": 1107.24
+}

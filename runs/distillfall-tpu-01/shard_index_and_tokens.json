@@ -1,0 +1,572 @@
+{
+  "admitted_shards": [
+    {
+      "admitted_rows": 1893,
+      "bytes": 17793686,
+      "dedup_dropped": 0,
+      "episodes": 1893,
+      "license_clearance": "Apache-2.0 (NousResearch/hermes-function-calling-v1)",
+      "raw_rows": 1893,
+      "sha256": "fb2df9fe3f295dfd65b223c2dbf04d6b90006357d737f8f8927749f0bea09527",
+      "shard_id": "hermes_fc_func-calling-singleturn",
+      "source_kind": "existing_public_cleared",
+      "tokens_aleph_chatml": {
+        "context": 3516307,
+        "supervised": 241513,
+        "total": 3757820
+      },
+      "tokens_inky_mini": {
+        "context": 3683491,
+        "supervised": 272922,
+        "total": 3956413
+      },
+      "unique_roots": 1893
+    },
+    {
+      "admitted_rows": 1100,
+      "bytes": 20554130,
+      "dedup_dropped": 793,
+      "episodes": 1100,
+      "license_clearance": "Apache-2.0 (NousResearch/hermes-function-calling-v1)",
+      "raw_rows": 1893,
+      "sha256": "769478035a886678d525d057ea66e3fd1e247f43e35c8d6d7cc866e080b6742b",
+      "shard_id": "hermes_fc_func-calling",
+      "source_kind": "existing_public_cleared",
+      "tokens_aleph_chatml": {
+        "context": 1351236,
+        "supervised": 480738,
+        "total": 1831974
+      },
+      "tokens_inky_mini": {
+        "context": 1523357,
+        "supervised": 495502,
+        "total": 2018859
+      },
+      "unique_roots": 1100
+    },
+    {
+      "admitted_rows": 5207,
+      "bytes": 20416419,
+      "dedup_dropped": 2,
+      "episodes": 5207,
+      "license_clearance": "Apache-2.0 (NousResearch/hermes-function-calling-v1)",
+      "raw_rows": 5209,
+      "sha256": "b98eb3f160359f27ad15018e974ce6db444f566eb5be4aa9e4aa690b34d50832",
+      "shard_id": "hermes_fc_glaive-function-calling-5k",
+      "source_kind": "existing_public_cleared",
+      "tokens_aleph_chatml": {
+        "context": 2401096,
+        "supervised": 1205591,
+        "total": 3606687
+      },
+      "tokens_inky_mini": {
+        "context": 2920933,
+        "supervised": 1268141,
+        "total": 4189074
+      },
+      "unique_roots": 5207
+    },
+    {
+      "admitted_rows": 120,
+      "bytes": 189278,
+      "dedup_dropped": 0,
+      "episodes": 120,
+      "license_clearance": "cleared_synthetic_verified",
+      "raw_rows": 120,
+      "sha256": "2e493430f2197b0ba7604f8f6f16c51bb4f7c11b83d3d453af32075d31b355f7",
+      "shard_id": "dataogre_01_pg_bonsai07_approved",
+      "source_kind": "existing_distillfall_cleared",
+      "tokens_aleph_chatml": {
+        "context": 70163,
+        "supervised": 5691,
+        "total": 75854
+      },
+      "tokens_inky_mini": {
+        "context": 91695,
+        "supervised": 7226,
+        "total": 98921
+      },
+      "unique_roots": 120
+    },
+    {
+      "admitted_rows": 116,
+      "bytes": 268805,
+      "dedup_dropped": 0,
+      "episodes": 116,
+      "license_clearance": "cleared_synthetic_verified",
+      "raw_rows": 116,
+      "sha256": "eb371d4ce268603800dd22e707375566e881829d7e0b119572a0db2d4248a456",
+      "shard_id": "goblinmage_01_neon_train_forms",
+      "source_kind": "existing_distillfall_cleared",
+      "tokens_aleph_chatml": {
+        "context": 98066,
+        "supervised": 0,
+        "total": 98066
+      },
+      "tokens_inky_mini": {
+        "context": 107093,
+        "supervised": 0,
+        "total": 107093
+      },
+      "unique_roots": 96
+    },
+    {
+      "admitted_rows": 70,
+      "bytes": 201549,
+      "dedup_dropped": 0,
+      "episodes": 70,
+      "license_clearance": "cleared_synthetic_verified",
+      "raw_rows": 70,
+      "sha256": "0f1c30599f202cf793a694c8f0f63aab2dda4b34c2f4a626fbec61b4ff071286",
+      "shard_id": "goblinmage_01_inky_train_verified",
+      "source_kind": "existing_distillfall_cleared",
+      "tokens_aleph_chatml": {
+        "context": 71205,
+        "supervised": 0,
+        "total": 71205
+      },
+      "tokens_inky_mini": {
+        "context": 84970,
+        "supervised": 0,
+        "total": 84970
+      },
+      "unique_roots": 70
+    },
+    {
+      "admitted_rows": 378,
+      "bytes": 1607371,
+      "dedup_dropped": 0,
+      "episodes": 378,
+      "license_clearance": "cleared_synthetic_verified",
+      "raw_rows": 378,
+      "sha256": "8cce02dff840f0d25100f46030c7deb481aacab42a9fdd1fa63907c817cf8dc7",
+      "shard_id": "recipe_01_pre_result_prospective",
+      "source_kind": "existing_distillfall_cleared",
+      "tokens_aleph_chatml": {
+        "context": 555400,
+        "supervised": 0,
+        "total": 555400
+      },
+      "tokens_inky_mini": {
+        "context": 589018,
+        "supervised": 0,
+        "total": 589018
+      },
+      "unique_roots": 378
+    },
+    {
+      "admitted_rows": 31,
+      "bytes": 215847,
+      "dedup_dropped": 0,
+      "episodes": 31,
+      "license_clearance": "cleared_goose_ro_verified",
+      "raw_rows": 31,
+      "sha256": "813e65f1dfaae8af7d7b5f492abf384751f60eb1d78a3e9f6b7cecc57ffb0c51",
+      "shard_id": "goose_dataogre_02_direct_v3",
+      "source_kind": "existing_distillfall_cleared",
+      "tokens_aleph_chatml": {
+        "context": 27460,
+        "supervised": 2133,
+        "total": 29593
+      },
+      "tokens_inky_mini": {
+        "context": 27752,
+        "supervised": 2026,
+        "total": 29778
+      },
+      "unique_roots": 31
+    },
+    {
+      "admitted_rows": 41,
+      "bytes": 198283,
+      "dedup_dropped": 0,
+      "episodes": 41,
+      "license_clearance": "cleared_goose_ro_verified",
+      "raw_rows": 41,
+      "sha256": "3db49ca7c753f894c93e0e427836ffd8990fa9f4db20b299c52e829cc31a8dcf",
+      "shard_id": "goose_dataogre_02_visited_corr",
+      "source_kind": "existing_distillfall_cleared",
+      "tokens_aleph_chatml": {
+        "context": 18012,
+        "supervised": 1999,
+        "total": 20011
+      },
+      "tokens_inky_mini": {
+        "context": 21825,
+        "supervised": 2279,
+        "total": 24104
+      },
+      "unique_roots": 23
+    },
+    {
+      "admitted_rows": 1000,
+      "bytes": 30593162,
+      "dedup_dropped": 0,
+      "episodes": 1000,
+      "license_clearance": "distillfall_synthetic_state_verified",
+      "raw_rows": 1000,
+      "sha256": "f3cce0a5a0ce3ba7eae1a876e2b3a28430a400e3e4542c596e675b4db27a317f",
+      "shard_id": "tpu01_new_train_shard_00",
+      "source_kind": "new_tpu01_trajectories",
+      "tokens_aleph_chatml": {
+        "context": 9114320,
+        "supervised": 107572,
+        "total": 9221892
+      },
+      "tokens_inky_mini": {
+        "context": 8022496,
+        "supervised": 116928,
+        "total": 8139424
+      },
+      "unique_roots": 1000
+    },
+    {
+      "admitted_rows": 1000,
+      "bytes": 30351138,
+      "dedup_dropped": 0,
+      "episodes": 1000,
+      "license_clearance": "distillfall_synthetic_state_verified",
+      "raw_rows": 1000,
+      "sha256": "199c5bc7ac7c2febf1a0cdfd80e9e7f0e026451d25b18487cb700ae448b5da07",
+      "shard_id": "tpu01_new_train_shard_01",
+      "source_kind": "new_tpu01_trajectories",
+      "tokens_aleph_chatml": {
+        "context": 9038401,
+        "supervised": 107680,
+        "total": 9146081
+      },
+      "tokens_inky_mini": {
+        "context": 7958529,
+        "supervised": 117021,
+        "total": 8075550
+      },
+      "unique_roots": 1000
+    },
+    {
+      "admitted_rows": 1000,
+      "bytes": 30699960,
+      "dedup_dropped": 0,
+      "episodes": 1000,
+      "license_clearance": "distillfall_synthetic_state_verified",
+      "raw_rows": 1000,
+      "sha256": "11aeccd47245d27c13747c3d49627dd00d99cbe033767c5f177230c50e0b6891",
+      "shard_id": "tpu01_new_train_shard_02",
+      "source_kind": "new_tpu01_trajectories",
+      "tokens_aleph_chatml": {
+        "context": 9146647,
+        "supervised": 107683,
+        "total": 9254330
+      },
+      "tokens_inky_mini": {
+        "context": 8048247,
+        "supervised": 117023,
+        "total": 8165270
+      },
+      "unique_roots": 1000
+    },
+    {
+      "admitted_rows": 1000,
+      "bytes": 30315934,
+      "dedup_dropped": 0,
+      "episodes": 1000,
+      "license_clearance": "distillfall_synthetic_state_verified",
+      "raw_rows": 1000,
+      "sha256": "bfff14941bb7680a25df2512fecad694c7690d9af73ab517605af82c000b8713",
+      "shard_id": "tpu01_new_train_shard_03",
+      "source_kind": "new_tpu01_trajectories",
+      "tokens_aleph_chatml": {
+        "context": 9030888,
+        "supervised": 107519,
+        "total": 9138407
+      },
+      "tokens_inky_mini": {
+        "context": 7951657,
+        "supervised": 116883,
+        "total": 8068540
+      },
+      "unique_roots": 1000
+    },
+    {
+      "admitted_rows": 1000,
+      "bytes": 30466818,
+      "dedup_dropped": 0,
+      "episodes": 1000,
+      "license_clearance": "distillfall_synthetic_state_verified",
+      "raw_rows": 1000,
+      "sha256": "d6503bbe16cec24f1b832be97353919d819c92057a1b63659f6fdb5d6fd4ee49",
+      "shard_id": "tpu01_new_train_shard_04",
+      "source_kind": "new_tpu01_trajectories",
+      "tokens_aleph_chatml": {
+        "context": 9074374,
+        "supervised": 107733,
+        "total": 9182107
+      },
+      "tokens_inky_mini": {
+        "context": 7988257,
+        "supervised": 117066,
+        "total": 8105323
+      },
+      "unique_roots": 1000
+    },
+    {
+      "admitted_rows": 1000,
+      "bytes": 30647138,
+      "dedup_dropped": 0,
+      "episodes": 1000,
+      "license_clearance": "distillfall_synthetic_state_verified",
+      "raw_rows": 1000,
+      "sha256": "80556cc7bacfb6426dc8352c40289eed87163f7193ab43ba438b90e0347e1c70",
+      "shard_id": "tpu01_new_train_shard_05",
+      "source_kind": "new_tpu01_trajectories",
+      "tokens_aleph_chatml": {
+        "context": 9129612,
+        "supervised": 107631,
+        "total": 9237243
+      },
+      "tokens_inky_mini": {
+        "context": 8032374,
+        "supervised": 116977,
+        "total": 8149351
+      },
+      "unique_roots": 1000
+    },
+    {
+      "admitted_rows": 1000,
+      "bytes": 30527105,
+      "dedup_dropped": 0,
+      "episodes": 1000,
+      "license_clearance": "distillfall_synthetic_state_verified",
+      "raw_rows": 1000,
+      "sha256": "b62814796e64bc7744b4452ca139551bf010fa8bfe78c49f7cac0e9a25d017d2",
+      "shard_id": "tpu01_new_train_shard_06",
+      "source_kind": "new_tpu01_trajectories",
+      "tokens_aleph_chatml": {
+        "context": 9100969,
+        "supervised": 107571,
+        "total": 9208540
+      },
+      "tokens_inky_mini": {
+        "context": 8008682,
+        "supervised": 116929,
+        "total": 8125611
+      },
+      "unique_roots": 1000
+    },
+    {
+      "admitted_rows": 1000,
+      "bytes": 30530622,
+      "dedup_dropped": 0,
+      "episodes": 1000,
+      "license_clearance": "distillfall_synthetic_state_verified",
+      "raw_rows": 1000,
+      "sha256": "abd8605240ed84a7d7db7cfdb9a40b9f6a74caa6bbfa3ed2ecd9bb1f4f0639c3",
+      "shard_id": "tpu01_new_train_shard_07",
+      "source_kind": "new_tpu01_trajectories",
+      "tokens_aleph_chatml": {
+        "context": 9095184,
+        "supervised": 107681,
+        "total": 9202865
+      },
+      "tokens_inky_mini": {
+        "context": 8005512,
+        "supervised": 117020,
+        "total": 8122532
+      },
+      "unique_roots": 1000
+    },
+    {
+      "admitted_rows": 1000,
+      "bytes": 30829129,
+      "dedup_dropped": 0,
+      "episodes": 1000,
+      "license_clearance": "distillfall_synthetic_state_verified",
+      "raw_rows": 1000,
+      "sha256": "1cdf33c58d5753cc2dde2eedddb2602e80e848e74423e5bdbc5b0c90425869a6",
+      "shard_id": "tpu01_new_train_shard_08",
+      "source_kind": "new_tpu01_trajectories",
+      "tokens_aleph_chatml": {
+        "context": 9186246,
+        "supervised": 107630,
+        "total": 9293876
+      },
+      "tokens_inky_mini": {
+        "context": 8085181,
+        "supervised": 116978,
+        "total": 8202159
+      },
+      "unique_roots": 1000
+    },
+    {
+      "admitted_rows": 1000,
+      "bytes": 30645179,
+      "dedup_dropped": 0,
+      "episodes": 1000,
+      "license_clearance": "distillfall_synthetic_state_verified",
+      "raw_rows": 1000,
+      "sha256": "02e49d42c80fcbaddba30e784f60537fae1f3c683184d16165b31de8c19a0636",
+      "shard_id": "tpu01_new_train_shard_09",
+      "source_kind": "new_tpu01_trajectories",
+      "tokens_aleph_chatml": {
+        "context": 9132542,
+        "supervised": 107572,
+        "total": 9240114
+      },
+      "tokens_inky_mini": {
+        "context": 8040964,
+        "supervised": 116928,
+        "total": 8157892
+      },
+      "unique_roots": 1000
+    }
+  ],
+  "excluded_private_shards": [
+    {
+      "admitted_rows": 0,
+      "bytes": 6845034,
+      "raw_rows": 3942,
+      "reason": "Raw private operator chat prompts; kept strictly sealed outside training and public artifacts.",
+      "sha256": "1bb71a6447d0b96b5bcfae576e3a8c70acedc3c31cfd2de339fd194fa59946ce",
+      "shard_id": "prompt_corpus_01_private_operator",
+      "source_kind": "existing_private_sealed",
+      "status": "excluded_sealed_private"
+    },
+    {
+      "admitted_rows": 0,
+      "bytes": 88743983,
+      "raw_rows": 13838,
+      "reason": "Raw private operator chat prompts; kept strictly sealed outside training and public artifacts.",
+      "sha256": "35398288a9022342f48647bc0cfd11c62f60be9d6dc146bee23fa5929076ed3f",
+      "shard_id": "prompt_corpus_02_private_operator",
+      "source_kind": "existing_private_sealed",
+      "status": "excluded_sealed_private"
+    }
+  ],
+  "generated_utc": "2026-12-20T00:38:37Z",
+  "pinned_tokenizers": {
+    "aleph_a_1b_chatml": {
+      "tokenizer_json_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "vocab_size": 49152
+    },
+    "inkling_2_mini": {
+      "tokenizer_json_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+      "vocab_size": 200058
+    }
+  },
+  "schema": "distillfall.tpu01.shard_index.v1",
+  "summary": {
+    "combined_indexed_train_corpus": {
+      "actually_trained_tokens_per_student": {
+        "dg_aleph_a_1b_colab_tpu_v5e1": 0,
+        "dg_aleph_a_1b_local_rtx5080_by_arm": {
+          "dg_frozen_base": {
+            "context_tokens": 0,
+            "supervised_tokens": 0,
+            "total_positions": 0
+          },
+          "dg_on_dg_visited_corrections": {
+            "context_tokens": 126951,
+            "supervised_tokens": 13338,
+            "total_positions": 140289
+          },
+          "dg_on_inky_dataogre_v3": {
+            "context_tokens": 126034,
+            "supervised_tokens": 11900,
+            "total_positions": 137934
+          },
+          "dg_on_inky_unadapted": {
+            "context_tokens": 125247,
+            "supervised_tokens": 12867,
+            "total_positions": 138114
+          }
+        }
+      },
+      "tokens_aleph_chatml": {
+        "context": 99158128,
+        "supervised": 3013937,
+        "total": 102172065
+      },
+      "tokens_inky_mini": {
+        "context": 89192033,
+        "supervised": 3217849,
+        "total": 92409882
+      },
+      "total_admitted_rows": 18956,
+      "total_raw_rows": 19751,
+      "total_shards": 19,
+      "total_unique_roots": 18918
+    },
+    "existing_cleared": {
+      "admitted_rows": 8956,
+      "dedup_dropped": 795,
+      "raw_rows": 9751,
+      "shards": 9,
+      "tokens_aleph_chatml": {
+        "context": 8108945,
+        "supervised": 1937665,
+        "total": 10046610
+      },
+      "tokens_inky_mini": {
+        "context": 9050134,
+        "supervised": 2048096,
+        "total": 11098230
+      },
+      "unique_roots": 8918
+    },
+    "existing_private_excluded": {
+      "admitted_rows": 0,
+      "raw_rows": 17780,
+      "shards": 2
+    },
+    "held_out_eval_never_trained": {
+      "dev_episodes": 56,
+      "dev_roots": 48,
+      "dev_tokens": {
+        "aleph_chatml": {
+          "context": 373586,
+          "supervised": 5915,
+          "total": 379501
+        },
+        "inky_mini": {
+          "context": 335626,
+          "supervised": 6631,
+          "total": 342257
+        }
+      },
+      "sealed_test_episodes": 56,
+      "sealed_test_roots": 48,
+      "sealed_test_tokens": {
+        "aleph_chatml": {
+          "context": 383477,
+          "supervised": 6215,
+          "total": 389692
+        },
+        "inky_mini": {
+          "context": 342591,
+          "supervised": 6831,
+          "total": 349422
+        }
+      }
+    },
+    "new_tpu01_train": {
+      "admitted_rows": 10000,
+      "dedup_dropped": 0,
+      "episodes": 10000,
+      "raw_rows": 10000,
+      "shards": 10,
+      "tokens_aleph_chatml": {
+        "context": 91049183,
+        "supervised": 1076272,
+        "total": 92125455
+      },
+      "tokens_inky_mini": {
+        "context": 80141899,
+        "supervised": 1169753,
+        "total": 81311652
+      },
+      "unique_roots": 10000
+    }
+  },
+  "wall_s": 554.06,
+  "zero_duplicate_transcripts_verified": true,
+  "zero_padding_verified": true
+}
