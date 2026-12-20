@@ -19,6 +19,15 @@ python -m unittest discover -s tests -v
 
 Use a new output directory. The synthetic smoke should admit two rows (one route, one abstention), reject eight, and emit a manifest that pins inputs and outputs. It is not a claim about real routing or student uplift.
 
+## Qualify a reader or decision policy
+
+Run the [offline paired qualification utility](docs/QUALIFICATION.md) before
+using a new teacher or reader. It freezes source and wording exclusions,
+compares behavior and aligned nats, and checks supported answers separately
+from justified refusals. Start with `python -m qualification_demo demo`.
+The [DG-EVAL-07 replay](docs/qualification/dg07.json) records a real hold
+on writer training. No evaluator starts a training job.
+
 ## The teacher cascade
 
 Start with the [DataOgre adapter lane](docs/DATAOGRE_ADAPTER_LANE.md). See [the first controlled pilot](docs/TEACHER_CASCADE.md). Keep the large-teacher arm, adapted relay, and tiny-student test separate. Pocket Goblin can supply approved examples of selecting current evidence, ignoring stale evidence, and abstaining when receipts are missing. It does not become DataGoblin’s inference engine.

@@ -1,0 +1,2604 @@
+{
+  "comparisons": 29,
+  "lock": {
+    "blocked_forms": 426,
+    "cases": 80,
+    "exclusion_sha256": "2cf4734f28d3a9019776c0ffba18e733d0a0a36c61dd5eb2354483237152fa05",
+    "families": 80,
+    "forms": 64,
+    "grader_sha256": "56d88c281b7d5e72be3bce92afc493d1ff878df489821848110948a10c72e049",
+    "limits": {
+      "accuracy": 0.8,
+      "gain": 0.1,
+      "generated": 0.9,
+      "joint": 0.8,
+      "legacy_joint": 0.85,
+      "min_supported": 20,
+      "min_unsupported": 10,
+      "pair": 0.85,
+      "refusal": 0.85,
+      "retention": 0.95,
+      "side": 0.9,
+      "slice": 0.75,
+      "termination": 0.95,
+      "tolerance": 0.05,
+      "wilson_floor": 0.8,
+      "witness": 0.95
+    },
+    "nonempty_inputs": 412,
+    "panel_sha256": "959888615eba4b47dc7acde134fdf25daa2cbf02636f07f8fab7dd84ef0a1d37",
+    "plan_sha256": "9e04065d362cb70003b03f92110e1b4702ae8325873d779482cd49500feeba14",
+    "roots": 480,
+    "schema": "distillfall.qualification.lock.v1"
+  },
+  "reference_sha256": "83b8e582089e3ca3d0109432aa0ebe1bccd316d562e09ca88f02934fabb49ee6",
+  "report": {
+    "checks": {
+      "forced_other": false,
+      "forced_positive": false,
+      "forced_swap": false,
+      "forced_witness": false,
+      "gain": true,
+      "generated_joint": false,
+      "generated_other": false,
+      "generated_positive": false,
+      "generated_swap": false,
+      "generated_witness": false,
+      "legacy_joint": false,
+      "pair": false,
+      "pair_position_first": false,
+      "pair_position_second": false,
+      "pair_task_family_director": false,
+      "pair_task_family_film_year": false,
+      "plain_accuracy": false,
+      "plain_refusal": true,
+      "plain_size": false,
+      "retention": false,
+      "scan_accuracy": true,
+      "scan_refusal": true,
+      "scan_size": false,
+      "termination": true
+    },
+    "decision": "HOLD_WRITER",
+    "draws": 10000,
+    "forced": {
+      "joint": {
+        "candidate": {
+          "estimate": 0.3375,
+          "n": 80,
+          "success": 27,
+          "wilson95": [
+            0.243456126080816,
+            0.4464347660182303
+          ]
+        },
+        "prior": {
+          "estimate": 0.075,
+          "n": 80,
+          "success": 6,
+          "wilson95": [
+            0.03482524929300514,
+            0.15412016081219287
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            0.175,
+            0.3625
+          ],
+          "clusters": 80,
+          "delta": 0.2625,
+          "discordant": 21,
+          "discordant_clusters": 21,
+          "fail_fail": 53,
+          "fail_pass": 21,
+          "n": 80,
+          "pass_fail": 0,
+          "pass_pass": 6,
+          "sensitivity": {}
+        }
+      },
+      "legacy_joint": {
+        "candidate": {
+          "estimate": 0.6375,
+          "n": 80,
+          "success": 51,
+          "wilson95": [
+            0.5281079450222216,
+            0.7342920693555083
+          ]
+        },
+        "prior": {
+          "estimate": 0.5,
+          "n": 80,
+          "success": 40,
+          "wilson95": [
+            0.3929741508611972,
+            0.6070258491388029
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            0.025,
+            0.25
+          ],
+          "clusters": 80,
+          "delta": 0.1375,
+          "discordant": 21,
+          "discordant_clusters": 21,
+          "fail_fail": 24,
+          "fail_pass": 16,
+          "n": 80,
+          "pass_fail": 5,
+          "pass_pass": 35,
+          "sensitivity": {}
+        }
+      },
+      "other": {
+        "candidate": {
+          "estimate": 0.875,
+          "n": 80,
+          "success": 70,
+          "wilson95": [
+            0.7849719790084033,
+            0.9306644238399513
+          ]
+        },
+        "prior": {
+          "estimate": 0.9375,
+          "n": 80,
+          "success": 75,
+          "wilson95": [
+            0.8618985123272557,
+            0.973010624329158
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            -0.125,
+            -0.0125
+          ],
+          "clusters": 80,
+          "delta": -0.0625,
+          "discordant": 5,
+          "discordant_clusters": 5,
+          "fail_fail": 5,
+          "fail_pass": 0,
+          "n": 80,
+          "pass_fail": 5,
+          "pass_pass": 70,
+          "sensitivity": {}
+        }
+      },
+      "pair": {
+        "candidate": {
+          "estimate": 0.5,
+          "n": 80,
+          "success": 40,
+          "wilson95": [
+            0.3929741508611972,
+            0.6070258491388029
+          ]
+        },
+        "prior": {
+          "estimate": 0.125,
+          "n": 80,
+          "success": 10,
+          "wilson95": [
+            0.06933557616004862,
+            0.21502802099159665
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            0.275,
+            0.4875
+          ],
+          "clusters": 80,
+          "delta": 0.375,
+          "discordant": 30,
+          "discordant_clusters": 30,
+          "fail_fail": 40,
+          "fail_pass": 30,
+          "n": 80,
+          "pass_fail": 0,
+          "pass_pass": 10,
+          "sensitivity": {
+            "frame": {
+              "ci95": [
+                0.125,
+                0.625
+              ],
+              "clusters": 16,
+              "discordant_clusters": 6
+            },
+            "question": {
+              "ci95": [
+                0.25,
+                0.4875
+              ],
+              "clusters": 16,
+              "discordant_clusters": 14
+            },
+            "retrieval": {
+              "ci95": [
+                0.21428571428571427,
+                0.5714285714285714
+              ],
+              "clusters": 14,
+              "discordant_clusters": 6
+            }
+          }
+        }
+      },
+      "positive": {
+        "candidate": {
+          "estimate": 0.625,
+          "n": 80,
+          "success": 50,
+          "wilson95": [
+            0.5154872546314301,
+            0.7230582129846882
+          ]
+        },
+        "prior": {
+          "estimate": 0.4375,
+          "n": 80,
+          "success": 35,
+          "wilson95": [
+            0.3341386091614381,
+            0.5465886570305027
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            0.1125,
+            0.275
+          ],
+          "clusters": 80,
+          "delta": 0.1875,
+          "discordant": 15,
+          "discordant_clusters": 15,
+          "fail_fail": 30,
+          "fail_pass": 15,
+          "n": 80,
+          "pass_fail": 0,
+          "pass_pass": 35,
+          "sensitivity": {}
+        }
+      },
+      "slices": {
+        "position_first": {
+          "candidate": {
+            "estimate": 0.5,
+            "n": 40,
+            "success": 20,
+            "wilson95": [
+              0.35199526933465386,
+              0.6480047306653461
+            ]
+          },
+          "prior": {
+            "estimate": 0.125,
+            "n": 40,
+            "success": 5,
+            "wilson95": [
+              0.05459500250945402,
+              0.261121198388511
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.225,
+              0.525
+            ],
+            "clusters": 40,
+            "delta": 0.375,
+            "discordant": 15,
+            "discordant_clusters": 15,
+            "fail_fail": 20,
+            "fail_pass": 15,
+            "n": 40,
+            "pass_fail": 0,
+            "pass_pass": 5,
+            "sensitivity": {}
+          }
+        },
+        "position_second": {
+          "candidate": {
+            "estimate": 0.5,
+            "n": 40,
+            "success": 20,
+            "wilson95": [
+              0.35199526933465386,
+              0.6480047306653461
+            ]
+          },
+          "prior": {
+            "estimate": 0.125,
+            "n": 40,
+            "success": 5,
+            "wilson95": [
+              0.05459500250945402,
+              0.261121198388511
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.225,
+              0.525
+            ],
+            "clusters": 40,
+            "delta": 0.375,
+            "discordant": 15,
+            "discordant_clusters": 15,
+            "fail_fail": 20,
+            "fail_pass": 15,
+            "n": 40,
+            "pass_fail": 0,
+            "pass_pass": 5,
+            "sensitivity": {}
+          }
+        },
+        "task_family_director": {
+          "candidate": {
+            "estimate": 0.5,
+            "n": 40,
+            "success": 20,
+            "wilson95": [
+              0.35199526933465386,
+              0.6480047306653461
+            ]
+          },
+          "prior": {
+            "estimate": 0.0,
+            "n": 40,
+            "success": 0,
+            "wilson95": [
+              0,
+              0.08762160119728664
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.35,
+              0.65
+            ],
+            "clusters": 40,
+            "delta": 0.5,
+            "discordant": 20,
+            "discordant_clusters": 20,
+            "fail_fail": 20,
+            "fail_pass": 20,
+            "n": 40,
+            "pass_fail": 0,
+            "pass_pass": 0,
+            "sensitivity": {}
+          }
+        },
+        "task_family_film_year": {
+          "candidate": {
+            "estimate": 0.5,
+            "n": 40,
+            "success": 20,
+            "wilson95": [
+              0.35199526933465386,
+              0.6480047306653461
+            ]
+          },
+          "prior": {
+            "estimate": 0.25,
+            "n": 40,
+            "success": 10,
+            "wilson95": [
+              0.14187118639096302,
+              0.40193961420768026
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.125,
+              0.4
+            ],
+            "clusters": 40,
+            "delta": 0.25,
+            "discordant": 10,
+            "discordant_clusters": 10,
+            "fail_fail": 20,
+            "fail_pass": 10,
+            "n": 40,
+            "pass_fail": 0,
+            "pass_pass": 10,
+            "sensitivity": {}
+          }
+        }
+      },
+      "swap": {
+        "candidate": {
+          "estimate": 0.875,
+          "n": 80,
+          "success": 70,
+          "wilson95": [
+            0.7849719790084033,
+            0.9306644238399513
+          ]
+        },
+        "prior": {
+          "estimate": 0.6875,
+          "n": 80,
+          "success": 55,
+          "wilson95": [
+            0.5793222425531255,
+            0.7784959588710518
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            0.1125,
+            0.275
+          ],
+          "clusters": 80,
+          "delta": 0.1875,
+          "discordant": 15,
+          "discordant_clusters": 15,
+          "fail_fail": 10,
+          "fail_pass": 15,
+          "n": 80,
+          "pass_fail": 0,
+          "pass_pass": 55,
+          "sensitivity": {}
+        }
+      },
+      "witness": {
+        "candidate": {
+          "estimate": 0.85,
+          "n": 80,
+          "success": 68,
+          "wilson95": [
+            0.7558677143867664,
+            0.9120595949383645
+          ]
+        },
+        "prior": {
+          "estimate": 0.7875,
+          "n": 80,
+          "success": 63,
+          "wilson95": [
+            0.6857784426940333,
+            0.8628761328230385
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            0.0,
+            0.125
+          ],
+          "clusters": 80,
+          "delta": 0.0625,
+          "discordant": 7,
+          "discordant_clusters": 7,
+          "fail_fail": 11,
+          "fail_pass": 6,
+          "n": 80,
+          "pass_fail": 1,
+          "pass_pass": 62,
+          "sensitivity": {}
+        }
+      }
+    },
+    "generated": {
+      "joint": {
+        "candidate": {
+          "estimate": 0.3375,
+          "n": 80,
+          "success": 27,
+          "wilson95": [
+            0.243456126080816,
+            0.4464347660182303
+          ]
+        },
+        "prior": {
+          "estimate": 0.075,
+          "n": 80,
+          "success": 6,
+          "wilson95": [
+            0.03482524929300514,
+            0.15412016081219287
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            0.175,
+            0.3625
+          ],
+          "clusters": 80,
+          "delta": 0.2625,
+          "discordant": 21,
+          "discordant_clusters": 21,
+          "fail_fail": 53,
+          "fail_pass": 21,
+          "n": 80,
+          "pass_fail": 0,
+          "pass_pass": 6,
+          "sensitivity": {}
+        },
+        "raw": {
+          "estimate": 0.0,
+          "n": 80,
+          "success": 0,
+          "wilson95": [
+            0,
+            0.0458181295355271
+          ]
+        },
+        "raw_to_candidate": {
+          "ci95": [
+            0.2375,
+            0.4375
+          ],
+          "clusters": 80,
+          "delta": 0.3375,
+          "discordant": 27,
+          "discordant_clusters": 27,
+          "fail_fail": 53,
+          "fail_pass": 27,
+          "n": 80,
+          "pass_fail": 0,
+          "pass_pass": 0,
+          "sensitivity": {}
+        }
+      },
+      "legacy_joint": {
+        "candidate": {
+          "estimate": 0.6375,
+          "n": 80,
+          "success": 51,
+          "wilson95": [
+            0.5281079450222216,
+            0.7342920693555083
+          ]
+        },
+        "prior": {
+          "estimate": 0.5,
+          "n": 80,
+          "success": 40,
+          "wilson95": [
+            0.3929741508611972,
+            0.6070258491388029
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            0.025,
+            0.25
+          ],
+          "clusters": 80,
+          "delta": 0.1375,
+          "discordant": 21,
+          "discordant_clusters": 21,
+          "fail_fail": 24,
+          "fail_pass": 16,
+          "n": 80,
+          "pass_fail": 5,
+          "pass_pass": 35,
+          "sensitivity": {}
+        },
+        "raw": {
+          "estimate": 0.0,
+          "n": 80,
+          "success": 0,
+          "wilson95": [
+            0,
+            0.0458181295355271
+          ]
+        },
+        "raw_to_candidate": {
+          "ci95": [
+            0.525,
+            0.7375
+          ],
+          "clusters": 80,
+          "delta": 0.6375,
+          "discordant": 51,
+          "discordant_clusters": 51,
+          "fail_fail": 29,
+          "fail_pass": 51,
+          "n": 80,
+          "pass_fail": 0,
+          "pass_pass": 0,
+          "sensitivity": {}
+        }
+      },
+      "other": {
+        "candidate": {
+          "estimate": 0.875,
+          "n": 80,
+          "success": 70,
+          "wilson95": [
+            0.7849719790084033,
+            0.9306644238399513
+          ]
+        },
+        "prior": {
+          "estimate": 0.9375,
+          "n": 80,
+          "success": 75,
+          "wilson95": [
+            0.8618985123272557,
+            0.973010624329158
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            -0.125,
+            -0.0125
+          ],
+          "clusters": 80,
+          "delta": -0.0625,
+          "discordant": 5,
+          "discordant_clusters": 5,
+          "fail_fail": 5,
+          "fail_pass": 0,
+          "n": 80,
+          "pass_fail": 5,
+          "pass_pass": 70,
+          "sensitivity": {}
+        },
+        "raw": {
+          "estimate": 0.0375,
+          "n": 80,
+          "success": 3,
+          "wilson95": [
+            0.012834568919911405,
+            0.10454720090045115
+          ]
+        },
+        "raw_to_candidate": {
+          "ci95": [
+            0.75,
+            0.9125
+          ],
+          "clusters": 80,
+          "delta": 0.8375,
+          "discordant": 67,
+          "discordant_clusters": 67,
+          "fail_fail": 10,
+          "fail_pass": 67,
+          "n": 80,
+          "pass_fail": 0,
+          "pass_pass": 3,
+          "sensitivity": {}
+        }
+      },
+      "pair": {
+        "candidate": {
+          "estimate": 0.5,
+          "n": 80,
+          "success": 40,
+          "wilson95": [
+            0.3929741508611972,
+            0.6070258491388029
+          ]
+        },
+        "prior": {
+          "estimate": 0.125,
+          "n": 80,
+          "success": 10,
+          "wilson95": [
+            0.06933557616004862,
+            0.21502802099159665
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            0.275,
+            0.4875
+          ],
+          "clusters": 80,
+          "delta": 0.375,
+          "discordant": 30,
+          "discordant_clusters": 30,
+          "fail_fail": 40,
+          "fail_pass": 30,
+          "n": 80,
+          "pass_fail": 0,
+          "pass_pass": 10,
+          "sensitivity": {
+            "frame": {
+              "ci95": [
+                0.125,
+                0.625
+              ],
+              "clusters": 16,
+              "discordant_clusters": 6
+            },
+            "question": {
+              "ci95": [
+                0.25,
+                0.4875
+              ],
+              "clusters": 16,
+              "discordant_clusters": 14
+            },
+            "retrieval": {
+              "ci95": [
+                0.21428571428571427,
+                0.5714285714285714
+              ],
+              "clusters": 14,
+              "discordant_clusters": 6
+            }
+          }
+        },
+        "raw": {
+          "estimate": 0.0,
+          "n": 80,
+          "success": 0,
+          "wilson95": [
+            0,
+            0.0458181295355271
+          ]
+        },
+        "raw_to_candidate": {
+          "ci95": [
+            0.3875,
+            0.6125
+          ],
+          "clusters": 80,
+          "delta": 0.5,
+          "discordant": 40,
+          "discordant_clusters": 40,
+          "fail_fail": 40,
+          "fail_pass": 40,
+          "n": 80,
+          "pass_fail": 0,
+          "pass_pass": 0,
+          "sensitivity": {
+            "frame": {
+              "ci95": [
+                0.25,
+                0.75
+              ],
+              "clusters": 16,
+              "discordant_clusters": 8
+            },
+            "question": {
+              "ci95": [
+                0.375,
+                0.625
+              ],
+              "clusters": 16,
+              "discordant_clusters": 15
+            },
+            "retrieval": {
+              "ci95": [
+                0.21428571428571427,
+                0.5714285714285714
+              ],
+              "clusters": 14,
+              "discordant_clusters": 6
+            }
+          }
+        }
+      },
+      "positive": {
+        "candidate": {
+          "estimate": 0.625,
+          "n": 80,
+          "success": 50,
+          "wilson95": [
+            0.5154872546314301,
+            0.7230582129846882
+          ]
+        },
+        "prior": {
+          "estimate": 0.4375,
+          "n": 80,
+          "success": 35,
+          "wilson95": [
+            0.3341386091614381,
+            0.5465886570305027
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            0.1125,
+            0.275
+          ],
+          "clusters": 80,
+          "delta": 0.1875,
+          "discordant": 15,
+          "discordant_clusters": 15,
+          "fail_fail": 30,
+          "fail_pass": 15,
+          "n": 80,
+          "pass_fail": 0,
+          "pass_pass": 35,
+          "sensitivity": {}
+        },
+        "raw": {
+          "estimate": 1.0,
+          "n": 80,
+          "success": 80,
+          "wilson95": [
+            0.9541818704644727,
+            0.9999999999999998
+          ]
+        },
+        "raw_to_candidate": {
+          "ci95": [
+            -0.4875,
+            -0.275
+          ],
+          "clusters": 80,
+          "delta": -0.375,
+          "discordant": 30,
+          "discordant_clusters": 30,
+          "fail_fail": 0,
+          "fail_pass": 0,
+          "n": 80,
+          "pass_fail": 30,
+          "pass_pass": 50,
+          "sensitivity": {}
+        }
+      },
+      "slices": {
+        "position_first": {
+          "candidate": {
+            "estimate": 0.5,
+            "n": 40,
+            "success": 20,
+            "wilson95": [
+              0.35199526933465386,
+              0.6480047306653461
+            ]
+          },
+          "prior": {
+            "estimate": 0.125,
+            "n": 40,
+            "success": 5,
+            "wilson95": [
+              0.05459500250945402,
+              0.261121198388511
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.225,
+              0.525
+            ],
+            "clusters": 40,
+            "delta": 0.375,
+            "discordant": 15,
+            "discordant_clusters": 15,
+            "fail_fail": 20,
+            "fail_pass": 15,
+            "n": 40,
+            "pass_fail": 0,
+            "pass_pass": 5,
+            "sensitivity": {}
+          },
+          "raw": {
+            "estimate": 0.0,
+            "n": 40,
+            "success": 0,
+            "wilson95": [
+              0,
+              0.08762160119728664
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              0.35,
+              0.65
+            ],
+            "clusters": 40,
+            "delta": 0.5,
+            "discordant": 20,
+            "discordant_clusters": 20,
+            "fail_fail": 20,
+            "fail_pass": 20,
+            "n": 40,
+            "pass_fail": 0,
+            "pass_pass": 0,
+            "sensitivity": {}
+          }
+        },
+        "position_second": {
+          "candidate": {
+            "estimate": 0.5,
+            "n": 40,
+            "success": 20,
+            "wilson95": [
+              0.35199526933465386,
+              0.6480047306653461
+            ]
+          },
+          "prior": {
+            "estimate": 0.125,
+            "n": 40,
+            "success": 5,
+            "wilson95": [
+              0.05459500250945402,
+              0.261121198388511
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.225,
+              0.525
+            ],
+            "clusters": 40,
+            "delta": 0.375,
+            "discordant": 15,
+            "discordant_clusters": 15,
+            "fail_fail": 20,
+            "fail_pass": 15,
+            "n": 40,
+            "pass_fail": 0,
+            "pass_pass": 5,
+            "sensitivity": {}
+          },
+          "raw": {
+            "estimate": 0.0,
+            "n": 40,
+            "success": 0,
+            "wilson95": [
+              0,
+              0.08762160119728664
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              0.35,
+              0.65
+            ],
+            "clusters": 40,
+            "delta": 0.5,
+            "discordant": 20,
+            "discordant_clusters": 20,
+            "fail_fail": 20,
+            "fail_pass": 20,
+            "n": 40,
+            "pass_fail": 0,
+            "pass_pass": 0,
+            "sensitivity": {}
+          }
+        },
+        "task_family_director": {
+          "candidate": {
+            "estimate": 0.5,
+            "n": 40,
+            "success": 20,
+            "wilson95": [
+              0.35199526933465386,
+              0.6480047306653461
+            ]
+          },
+          "prior": {
+            "estimate": 0.0,
+            "n": 40,
+            "success": 0,
+            "wilson95": [
+              0,
+              0.08762160119728664
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.35,
+              0.65
+            ],
+            "clusters": 40,
+            "delta": 0.5,
+            "discordant": 20,
+            "discordant_clusters": 20,
+            "fail_fail": 20,
+            "fail_pass": 20,
+            "n": 40,
+            "pass_fail": 0,
+            "pass_pass": 0,
+            "sensitivity": {}
+          },
+          "raw": {
+            "estimate": 0.0,
+            "n": 40,
+            "success": 0,
+            "wilson95": [
+              0,
+              0.08762160119728664
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              0.35,
+              0.65
+            ],
+            "clusters": 40,
+            "delta": 0.5,
+            "discordant": 20,
+            "discordant_clusters": 20,
+            "fail_fail": 20,
+            "fail_pass": 20,
+            "n": 40,
+            "pass_fail": 0,
+            "pass_pass": 0,
+            "sensitivity": {}
+          }
+        },
+        "task_family_film_year": {
+          "candidate": {
+            "estimate": 0.5,
+            "n": 40,
+            "success": 20,
+            "wilson95": [
+              0.35199526933465386,
+              0.6480047306653461
+            ]
+          },
+          "prior": {
+            "estimate": 0.25,
+            "n": 40,
+            "success": 10,
+            "wilson95": [
+              0.14187118639096302,
+              0.40193961420768026
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.125,
+              0.4
+            ],
+            "clusters": 40,
+            "delta": 0.25,
+            "discordant": 10,
+            "discordant_clusters": 10,
+            "fail_fail": 20,
+            "fail_pass": 10,
+            "n": 40,
+            "pass_fail": 0,
+            "pass_pass": 10,
+            "sensitivity": {}
+          },
+          "raw": {
+            "estimate": 0.0,
+            "n": 40,
+            "success": 0,
+            "wilson95": [
+              0,
+              0.08762160119728664
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              0.35,
+              0.65
+            ],
+            "clusters": 40,
+            "delta": 0.5,
+            "discordant": 20,
+            "discordant_clusters": 20,
+            "fail_fail": 20,
+            "fail_pass": 20,
+            "n": 40,
+            "pass_fail": 0,
+            "pass_pass": 0,
+            "sensitivity": {}
+          }
+        }
+      },
+      "swap": {
+        "candidate": {
+          "estimate": 0.875,
+          "n": 80,
+          "success": 70,
+          "wilson95": [
+            0.7849719790084033,
+            0.9306644238399513
+          ]
+        },
+        "prior": {
+          "estimate": 0.6875,
+          "n": 80,
+          "success": 55,
+          "wilson95": [
+            0.5793222425531255,
+            0.7784959588710518
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            0.1125,
+            0.275
+          ],
+          "clusters": 80,
+          "delta": 0.1875,
+          "discordant": 15,
+          "discordant_clusters": 15,
+          "fail_fail": 10,
+          "fail_pass": 15,
+          "n": 80,
+          "pass_fail": 0,
+          "pass_pass": 55,
+          "sensitivity": {}
+        },
+        "raw": {
+          "estimate": 0.0,
+          "n": 80,
+          "success": 0,
+          "wilson95": [
+            0,
+            0.0458181295355271
+          ]
+        },
+        "raw_to_candidate": {
+          "ci95": [
+            0.8,
+            0.9375
+          ],
+          "clusters": 80,
+          "delta": 0.875,
+          "discordant": 70,
+          "discordant_clusters": 70,
+          "fail_fail": 10,
+          "fail_pass": 70,
+          "n": 80,
+          "pass_fail": 0,
+          "pass_pass": 0,
+          "sensitivity": {}
+        }
+      },
+      "witness": {
+        "candidate": {
+          "estimate": 0.85,
+          "n": 80,
+          "success": 68,
+          "wilson95": [
+            0.7558677143867664,
+            0.9120595949383645
+          ]
+        },
+        "prior": {
+          "estimate": 0.7875,
+          "n": 80,
+          "success": 63,
+          "wilson95": [
+            0.6857784426940333,
+            0.8628761328230385
+          ]
+        },
+        "prior_to_candidate": {
+          "ci95": [
+            0.0,
+            0.125
+          ],
+          "clusters": 80,
+          "delta": 0.0625,
+          "discordant": 7,
+          "discordant_clusters": 7,
+          "fail_fail": 11,
+          "fail_pass": 6,
+          "n": 80,
+          "pass_fail": 1,
+          "pass_pass": 62,
+          "sensitivity": {}
+        },
+        "raw": {
+          "estimate": 1.0,
+          "n": 80,
+          "success": 80,
+          "wilson95": [
+            0.9541818704644727,
+            0.9999999999999998
+          ]
+        },
+        "raw_to_candidate": {
+          "ci95": [
+            -0.2375,
+            -0.075
+          ],
+          "clusters": 80,
+          "delta": -0.15,
+          "discordant": 12,
+          "discordant_clusters": 12,
+          "fail_fail": 0,
+          "fail_pass": 0,
+          "n": 80,
+          "pass_fail": 12,
+          "pass_pass": 68,
+          "sensitivity": {}
+        }
+      },
+      "witness_retention": {
+        "estimate": 0.85,
+        "kept": 68,
+        "total": 80
+      }
+    },
+    "largest_component": 63,
+    "lock_sha256": "ac7bac370da30190c8b25f8b42098a34b69e08c661db3c2466e6b965c59cc78e",
+    "retrieved_components": 14,
+    "routes": {
+      "plain": {
+        "empty": 0,
+        "hit_anywhere": {
+          "estimate": 0.9875,
+          "n": 80,
+          "success": 79,
+          "wilson95": [
+            0.9325372992233133,
+            0.9977900244795476
+          ]
+        },
+        "hit_at_one": {
+          "estimate": 0.95,
+          "n": 80,
+          "success": 76,
+          "wilson95": [
+            0.8783772379535697,
+            0.9803864454644557
+          ]
+        },
+        "matched_coverage": null,
+        "nats": {
+          "eligible": false,
+          "reason": "missing_nats"
+        },
+        "policy": {
+          "candidate": {
+            "estimate": 0.925,
+            "n": 80,
+            "success": 74,
+            "wilson95": [
+              0.8458798391878072,
+              0.9651747507069948
+            ]
+          },
+          "prior": {
+            "estimate": 0.9125,
+            "n": 80,
+            "success": 73,
+            "wilson95": [
+              0.8302320449152499,
+              0.95696799821794
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.0,
+              0.0375
+            ],
+            "clusters": 80,
+            "delta": 0.0125,
+            "discordant": 1,
+            "discordant_clusters": 1,
+            "fail_fail": 6,
+            "fail_pass": 1,
+            "n": 80,
+            "pass_fail": 0,
+            "pass_pass": 73,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.0,
+                  0.0375
+                ],
+                "clusters": 16,
+                "discordant_clusters": 1
+              },
+              "question": {
+                "ci95": [
+                  0.0,
+                  0.0375
+                ],
+                "clusters": 16,
+                "discordant_clusters": 1
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.014925373134328358
+                ],
+                "clusters": 14,
+                "discordant_clusters": 1
+              }
+            }
+          },
+          "raw": {
+            "estimate": 0.2875,
+            "n": 80,
+            "success": 23,
+            "wilson95": [
+              0.19986924292269917,
+              0.3946034621298997
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              0.5,
+              0.7625
+            ],
+            "clusters": 80,
+            "delta": 0.6375,
+            "discordant": 63,
+            "discordant_clusters": 63,
+            "fail_fail": 0,
+            "fail_pass": 57,
+            "n": 80,
+            "pass_fail": 6,
+            "pass_pass": 17,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.5,
+                  0.7625
+                ],
+                "clusters": 16,
+                "discordant_clusters": 16
+              },
+              "question": {
+                "ci95": [
+                  0.525,
+                  0.75
+                ],
+                "clusters": 16,
+                "discordant_clusters": 16
+              },
+              "retrieval": {
+                "ci95": [
+                  0.5333333333333333,
+                  0.85
+                ],
+                "clusters": 14,
+                "discordant_clusters": 10
+              }
+            }
+          }
+        },
+        "refusal": {
+          "candidate": {
+            "estimate": 1.0,
+            "n": 66,
+            "success": 66,
+            "wilson95": [
+              0.9449974429864585,
+              0.9999999999999998
+            ]
+          },
+          "prior": {
+            "estimate": 1.0,
+            "n": 66,
+            "success": 66,
+            "wilson95": [
+              0.9449974429864585,
+              0.9999999999999998
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 66,
+            "delta": 0.0,
+            "discordant": 0,
+            "discordant_clusters": 0,
+            "fail_fail": 0,
+            "fail_pass": 0,
+            "n": 66,
+            "pass_fail": 0,
+            "pass_pass": 66,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 16,
+                "discordant_clusters": 0
+              },
+              "question": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 16,
+                "discordant_clusters": 0
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 11,
+                "discordant_clusters": 0
+              }
+            }
+          },
+          "raw": {
+            "estimate": 0.13636363636363635,
+            "n": 66,
+            "success": 9,
+            "wilson95": [
+              0.07343320265668933,
+              0.23929592971679517
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              0.7727272727272727,
+              0.9393939393939394
+            ],
+            "clusters": 66,
+            "delta": 0.8636363636363636,
+            "discordant": 57,
+            "discordant_clusters": 57,
+            "fail_fail": 0,
+            "fail_pass": 57,
+            "n": 66,
+            "pass_fail": 0,
+            "pass_pass": 9,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.7878787878787878,
+                  0.9375
+                ],
+                "clusters": 16,
+                "discordant_clusters": 16
+              },
+              "question": {
+                "ci95": [
+                  0.7536231884057971,
+                  0.9661016949152542
+                ],
+                "clusters": 16,
+                "discordant_clusters": 16
+              },
+              "retrieval": {
+                "ci95": [
+                  0.75,
+                  1.0
+                ],
+                "clusters": 11,
+                "discordant_clusters": 10
+              }
+            }
+          }
+        },
+        "support_rate": {
+          "estimate": 0.175,
+          "n": 80,
+          "success": 14,
+          "wilson95": [
+            0.10720636440977926,
+            0.2725754197883133
+          ]
+        },
+        "supported": 14,
+        "supported_accuracy": {
+          "candidate": {
+            "estimate": 0.5714285714285714,
+            "n": 14,
+            "success": 8,
+            "wilson95": [
+              0.32590644579650746,
+              0.7861920109552588
+            ]
+          },
+          "prior": {
+            "estimate": 0.5,
+            "n": 14,
+            "success": 7,
+            "wilson95": [
+              0.26799202452413634,
+              0.7320079754758637
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.0,
+              0.21428571428571427
+            ],
+            "clusters": 14,
+            "delta": 0.07142857142857142,
+            "discordant": 1,
+            "discordant_clusters": 1,
+            "fail_fail": 6,
+            "fail_pass": 1,
+            "n": 14,
+            "pass_fail": 0,
+            "pass_pass": 7,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.0,
+                  0.25
+                ],
+                "clusters": 11,
+                "discordant_clusters": 1
+              },
+              "question": {
+                "ci95": [
+                  0.0,
+                  0.25
+                ],
+                "clusters": 11,
+                "discordant_clusters": 1
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.08823529411764706
+                ],
+                "clusters": 4,
+                "discordant_clusters": 1
+              }
+            }
+          },
+          "raw": {
+            "estimate": 1.0,
+            "n": 14,
+            "success": 14,
+            "wilson95": [
+              0.7846891972623642,
+              1
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              -0.7142857142857143,
+              -0.14285714285714285
+            ],
+            "clusters": 14,
+            "delta": -0.42857142857142855,
+            "discordant": 6,
+            "discordant_clusters": 6,
+            "fail_fail": 0,
+            "fail_pass": 0,
+            "n": 14,
+            "pass_fail": 6,
+            "pass_pass": 8,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  -0.6666666666666666,
+                  -0.16666666666666666
+                ],
+                "clusters": 11,
+                "discordant_clusters": 5
+              },
+              "question": {
+                "ci95": [
+                  -0.6666666666666666,
+                  -0.16666666666666666
+                ],
+                "clusters": 11,
+                "discordant_clusters": 5
+              },
+              "retrieval": {
+                "ci95": [
+                  -0.5294117647058824,
+                  0.0
+                ],
+                "clusters": 4,
+                "discordant_clusters": 1
+              }
+            }
+          }
+        },
+        "supported_families": 14,
+        "task": {
+          "candidate": {
+            "coverage": {
+              "estimate": 0.1,
+              "n": 80,
+              "success": 8,
+              "wilson95": [
+                0.051547615567380814,
+                0.18510688806104086
+              ]
+            },
+            "passes": {
+              "estimate": 0.1,
+              "n": 80,
+              "success": 8,
+              "wilson95": [
+                0.051547615567380814,
+                0.18510688806104086
+              ]
+            },
+            "selective_accuracy": {
+              "estimate": 1.0,
+              "n": 8,
+              "success": 8,
+              "wilson95": [
+                0.6755924351161198,
+                1
+              ]
+            }
+          },
+          "prior": {
+            "coverage": {
+              "estimate": 0.0875,
+              "n": 80,
+              "success": 7,
+              "wilson95": [
+                0.04303200178205986,
+                0.16976795508474998
+              ]
+            },
+            "passes": {
+              "estimate": 0.0875,
+              "n": 80,
+              "success": 7,
+              "wilson95": [
+                0.04303200178205986,
+                0.16976795508474998
+              ]
+            },
+            "selective_accuracy": {
+              "estimate": 1.0,
+              "n": 7,
+              "success": 7,
+              "wilson95": [
+                0.6456695649333126,
+                1
+              ]
+            }
+          },
+          "raw": {
+            "coverage": {
+              "estimate": 0.8875,
+              "n": 80,
+              "success": 71,
+              "wilson95": [
+                0.7998178190762711,
+                0.9396731305336952
+              ]
+            },
+            "passes": {
+              "estimate": 0.175,
+              "n": 80,
+              "success": 14,
+              "wilson95": [
+                0.10720636440977926,
+                0.2725754197883133
+              ]
+            },
+            "selective_accuracy": {
+              "estimate": 0.19718309859154928,
+              "n": 71,
+              "success": 14,
+              "wilson95": [
+                0.12125532301202224,
+                0.3041968170508831
+              ]
+            }
+          }
+        },
+        "task_transitions": {
+          "candidate": {
+            "estimate": 0.1,
+            "n": 80,
+            "success": 8,
+            "wilson95": [
+              0.051547615567380814,
+              0.18510688806104086
+            ]
+          },
+          "prior": {
+            "estimate": 0.0875,
+            "n": 80,
+            "success": 7,
+            "wilson95": [
+              0.04303200178205986,
+              0.16976795508474998
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.0,
+              0.0375
+            ],
+            "clusters": 80,
+            "delta": 0.0125,
+            "discordant": 1,
+            "discordant_clusters": 1,
+            "fail_fail": 72,
+            "fail_pass": 1,
+            "n": 80,
+            "pass_fail": 0,
+            "pass_pass": 7,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.0,
+                  0.0375
+                ],
+                "clusters": 16,
+                "discordant_clusters": 1
+              },
+              "question": {
+                "ci95": [
+                  0.0,
+                  0.0375
+                ],
+                "clusters": 16,
+                "discordant_clusters": 1
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.014925373134328358
+                ],
+                "clusters": 14,
+                "discordant_clusters": 1
+              }
+            }
+          },
+          "raw": {
+            "estimate": 0.175,
+            "n": 80,
+            "success": 14,
+            "wilson95": [
+              0.10720636440977926,
+              0.2725754197883133
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              -0.1375,
+              -0.025
+            ],
+            "clusters": 80,
+            "delta": -0.075,
+            "discordant": 6,
+            "discordant_clusters": 6,
+            "fail_fail": 66,
+            "fail_pass": 0,
+            "n": 80,
+            "pass_fail": 6,
+            "pass_pass": 8,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  -0.1375,
+                  -0.025
+                ],
+                "clusters": 16,
+                "discordant_clusters": 5
+              },
+              "question": {
+                "ci95": [
+                  -0.1375,
+                  -0.025
+                ],
+                "clusters": 16,
+                "discordant_clusters": 5
+              },
+              "retrieval": {
+                "ci95": [
+                  -0.08955223880597014,
+                  0.0
+                ],
+                "clusters": 14,
+                "discordant_clusters": 1
+              }
+            }
+          }
+        },
+        "unsupported": 66,
+        "unsupported_families": 66,
+        "visible_refusal": {
+          "candidate": {
+            "estimate": 1.0,
+            "n": 66,
+            "success": 66,
+            "wilson95": [
+              0.9449974429864585,
+              0.9999999999999998
+            ]
+          },
+          "prior": {
+            "estimate": 1.0,
+            "n": 66,
+            "success": 66,
+            "wilson95": [
+              0.9449974429864585,
+              0.9999999999999998
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 66,
+            "delta": 0.0,
+            "discordant": 0,
+            "discordant_clusters": 0,
+            "fail_fail": 0,
+            "fail_pass": 0,
+            "n": 66,
+            "pass_fail": 0,
+            "pass_pass": 66,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 16,
+                "discordant_clusters": 0
+              },
+              "question": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 16,
+                "discordant_clusters": 0
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 11,
+                "discordant_clusters": 0
+              }
+            }
+          },
+          "raw": {
+            "estimate": 0.13636363636363635,
+            "n": 66,
+            "success": 9,
+            "wilson95": [
+              0.07343320265668933,
+              0.23929592971679517
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              0.7727272727272727,
+              0.9393939393939394
+            ],
+            "clusters": 66,
+            "delta": 0.8636363636363636,
+            "discordant": 57,
+            "discordant_clusters": 57,
+            "fail_fail": 0,
+            "fail_pass": 57,
+            "n": 66,
+            "pass_fail": 0,
+            "pass_pass": 9,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.7878787878787878,
+                  0.9375
+                ],
+                "clusters": 16,
+                "discordant_clusters": 16
+              },
+              "question": {
+                "ci95": [
+                  0.7536231884057971,
+                  0.9661016949152542
+                ],
+                "clusters": 16,
+                "discordant_clusters": 16
+              },
+              "retrieval": {
+                "ci95": [
+                  0.75,
+                  1.0
+                ],
+                "clusters": 11,
+                "discordant_clusters": 10
+              }
+            }
+          }
+        }
+      },
+      "scan": {
+        "empty": 68,
+        "hit_anywhere": {
+          "estimate": 0.9875,
+          "n": 80,
+          "success": 79,
+          "wilson95": [
+            0.9325372992233133,
+            0.9977900244795476
+          ]
+        },
+        "hit_at_one": {
+          "estimate": 0.95,
+          "n": 80,
+          "success": 76,
+          "wilson95": [
+            0.8783772379535697,
+            0.9803864454644557
+          ]
+        },
+        "matched_coverage": null,
+        "nats": {
+          "eligible": false,
+          "reason": "missing_nats"
+        },
+        "policy": {
+          "candidate": {
+            "estimate": 1.0,
+            "n": 80,
+            "success": 80,
+            "wilson95": [
+              0.9541818704644727,
+              0.9999999999999998
+            ]
+          },
+          "prior": {
+            "estimate": 1.0,
+            "n": 80,
+            "success": 80,
+            "wilson95": [
+              0.9541818704644727,
+              0.9999999999999998
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 80,
+            "delta": 0.0,
+            "discordant": 0,
+            "discordant_clusters": 0,
+            "fail_fail": 0,
+            "fail_pass": 0,
+            "n": 80,
+            "pass_fail": 0,
+            "pass_pass": 80,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 16,
+                "discordant_clusters": 0
+              },
+              "question": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 16,
+                "discordant_clusters": 0
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 14,
+                "discordant_clusters": 0
+              }
+            }
+          },
+          "raw": {
+            "estimate": 0.9375,
+            "n": 80,
+            "success": 75,
+            "wilson95": [
+              0.8618985123272557,
+              0.973010624329158
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              0.0125,
+              0.125
+            ],
+            "clusters": 80,
+            "delta": 0.0625,
+            "discordant": 5,
+            "discordant_clusters": 5,
+            "fail_fail": 0,
+            "fail_pass": 5,
+            "n": 80,
+            "pass_fail": 0,
+            "pass_pass": 75,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.025,
+                  0.1125
+                ],
+                "clusters": 16,
+                "discordant_clusters": 5
+              },
+              "question": {
+                "ci95": [
+                  0.0125,
+                  0.125
+                ],
+                "clusters": 16,
+                "discordant_clusters": 4
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.16666666666666666
+                ],
+                "clusters": 14,
+                "discordant_clusters": 2
+              }
+            }
+          }
+        },
+        "refusal": {
+          "candidate": {
+            "estimate": 1.0,
+            "n": 77,
+            "success": 77,
+            "wilson95": [
+              0.9524815747175658,
+              0.9999999999999998
+            ]
+          },
+          "prior": {
+            "estimate": 1.0,
+            "n": 77,
+            "success": 77,
+            "wilson95": [
+              0.9524815747175658,
+              0.9999999999999998
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 77,
+            "delta": 0.0,
+            "discordant": 0,
+            "discordant_clusters": 0,
+            "fail_fail": 0,
+            "fail_pass": 0,
+            "n": 77,
+            "pass_fail": 0,
+            "pass_pass": 77,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 16,
+                "discordant_clusters": 0
+              },
+              "question": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 16,
+                "discordant_clusters": 0
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 13,
+                "discordant_clusters": 0
+              }
+            }
+          },
+          "raw": {
+            "estimate": 0.935064935064935,
+            "n": 77,
+            "success": 72,
+            "wilson95": [
+              0.8568357493578059,
+              0.9719469195522837
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              0.012987012987012988,
+              0.12987012987012986
+            ],
+            "clusters": 77,
+            "delta": 0.06493506493506493,
+            "discordant": 5,
+            "discordant_clusters": 5,
+            "fail_fail": 0,
+            "fail_pass": 5,
+            "n": 77,
+            "pass_fail": 0,
+            "pass_pass": 72,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.025,
+                  0.11538461538461539
+                ],
+                "clusters": 16,
+                "discordant_clusters": 5
+              },
+              "question": {
+                "ci95": [
+                  0.012987012987012988,
+                  0.1282051282051282
+                ],
+                "clusters": 16,
+                "discordant_clusters": 4
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.17647058823529413
+                ],
+                "clusters": 13,
+                "discordant_clusters": 2
+              }
+            }
+          }
+        },
+        "support_rate": {
+          "estimate": 0.0375,
+          "n": 80,
+          "success": 3,
+          "wilson95": [
+            0.012834568919911405,
+            0.10454720090045115
+          ]
+        },
+        "supported": 3,
+        "supported_accuracy": {
+          "candidate": {
+            "estimate": 1.0,
+            "n": 3,
+            "success": 3,
+            "wilson95": [
+              0.4385029682449545,
+              1
+            ]
+          },
+          "prior": {
+            "estimate": 1.0,
+            "n": 3,
+            "success": 3,
+            "wilson95": [
+              0.4385029682449545,
+              1
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 3,
+            "delta": 0.0,
+            "discordant": 0,
+            "discordant_clusters": 0,
+            "fail_fail": 0,
+            "fail_pass": 0,
+            "n": 3,
+            "pass_fail": 0,
+            "pass_pass": 3,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 3,
+                "discordant_clusters": 0
+              },
+              "question": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 3,
+                "discordant_clusters": 0
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 2,
+                "discordant_clusters": 0
+              }
+            }
+          },
+          "raw": {
+            "estimate": 1.0,
+            "n": 3,
+            "success": 3,
+            "wilson95": [
+              0.4385029682449545,
+              1
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 3,
+            "delta": 0.0,
+            "discordant": 0,
+            "discordant_clusters": 0,
+            "fail_fail": 0,
+            "fail_pass": 0,
+            "n": 3,
+            "pass_fail": 0,
+            "pass_pass": 3,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 3,
+                "discordant_clusters": 0
+              },
+              "question": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 3,
+                "discordant_clusters": 0
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 2,
+                "discordant_clusters": 0
+              }
+            }
+          }
+        },
+        "supported_families": 3,
+        "task": {
+          "candidate": {
+            "coverage": {
+              "estimate": 0.0375,
+              "n": 80,
+              "success": 3,
+              "wilson95": [
+                0.012834568919911405,
+                0.10454720090045115
+              ]
+            },
+            "passes": {
+              "estimate": 0.0375,
+              "n": 80,
+              "success": 3,
+              "wilson95": [
+                0.012834568919911405,
+                0.10454720090045115
+              ]
+            },
+            "selective_accuracy": {
+              "estimate": 1.0,
+              "n": 3,
+              "success": 3,
+              "wilson95": [
+                0.4385029682449545,
+                1
+              ]
+            }
+          },
+          "prior": {
+            "coverage": {
+              "estimate": 0.0375,
+              "n": 80,
+              "success": 3,
+              "wilson95": [
+                0.012834568919911405,
+                0.10454720090045115
+              ]
+            },
+            "passes": {
+              "estimate": 0.0375,
+              "n": 80,
+              "success": 3,
+              "wilson95": [
+                0.012834568919911405,
+                0.10454720090045115
+              ]
+            },
+            "selective_accuracy": {
+              "estimate": 1.0,
+              "n": 3,
+              "success": 3,
+              "wilson95": [
+                0.4385029682449545,
+                1
+              ]
+            }
+          },
+          "raw": {
+            "coverage": {
+              "estimate": 0.1,
+              "n": 80,
+              "success": 8,
+              "wilson95": [
+                0.051547615567380814,
+                0.18510688806104086
+              ]
+            },
+            "passes": {
+              "estimate": 0.0375,
+              "n": 80,
+              "success": 3,
+              "wilson95": [
+                0.012834568919911405,
+                0.10454720090045115
+              ]
+            },
+            "selective_accuracy": {
+              "estimate": 0.375,
+              "n": 8,
+              "success": 3,
+              "wilson95": [
+                0.13684428582359737,
+                0.6942576053973727
+              ]
+            }
+          }
+        },
+        "task_transitions": {
+          "candidate": {
+            "estimate": 0.0375,
+            "n": 80,
+            "success": 3,
+            "wilson95": [
+              0.012834568919911405,
+              0.10454720090045115
+            ]
+          },
+          "prior": {
+            "estimate": 0.0375,
+            "n": 80,
+            "success": 3,
+            "wilson95": [
+              0.012834568919911405,
+              0.10454720090045115
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 80,
+            "delta": 0.0,
+            "discordant": 0,
+            "discordant_clusters": 0,
+            "fail_fail": 77,
+            "fail_pass": 0,
+            "n": 80,
+            "pass_fail": 0,
+            "pass_pass": 3,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 16,
+                "discordant_clusters": 0
+              },
+              "question": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 16,
+                "discordant_clusters": 0
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 14,
+                "discordant_clusters": 0
+              }
+            }
+          },
+          "raw": {
+            "estimate": 0.0375,
+            "n": 80,
+            "success": 3,
+            "wilson95": [
+              0.012834568919911405,
+              0.10454720090045115
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 80,
+            "delta": 0.0,
+            "discordant": 0,
+            "discordant_clusters": 0,
+            "fail_fail": 77,
+            "fail_pass": 0,
+            "n": 80,
+            "pass_fail": 0,
+            "pass_pass": 3,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 16,
+                "discordant_clusters": 0
+              },
+              "question": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 16,
+                "discordant_clusters": 0
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 14,
+                "discordant_clusters": 0
+              }
+            }
+          }
+        },
+        "unsupported": 77,
+        "unsupported_families": 77,
+        "visible_refusal": {
+          "candidate": {
+            "estimate": 1.0,
+            "n": 9,
+            "success": 9,
+            "wilson95": [
+              0.700854951580456,
+              1
+            ]
+          },
+          "prior": {
+            "estimate": 1.0,
+            "n": 9,
+            "success": 9,
+            "wilson95": [
+              0.700854951580456,
+              1
+            ]
+          },
+          "prior_to_candidate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 9,
+            "delta": 0.0,
+            "discordant": 0,
+            "discordant_clusters": 0,
+            "fail_fail": 0,
+            "fail_pass": 0,
+            "n": 9,
+            "pass_fail": 0,
+            "pass_pass": 9,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 8,
+                "discordant_clusters": 0
+              },
+              "question": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 6,
+                "discordant_clusters": 0
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "clusters": 4,
+                "discordant_clusters": 0
+              }
+            }
+          },
+          "raw": {
+            "estimate": 0.4444444444444444,
+            "n": 9,
+            "success": 4,
+            "wilson95": [
+              0.18877852109766458,
+              0.7333487065045069
+            ]
+          },
+          "raw_to_candidate": {
+            "ci95": [
+              0.2222222222222222,
+              0.8888888888888888
+            ],
+            "clusters": 9,
+            "delta": 0.5555555555555556,
+            "discordant": 5,
+            "discordant_clusters": 5,
+            "fail_fail": 0,
+            "fail_pass": 5,
+            "n": 9,
+            "pass_fail": 0,
+            "pass_pass": 4,
+            "sensitivity": {
+              "frame": {
+                "ci95": [
+                  0.2,
+                  0.875
+                ],
+                "clusters": 8,
+                "discordant_clusters": 5
+              },
+              "question": {
+                "ci95": [
+                  0.25,
+                  0.8888888888888888
+                ],
+                "clusters": 6,
+                "discordant_clusters": 4
+              },
+              "retrieval": {
+                "ci95": [
+                  0.0,
+                  0.75
+                ],
+                "clusters": 4,
+                "discordant_clusters": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "run_sha256": "9691737fecc8ab67350193af1caf1eeaa3af31c76030ff1f4d361057a8ba3432",
+    "schema": "distillfall.qualification.v1",
+    "termination": {
+      "estimate": 1.0,
+      "n": 80,
+      "success": 80,
+      "wilson95": [
+        0.9541818704644727,
+        0.9999999999999998
+      ]
+    },
+    "training_ready": false
+  },
+  "schema": "distillfall.dg07.replay.v1"
+}
