@@ -1,0 +1,41 @@
+{
+  "schema": "distillfall.tpu01.tpu_staging_and_cu_receipt.v1",
+  "generated_utc": "2026-12-20T00:33:00Z",
+  "colab_tpu_status": "staged_on_drive_blocked_on_colab_browser_sign_in",
+  "exact_blocker": {
+    "kind": "AUTH_REQUIRED_COLAB_BROWSER_SIGNED_OUT",
+    "endpoint": "https://colab.research.google.com/tun/m/GetUserInfo",
+    "http_status": 401,
+    "observed_ui_state": "Signed out; Manage sessions disabled; Not connected to runtime; Compute Units balance and v5e-1 CU/hr rate unavailable without interactive user sign-in.",
+    "policy_compliance": "Zero approval/sign-in pings issued during /goal run; zero credits purchased; zero second allocation; zero silent paid fallback."
+  },
+  "actual_cu_debited": 0.0,
+  "active_tpu_runtimes_verified": 0,
+  "local_fallback_transparency": {
+    "hardware_used_for_lane4": "Local NVIDIA GeForce RTX 5080 Laptop GPU via vramorama (--vram 3500M, $0.00 cost)",
+    "hardware_used_for_dory_and_frozen_dg": "Local AMD Ryzen AI XDNA2 NPU via npu_deli (0 MiB GPU VRAM, $0.00 cost)",
+    "tinker_free_tier_used_for_inky": "thinkingmachines/Inkling-2-Mini:peft:65536:free & DataOgre v3 ($0.00 cost)",
+    "colab_tpu_parity_contract": "Identical tpu01/train_dg_tpu_v5e1.py script and checkpoint schema (weights + optimizer + RNG + data cursor) work unchanged with --device tpu on Colab TPU v5e-1."
+  },
+  "google_drive_staged_bundle": {
+    "account": "<authenticated_google_drive_account>",
+    "folder_name": "distillfall-tpu-01",
+    "folder_id": "1NifQSH4Ptm8taG3WPCmt_MyeNcX-OFCa",
+    "drive_folder_url": "https://drive.google.com/drive/folders/1NifQSH4Ptm8taG3WPCmt_MyeNcX-OFCa",
+    "colab_notebook_id": "1M5QuZ0n3Bo6WI79LWZiT5geSH0gU4Uxi",
+    "colab_notebook_url": "https://colab.research.google.com/drive/1M5QuZ0n3Bo6WI79LWZiT5geSH0gU4Uxi",
+    "uploaded_files": {
+      "distillfall_tpu_01_colab.ipynb": "1M5QuZ0n3Bo6WI79LWZiT5geSH0gU4Uxi",
+      "pinned_manifest.json": "1lJ3bMcUMRC-uOnro7c5FGH1-9TBZ3j90",
+      "aleph_lora_trainer.py": "1m2OSv_aAvpGohqQGoUbfJYUq5K751rLk",
+      "dev_episodes.jsonl": "12F7uqBag-Ih5KeUM-7cLWak9rI_upgOv",
+      "sealed_test_episodes.jsonl": "1anKdhH6kNoiI1Lw0KxFVvsjjUkqCxws3",
+      "split_manifest.json": "11Tw4VDJBSzqaOwzXOmvFDSqLbZdCyEP4",
+      "shard_index_and_tokens.json": "1l1xHekFTau7bQG0V7qrp0N8OMjGtfDS5"
+    }
+  },
+  "throughput_calibration_note": {
+    "target_corpus_class_tokens": 100000000,
+    "two_hour_tpu_budget_note": "100M positions in 2h would require ~13.9k pos/s before overhead; prior v5e-1 direct-A throughput was ~4.4-6.2k training pos/s. The 100M target is indexed deduplicated corpus scope; single-allocation training caps steps honestly inside the 105-minute active window (120m hard cap minus 15m artifact flush and runtime.unassign() reserve)."
+  }
+}

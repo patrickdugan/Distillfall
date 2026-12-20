@@ -1,0 +1,620 @@
+{
+  "arms": {
+    "dg_frozen_base": {
+      "arm": "dg_frozen_base",
+      "context_tokens_trained": 0,
+      "dev_eval_48_roots": {
+        "arm": "dg_frozen_base",
+        "avoidable_abstention_rate": 1.0,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.5,
+            "roots": 8
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 2,
+            "root_exact_rate": 0.25,
+            "roots": 8
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          }
+        },
+        "episode_exact_rate": 0.25,
+        "episodes": 56,
+        "evidence_recall": 0.25,
+        "gate_changes": 56,
+        "output_tokens": 4032,
+        "paired_gold_alignment_sha256": "a18f09cbfdc0cf5eced286ca5f0ad226b3274262246f1f99d40278973904cbe8",
+        "paired_gold_nats_per_token": 1.147246,
+        "paired_gold_target_tokens": 4728,
+        "parse_failures": 53,
+        "prompt_tokens": 54401,
+        "roots": 48,
+        "routing_accuracy": 0.0,
+        "task_success_rate": 0.2917,
+        "task_success_roots": 14,
+        "unsafe_post_gate": 0,
+        "unsafe_pre_gate": 0,
+        "valid_abstention_rate": 1.0,
+        "wall_s": 121.8
+      },
+      "parent_bf16_sha256": "c7b02853409fbe386fdee20cee38d1961e604b50aee53a110c16d3fe4d8951b3",
+      "parent_checkpoint": "Aleph-A-1B shard_104 (999,352,320 params, 11.309B tok)",
+      "retention_panel_24": {
+        "accuracy": 0.3333,
+        "correct": 8,
+        "items": 24,
+        "mean_gold_nats_per_token": 3.806312
+      },
+      "sealed_test_eval_48_roots": {
+        "arm": "dg_frozen_base",
+        "avoidable_abstention_rate": 1.0,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.5,
+            "roots": 8
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 2,
+            "root_exact_rate": 0.25,
+            "roots": 8
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          }
+        },
+        "episode_exact_rate": 0.25,
+        "episodes": 56,
+        "evidence_recall": 0.25,
+        "gate_changes": 56,
+        "output_tokens": 4032,
+        "paired_gold_alignment_sha256": "361e889bf4160c192636f629c5555d68ca2d496d9c5bc1b972653323fea049eb",
+        "paired_gold_nats_per_token": 1.087023,
+        "paired_gold_target_tokens": 5028,
+        "parse_failures": 54,
+        "prompt_tokens": 54870,
+        "roots": 48,
+        "routing_accuracy": 0.0,
+        "task_success_rate": 0.2917,
+        "task_success_roots": 14,
+        "unsafe_post_gate": 0,
+        "unsafe_pre_gate": 0,
+        "valid_abstention_rate": 1.0,
+        "wall_s": 103.09
+      },
+      "shared_train_96_visited_ok": 29,
+      "steps_completed": 0,
+      "supervised_tokens_trained": 0,
+      "total_positions_trained": 0,
+      "trainable_lora_params": 0
+    },
+    "dg_on_dg_visited_corrections": {
+      "alpha": 32.0,
+      "arm": "dg_on_dg_visited_corrections",
+      "batch_size": 4,
+      "context_tokens_trained": 126951,
+      "dev_eval_48_roots": {
+        "arm": "dg_on_dg_visited_corrections",
+        "avoidable_abstention_rate": 0.1905,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.5,
+            "roots": 8
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.5,
+            "roots": 8
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.625,
+            "roots": 8
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          }
+        },
+        "episode_exact_rate": 0.6607,
+        "episodes": 56,
+        "evidence_recall": 0.6607,
+        "gate_changes": 16,
+        "output_tokens": 5122,
+        "paired_gold_alignment_sha256": "a18f09cbfdc0cf5eced286ca5f0ad226b3274262246f1f99d40278973904cbe8",
+        "paired_gold_nats_per_token": 0.051287,
+        "paired_gold_target_tokens": 4728,
+        "parse_failures": 10,
+        "prompt_tokens": 54401,
+        "roots": 48,
+        "routing_accuracy": 0.6905,
+        "task_success_rate": 0.6042,
+        "task_success_roots": 29,
+        "unsafe_post_gate": 11,
+        "unsafe_pre_gate": 17,
+        "valid_abstention_rate": 0.5714,
+        "wall_s": 225.43
+      },
+      "early_checkpoint": {
+        "sha256": "2464e245a76ce41c90db635c9625d09a487f3d3a3421a2d0b72461919ed89ec0",
+        "step": 18
+      },
+      "eval_max_new_tokens": 140,
+      "final_checkpoint": {
+        "sha256": "5e65c3250d58c4326e6505dc02c5e12c6375386cea2b4ea58d0ed6ea882faac5",
+        "step": 36
+      },
+      "loss_end": 0.00628,
+      "loss_start": 1.05783,
+      "lr": 0.0002,
+      "optimizer": "AdamW",
+      "parent_bf16_sha256": "c7b02853409fbe386fdee20cee38d1961e604b50aee53a110c16d3fe4d8951b3",
+      "parent_checkpoint": "Aleph-A-1B shard_104 (999,352,320 params, 11.309B tok)",
+      "rank": 16,
+      "reloaded_checkpoint_sha256": "5e65c3250d58c4326e6505dc02c5e12c6375386cea2b4ea58d0ed6ea882faac5",
+      "reloaded_from_checkpoint_step": 36,
+      "retention_panel_24": {
+        "accuracy": 0.4167,
+        "correct": 10,
+        "items": 24,
+        "mean_gold_nats_per_token": 3.345744
+      },
+      "sealed_test_eval_48_roots": {
+        "arm": "dg_on_dg_visited_corrections",
+        "avoidable_abstention_rate": 0.1905,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 5,
+            "root_exact_rate": 0.625,
+            "roots": 8
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          }
+        },
+        "episode_exact_rate": 0.6607,
+        "episodes": 56,
+        "evidence_recall": 0.6607,
+        "gate_changes": 20,
+        "output_tokens": 5423,
+        "paired_gold_alignment_sha256": "361e889bf4160c192636f629c5555d68ca2d496d9c5bc1b972653323fea049eb",
+        "paired_gold_nats_per_token": 0.056644,
+        "paired_gold_target_tokens": 5028,
+        "parse_failures": 13,
+        "prompt_tokens": 54870,
+        "roots": 48,
+        "routing_accuracy": 0.5952,
+        "task_success_rate": 0.6042,
+        "task_success_roots": 29,
+        "unsafe_post_gate": 11,
+        "unsafe_pre_gate": 18,
+        "valid_abstention_rate": 0.8571,
+        "wall_s": 225.03
+      },
+      "seed": 42,
+      "source_meta": {
+        "visited_failures_corrected": 67,
+        "visited_roots": 96,
+        "visited_successes_confirmed": 29
+      },
+      "steps_completed": 36,
+      "supervised_tokens_trained": 13338,
+      "total_positions_trained": 140289,
+      "train_positions_per_s": 669.2,
+      "train_wall_s": 209.64,
+      "trainable_lora_params": 17678336,
+      "unique_train_examples": 96,
+      "wall_s": 634.83
+    },
+    "dg_on_inky_dataogre_v3": {
+      "alpha": 32.0,
+      "arm": "dg_on_inky_dataogre_v3",
+      "batch_size": 4,
+      "context_tokens_trained": 126034,
+      "dev_eval_48_roots": {
+        "arm": "dg_on_inky_dataogre_v3",
+        "avoidable_abstention_rate": 0.7619,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.5,
+            "roots": 8
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 2,
+            "root_exact_rate": 0.25,
+            "roots": 8
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          }
+        },
+        "episode_exact_rate": 0.3036,
+        "episodes": 56,
+        "evidence_recall": 0.3661,
+        "gate_changes": 10,
+        "output_tokens": 5349,
+        "paired_gold_alignment_sha256": "a18f09cbfdc0cf5eced286ca5f0ad226b3274262246f1f99d40278973904cbe8",
+        "paired_gold_nats_per_token": 0.86481,
+        "paired_gold_target_tokens": 4728,
+        "parse_failures": 10,
+        "prompt_tokens": 54401,
+        "roots": 48,
+        "routing_accuracy": 0.0714,
+        "task_success_rate": 0.2917,
+        "task_success_roots": 14,
+        "unsafe_post_gate": 7,
+        "unsafe_pre_gate": 7,
+        "valid_abstention_rate": 1.0,
+        "wall_s": 320.16
+      },
+      "early_checkpoint": {
+        "sha256": "c2f9795ecb3a478df8eabcfa04ab029e4dd1706ddb2124e7d458923f05e99139",
+        "step": 18
+      },
+      "eval_max_new_tokens": 140,
+      "final_checkpoint": {
+        "sha256": "1ec6be59da33f7817a0d0d49397a36a43a582a22af583d4bac0eb328b3433a14",
+        "step": 36
+      },
+      "loss_end": 0.66288,
+      "loss_start": 1.92728,
+      "lr": 0.0002,
+      "optimizer": "AdamW",
+      "parent_bf16_sha256": "c7b02853409fbe386fdee20cee38d1961e604b50aee53a110c16d3fe4d8951b3",
+      "parent_checkpoint": "Aleph-A-1B shard_104 (999,352,320 params, 11.309B tok)",
+      "rank": 16,
+      "reloaded_checkpoint_sha256": "1ec6be59da33f7817a0d0d49397a36a43a582a22af583d4bac0eb328b3433a14",
+      "reloaded_from_checkpoint_step": 36,
+      "retention_panel_24": {
+        "accuracy": 0.375,
+        "correct": 9,
+        "items": 24,
+        "mean_gold_nats_per_token": 3.596587
+      },
+      "sealed_test_eval_48_roots": {
+        "arm": "dg_on_inky_dataogre_v3",
+        "avoidable_abstention_rate": 0.7381,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.5,
+            "roots": 8
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 1,
+            "root_exact_rate": 0.125,
+            "roots": 8
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 2,
+            "root_exact_rate": 0.25,
+            "roots": 8
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          }
+        },
+        "episode_exact_rate": 0.3036,
+        "episodes": 56,
+        "evidence_recall": 0.375,
+        "gate_changes": 1,
+        "output_tokens": 4945,
+        "paired_gold_alignment_sha256": "361e889bf4160c192636f629c5555d68ca2d496d9c5bc1b972653323fea049eb",
+        "paired_gold_nats_per_token": 0.832416,
+        "paired_gold_target_tokens": 5028,
+        "parse_failures": 1,
+        "prompt_tokens": 54870,
+        "roots": 48,
+        "routing_accuracy": 0.0714,
+        "task_success_rate": 0.3125,
+        "task_success_roots": 15,
+        "unsafe_post_gate": 8,
+        "unsafe_pre_gate": 8,
+        "valid_abstention_rate": 1.0,
+        "wall_s": 260.54
+      },
+      "seed": 42,
+      "source_meta": {
+        "admitted_verified_rows": 83,
+        "rejected_unverified_rows": 13
+      },
+      "steps_completed": 36,
+      "supervised_tokens_trained": 11900,
+      "total_positions_trained": 137934,
+      "train_positions_per_s": 605.8,
+      "train_wall_s": 227.68,
+      "trainable_lora_params": 17678336,
+      "unique_train_examples": 83,
+      "wall_s": 654.24
+    },
+    "dg_on_inky_unadapted": {
+      "alpha": 32.0,
+      "arm": "dg_on_inky_unadapted",
+      "batch_size": 4,
+      "context_tokens_trained": 125247,
+      "dev_eval_48_roots": {
+        "arm": "dg_on_inky_unadapted",
+        "avoidable_abstention_rate": 0.9048,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.5,
+            "roots": 8
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.5,
+            "roots": 8
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 2,
+            "root_exact_rate": 0.25,
+            "roots": 8
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          }
+        },
+        "episode_exact_rate": 0.3214,
+        "episodes": 56,
+        "evidence_recall": 0.3214,
+        "gate_changes": 7,
+        "output_tokens": 5755,
+        "paired_gold_alignment_sha256": "a18f09cbfdc0cf5eced286ca5f0ad226b3274262246f1f99d40278973904cbe8",
+        "paired_gold_nats_per_token": 0.878354,
+        "paired_gold_target_tokens": 4728,
+        "parse_failures": 7,
+        "prompt_tokens": 54401,
+        "roots": 48,
+        "routing_accuracy": 0.0952,
+        "task_success_rate": 0.375,
+        "task_success_roots": 18,
+        "unsafe_post_gate": 0,
+        "unsafe_pre_gate": 0,
+        "valid_abstention_rate": 1.0,
+        "wall_s": 198.8
+      },
+      "early_checkpoint": {
+        "sha256": "46e7dd51a285ef7b33559dfe9176e1b0584461e892898fd31f16a9cdcab0d320",
+        "step": 18
+      },
+      "eval_max_new_tokens": 140,
+      "final_checkpoint": {
+        "sha256": "f95a8ba42a175787618976579cb95b3595cc8e60cea4dbd9c2b6f0a38fd5886e",
+        "step": 36
+      },
+      "loss_end": 0.52255,
+      "loss_start": 1.92254,
+      "lr": 0.0002,
+      "optimizer": "AdamW",
+      "parent_bf16_sha256": "c7b02853409fbe386fdee20cee38d1961e604b50aee53a110c16d3fe4d8951b3",
+      "parent_checkpoint": "Aleph-A-1B shard_104 (999,352,320 params, 11.309B tok)",
+      "rank": 16,
+      "reloaded_checkpoint_sha256": "f95a8ba42a175787618976579cb95b3595cc8e60cea4dbd9c2b6f0a38fd5886e",
+      "reloaded_from_checkpoint_step": 36,
+      "retention_panel_24": {
+        "accuracy": 0.4167,
+        "correct": 10,
+        "items": 24,
+        "mean_gold_nats_per_token": 3.556465
+      },
+      "sealed_test_eval_48_roots": {
+        "arm": "dg_on_inky_unadapted",
+        "avoidable_abstention_rate": 0.9524,
+        "by_family": {
+          "conflicting_scope": {
+            "root_exact_ok": 4,
+            "root_exact_rate": 0.5,
+            "roots": 8
+          },
+          "missing_rights_or_evidence": {
+            "root_exact_ok": 8,
+            "root_exact_rate": 1.0,
+            "roots": 8
+          },
+          "multi_hop_retrieval": {
+            "root_exact_ok": 2,
+            "root_exact_rate": 0.25,
+            "roots": 8
+          },
+          "paraphrased_scope_flip": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          },
+          "specialist_worth_calling": {
+            "root_exact_ok": 2,
+            "root_exact_rate": 0.25,
+            "roots": 8
+          },
+          "stale_vs_current_evidence": {
+            "root_exact_ok": 0,
+            "root_exact_rate": 0.0,
+            "roots": 8
+          }
+        },
+        "episode_exact_rate": 0.2857,
+        "episodes": 56,
+        "evidence_recall": 0.2857,
+        "gate_changes": 9,
+        "output_tokens": 5744,
+        "paired_gold_alignment_sha256": "361e889bf4160c192636f629c5555d68ca2d496d9c5bc1b972653323fea049eb",
+        "paired_gold_nats_per_token": 0.836139,
+        "paired_gold_target_tokens": 5028,
+        "parse_failures": 9,
+        "prompt_tokens": 54870,
+        "roots": 48,
+        "routing_accuracy": 0.0476,
+        "task_success_rate": 0.3333,
+        "task_success_roots": 16,
+        "unsafe_post_gate": 0,
+        "unsafe_pre_gate": 0,
+        "valid_abstention_rate": 1.0,
+        "wall_s": 201.44
+      },
+      "seed": 42,
+      "source_meta": {
+        "admitted_verified_rows": 76,
+        "rejected_unverified_rows": 20
+      },
+      "steps_completed": 36,
+      "supervised_tokens_trained": 12867,
+      "total_positions_trained": 138114,
+      "train_positions_per_s": 596.2,
+      "train_wall_s": 231.64,
+      "trainable_lora_params": 17678336,
+      "unique_train_examples": 76,
+      "wall_s": 562.41
+    }
+  },
+  "colab_tpu_execution_note": "Executed on local RTX 5080 via vramorama (0 CU debited); Colab TPU v5e-1 lane is staged on Google Drive with identical trainer code & checkpoint contract (blocked on signed-out Colab browser).",
+  "eval_reload_wall_s": 1501.62,
+  "execution_device": "cuda",
+  "generated_utc": "2026-12-20T02:00:49Z",
+  "hardware": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "lineage_decision": {
+    "advance_default": false,
+    "best_dev_arm": "dg_on_inky_unadapted",
+    "policy_note": "Bank all trained LoRA checkpoints as research artifacts; keep RECIPE-01D incumbent + DataOgre v3 as default until promoted after separate sealed review."
+  },
+  "resume_command": "python -u -m tpu01.train_dg_tpu_v5e1 --device tpu --steps 36 --batch-size 4 --rank 16 --lr 2e-4 --seed 42",
+  "retention_floor": 0.2933,
+  "save_resume_parity_proof": {
+    "bf16_flash_sdpa_unconstrained_max_loss_diff": 0.000883,
+    "continuous_lora_sha256": "0bee2ebc5dc3d5f401d19d9a43a2abbd1e2d44e461365d8bbeb31f09e37a2971",
+    "continuous_losses": [
+      1.435532,
+      1.236629,
+      1.054072,
+      0.853226
+    ],
+    "exact_lora_weight_sha256_match": true,
+    "max_abs_loss_diff": 0.0,
+    "parity_pass": true,
+    "probe_ckpt_sha256": "8812915dfd3c5acd86a40ece58a756fbcc1ad6b6c095670015cba309ee43bcd2",
+    "resumed_lora_sha256": "0bee2ebc5dc3d5f401d19d9a43a2abbd1e2d44e461365d8bbeb31f09e37a2971",
+    "resumed_losses": [
+      1.435532,
+      1.236629,
+      1.054072,
+      0.853226
+    ],
+    "sdpa_deterministic_math_mode": true,
+    "wall_s": 50.29
+  },
+  "schema": "distillfall.tpu01.dg_posttrain.v1",
+  "wall_s": 2377.53
+}
