@@ -1,0 +1,166 @@
+{
+  "schema": "distillfall.research_climb.bench_freeze.v1",
+  "recovered_suites": {
+    "gen02_experiment_choice": {
+      "module": "DataGoblin/Agonist/genesis02.py",
+      "version": "genesis02-07.v1"
+    },
+    "pg02_evidence_grounding": {
+      "module": "Distillfall/eval_decision.py",
+      "source": "distillfall-dataogre-01/pg_bonsai07"
+    },
+    "gym_research_stop_or_continue": {
+      "module": "Distillfall/gym/rollout_gym.py",
+      "version": "distillfall.rollout_gym.v1"
+    },
+    "retention_24": {
+      "module": "BPD-data-ogre-02/experiments/data_ogre_03/public_suite_v2.py",
+      "seed": 20261217
+    }
+  },
+  "splits": {
+    "train": {
+      "roots": 336,
+      "projects": [
+        "gen02_trai_c0",
+        "gen02_trai_c1",
+        "gen02_trai_c2",
+        "gen02_trai_c3",
+        "gen02_trai_c4",
+        "gen02_trai_c5",
+        "gen02_trai_c6",
+        "gen02_trai_c7",
+        "gym_proj_atlas",
+        "gym_proj_beryl",
+        "gym_proj_cinder",
+        "gym_proj_delta",
+        "gym_proj_ember",
+        "gym_proj_fjord",
+        "pg02_financial_ledger",
+        "pg02_game_state_archive",
+        "pg02_inventory_register",
+        "pg02_sensor_archive",
+        "pg02_simulation_log"
+      ],
+      "project_count": 19,
+      "families": {
+        "gen02_d1": 60,
+        "gen02_d2": 60,
+        "gym_bounded_worker_delegation": 32,
+        "gym_evidence_retrieval_conflict": 36,
+        "gym_interrupted_research_continuation": 28,
+        "pg02_abstain": 20,
+        "pg02_route": 100
+      },
+      "root_ids_sha256": "01445bdb0529c3fc4b6cb4d09e54b2e27220b88d41e03409ae052de6ee228376",
+      "content_sha256": "e352f3b45767b0b93a03f5faf3ebacf5d5511a4c97fe1318a47592a065a91bcf"
+    },
+    "dev": {
+      "roots": 116,
+      "projects": [
+        "gen02_dev_c0",
+        "gen02_dev_c1",
+        "gen02_dev_c2",
+        "gen02_dev_c3",
+        "gen02_dev_c4",
+        "gen02_dev_c5",
+        "gen02_dev_c6",
+        "gen02_dev_c7",
+        "gym_proj_glacier",
+        "gym_proj_harbor",
+        "gym_proj_ivory",
+        "pg02_experiment_registry",
+        "pg02_proof_benchmark_registry"
+      ],
+      "project_count": 13,
+      "families": {
+        "gen02_d1": 16,
+        "gen02_d2": 16,
+        "gym_bounded_worker_delegation": 12,
+        "gym_evidence_retrieval_conflict": 12,
+        "gym_interrupted_research_continuation": 12,
+        "pg02_abstain": 8,
+        "pg02_route": 40
+      },
+      "root_ids_sha256": "8f959d2c7c724cc19e975ed0eda3fdf498857e9e59f43ea08dae195c9fe391bd",
+      "content_sha256": "29bc56940f4ade9c3aefc19ada2c1a0a14ca3084c9517b811b1548120400a15e"
+    },
+    "sealed_confirmation": {
+      "roots": 80,
+      "projects": [
+        "gen02_seal_c0",
+        "gen02_seal_c1",
+        "gen02_seal_c2",
+        "gen02_seal_c3",
+        "gen02_seal_c4",
+        "gen02_seal_c5",
+        "gen02_seal_c6",
+        "gen02_seal_c7",
+        "gym_proj_jade",
+        "gym_proj_kestrel",
+        "pg02_lab_notebook"
+      ],
+      "project_count": 11,
+      "families": {
+        "gen02_d1": 16,
+        "gen02_d2": 16,
+        "gym_bounded_worker_delegation": 8,
+        "gym_evidence_retrieval_conflict": 8,
+        "gym_interrupted_research_continuation": 8,
+        "pg02_abstain": 4,
+        "pg02_route": 20
+      },
+      "root_ids_sha256": "a1ad289adeb7e0d5e7accff48b51ccc3ad09c79507bb4f6c4e02486c9ab17061",
+      "content_sha256": "866a6c6302102aac511cc698877358931659d7957c6daa802343564848603f14"
+    }
+  },
+  "retention_24_sha256": "76a7a49e7e8bbe065a93e2ffa422f5f0c13c99d5311d246c0e2bd52e1655d63d",
+  "cross_split_root_overlap": 0,
+  "cross_split_origin_root_overlap": 0,
+  "cross_split_project_overlap": 0,
+  "cross_split_prompt_overlap": 0,
+  "cryptanalysis_or_cyber_excluded": true,
+  "private_leak_scan_hits": 0,
+  "captured_utc": "2026-12-20T01:56:53Z",
+  "pinned_models": {
+    "base_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "incumbent_name": "dataogre_v3",
+    "incumbent_sampler_uri": "tinker://5ce9043c-592a-5266-8d62-16c6794a7271:train:0/sampler_weights/data-ogre-03-budgeted-grpo-r32-final",
+    "incumbent_resumable_state_uri": "tinker://5ce9043c-592a-5266-8d62-16c6794a7271:train:0/weights/data-ogre-03-budgeted-grpo-r32-state",
+    "incumbent_hf_pin": {
+      "repo": "AlephFunk/inkling-2-mini-data-ogre-03",
+      "revision": "50eaa5981f6ee6d02f1c73ec7fc582e9d4b43a4f",
+      "adapter_sha256": "4017b44c7bb2ae8bedb55f18709d113fb77fe6c621ae0830e718f7ef5b7da4bf",
+      "rank": 32,
+      "lora_alpha": 32,
+      "tinker_base_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free"
+    },
+    "lora_rank": 32
+  },
+  "decoding": {
+    "decision_temperature": 0.0,
+    "decision_reasoning_effort": 0.0,
+    "decision_max_tokens": 1536,
+    "retention_temperature": 0.0,
+    "retention_reasoning_effort": 0.5,
+    "retention_max_tokens": {
+      "MATH-500": 1024,
+      "MMLU-Pro-STEM": 768
+    },
+    "seed": 20261220
+  },
+  "pre_run_storage_and_billing": {
+    "captured_utc": "2026-12-20T01:56:53Z",
+    "billing_window": [
+      "2026-12-19",
+      "2026-12-21"
+    ],
+    "billing_events_count": 98,
+    "billing_window_estimated_cost_usd": 0.0,
+    "storage_rate_usd_per_gb_month": 0.0,
+    "checkpoint_count": 93,
+    "storage_bytes": 100080294678,
+    "storage_gib": 93.207,
+    "storage_gb_decimal": 100.0803
+  }
+}
