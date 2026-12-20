@@ -28,3 +28,7 @@ Start with the [DataOgre adapter lane](docs/DATAOGRE_ADAPTER_LANE.md). See [the 
 Incorporate a large teacher model to train adapters for a smaller teacher model to provide cont. post-post-training traces for a tiny model
 
 <img width="551" height="509" alt="image" src="https://github.com/user-attachments/assets/38224aee-ddd2-4aa7-898c-aeb5bc640d8a" />
+
+## Distilling graph interventions into small recurrent readers
+
+The [matched-path pilot](docs/MATCHED_PATH_RLT.md) measures FLAN-T5-base on local BPD permutation lookups. It converts the effect of editing an internal state into a proposed read location for a tiny remaining-time looped Transformer. It compares that target with ordinary input edits, exact labels and shuffled measurements. The CPU pipeline replays from saved measurements without downloading teacher weights. This is a separate development experiment from the routing cascade.

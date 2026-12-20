@@ -1,0 +1,15 @@
+kind,arm,mode,same,long,double,seeds_80_or_more,long_by_seed
+previous,address,rlt,289,289,290,3,1 0 0 96 96 0 96 0
+previous,candidates,rlt,99,95,93,1,1 93 0 0 1 0 0 0
+previous,loc_input,rlt,289,282,283,3,0 96 0 0 93 0 93 0
+previous,loc_patch,damped,197,189,193,2,0 94 0 0 0 0 94 1
+previous,loc_patch,direct,195,193,197,2,1 94 0 2 0 0 95 1
+previous,loc_patch,rlt,197,191,193,2,1 95 0 0 0 0 94 1
+previous,loc_shuffle,rlt,3,1,3,0,0 0 1 0 0 0 0 0
+warm,address,rlt,768,768,768,8,96 96 96 96 96 96 96 96
+warm,candidates,rlt,768,768,768,8,96 96 96 96 96 96 96 96
+warm,loc_input,rlt,768,768,768,8,96 96 96 96 96 96 96 96
+warm,loc_patch,damped,768,768,768,8,96 96 96 96 96 96 96 96
+warm,loc_patch,direct,768,768,768,8,96 96 96 96 96 96 96 96
+warm,loc_patch,rlt,768,768,768,8,96 96 96 96 96 96 96 96
+warm,loc_shuffle,rlt,768,768,768,8,96 96 96 96 96 96 96 96
