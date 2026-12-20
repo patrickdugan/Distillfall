@@ -36,6 +36,52 @@ DEFAULT_STATE_DIR = Path(r"C:\Users\patri\.gemini\antigravity\scratch\distillfal
 CHATML_TOK_DIR = Path(r"D:\aleph-11b-eval\npu_tokenizer_chatml")
 
 BAD_DOUBLE_TC_RX = re.compile(r'"name"\s*:\s*"tool_call"')
+BAD_PY_DICT_RX = re.compile(r'"arguments"\s*:\s*\{\'')
+BAD_PATH_RX = re.compile(r"[A-Za-z]:\\+Users\\+")
+
+
+def _count_recovery_calls(r: dict[str, Any]) -> int:
+    """Count tool/REPL recovery calls after an error occurred (INTELLECT-4 max<=3 rule)."""
+    if r.get("trace"):
+        saw_err = False
+        n_rec = 0
+        for t in r["trace"]:
+            if t.get("repl_is_error"):
+                saw_err = True
+            elif saw_err and t.get("supervise"):
+                n_rec += 1
+        return n_rec
+    return int(r.get("n_recoveries") or 0)
+
+
+def _run_qc_judge(registry: ConnectionRegistry, conn_id: str, prompt: str, asst: str) -> dict[str, Any] | None:
+    """Optional local NPU/API QC judge scoring {validity, difficulty, realism} in 1..5."""
+    spec = registry.get(conn_id)
+    if spec is None:
+        return None
+    judge_prompt = (
+        "Score this training example strictly as compact JSON with keys "
+        '{"validity":1-5,"difficulty":1-5,"realism":1-5,"pass":true|false}. '
+        "Reject boilerplate, broken tool JSON, hallucinations, or trivial filler.\n\n"
+        f"PROMPT:\n{prompt[:900]}\n\nRESPONSE:\n{asst[:1200]}"
+    )
+    try:
+        resp = call_connection_chat(
+            spec,
+            [{"role": "user", "content": judge_prompt}],
+            max_tokens=128,
+            temperature=0.0,
+            allow_paid=False,
+            timeout_s=20,
+        )
+        txt = str((resp.get("choices") or [{}])[0].get("message", {}).get("content") or "")
+        m = re.search(r"\{[^{}]*\}", txt)
+        if not m:
+            return None
+        obj = json.loads(m.group(0))
+        return obj if isinstance(obj, dict) else None
+    except Exception:
+        return None
 
 
 def _utc_now() -> str:
@@ -366,6 +412,9 @@ class ConveyorManager:
         student_target: str = "aleph-a-1b",
         max_seq_len: int = 2048,
         limit_rows: int = 5000,
+        max_recovery_calls: int = 3,
+        qc_judge_conn_id: str = "",
+        min_realism: int = 3,
     ) -> dict[str, Any]:
         """Gate, dedup, scrub, and export verified traces into a student-ready ChatML pack."""
         if source == "prime_daemon":
@@ -432,6 +481,20 @@ class ConveyorManager:
                         if BAD_DOUBLE_TC_RX.search(asst):
                             dropped["double_wrapped_tool_call"] += 1
                             continue
+                        if BAD_PY_DICT_RX.search(asst):
+                            dropped["py_dict_repr_args"] += 1
+                            continue
+                        if BAD_PATH_RX.search(prompt) or BAD_PATH_RX.search(asst):
+                            dropped["local_path_leak"] += 1
+                            continue
+                        if max_recovery_calls > 0 and _count_recovery_calls(r) > max_recovery_calls:
+                            dropped["exceeded_max_recovery_calls"] += 1
+                            continue
+                        if qc_judge_conn_id:
+                            jv = _run_qc_judge(self.registry, qc_judge_conn_id, prompt, asst)
+                            if jv is not None and (not jv.get("pass", True) or int(jv.get("realism", 5)) < min_realism):
+                                dropped["qc_judge_rejected"] += 1
+                                continue
 
                         if tok is not None:
                             ids: list[int] = [tok.bos_token_id] if tok.bos_token_id is not None else []

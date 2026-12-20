@@ -70,6 +70,41 @@ class TestGdkApp(unittest.TestCase):
             self.assertEqual(m["dropped"].get("safety_gate"), 1)
             self.assertEqual(m["dropped"].get("double_wrapped_tool_call"), 1)
 
+    def test_max_recovery_calls_and_hf_dry_run(self) -> None:
+        from gdk_app.hf_sync import upload_snapshot_to_hf
+        with tempfile.TemporaryDirectory() as td:
+            td_p = pathlib.Path(td)
+            shards = td_p / "extract" / "shards"
+            shards.mkdir(parents=True)
+            rows = [
+                {
+                    "root_id": "ok_rec", "lane": "prime_rlm", "prompt": "Analyze table",
+                    "trace": [
+                        {"turn": 0, "repl_is_error": True, "supervise": False, "content": "bad"},
+                        {"turn": 1, "repl_is_error": False, "supervise": True, "content": "Fixed code executing cleanly and returning answer."},
+                    ],
+                },
+                {
+                    "root_id": "too_many_rec", "lane": "prime_rlm", "prompt": "Analyze table",
+                    "trace": [
+                        {"turn": 0, "repl_is_error": True, "supervise": False, "content": "bad"},
+                        {"turn": 1, "repl_is_error": False, "supervise": True, "content": "retry 1 text ok long enough"},
+                        {"turn": 2, "repl_is_error": False, "supervise": True, "content": "retry 2 text ok long enough"},
+                        {"turn": 3, "repl_is_error": False, "supervise": True, "content": "retry 3 text ok long enough"},
+                        {"turn": 4, "repl_is_error": False, "supervise": True, "content": "retry 4 text ok long enough"},
+                    ],
+                },
+            ]
+            (shards / "prime_rlm_0000.jsonl").write_text("\n".join(json.dumps(x) for x in rows) + "\n", encoding="utf-8")
+            reg = ConnectionRegistry(td_p / "conns.json")
+            mgr = ConveyorManager(reg, state_dir=td_p / "state", prime_extract_dir=td_p / "extract")
+            m = mgr.export_student_pack(source="prime_daemon", max_recovery_calls=3)
+            self.assertEqual(m["kept_rows"], 1)
+            self.assertEqual(m["dropped"].get("exceeded_max_recovery_calls"), 1)
+            hf = upload_snapshot_to_hf(shards, td_p / "hf_snap", repo_id="test/dry", private=True, dry_run=True)
+            self.assertTrue(hf["ok"] and hf["dry_run"])
+            self.assertEqual(hf["manifest"]["total_rows"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

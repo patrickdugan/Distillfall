@@ -100,6 +100,23 @@ def make_handler(registry: ConnectionRegistry, manager: ConveyorManager):
                         student_target=str(body.get("student_target") or "aleph-a-1b"),
                         max_seq_len=int(body.get("max_seq_len") or 2048),
                         limit_rows=int(body.get("limit_rows") or 5000),
+                        max_recovery_calls=int(body.get("max_recovery_calls", 3)),
+                        qc_judge_conn_id=str(body.get("qc_judge_conn_id") or ""),
+                        min_realism=int(body.get("min_realism") or 3),
+                    )
+                    self._send_json(200, res)
+                    return
+                if path == "/api/hf_sync":
+                    from .hf_sync import upload_snapshot_to_hf
+                    repo_id = str(body.get("repo_id") or "").strip()
+                    if not repo_id:
+                        raise ValueError("repo_id is required (e.g. 'AlephFunk/distillfall-intellect4-100m')")
+                    res = upload_snapshot_to_hf(
+                        manager.prime_extract_dir / "shards",
+                        manager.state_dir / "hf_snapshot",
+                        repo_id=repo_id,
+                        private=bool(body.get("private", True)),
+                        dry_run=bool(body.get("dry_run", True)),
                     )
                     self._send_json(200, res)
                     return
