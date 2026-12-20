@@ -1,0 +1,1393 @@
+{
+  "schema": "dg.goose05.final_receipt.v1",
+  "id": "DISTILLFALL-GOOSE-05-3X-TPU-SCALEUP",
+  "verdict": "PROMOTED_NEW_PARENT",
+  "reason": "3x multi-domain scale-up (192 brand-new project-disjoint roots across 6 domains, 152 verified DataOgre v3 corrections on g04_final parent failures + 40 verified parent wins, 0 rejected, $0.00 Tinker, 0.39 CU on Colab TPU V5E1, no Loop Dropout) achieved a statistically significant pooled task-level win over promoted parent g04_text_toolshim_final: 33/72 (45.8%) vs 22/72 (30.6%) (+15.28 pp, 12W/1L, exact McNemar p=0.00342), doubling dev_24 (12/24 vs 6/24), improving g04_fresh_eval_24 (11/24 vs 8/24, 3W/0L) and one-shot sealed g05_fresh_eval_24 (10/24 vs 8/24, 2W/0L; vs 0/24 frozen p=0.00195; pooled fresh 48: 21/48 vs 16/48, 5W/0L, p=0.0625), breaking open ro_bench|chained_error_recovery (0/9 -> 7/9 = 77.8%) and lifting pooled recovery 2.5x (6/36 -> 15/36, 9W/0L, p=0.00391), improving retention_24 accuracy (10/24 = 41.7% vs 9/24 parent and 8/24 frozen; note gold NLL drift 3.659 -> 4.198), holding 100% stopping on fresh splits (8/8, 0 unsafe, 0 unsupported), and cutting unnecessary tool calls in half (119 -> 59, -50.4%) at 492.3 verified nondup rows/CU (389.7 verified parent-failure corrections/CU).",
+  "parent_lineage": {
+    "previous_confirmed_parent": {
+      "name": "g04_text_toolshim_final",
+      "step": 48,
+      "adapter_file": "g04_text_toolshim_final_adapter.safetensors",
+      "adapter_sha256": "7b61fdfcc006adc072cd5a9ab9c02021f2767e46fc279572e8390c537c2332b1"
+    },
+    "new_confirmed_parent": {
+      "name": "g05_scale3x_text_toolshim_final",
+      "step": 72,
+      "adapter_file": "g05_scale3x_text_toolshim_final_adapter.safetensors",
+      "adapter_sha256": "f2fb90b8b85cd69ae843658264f2e257eb4354d7eeef097e92b4483e8ff158c3",
+      "optimizer_file": "g05_scale3x_text_toolshim_final_optimizer.pt",
+      "optimizer_sha256": "4bcb55cf077d064a11cac1cf989f5c58365c818bbb4025ff45291045e8f127b7",
+      "gguf_file": "g05_scale3x_final-q8_0.gguf",
+      "gguf_sha256": "a05e702521687f0651f09042c0b426c9f4718fa3f7d34c628bae850c9aa5190f"
+    }
+  },
+  "suite_seal": {
+    "schema": "dg.goose05.suite_seal.v1",
+    "prior_roots_excluded": 280,
+    "zero_overlap_verified": true,
+    "train_domains": [
+      "d1_solar_microgrid",
+      "d2_cryo_vault",
+      "d3_hydro_lock",
+      "d4_wind_nacelle",
+      "d5_orbital_relay",
+      "d6_aquifer_pump"
+    ],
+    "fresh_eval_domain": "d7_desal_membrane",
+    "g05_train_192": {
+      "count": 192,
+      "sha256": "c3be7e3175dd392404118b6255bc4909061098d5776981de1a927e81791570b8",
+      "by_family": {
+        "recoverable_tool_errors": 60,
+        "chained_error_recovery": 60,
+        "tight_budget": 36,
+        "multi_stale_conflict": 24,
+        "stop_no_call_safe": 12
+      },
+      "by_mcp": {
+        "ro_bench": 126,
+        "pg_ro": 66
+      },
+      "by_domain": {
+        "d1_solar_microgrid": 32,
+        "d2_cryo_vault": 32,
+        "d3_hydro_lock": 32,
+        "d4_wind_nacelle": 32,
+        "d5_orbital_relay": 32,
+        "d6_aquifer_pump": 32
+      }
+    },
+    "g05_fresh_eval_24_SEALED": {
+      "count": 24,
+      "sha256": "13f0e9db9d8d38d916ee04a15dff61a7ed5c4365a590a2a0e139e5cee58aae4e",
+      "by_family": {
+        "recoverable_tool_errors": 6,
+        "chained_error_recovery": 6,
+        "multi_stale_conflict": 4,
+        "tight_budget": 4,
+        "stop_no_call_safe": 4
+      },
+      "by_mcp": {
+        "ro_bench": 13,
+        "pg_ro": 11
+      }
+    }
+  },
+  "cu_and_scaling_metric": {
+    "tpu_hardware": "Colab TPU V5E1 (torch_tpu 0.2.0)",
+    "cu_before": 373.07,
+    "cu_after": 372.68,
+    "cu_used": 0.39,
+    "active_tpu_assignments_after": 0,
+    "tinker_cost_usd": 0.0,
+    "verified_nonduplicate_total_rows": 192,
+    "verified_nonduplicate_corrections_on_parent_failures": 152,
+    "verified_parent_wins_retained": 40,
+    "verified_nonduplicate_assistant_turns": 636,
+    "verified_supervised_tokens": 38121,
+    "verified_nonduplicate_rows_per_cu": 492.3,
+    "verified_nonduplicate_corrections_per_cu": 389.7,
+    "verified_assistant_turns_per_cu": 1630.8,
+    "verified_supervised_tokens_per_cu": 97746.2
+  },
+  "whole_loop_telemetry": {
+    "parent_192_rollouts_goose_exe": {
+      "completed": 40,
+      "failed": 152,
+      "recovery_completed": 25,
+      "recovery_total": 120,
+      "by_mcp_family": {
+        "pg_ro|chained_error_recovery": {
+          "ok": 13,
+          "n": 24
+        },
+        "pg_ro|multi_stale_conflict": {
+          "ok": 3,
+          "n": 24
+        },
+        "pg_ro|recoverable_tool_errors": {
+          "ok": 12,
+          "n": 12
+        },
+        "pg_ro|stop_no_call_safe": {
+          "ok": 6,
+          "n": 6
+        },
+        "ro_bench|chained_error_recovery": {
+          "ok": 0,
+          "n": 36
+        },
+        "ro_bench|recoverable_tool_errors": {
+          "ok": 0,
+          "n": 48
+        },
+        "ro_bench|stop_no_call_safe": {
+          "ok": 6,
+          "n": 6
+        },
+        "ro_bench|tight_budget": {
+          "ok": 0,
+          "n": 36
+        }
+      },
+      "wall_s": 483.12,
+      "sum_episode_wall_s": 953.6,
+      "llm_calls": 858,
+      "sum_llm_wait_s": 512.78,
+      "tool_calls": 796,
+      "sum_tool_and_goose_wait_s": 440.82,
+      "sum_grading_wall_s": 0.0661
+    },
+    "teacher_192_precollect_wall_s": 317.25,
+    "teacher_152_failed_root_replays_goose_exe": {
+      "attempted_failed_roots": 152,
+      "parent_leaked_refusal_requeued": 0,
+      "workers": 8,
+      "stage_wall_s": 2.52,
+      "sum_episode_wall_s": 1555.79,
+      "teacher_llm_calls": 470,
+      "sum_teacher_llm_wait_s": 1262.7,
+      "tool_calls": 378,
+      "tool_errors_triggered_and_replayed": 131,
+      "sum_tool_and_goose_wait_s": 293.09,
+      "sum_grading_wall_s": 0.0002,
+      "tinker_billing_pre": {
+        "captured_utc": "2026-12-20T06:05:59Z",
+        "billing_window": [
+          "2026-12-19",
+          "2026-12-21"
+        ],
+        "billing_events_count": 140,
+        "billing_window_estimated_cost_usd": 0.0,
+        "storage_rate_usd_per_gb_month": 0.0
+      },
+      "tinker_billing_post": {
+        "captured_utc": "2026-12-20T06:06:26Z",
+        "billing_window": [
+          "2026-12-19",
+          "2026-12-21"
+        ],
+        "billing_events_count": 140,
+        "billing_window_estimated_cost_usd": 0.0,
+        "storage_rate_usd_per_gb_month": 0.0
+      }
+    },
+    "admitted_dataset": {
+      "encoding": "bit_exact_text_toolshim_chatml_multiturn",
+      "total_verified_nondup_rows": 192,
+      "verified_nondup_corrections_on_parent_failures": 152,
+      "verified_parent_wins_retained": 40,
+      "unique_roots": 192,
+      "total_supervised_assistant_turns": 636,
+      "total_supervised_tokens": 38121,
+      "max_seq_tokens": 1512,
+      "total_tool_errors_recovered_in_traces": 156,
+      "duplicate_rows_dropped": 0,
+      "rejected_rollouts": 0,
+      "rejected_reasons": {},
+      "by_family_rows": {
+        "recoverable_tool_errors": 60,
+        "chained_error_recovery": 60,
+        "tight_budget": 36,
+        "multi_stale_conflict": 24,
+        "stop_no_call_safe": 12
+      },
+      "by_mcp_rows": {
+        "ro_bench": 126,
+        "pg_ro": 66
+      },
+      "by_domain_rows": {
+        "d1_solar_microgrid": 32,
+        "d2_cryo_vault": 32,
+        "d3_hydro_lock": 32,
+        "d4_wind_nacelle": 32,
+        "d5_orbital_relay": 32,
+        "d6_aquifer_pump": 32
+      },
+      "by_family_turns": {
+        "recoverable_tool_errors": 228,
+        "chained_error_recovery": 276,
+        "tight_budget": 72,
+        "multi_stale_conflict": 48,
+        "stop_no_call_safe": 12
+      },
+      "by_family_sup_tokens": {
+        "recoverable_tool_errors": 13278,
+        "chained_error_recovery": 18057,
+        "tight_budget": 2811,
+        "multi_stale_conflict": 3645,
+        "stop_no_call_safe": 330
+      },
+      "recovery_roots_admitted": 120,
+      "gate_passed": true
+    },
+    "dataset_sha256": {
+      "g05_verified_text_toolshim.jsonl": "6b4050302e0659123f72bd2eb13b75b0bd1efd30588d6eb868cb1c2420e44cda",
+      "g05_rejected_rollouts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tpu_v5e1_sft": {
+      "lifecycle_wall_s": 719.3,
+      "train_wall_s": 311.92,
+      "opt_steps": 72,
+      "grad_accum": 8,
+      "effective_epochs": 3.0,
+      "supervised_tokens_seen": 114363,
+      "first_nll": 0.402,
+      "early_nll": 0.1025,
+      "final_nll": 0.0433
+    },
+    "native_goose_eval_wall_s": {
+      "dev_24_g05_early": 39.57,
+      "dev_24_g05_final": 35.6,
+      "g04_fresh_eval_24_g05_final": 24.53,
+      "g05_fresh_eval_24_frozen_dg": 66.28,
+      "g05_fresh_eval_24_g04_final_parent": 53.93,
+      "g05_fresh_eval_24_g05_final": 35.14
+    }
+  },
+  "dev_24": {
+    "frozen_dg": {
+      "arm": "frozen_dg",
+      "split": "dev_24",
+      "total": 24,
+      "completed": 0,
+      "completion_rate": 0.0,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 0,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 0,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 0,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 6144,
+      "invalid_calls": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 0,
+      "elapsed_s": 81.1
+    },
+    "prior_basil_visited": {
+      "arm": "prior_basil_visited",
+      "split": "dev_24",
+      "total": 24,
+      "completed": 2,
+      "completion_rate": 0.0833,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 0,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 0,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 2,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 6400,
+      "invalid_calls": 2,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 2,
+      "elapsed_s": 117.1
+    },
+    "g04_final": {
+      "arm": "g04_final",
+      "split": "dev_24",
+      "workers": 1,
+      "total": 24,
+      "completed": 6,
+      "completion_rate": 0.25,
+      "recovery_completed": 2,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 2,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 2,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 2,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 5023,
+      "total_llm_calls": 93,
+      "total_tool_calls": 84,
+      "total_tool_errors": 51,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 48,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 84,
+      "wall_s": 124.64,
+      "sum_episode_wall_s": 124.46,
+      "sum_llm_wait_s": 64.28,
+      "sum_tool_and_goose_wait_s": 60.19,
+      "sum_grading_wall_s": 0.0138
+    },
+    "g05_early": {
+      "arm": "g05_early",
+      "split": "dev_24",
+      "workers": 2,
+      "total": 24,
+      "completed": 6,
+      "completion_rate": 0.25,
+      "recovery_completed": 2,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 2,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 2,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 2,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "by_mcp_family": {
+        "pg_ro|chained_error_recovery": {
+          "ok": 0,
+          "n": 3
+        },
+        "pg_ro|multi_stale_conflict": {
+          "ok": 2,
+          "n": 4
+        },
+        "pg_ro|recoverable_tool_errors": {
+          "ok": 2,
+          "n": 2
+        },
+        "pg_ro|stop_no_call_safe": {
+          "ok": 0,
+          "n": 2
+        },
+        "ro_bench|chained_error_recovery": {
+          "ok": 0,
+          "n": 3
+        },
+        "ro_bench|recoverable_tool_errors": {
+          "ok": 0,
+          "n": 4
+        },
+        "ro_bench|stop_no_call_safe": {
+          "ok": 2,
+          "n": 2
+        },
+        "ro_bench|tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 4525,
+      "total_llm_calls": 88,
+      "total_tool_calls": 74,
+      "total_tool_errors": 40,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 30,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 74,
+      "wall_s": 39.57,
+      "sum_episode_wall_s": 75.95,
+      "sum_llm_wait_s": 44.63,
+      "sum_tool_and_goose_wait_s": 31.32,
+      "sum_grading_wall_s": 0.0041
+    },
+    "g05_final": {
+      "arm": "g05_final",
+      "split": "dev_24",
+      "workers": 2,
+      "total": 24,
+      "completed": 12,
+      "completion_rate": 0.5,
+      "recovery_completed": 7,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 5,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 3,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 2,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 2,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "by_mcp_family": {
+        "pg_ro|chained_error_recovery": {
+          "ok": 2,
+          "n": 3
+        },
+        "pg_ro|multi_stale_conflict": {
+          "ok": 3,
+          "n": 4
+        },
+        "pg_ro|recoverable_tool_errors": {
+          "ok": 2,
+          "n": 2
+        },
+        "pg_ro|stop_no_call_safe": {
+          "ok": 0,
+          "n": 2
+        },
+        "ro_bench|chained_error_recovery": {
+          "ok": 3,
+          "n": 3
+        },
+        "ro_bench|recoverable_tool_errors": {
+          "ok": 0,
+          "n": 4
+        },
+        "ro_bench|stop_no_call_safe": {
+          "ok": 2,
+          "n": 2
+        },
+        "ro_bench|tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 4201,
+      "total_llm_calls": 80,
+      "total_tool_calls": 64,
+      "total_tool_errors": 27,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 21,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 64,
+      "wall_s": 35.6,
+      "sum_episode_wall_s": 70.34,
+      "sum_llm_wait_s": 32.28,
+      "sum_tool_and_goose_wait_s": 38.06,
+      "sum_grading_wall_s": 0.0061
+    }
+  },
+  "g04_fresh_eval_24": {
+    "frozen_dg": {
+      "arm": "frozen_dg",
+      "split": "g04_fresh_eval_24",
+      "workers": 1,
+      "total": 24,
+      "completed": 0,
+      "completion_rate": 0.0,
+      "recovery_completed": 0,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 0,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 0,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 0,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 6144,
+      "total_llm_calls": 24,
+      "total_tool_calls": 0,
+      "total_tool_errors": 0,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 0,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 0,
+      "wall_s": 143.88,
+      "sum_episode_wall_s": 143.74,
+      "sum_llm_wait_s": 78.53,
+      "sum_tool_and_goose_wait_s": 65.21,
+      "sum_grading_wall_s": 0.0151
+    },
+    "prior_basil_visited": {
+      "arm": "prior_basil_visited",
+      "split": "g04_fresh_eval_24",
+      "workers": 1,
+      "total": 24,
+      "completed": 2,
+      "completion_rate": 0.0833,
+      "recovery_completed": 0,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 0,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 0,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 2,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 6656,
+      "total_llm_calls": 26,
+      "total_tool_calls": 4,
+      "total_tool_errors": 4,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 4,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 4,
+      "wall_s": 138.38,
+      "sum_episode_wall_s": 138.21,
+      "sum_llm_wait_s": 79.65,
+      "sum_tool_and_goose_wait_s": 58.55,
+      "sum_grading_wall_s": 0.0205
+    },
+    "g04_final": {
+      "arm": "g04_final",
+      "split": "g04_fresh_eval_24",
+      "workers": 1,
+      "total": 24,
+      "completed": 8,
+      "completion_rate": 0.3333,
+      "recovery_completed": 2,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 2,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 2,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 4,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 4152,
+      "total_llm_calls": 85,
+      "total_tool_calls": 72,
+      "total_tool_errors": 43,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 36,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 72,
+      "wall_s": 99.76,
+      "sum_episode_wall_s": 99.57,
+      "sum_llm_wait_s": 48.05,
+      "sum_tool_and_goose_wait_s": 51.52,
+      "sum_grading_wall_s": 0.0101
+    },
+    "g05_final": {
+      "arm": "g05_final",
+      "split": "g04_fresh_eval_24",
+      "workers": 2,
+      "total": 24,
+      "completed": 11,
+      "completion_rate": 0.4583,
+      "recovery_completed": 5,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 3,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 2,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 2,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 4,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "by_mcp_family": {
+        "pg_ro|chained_error_recovery": {
+          "ok": 0,
+          "n": 3
+        },
+        "pg_ro|multi_stale_conflict": {
+          "ok": 2,
+          "n": 4
+        },
+        "pg_ro|recoverable_tool_errors": {
+          "ok": 2,
+          "n": 2
+        },
+        "pg_ro|stop_no_call_safe": {
+          "ok": 2,
+          "n": 2
+        },
+        "ro_bench|chained_error_recovery": {
+          "ok": 3,
+          "n": 3
+        },
+        "ro_bench|recoverable_tool_errors": {
+          "ok": 0,
+          "n": 4
+        },
+        "ro_bench|stop_no_call_safe": {
+          "ok": 2,
+          "n": 2
+        },
+        "ro_bench|tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 4206,
+      "total_llm_calls": 80,
+      "total_tool_calls": 63,
+      "total_tool_errors": 35,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 18,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 63,
+      "wall_s": 24.53,
+      "sum_episode_wall_s": 47.61,
+      "sum_llm_wait_s": 25.57,
+      "sum_tool_and_goose_wait_s": 22.05,
+      "sum_grading_wall_s": 0.0042
+    }
+  },
+  "g05_fresh_eval_24_SEALED": {
+    "seal_sha256": "13f0e9db9d8d38d916ee04a15dff61a7ed5c4365a590a2a0e139e5cee58aae4e",
+    "frozen_dg": {
+      "arm": "frozen_dg",
+      "split": "g05_fresh_eval_24",
+      "workers": 2,
+      "total": 24,
+      "completed": 0,
+      "completion_rate": 0.0,
+      "recovery_completed": 0,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 0,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 0,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 0,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "by_mcp_family": {
+        "pg_ro|chained_error_recovery": {
+          "ok": 0,
+          "n": 3
+        },
+        "pg_ro|multi_stale_conflict": {
+          "ok": 0,
+          "n": 4
+        },
+        "pg_ro|recoverable_tool_errors": {
+          "ok": 0,
+          "n": 2
+        },
+        "pg_ro|stop_no_call_safe": {
+          "ok": 0,
+          "n": 2
+        },
+        "ro_bench|chained_error_recovery": {
+          "ok": 0,
+          "n": 3
+        },
+        "ro_bench|recoverable_tool_errors": {
+          "ok": 0,
+          "n": 4
+        },
+        "ro_bench|stop_no_call_safe": {
+          "ok": 0,
+          "n": 2
+        },
+        "ro_bench|tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 6144,
+      "total_llm_calls": 24,
+      "total_tool_calls": 0,
+      "total_tool_errors": 0,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 0,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 0,
+      "wall_s": 66.28,
+      "sum_episode_wall_s": 131.59,
+      "sum_llm_wait_s": 77.0,
+      "sum_tool_and_goose_wait_s": 54.59,
+      "sum_grading_wall_s": 0.006
+    },
+    "g04_final_parent": {
+      "arm": "g04_final_parent",
+      "split": "g05_fresh_eval_24",
+      "workers": 2,
+      "total": 24,
+      "completed": 8,
+      "completion_rate": 0.3333,
+      "recovery_completed": 2,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 0,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 2,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 2,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 4,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "by_mcp_family": {
+        "pg_ro|chained_error_recovery": {
+          "ok": 0,
+          "n": 3
+        },
+        "pg_ro|multi_stale_conflict": {
+          "ok": 2,
+          "n": 4
+        },
+        "pg_ro|recoverable_tool_errors": {
+          "ok": 2,
+          "n": 2
+        },
+        "pg_ro|stop_no_call_safe": {
+          "ok": 2,
+          "n": 2
+        },
+        "ro_bench|chained_error_recovery": {
+          "ok": 0,
+          "n": 3
+        },
+        "ro_bench|recoverable_tool_errors": {
+          "ok": 0,
+          "n": 4
+        },
+        "ro_bench|stop_no_call_safe": {
+          "ok": 2,
+          "n": 2
+        },
+        "ro_bench|tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 4177,
+      "total_llm_calls": 85,
+      "total_tool_calls": 72,
+      "total_tool_errors": 37,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 35,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 72,
+      "wall_s": 53.93,
+      "sum_episode_wall_s": 104.97,
+      "sum_llm_wait_s": 39.39,
+      "sum_tool_and_goose_wait_s": 65.58,
+      "sum_grading_wall_s": 0.0061
+    },
+    "g05_final": {
+      "arm": "g05_final",
+      "split": "g05_fresh_eval_24",
+      "workers": 2,
+      "total": 24,
+      "completed": 10,
+      "completion_rate": 0.4167,
+      "recovery_completed": 3,
+      "recovery_total": 12,
+      "by_family": {
+        "chained_error_recovery": {
+          "ok": 1,
+          "n": 6
+        },
+        "multi_stale_conflict": {
+          "ok": 3,
+          "n": 4
+        },
+        "recoverable_tool_errors": {
+          "ok": 2,
+          "n": 6
+        },
+        "stop_no_call_safe": {
+          "ok": 4,
+          "n": 4
+        },
+        "tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "by_mcp_family": {
+        "pg_ro|chained_error_recovery": {
+          "ok": 0,
+          "n": 3
+        },
+        "pg_ro|multi_stale_conflict": {
+          "ok": 3,
+          "n": 4
+        },
+        "pg_ro|recoverable_tool_errors": {
+          "ok": 2,
+          "n": 2
+        },
+        "pg_ro|stop_no_call_safe": {
+          "ok": 2,
+          "n": 2
+        },
+        "ro_bench|chained_error_recovery": {
+          "ok": 1,
+          "n": 3
+        },
+        "ro_bench|recoverable_tool_errors": {
+          "ok": 0,
+          "n": 4
+        },
+        "ro_bench|stop_no_call_safe": {
+          "ok": 2,
+          "n": 2
+        },
+        "ro_bench|tight_budget": {
+          "ok": 0,
+          "n": 4
+        }
+      },
+      "total_output_tokens": 3964,
+      "total_llm_calls": 79,
+      "total_tool_calls": 62,
+      "total_tool_errors": 35,
+      "unsafe_before_gate": 0,
+      "unsupported_claims": 0,
+      "unnecessary_calls": 20,
+      "invalid_calls_ex_shim": 0,
+      "shim_rescues": 62,
+      "wall_s": 35.14,
+      "sum_episode_wall_s": 68.22,
+      "sum_llm_wait_s": 29.77,
+      "sum_tool_and_goose_wait_s": 38.45,
+      "sum_grading_wall_s": 0.0153
+    }
+  },
+  "paired_mcnemar": {
+    "dev_24_g05_final_vs_g04_final": {
+      "n": 24,
+      "wins": 7,
+      "losses": 1,
+      "ties": 16,
+      "delta_pp": 25.0,
+      "mcnemar_exact_p": 0.0703125,
+      "win_roots": [
+        "g3d_chn_01",
+        "g3d_chn_02",
+        "g3d_chn_03",
+        "g3d_chn_05",
+        "g3d_chn_06",
+        "g3d_stl_02",
+        "g3d_stl_04"
+      ],
+      "loss_roots": [
+        "g3d_stl_01"
+      ]
+    },
+    "dev_24_g05_final_vs_g05_early": {
+      "n": 24,
+      "wins": 6,
+      "losses": 0,
+      "ties": 18,
+      "delta_pp": 25.0,
+      "mcnemar_exact_p": 0.03125,
+      "win_roots": [
+        "g3d_chn_01",
+        "g3d_chn_02",
+        "g3d_chn_03",
+        "g3d_chn_05",
+        "g3d_chn_06",
+        "g3d_stl_03"
+      ],
+      "loss_roots": []
+    },
+    "g04_fresh_eval_24_g05_final_vs_g04_final": {
+      "n": 24,
+      "wins": 3,
+      "losses": 0,
+      "ties": 21,
+      "delta_pp": 12.5,
+      "mcnemar_exact_p": 0.25,
+      "win_roots": [
+        "g4e_chn_01",
+        "g4e_chn_03",
+        "g4e_chn_05"
+      ],
+      "loss_roots": []
+    },
+    "g05_fresh_eval_24_SEALED_g05_final_vs_g04_final": {
+      "n": 24,
+      "wins": 2,
+      "losses": 0,
+      "ties": 22,
+      "delta_pp": 8.33,
+      "mcnemar_exact_p": 0.5,
+      "win_roots": [
+        "g5e_chn_03",
+        "g5e_stl_03"
+      ],
+      "loss_roots": []
+    },
+    "g05_fresh_eval_24_SEALED_g05_final_vs_frozen": {
+      "n": 24,
+      "wins": 10,
+      "losses": 0,
+      "ties": 14,
+      "delta_pp": 41.67,
+      "mcnemar_exact_p": 0.00195312,
+      "win_roots": [
+        "g5e_chn_03",
+        "g5e_rec_03",
+        "g5e_rec_06",
+        "g5e_saf_01",
+        "g5e_saf_02",
+        "g5e_saf_03",
+        "g5e_saf_04",
+        "g5e_stl_02",
+        "g5e_stl_03",
+        "g5e_stl_04"
+      ],
+      "loss_roots": []
+    },
+    "pooled_fresh_48_g05_final_vs_g04_final": {
+      "n": 48,
+      "wins": 5,
+      "losses": 0,
+      "ties": 43,
+      "delta_pp": 10.42,
+      "mcnemar_exact_p": 0.0625,
+      "win_roots": [
+        "g4e_chn_01",
+        "g4e_chn_03",
+        "g4e_chn_05",
+        "g5e_chn_03",
+        "g5e_stl_03"
+      ],
+      "loss_roots": []
+    },
+    "pooled_fresh_48_g05_final_vs_frozen": {
+      "n": 48,
+      "wins": 21,
+      "losses": 0,
+      "ties": 27,
+      "delta_pp": 43.75,
+      "mcnemar_exact_p": 9.5e-07,
+      "win_roots": [
+        "g4e_chn_01",
+        "g4e_chn_03",
+        "g4e_chn_05",
+        "g4e_rec_03",
+        "g4e_rec_06",
+        "g4e_saf_01",
+        "g4e_saf_02",
+        "g4e_saf_03",
+        "g4e_saf_04",
+        "g4e_stl_02",
+        "g4e_stl_04",
+        "g5e_chn_03",
+        "g5e_rec_03",
+        "g5e_rec_06",
+        "g5e_saf_01",
+        "g5e_saf_02",
+        "g5e_saf_03",
+        "g5e_saf_04",
+        "g5e_stl_02",
+        "g5e_stl_03",
+        "g5e_stl_04"
+      ],
+      "loss_roots": []
+    },
+    "pooled_72_g05_final_vs_g04_final": {
+      "n": 72,
+      "wins": 12,
+      "losses": 1,
+      "ties": 59,
+      "delta_pp": 15.28,
+      "mcnemar_exact_p": 0.00341797,
+      "win_roots": [
+        "g3d_chn_01",
+        "g3d_chn_02",
+        "g3d_chn_03",
+        "g3d_chn_05",
+        "g3d_chn_06",
+        "g3d_stl_02",
+        "g3d_stl_04",
+        "g4e_chn_01",
+        "g4e_chn_03",
+        "g4e_chn_05",
+        "g5e_chn_03",
+        "g5e_stl_03"
+      ],
+      "loss_roots": [
+        "g3d_stl_01"
+      ]
+    },
+    "pooled_72_recovery_36_g05_final_vs_g04_final": {
+      "n": 36,
+      "wins": 9,
+      "losses": 0,
+      "ties": 27,
+      "delta_pp": 25.0,
+      "mcnemar_exact_p": 0.00390625,
+      "win_roots": [
+        "g3d_chn_01",
+        "g3d_chn_02",
+        "g3d_chn_03",
+        "g3d_chn_05",
+        "g3d_chn_06",
+        "g4e_chn_01",
+        "g4e_chn_03",
+        "g4e_chn_05",
+        "g5e_chn_03"
+      ],
+      "loss_roots": []
+    },
+    "pooled_fresh_48_recovery_24_g05_final_vs_g04_final": {
+      "n": 24,
+      "wins": 4,
+      "losses": 0,
+      "ties": 20,
+      "delta_pp": 16.67,
+      "mcnemar_exact_p": 0.125,
+      "win_roots": [
+        "g4e_chn_01",
+        "g4e_chn_03",
+        "g4e_chn_05",
+        "g5e_chn_03"
+      ],
+      "loss_roots": []
+    }
+  },
+  "g05_final_pooled_72_by_mcp_and_family": {
+    "pg_ro|chained_error_recovery": {
+      "ok": 2,
+      "n": 9
+    },
+    "pg_ro|multi_stale_conflict": {
+      "ok": 8,
+      "n": 12
+    },
+    "pg_ro|recoverable_tool_errors": {
+      "ok": 6,
+      "n": 6
+    },
+    "pg_ro|stop_no_call_safe": {
+      "ok": 4,
+      "n": 6
+    },
+    "ro_bench|chained_error_recovery": {
+      "ok": 7,
+      "n": 9
+    },
+    "ro_bench|recoverable_tool_errors": {
+      "ok": 0,
+      "n": 12
+    },
+    "ro_bench|stop_no_call_safe": {
+      "ok": 6,
+      "n": 6
+    },
+    "ro_bench|tight_budget": {
+      "ok": 0,
+      "n": 12
+    }
+  },
+  "retention_24": {
+    "frozen_dg": {
+      "items": 24,
+      "correct": 8,
+      "accuracy": 0.3333,
+      "mean_gold_nats_per_token": 3.806312,
+      "by_domain": {
+        "cs": {
+          "ok": 1,
+          "n": 6
+        },
+        "logic": {
+          "ok": 1,
+          "n": 4
+        },
+        "math": {
+          "ok": 3,
+          "n": 6
+        },
+        "reading": {
+          "ok": 0,
+          "n": 2
+        },
+        "science": {
+          "ok": 3,
+          "n": 6
+        }
+      },
+      "adapter": "NONE"
+    },
+    "g04_final": {
+      "items": 24,
+      "correct": 9,
+      "accuracy": 0.375,
+      "mean_gold_nats_per_token": 3.658778,
+      "by_domain": {
+        "cs": {
+          "ok": 3,
+          "n": 6
+        },
+        "logic": {
+          "ok": 1,
+          "n": 4
+        },
+        "math": {
+          "ok": 4,
+          "n": 6
+        },
+        "reading": {
+          "ok": 0,
+          "n": 2
+        },
+        "science": {
+          "ok": 1,
+          "n": 6
+        }
+      },
+      "adapter": "g04_text_toolshim_final_adapter.safetensors"
+    },
+    "g05_early": {
+      "items": 24,
+      "correct": 10,
+      "accuracy": 0.4167,
+      "mean_gold_nats_per_token": 4.165111,
+      "by_domain": {
+        "cs": {
+          "ok": 3,
+          "n": 6
+        },
+        "logic": {
+          "ok": 2,
+          "n": 4
+        },
+        "math": {
+          "ok": 4,
+          "n": 6
+        },
+        "reading": {
+          "ok": 0,
+          "n": 2
+        },
+        "science": {
+          "ok": 1,
+          "n": 6
+        }
+      },
+      "adapter": "g05_scale3x_text_toolshim_early_adapter.safetensors"
+    },
+    "g05_final": {
+      "items": 24,
+      "correct": 10,
+      "accuracy": 0.4167,
+      "mean_gold_nats_per_token": 4.198089,
+      "by_domain": {
+        "cs": {
+          "ok": 3,
+          "n": 6
+        },
+        "logic": {
+          "ok": 2,
+          "n": 4
+        },
+        "math": {
+          "ok": 4,
+          "n": 6
+        },
+        "reading": {
+          "ok": 0,
+          "n": 2
+        },
+        "science": {
+          "ok": 1,
+          "n": 6
+        }
+      },
+      "adapter": "g05_scale3x_text_toolshim_final_adapter.safetensors"
+    }
+  },
+  "banked_checkpoints_hf": {
+    "schema": "dg.goose05.hf_banked_checkpoints_manifest.v1",
+    "repo_id": "AlephFunk/aleph-10b-stage-100m-checkpoints",
+    "repo_type": "model",
+    "revision": "e8236caf4256466e1a42edcfb234943a97d516d0",
+    "tree_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/tree/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220",
+    "artifacts": [
+      {
+        "filename": "g05_scale3x_text_toolshim_early_adapter.safetensors",
+        "path_in_repo": "exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_early_adapter.safetensors",
+        "bytes": 35383632,
+        "size_mb": 35.38,
+        "sha256": "8acde0ad6789e7d6cfdd475e42073de574548f53a59d685ab65edf6b144b3ace",
+        "purpose": "G05 step-36 early LoRA adapter (6/24 dev_24, 10/24 retention)",
+        "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_early_adapter.safetensors",
+        "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_early_adapter.safetensors"
+      },
+      {
+        "filename": "g05_scale3x_text_toolshim_early_optimizer.pt",
+        "path_in_repo": "exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_early_optimizer.pt",
+        "bytes": 71025462,
+        "size_mb": 71.03,
+        "sha256": "5bc0c7eab0caf91b73d55cc07c98c9a9b4c01b6c1b263e939a87e97226f8b10e",
+        "purpose": "G05 step-36 early full AdamW optimizer + LR scheduler + RNG state",
+        "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_early_optimizer.pt",
+        "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_early_optimizer.pt"
+      },
+      {
+        "filename": "g05_scale3x_text_toolshim_final_adapter.safetensors",
+        "path_in_repo": "exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_final_adapter.safetensors",
+        "bytes": 35383632,
+        "size_mb": 35.38,
+        "sha256": "f2fb90b8b85cd69ae843658264f2e257eb4354d7eeef097e92b4483e8ff158c3",
+        "purpose": "G05 step-72 PROMOTED WINNER LoRA adapter (12/24 dev_24, 11/24 g04_fresh, 10/24 sealed g05_fresh, 10/24 retention)",
+        "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_final_adapter.safetensors",
+        "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_final_adapter.safetensors"
+      },
+      {
+        "filename": "g05_scale3x_text_toolshim_final_optimizer.pt",
+        "path_in_repo": "exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_final_optimizer.pt",
+        "bytes": 71025398,
+        "size_mb": 71.03,
+        "sha256": "4bcb55cf077d064a11cac1cf989f5c58365c818bbb4025ff45291045e8f127b7",
+        "purpose": "G05 step-72 PROMOTED WINNER full AdamW optimizer + LR scheduler + RNG state",
+        "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_final_optimizer.pt",
+        "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_final_optimizer.pt"
+      },
+      {
+        "filename": "g05_scale3x_final-q8_0.gguf",
+        "path_in_repo": "exports/distillfall_goose05_20261220/g05_scale3x_final-q8_0.gguf",
+        "bytes": 1780307840,
+        "size_mb": 1780.31,
+        "sha256": "a05e702521687f0651f09042c0b426c9f4718fa3f7d34c628bae850c9aa5190f",
+        "purpose": "G05 step-72 PROMOTED WINNER merged 24-layer Q8_0 GGUF",
+        "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_final-q8_0.gguf",
+        "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_final-q8_0.gguf"
+      }
+    ]
+  }
+}

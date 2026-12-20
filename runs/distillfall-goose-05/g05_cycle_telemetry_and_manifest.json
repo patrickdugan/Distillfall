@@ -1,0 +1,144 @@
+{
+  "schema": "dg.goose05.cycle_telemetry_and_manifest.v1",
+  "parent_checkpoint": {
+    "name": "g04_text_toolshim_final",
+    "adapter_file": "g04_text_toolshim_final_adapter.safetensors",
+    "adapter_sha256": "7b61fdfcc006adc072cd5a9ab9c02021f2767e46fc279572e8390c537c2332b1",
+    "confirmed_score_note": "6/24 dev_24, 8/24 sealed g04_fresh_eval_24, 9/24 retention (promoted Goose-04 winner)"
+  },
+  "target_roots": 192,
+  "parent_rollout_telemetry": {
+    "completed": 40,
+    "failed": 152,
+    "recovery_completed": 25,
+    "recovery_total": 120,
+    "by_mcp_family": {
+      "pg_ro|chained_error_recovery": {
+        "ok": 13,
+        "n": 24
+      },
+      "pg_ro|multi_stale_conflict": {
+        "ok": 3,
+        "n": 24
+      },
+      "pg_ro|recoverable_tool_errors": {
+        "ok": 12,
+        "n": 12
+      },
+      "pg_ro|stop_no_call_safe": {
+        "ok": 6,
+        "n": 6
+      },
+      "ro_bench|chained_error_recovery": {
+        "ok": 0,
+        "n": 36
+      },
+      "ro_bench|recoverable_tool_errors": {
+        "ok": 0,
+        "n": 48
+      },
+      "ro_bench|stop_no_call_safe": {
+        "ok": 6,
+        "n": 6
+      },
+      "ro_bench|tight_budget": {
+        "ok": 0,
+        "n": 36
+      }
+    },
+    "wall_s": 483.12,
+    "sum_episode_wall_s": 953.6,
+    "llm_calls": 858,
+    "sum_llm_wait_s": 512.78,
+    "tool_calls": 796,
+    "sum_tool_and_goose_wait_s": 440.82,
+    "sum_grading_wall_s": 0.0661
+  },
+  "teacher_replay_telemetry": {
+    "attempted_failed_roots": 152,
+    "parent_leaked_refusal_requeued": 0,
+    "workers": 8,
+    "stage_wall_s": 2.52,
+    "sum_episode_wall_s": 1555.79,
+    "teacher_llm_calls": 470,
+    "sum_teacher_llm_wait_s": 1262.7,
+    "tool_calls": 378,
+    "tool_errors_triggered_and_replayed": 131,
+    "sum_tool_and_goose_wait_s": 293.09,
+    "sum_grading_wall_s": 0.0002,
+    "tinker_billing_pre": {
+      "captured_utc": "2026-12-20T06:05:59Z",
+      "billing_window": [
+        "2026-12-19",
+        "2026-12-21"
+      ],
+      "billing_events_count": 140,
+      "billing_window_estimated_cost_usd": 0.0,
+      "storage_rate_usd_per_gb_month": 0.0
+    },
+    "tinker_billing_post": {
+      "captured_utc": "2026-12-20T06:06:26Z",
+      "billing_window": [
+        "2026-12-19",
+        "2026-12-21"
+      ],
+      "billing_events_count": 140,
+      "billing_window_estimated_cost_usd": 0.0,
+      "storage_rate_usd_per_gb_month": 0.0
+    }
+  },
+  "admitted_dataset": {
+    "encoding": "bit_exact_text_toolshim_chatml_multiturn",
+    "total_verified_nondup_rows": 192,
+    "verified_nondup_corrections_on_parent_failures": 152,
+    "verified_parent_wins_retained": 40,
+    "unique_roots": 192,
+    "total_supervised_assistant_turns": 636,
+    "total_supervised_tokens": 38121,
+    "max_seq_tokens": 1512,
+    "total_tool_errors_recovered_in_traces": 156,
+    "duplicate_rows_dropped": 0,
+    "rejected_rollouts": 0,
+    "rejected_reasons": {},
+    "by_family_rows": {
+      "recoverable_tool_errors": 60,
+      "chained_error_recovery": 60,
+      "tight_budget": 36,
+      "multi_stale_conflict": 24,
+      "stop_no_call_safe": 12
+    },
+    "by_mcp_rows": {
+      "ro_bench": 126,
+      "pg_ro": 66
+    },
+    "by_domain_rows": {
+      "d1_solar_microgrid": 32,
+      "d2_cryo_vault": 32,
+      "d3_hydro_lock": 32,
+      "d4_wind_nacelle": 32,
+      "d5_orbital_relay": 32,
+      "d6_aquifer_pump": 32
+    },
+    "by_family_turns": {
+      "recoverable_tool_errors": 228,
+      "chained_error_recovery": 276,
+      "tight_budget": 72,
+      "multi_stale_conflict": 48,
+      "stop_no_call_safe": 12
+    },
+    "by_family_sup_tokens": {
+      "recoverable_tool_errors": 13278,
+      "chained_error_recovery": 18057,
+      "tight_budget": 2811,
+      "multi_stale_conflict": 3645,
+      "stop_no_call_safe": 330
+    },
+    "recovery_roots_admitted": 120,
+    "gate_passed": true
+  },
+  "sha256": {
+    "g05_verified_text_toolshim.jsonl": "6b4050302e0659123f72bd2eb13b75b0bd1efd30588d6eb868cb1c2420e44cda",
+    "g05_rejected_rollouts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collect_total_wall_s": 61.45
+}

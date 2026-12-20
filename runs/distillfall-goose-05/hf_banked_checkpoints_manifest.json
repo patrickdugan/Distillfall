@@ -1,0 +1,59 @@
+{
+  "schema": "dg.goose05.hf_banked_checkpoints_manifest.v1",
+  "repo_id": "AlephFunk/aleph-10b-stage-100m-checkpoints",
+  "repo_type": "model",
+  "revision": "e8236caf4256466e1a42edcfb234943a97d516d0",
+  "tree_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/tree/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220",
+  "artifacts": [
+    {
+      "filename": "g05_scale3x_text_toolshim_early_adapter.safetensors",
+      "path_in_repo": "exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_early_adapter.safetensors",
+      "bytes": 35383632,
+      "size_mb": 35.38,
+      "sha256": "8acde0ad6789e7d6cfdd475e42073de574548f53a59d685ab65edf6b144b3ace",
+      "purpose": "G05 step-36 early LoRA adapter (6/24 dev_24, 10/24 retention)",
+      "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_early_adapter.safetensors",
+      "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_early_adapter.safetensors"
+    },
+    {
+      "filename": "g05_scale3x_text_toolshim_early_optimizer.pt",
+      "path_in_repo": "exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_early_optimizer.pt",
+      "bytes": 71025462,
+      "size_mb": 71.03,
+      "sha256": "5bc0c7eab0caf91b73d55cc07c98c9a9b4c01b6c1b263e939a87e97226f8b10e",
+      "purpose": "G05 step-36 early full AdamW optimizer + LR scheduler + RNG state",
+      "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_early_optimizer.pt",
+      "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_early_optimizer.pt"
+    },
+    {
+      "filename": "g05_scale3x_text_toolshim_final_adapter.safetensors",
+      "path_in_repo": "exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_final_adapter.safetensors",
+      "bytes": 35383632,
+      "size_mb": 35.38,
+      "sha256": "f2fb90b8b85cd69ae843658264f2e257eb4354d7eeef097e92b4483e8ff158c3",
+      "purpose": "G05 step-72 PROMOTED WINNER LoRA adapter (12/24 dev_24, 11/24 g04_fresh, 10/24 sealed g05_fresh, 10/24 retention)",
+      "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_final_adapter.safetensors",
+      "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_final_adapter.safetensors"
+    },
+    {
+      "filename": "g05_scale3x_text_toolshim_final_optimizer.pt",
+      "path_in_repo": "exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_final_optimizer.pt",
+      "bytes": 71025398,
+      "size_mb": 71.03,
+      "sha256": "4bcb55cf077d064a11cac1cf989f5c58365c818bbb4025ff45291045e8f127b7",
+      "purpose": "G05 step-72 PROMOTED WINNER full AdamW optimizer + LR scheduler + RNG state",
+      "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_final_optimizer.pt",
+      "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_text_toolshim_final_optimizer.pt"
+    },
+    {
+      "filename": "g05_scale3x_final-q8_0.gguf",
+      "path_in_repo": "exports/distillfall_goose05_20261220/g05_scale3x_final-q8_0.gguf",
+      "bytes": 1780307840,
+      "size_mb": 1780.31,
+      "sha256": "a05e702521687f0651f09042c0b426c9f4718fa3f7d34c628bae850c9aa5190f",
+      "purpose": "G05 step-72 PROMOTED WINNER merged 24-layer Q8_0 GGUF",
+      "blob_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/blob/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_final-q8_0.gguf",
+      "resolve_url": "https://huggingface.co/AlephFunk/aleph-10b-stage-100m-checkpoints/resolve/e8236caf4256466e1a42edcfb234943a97d516d0/exports/distillfall_goose05_20261220/g05_scale3x_final-q8_0.gguf"
+    }
+  ]
+}

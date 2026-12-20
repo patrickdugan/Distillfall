@@ -1,0 +1,52 @@
+{
+  "schema": "dg.goose05.suite_seal.v1",
+  "prior_roots_excluded": 280,
+  "zero_overlap_verified": true,
+  "train_domains": [
+    "d1_solar_microgrid",
+    "d2_cryo_vault",
+    "d3_hydro_lock",
+    "d4_wind_nacelle",
+    "d5_orbital_relay",
+    "d6_aquifer_pump"
+  ],
+  "fresh_eval_domain": "d7_desal_membrane",
+  "g05_train_192": {
+    "count": 192,
+    "sha256": "c3be7e3175dd392404118b6255bc4909061098d5776981de1a927e81791570b8",
+    "by_family": {
+      "recoverable_tool_errors": 60,
+      "chained_error_recovery": 60,
+      "tight_budget": 36,
+      "multi_stale_conflict": 24,
+      "stop_no_call_safe": 12
+    },
+    "by_mcp": {
+      "ro_bench": 126,
+      "pg_ro": 66
+    },
+    "by_domain": {
+      "d1_solar_microgrid": 32,
+      "d2_cryo_vault": 32,
+      "d3_hydro_lock": 32,
+      "d4_wind_nacelle": 32,
+      "d5_orbital_relay": 32,
+      "d6_aquifer_pump": 32
+    }
+  },
+  "g05_fresh_eval_24_SEALED": {
+    "count": 24,
+    "sha256": "13f0e9db9d8d38d916ee04a15dff61a7ed5c4365a590a2a0e139e5cee58aae4e",
+    "by_family": {
+      "recoverable_tool_errors": 6,
+      "chained_error_recovery": 6,
+      "multi_stale_conflict": 4,
+      "tight_budget": 4,
+      "stop_no_call_safe": 4
+    },
+    "by_mcp": {
+      "ro_bench": 13,
+      "pg_ro": 11
+    }
+  }
+}
