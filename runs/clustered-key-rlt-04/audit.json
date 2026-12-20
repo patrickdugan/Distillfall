@@ -1,0 +1,157 @@
+{
+  "disagreements": [
+    {
+      "details": [
+        {
+          "index": [
+            48,
+            4,
+            7
+          ],
+          "kind": "membership",
+          "numpy": -2.205371856689453e-06,
+          "torch": 1.3232231140136719e-05
+        },
+        {
+          "index": [
+            50,
+            4,
+            7
+          ],
+          "kind": "membership",
+          "numpy": -1.4901161193847656e-05,
+          "torch": 7.748603820800781e-07
+        }
+      ],
+      "mode": "roll5",
+      "model": "patch-137",
+      "panel": "extreme"
+    },
+    {
+      "details": [
+        {
+          "index": [
+            220,
+            3,
+            5
+          ],
+          "kind": "rank",
+          "numpy": [
+            4.03468656539917,
+            4.034686088562012
+          ],
+          "slots": [
+            6,
+            3
+          ],
+          "torch": [
+            4.0346856117248535,
+            4.034686088562012
+          ]
+        }
+      ],
+      "mode": "roll1",
+      "model": "input-311",
+      "panel": "extreme"
+    }
+  ],
+  "hard_rank": {
+    "input_dense": {
+      "active_error": 6,
+      "both": 6,
+      "failed": 6,
+      "families": 768
+    },
+    "input_extreme": {
+      "active_error": 685,
+      "both": 661,
+      "failed": 661,
+      "families": 1024
+    },
+    "input_mild": {
+      "active_error": 0,
+      "both": 0,
+      "failed": 0,
+      "families": 1024
+    },
+    "input_orthogonal": {
+      "active_error": 0,
+      "both": 0,
+      "failed": 0,
+      "families": 1024
+    },
+    "input_shift": {
+      "active_error": 7,
+      "both": 6,
+      "failed": 6,
+      "families": 1024
+    },
+    "patch_dense": {
+      "active_error": 7,
+      "both": 4,
+      "failed": 4,
+      "families": 768
+    },
+    "patch_extreme": {
+      "active_error": 701,
+      "both": 668,
+      "failed": 668,
+      "families": 1024
+    },
+    "patch_mild": {
+      "active_error": 0,
+      "both": 0,
+      "failed": 0,
+      "families": 1024
+    },
+    "patch_orthogonal": {
+      "active_error": 0,
+      "both": 0,
+      "failed": 0,
+      "families": 1024
+    },
+    "patch_shift": {
+      "active_error": 7,
+      "both": 7,
+      "failed": 7,
+      "families": 1024
+    },
+    "terminal_dense": {
+      "active_error": 0,
+      "both": 0,
+      "failed": 0,
+      "families": 768
+    },
+    "terminal_extreme": {
+      "active_error": 220,
+      "both": 205,
+      "failed": 205,
+      "families": 1024
+    },
+    "terminal_mild": {
+      "active_error": 0,
+      "both": 0,
+      "failed": 0,
+      "families": 1024
+    },
+    "terminal_orthogonal": {
+      "active_error": 0,
+      "both": 0,
+      "failed": 0,
+      "families": 1024
+    },
+    "terminal_shift": {
+      "active_error": 0,
+      "both": 0,
+      "failed": 0,
+      "families": 1024
+    }
+  },
+  "verification": {
+    "bit_mismatch": 2,
+    "bits": 22671360,
+    "different_terminal_pass": 0,
+    "different_trace_pass": 0,
+    "read_count_difference": 1
+  }
+}
