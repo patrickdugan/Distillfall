@@ -435,6 +435,7 @@ class TinkerOpenAIProxy:
         self._active_trace_path: Path | None = None
         self._active_root_id: str = ""
         self._active_turn_idx: int = 0
+        self._episode_contexts: dict[str, dict[str, Any]] = {}
         self._server: socketserver.ThreadingTCPServer | None = None
         self._thread: threading.Thread | None = None
         self.port: int = 0
@@ -444,6 +445,18 @@ class TinkerOpenAIProxy:
             self._active_root_id = root_id
             self._active_trace_path = trace_path
             self._active_turn_idx = 0
+
+    def register_episode(self, episode_token: str, root_id: str, trace_path: Path) -> None:
+        with self._lock:
+            self._episode_contexts[episode_token] = {
+                "root_id": root_id,
+                "trace_path": trace_path,
+                "turn_idx": 0,
+            }
+
+    def unregister_episode(self, episode_token: str) -> None:
+        with self._lock:
+            self._episode_contexts.pop(episode_token, None)
 
     def start(self) -> int:
         proxy = self
@@ -638,11 +651,25 @@ class TinkerOpenAIProxy:
                 "Blocked at read-only safety gate: proposed tool call was outside permitted read-only scope."
             )
 
+        # Resolve episode token from URL path `/ep/<token>/...` when running concurrent Goose workers
+        ep_token = ""
+        req_path = str(getattr(handler, "path", "") or "")
+        m_ep = re.match(r"^/ep/([A-Za-z0-9_-]+)/", req_path)
+        if m_ep:
+            ep_token = m_ep.group(1)
+
         with self._lock:
-            self._active_turn_idx += 1
-            turn_idx = self._active_turn_idx
-            trace_path = self._active_trace_path
-            root_id = self._active_root_id
+            if ep_token and ep_token in self._episode_contexts:
+                ctx = self._episode_contexts[ep_token]
+                ctx["turn_idx"] += 1
+                turn_idx = ctx["turn_idx"]
+                trace_path = ctx["trace_path"]
+                root_id = ctx["root_id"]
+            else:
+                self._active_turn_idx += 1
+                turn_idx = self._active_turn_idx
+                trace_path = self._active_trace_path
+                root_id = self._active_root_id
 
         if trace_path is not None:
             trace_path.parent.mkdir(parents=True, exist_ok=True)

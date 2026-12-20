@@ -1,0 +1,17 @@
+{
+  "ablation_receipt_sha256": "172912d50799a78c04aaddd69ecbd5ef480077cb9236cd218d764f8d5667befe",
+  "admitted_traces_count": 42,
+  "admitted_traces_sha256": "e951bd939c25bb9d8b16f9b0c0d1475d7333ef6320b135919a7a588b8f85b7ab",
+  "frozen_before_stage2_eval": true,
+  "frozen_representation": "typed_failed_attempt_record",
+  "frozen_utc": "2026-12-20T00:20:58Z",
+  "old_48_roots_policy": "REGRESSION_ONLY_EXCLUDED_FROM_CONFIRMATION",
+  "schema": "distillfall.goose03.recovery_rep_freeze.v1",
+  "selection_basis": {
+    "pooled_delta_pass_rate": 0.02381,
+    "pooled_mcnemar_p": 1.0,
+    "pooled_raw_passed": 41,
+    "pooled_total_trials": 42,
+    "pooled_typed_passed": 42
+  }
+}
