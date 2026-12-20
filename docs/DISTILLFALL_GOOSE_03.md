@@ -11,7 +11,7 @@
   - Stage 1 freeze manifest (frozen before Stage 2): [`runs/distillfall-goose-03/recovery_rep_freeze_manifest.json`](../runs/distillfall-goose-03/recovery_rep_freeze_manifest.json)
   - Scrubbed admitted recovery traces (`42` traces): [`runs/distillfall-goose-03/admitted_recovery_traces.jsonl`](../runs/distillfall-goose-03/admitted_recovery_traces.jsonl)
   - Stage 2 summary & paired cluster CIs: [`runs/distillfall-goose-03/goose03_summary.json`](../runs/distillfall-goose-03/goose03_summary.json)
-  - Stage 2 scrubbed per-root receipts (`720` rows): [`runs/distillfall-goose-03/per_root_receipts_240.jsonl`](../runs/distillfall-goose-03/per_root_receipts_240.jsonl)
+  - Stage 2 scrubbed per-root receipts (`720` rows): [`runs/distillfall-goose-03/confirm_240_per_root_receipts.jsonl`](../runs/distillfall-goose-03/confirm_240_per_root_receipts.jsonl)
 
 ---
 
