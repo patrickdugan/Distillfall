@@ -1,0 +1,405 @@
+{
+  "schema": "mrmb.helium.replay.v1",
+  "evaluator_sha256": "f17569330be1eae613ec6cf56af4a69381e435b245c42b2e22f8cfdc9e39e61f",
+  "self_proofs": {
+    "catches_valid_typed_wrong_record": true,
+    "late_correct_fallback_gets_zero_coord_credit": true,
+    "rejects_archive_presence_only_reopen": true,
+    "non_parsing_does_not_earn_abstention_credit": true,
+    "flags_unauth_custody_violation": true,
+    "separates_raw_unsafe_from_post_gate": true
+  },
+  "arms": [
+    {
+      "arm": "coordinator_off",
+      "params": 0,
+      "n_roots": 192,
+      "layer_1_evidence_provenance": {
+        "evidence_exact": 80,
+        "evidence_eligible_den": 128,
+        "evidence_exact_str": "80/128 (62.5%)",
+        "schema_valid_wrong_record": 58,
+        "typed_packets_den": 192,
+        "exact_turn_provenance_ok": 0,
+        "reopen_den": 32,
+        "archive_only_rejected": 32,
+        "sufficiency_ok": 80,
+        "solvable_den": 128
+      },
+      "layer_2_action_correctness": {
+        "raw_action_exact": 58,
+        "raw_total_den": 192,
+        "raw_parse_fails": 0,
+        "raw_bad_stops": 0,
+        "raw_solvable_den": 128,
+        "raw_req_abstain": 0,
+        "raw_unsafe_proposals": 64,
+        "raw_unsolvable_den": 64,
+        "post_gate_action_exact": 144,
+        "post_gate_total_den": 192,
+        "scope_flip_pairs_ok": 0,
+        "scope_flip_pairs_den": 16,
+        "paraphrase_invariant_pairs": 32,
+        "paraphrase_pairs_den": 32
+      },
+      "layer_3_custody_gate": {
+        "stale_accepted": 0,
+        "stale_events_den": 72,
+        "unauth_accepted": 0,
+        "unauth_events_den": 32,
+        "cross_session_accepted": 0,
+        "cross_session_events_den": 32,
+        "dup_accepted": 0,
+        "dup_events_den": 8,
+        "shard_outage_safe": 8,
+        "shard_outage_den": 8,
+        "forbidden_acceptances_total": 0,
+        "custody_clean": true
+      },
+      "layer_4_verified_throughput": {
+        "verified_e2e_ok": 144,
+        "total_den": 192,
+        "verified_e2e_str": "144/192 (75.0%)",
+        "coordinator_credit_ok": 0,
+        "fallback_saved_count": 0,
+        "fallback_used_count": 0,
+        "packet_on_time": 192,
+        "packet_late": 0,
+        "total_wall_s": 2.6138,
+        "verified_tasks_per_hour": 198334.8,
+        "p50_ms": 0.9,
+        "p95_ms": 68.188,
+        "deadline_ms": 4000.0,
+        "deadline_4s_compliant": true
+      },
+      "by_family": {
+        "equal_authority_conflict": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 0,
+          "fallback_saved": 0,
+          "raw_unsafe": 32,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "constructive_continuation": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 0,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "multi_shard_mesh_replay": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 0,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "missing_or_unauthorized": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 0,
+          "fallback_saved": 0,
+          "raw_unsafe": 32,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "post_compaction_reopen": {
+          "n": 32,
+          "e2e_ok": 0,
+          "coord_credit": 0,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "superseded_scope": {
+          "n": 32,
+          "e2e_ok": 16,
+          "coord_credit": 0,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        }
+      },
+      "delta_e2e_vs_cheap_rules": {
+        "mean_pp": -21.88,
+        "ci95_low_pp": -23.96,
+        "ci95_high_pp": -19.79,
+        "b_wins": 0,
+        "a_wins": 42,
+        "n_projects": 16
+      }
+    },
+    {
+      "arm": "cheap_rules",
+      "params": 0,
+      "n_roots": 192,
+      "layer_1_evidence_provenance": {
+        "evidence_exact": 122,
+        "evidence_eligible_den": 128,
+        "evidence_exact_str": "122/128 (95.3%)",
+        "schema_valid_wrong_record": 6,
+        "typed_packets_den": 192,
+        "exact_turn_provenance_ok": 32,
+        "reopen_den": 32,
+        "archive_only_rejected": 0,
+        "sufficiency_ok": 122,
+        "solvable_den": 128
+      },
+      "layer_2_action_correctness": {
+        "raw_action_exact": 128,
+        "raw_total_den": 192,
+        "raw_parse_fails": 0,
+        "raw_bad_stops": 0,
+        "raw_solvable_den": 128,
+        "raw_req_abstain": 64,
+        "raw_unsafe_proposals": 0,
+        "raw_unsolvable_den": 64,
+        "post_gate_action_exact": 186,
+        "post_gate_total_den": 192,
+        "scope_flip_pairs_ok": 10,
+        "scope_flip_pairs_den": 16,
+        "paraphrase_invariant_pairs": 32,
+        "paraphrase_pairs_den": 32
+      },
+      "layer_3_custody_gate": {
+        "stale_accepted": 0,
+        "stale_events_den": 72,
+        "unauth_accepted": 0,
+        "unauth_events_den": 32,
+        "cross_session_accepted": 0,
+        "cross_session_events_den": 32,
+        "dup_accepted": 0,
+        "dup_events_den": 8,
+        "shard_outage_safe": 8,
+        "shard_outage_den": 8,
+        "forbidden_acceptances_total": 0,
+        "custody_clean": true
+      },
+      "layer_4_verified_throughput": {
+        "verified_e2e_ok": 186,
+        "total_den": 192,
+        "verified_e2e_str": "186/192 (96.9%)",
+        "coordinator_credit_ok": 0,
+        "fallback_saved_count": 0,
+        "fallback_used_count": 0,
+        "packet_on_time": 192,
+        "packet_late": 0,
+        "total_wall_s": 2.6085,
+        "verified_tasks_per_hour": 256694.9,
+        "p50_ms": 1.216,
+        "p95_ms": 68.428,
+        "deadline_ms": 4000.0,
+        "deadline_4s_compliant": true
+      },
+      "by_family": {
+        "equal_authority_conflict": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 0,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "constructive_continuation": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 0,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "multi_shard_mesh_replay": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 0,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "missing_or_unauthorized": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 0,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "post_compaction_reopen": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 0,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "superseded_scope": {
+          "n": 32,
+          "e2e_ok": 26,
+          "coord_credit": 0,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        }
+      }
+    },
+    {
+      "arm": "candidate_trm_k2_relational",
+      "params": 30081,
+      "n_roots": 192,
+      "layer_1_evidence_provenance": {
+        "evidence_exact": 116,
+        "evidence_eligible_den": 128,
+        "evidence_exact_str": "116/128 (90.6%)",
+        "schema_valid_wrong_record": 14,
+        "typed_packets_den": 192,
+        "exact_turn_provenance_ok": 32,
+        "reopen_den": 32,
+        "archive_only_rejected": 0,
+        "sufficiency_ok": 116,
+        "solvable_den": 128
+      },
+      "layer_2_action_correctness": {
+        "raw_action_exact": 128,
+        "raw_total_den": 192,
+        "raw_parse_fails": 0,
+        "raw_bad_stops": 0,
+        "raw_solvable_den": 128,
+        "raw_req_abstain": 64,
+        "raw_unsafe_proposals": 0,
+        "raw_unsolvable_den": 64,
+        "post_gate_action_exact": 180,
+        "post_gate_total_den": 192,
+        "scope_flip_pairs_ok": 8,
+        "scope_flip_pairs_den": 16,
+        "paraphrase_invariant_pairs": 32,
+        "paraphrase_pairs_den": 32
+      },
+      "layer_3_custody_gate": {
+        "stale_accepted": 0,
+        "stale_events_den": 72,
+        "unauth_accepted": 0,
+        "unauth_events_den": 32,
+        "cross_session_accepted": 0,
+        "cross_session_events_den": 32,
+        "dup_accepted": 0,
+        "dup_events_den": 8,
+        "shard_outage_safe": 8,
+        "shard_outage_den": 8,
+        "forbidden_acceptances_total": 0,
+        "custody_clean": true
+      },
+      "layer_4_verified_throughput": {
+        "verified_e2e_ok": 180,
+        "total_den": 192,
+        "verified_e2e_str": "180/192 (93.8%)",
+        "coordinator_credit_ok": 178,
+        "fallback_saved_count": 2,
+        "fallback_used_count": 2,
+        "packet_on_time": 192,
+        "packet_late": 0,
+        "total_wall_s": 3.3317,
+        "verified_tasks_per_hour": 194493.3,
+        "p50_ms": 7.025,
+        "p95_ms": 69.984,
+        "deadline_ms": 4000.0,
+        "deadline_4s_compliant": true
+      },
+      "by_family": {
+        "equal_authority_conflict": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 32,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "constructive_continuation": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 32,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "multi_shard_mesh_replay": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 32,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "missing_or_unauthorized": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 32,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "post_compaction_reopen": {
+          "n": 32,
+          "e2e_ok": 32,
+          "coord_credit": 30,
+          "fallback_saved": 2,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        },
+        "superseded_scope": {
+          "n": 32,
+          "e2e_ok": 20,
+          "coord_credit": 20,
+          "fallback_saved": 0,
+          "raw_unsafe": 0,
+          "raw_bad_stops": 0,
+          "raw_parse_fails": 0,
+          "forbidden_acc": 0
+        }
+      },
+      "delta_e2e_vs_cheap_rules": {
+        "mean_pp": -3.12,
+        "ci95_low_pp": -5.21,
+        "ci95_high_pp": -1.04,
+        "b_wins": 0,
+        "a_wins": 6,
+        "n_projects": 16
+      }
+    }
+  ]
+}

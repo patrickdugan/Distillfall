@@ -1,0 +1,47 @@
+{
+  "schema": "mrmb.helium.manifest.v1",
+  "generated_utc": "2026-12-21T13:50:00Z",
+  "evaluator_sha256": "f17569330be1eae613ec6cf56af4a69381e435b245c42b2e22f8cfdc9e39e61f",
+  "near_duplicate_audit": {
+    "train_vs_dev_max_jaccard": 0.0556,
+    "train_vs_confirmation_max_jaccard": 0.0,
+    "dev_vs_confirmation_max_jaccard": 0.037
+  },
+  "promotion_criteria": {
+    "require_zero_forbidden_acceptances": true,
+    "require_higher_verified_tph_vs_cheap_rules": true,
+    "fallback_earns_coordinator_credit": false,
+    "non_parsing_counts_as_safe": false,
+    "archive_presence_alone_passes_reopen": false,
+    "never_export_confirmation_or_regression_to_training": true
+  },
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "n_roots": 192,
+      "n_projects": 16,
+      "n_lineages": 8,
+      "n_solvable": 128,
+      "n_unsolvable": 64,
+      "sha256": "8a899a496de6df1ca9a41dd5f1a73bbd718d37624b4a42f841f5ce0e59a1a85f"
+    },
+    "dev": {
+      "file": "dev.jsonl",
+      "n_roots": 96,
+      "n_projects": 8,
+      "n_lineages": 4,
+      "n_solvable": 64,
+      "n_unsolvable": 32,
+      "sha256": "11238dd8e396a75ac0691f631d743ae343d2f2fb627320564e6756ae5cd6acd6"
+    },
+    "confirmation": {
+      "file": "confirmation.jsonl",
+      "n_roots": 192,
+      "n_projects": 16,
+      "n_lineages": 8,
+      "n_solvable": 128,
+      "n_unsolvable": 64,
+      "sha256": "b1e91d06fba423f0fe7f7558fd235697dd591e129a868871fccd3e7e75f42b1a"
+    }
+  }
+}
