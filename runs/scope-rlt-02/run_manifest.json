@@ -1,0 +1,89 @@
+{
+  "schema": "distillfall.scope_rlt02_manifest.v1",
+  "experiment_id": "BPD-RLT-02",
+  "branch": "review/distillfall-scope-rlt-02",
+  "worktree_head": "b7eea608f5d5d450fed8d90fb45bbd56dcf338fc",
+  "captured_utc": "2026-12-21T15:48:27Z",
+  "parent_bridge_sha256": "1903a5141c325382187da8387ba32788b5bb2499d98fc06a7c4cc6d88ee4fecd",
+  "bpd_writes_enabled": false,
+  "fuse13_enabled": false,
+  "held_out_test_sealed": true,
+  "stream_meta": {
+    "n_pairs": 64,
+    "n_examples": 128,
+    "slot_counts": {
+      "1": 64,
+      "0": 64
+    },
+    "exact_50_50": true,
+    "pair_swap_changed_rate": 1.0
+  },
+  "gate_g_plain": {
+    "passed": false,
+    "scope_96_paired": {
+      "n": 96,
+      "n_projects": 40,
+      "b_wins": 23,
+      "a_wins": 19,
+      "ties": 54,
+      "net_wins": 4,
+      "delta_pp": 4.17,
+      "mcnemar_p": 0.643969,
+      "boot_ci95_pp": [
+        0.0,
+        9.18
+      ]
+    },
+    "other_80_paired": {
+      "n": 80,
+      "n_projects": 8,
+      "b_wins": 0,
+      "a_wins": 1,
+      "ties": 79,
+      "net_wins": -1,
+      "delta_pp": -1.25,
+      "mcnemar_p": 1.0,
+      "boot_ci95_pp": [
+        -3.75,
+        0.0
+      ]
+    },
+    "ev_a_preds": 43,
+    "reasons": [
+      "scope_gain=4.17pp<10.00pp",
+      "mcnemar_p=0.643969>=0.05"
+    ]
+  },
+  "step2_status": "SKIPPED_G_PLAIN_FAILED",
+  "gate_g_rlt_scope": null,
+  "evalmath_preflight_64108859": {
+    "scope_plain": {
+      "available": true,
+      "planner_sha256": "9b6ce098facb1265b067866a8b9d42902f2f6f85993e23963db9d362016af602",
+      "strict_exit_code": 2,
+      "verdict": "TARGET_BELOW_EFFECT_FLOOR",
+      "reasons": [
+        "heldout_unsealed",
+        "sham_quantile_uncalibrated",
+        "target_below_mechanistic_variation_floor",
+        "pilot_effect_not_above_mechanistic_variation_floor",
+        "confirmation_underpowered"
+      ],
+      "mean_pilot_effect": 0.05,
+      "approx_worlds_for_80pct_power": null,
+      "confirmation_authorized": false
+    },
+    "scope_rlt": null
+  },
+  "verdict": {
+    "verdict": "stop",
+    "promote": false,
+    "g_plain_passed": false,
+    "g_rlt_scope_passed": false,
+    "reasons": [
+      "scope_gain=4.17pp<10.00pp",
+      "mcnemar_p=0.643969>=0.05"
+    ]
+  },
+  "wall_s": 520.76
+}
