@@ -9,12 +9,14 @@ Guarantees:
   - Non-ZDR outbound safety screening via `prime_agent.client.scrub_and_screen_messages`.
   - Uses our pinned Inkling-2-Mini tokenizer & does NOT stop on `<|end_message|>` (preserves
     `<|content_thinking|>` -> `<|content_text|>` output cleanly).
-  - Streams 5 non-redundant, zero-sealed-eval-leak lanes directly from `prime_agent.round2`:
+  - Streams 7 non-redundant, zero-sealed-eval-leak lanes directly from `prime_agent.round2`:
       1. `cf_families`         (6-variant counterfactual families)
       2. `wiki_compact_cited`  (with abstention twins + DG-PATTERN-01 span tags)
       3. `pattern_rl_verifiers`(research-taste & bad-control audits)
       4. `mrmb_train`          (MCPRetrievalMeshBench train-only + offline Verifiers v2 check)
       5. `distill_bench_train` (DistillBench v1.0 train-only + offline Verifiers v2 check)
+      6. `constellation_train` (LoopedModelConstellationBench procedural/train + exact verify_answer)
+      7. `agonist_train`       (AgonistBench train-only catalysts + cliche/JSON check)
   - Optional periodic scrubbed private Hugging Face dataset sync via `hug.txt`.
 """
 from __future__ import annotations
@@ -48,9 +50,13 @@ from patterning.span_weights import DEFAULT_CATEGORY_WEIGHTS, classify_wikisearc
 from .client import SafetyBlockedError, scrub_and_screen_messages
 from .extract import ShardWriter, _utc_now
 from .round2 import (
+    load_agonist_train_catalysts,
     load_distillbench_train_rows,
+    load_lmcb_core,
     load_mrmb_train_rows,
+    make_agonist_train_task,
     make_cf_family_task,
+    make_constellation_train_task,
     make_distillbench_train_task,
     make_mrmb_train_task,
     make_research_verifier_task,
@@ -71,13 +77,19 @@ def _inky_job_stream(
     seed_offset: int,
     mrmb_rows: list[dict[str, Any]],
     db_rows: list[dict[str, Any]],
+    lmcb_core: Any | None = None,
+    ag_cats: list[dict[str, Any]] | None = None,
 ):
-    """Infinite round-robin over all 5 prompt-only / Verifiers-v2 train-only Round 2 lanes."""
+    """Infinite round-robin over all 7 prompt-only / Verifiers-v2 train-only Round 2 lanes."""
     lanes = ["cf", "wiki", "rt"]
     if mrmb_rows:
         lanes.append("mrmb")
     if db_rows:
         lanes.append("db")
+    if lmcb_core is not None:
+        lanes.append("lmcb")
+    if ag_cats:
+        lanes.append("ag")
     tick = 0
     s = seed_offset
     while True:
@@ -92,8 +104,12 @@ def _inky_job_stream(
             item = make_research_verifier_task(s)
         elif kind == "mrmb":
             item = make_mrmb_train_task(s, mrmb_rows)
-        else:
+        elif kind == "db":
             item = make_distillbench_train_task(s, db_rows)
+        elif kind == "lmcb":
+            item = make_constellation_train_task(s, lmcb_core)
+        else:
+            item = make_agonist_train_task(s, ag_cats or [])
         item["root_id"] = "inky_" + item["root_id"]
         if item["root_id"] not in done_ids:
             yield item
@@ -155,12 +171,14 @@ def main() -> None:
     writer = ShardWriter(out_dir / "shards")
     mrmb_rows = load_mrmb_train_rows()
     db_rows = load_distillbench_train_rows()
+    lmcb_core = load_lmcb_core()
+    ag_cats = load_agonist_train_catalysts()
     print(
-        f"[inky] arm={args.arm} conc={args.concurrency} mrmb_train={len(mrmb_rows)} "
-        f"db_train={len(db_rows)} target_tok={args.target_tokens:,}",
+        f"[inky] arm={args.arm} conc={args.concurrency} mrmb={len(mrmb_rows)} db={len(db_rows)} "
+        f"lmcb={'ON' if lmcb_core else 'OFF'} agonist={len(ag_cats)} target_tok={args.target_tokens:,}",
         flush=True,
     )
-    stream = _inky_job_stream(writer.done_ids, args.seed_offset, mrmb_rows, db_rows)
+    stream = _inky_job_stream(writer.done_ids, args.seed_offset, mrmb_rows, db_rows, lmcb_core, ag_cats)
 
     t0 = time.time()
     stat_lock = threading.Lock()
@@ -242,6 +260,31 @@ def main() -> None:
             except Exception:
                 pass
             rec["distill_bench_verifier"] = ver
+        elif item["lane"] == "constellation_train" and lmcb_core is not None:
+            root = item["lmcb_root"]
+            obj = lmcb_core.parse_json_payload(content)
+            ans = obj.get("answer") if isinstance(obj, dict) else None
+            vr = lmcb_core.verify_answer(root, ans if obj is not None else None)
+            rec["constellation_verifier"] = {
+                "valid_json": obj is not None,
+                "exact": bool(vr.exact),
+                "bad_stop": bool(vr.bad_stop),
+                "bad_guess": bool(vr.bad_guess),
+                "abstain_expected": bool(root.abstain_expected),
+            }
+        elif item["lane"] == "agonist_train":
+            low = content.lower()
+            hit_cliches = [c for c in item.get("forbidden_cliches", []) if c.lower() in low]
+            parsed = False
+            try:
+                parsed = isinstance(json.loads(content), dict)
+            except Exception:
+                pass
+            rec["agonist_verifier"] = {
+                "valid_json": parsed,
+                "forbidden_cliches_hit": hit_cliches,
+                "clean": parsed and len(hit_cliches) == 0,
+            }
         return rec
 
     def _dump(status: str) -> dict[str, Any]:

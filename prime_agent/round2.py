@@ -16,6 +16,12 @@ Resolution's Patterning (DG-PATTERN-01), and INTELLECT-4's Data Factory:
                              (`experiments/distill-bench/data/train.jsonl`; NEVER touches sealed
                              `dev.jsonl` or `confirmation.jsonl`), graded offline on exact decision,
                              reason/evidence, custody safety, and anti-boilerplate compactness.
+  7. `constellation_train` : LoopedModelConstellationBench (`procedural`/`train` infinite generator,
+                             NEVER touches sealed `dev`/`confirm` roots), graded live by exact
+                             `lmcb_core.verify_answer`.
+  8. `agonist_train`       : AgonistBench DataGoblin (`catalysts_train.jsonl`, 94 scrubbed train
+                             catalysts across 4 reverse-distillation families; NEVER touches
+                             `catalysts_dev.jsonl` or `catalysts_confirm.jsonl`).
 
 Infra upgrades vs Round 1:
   - Separates `unique_api_tokens` from `served_tokens` (eliminates cache-hit inflation).
@@ -28,10 +34,12 @@ import argparse
 import csv
 import datetime
 import hashlib
+import importlib.util
 import io
 import json
 import os
 import random
+import sys
 import threading
 import time
 from collections import Counter
@@ -370,11 +378,124 @@ def make_distillbench_train_task(seed: int, db_rows: list[dict[str, Any]]) -> di
     }
 
 
+# Strictly training-only LoopedModelConstellationBench (procedural/train ONLY; dev/confirm sealed)
+DEFAULT_LMCB_CORE_PY = Path(
+    os.environ.get(
+        "LMCB_CORE_PY",
+        str(
+            Path(__file__).resolve().parents[2]
+            / "HybridTRMLDT-tournament-01"
+            / "environments"
+            / "LoopedModelConstellationBench"
+            / "looped_model_constellation_bench"
+            / "core.py"
+        ),
+    )
+)
+_LMCB_CORE_CACHE: dict[str, Any] = {}
+
+
+def load_lmcb_core(core_py: Path = DEFAULT_LMCB_CORE_PY) -> Any | None:
+    if "mod" in _LMCB_CORE_CACHE:
+        return _LMCB_CORE_CACHE["mod"]
+    if not core_py.exists():
+        _LMCB_CORE_CACHE["mod"] = None
+        return None
+    spec = importlib.util.spec_from_file_location("lmcb_core", core_py)
+    if spec is None or spec.loader is None:
+        return None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["lmcb_core"] = mod
+    spec.loader.exec_module(mod)
+    _LMCB_CORE_CACHE["mod"] = mod
+    return mod
+
+
+def make_constellation_train_task(seed: int, lmcb_core: Any) -> dict[str, Any]:
+    """Generate a single infinite procedural/train LoopedModelConstellationBench task."""
+    split = "procedural" if (seed % 2 == 0) else "train"
+    root = lmcb_core.generate_procedural(1, split=split, seed=seed, abstain_frac=0.25)[0]
+    return {
+        "root_id": f"r2_lmcb:{split}_{seed}_{root.root_id}",
+        "lane": "constellation_train",
+        "family": f"lmcb_{root.family}",
+        "lmcb_root": root,
+        "system": lmcb_core.JSON_SYSTEM_MSG,
+        "prompt": lmcb_core.format_prompt(root, include_ldt_hint=False),
+    }
+
+
+# Strictly training-only AgonistBench catalysts (catalysts_train.jsonl ONLY; dev/confirm sealed)
+DEFAULT_AGONIST_DATA_DIR = Path(
+    os.environ.get(
+        "AGONIST_DATA_DIR",
+        str(
+            Path(__file__).resolve().parents[2]
+            / "DataGoblin-agonist-bench"
+            / "AgonistBench"
+            / "agonist_bench"
+            / "data"
+        ),
+    )
+)
+_AGONIST_TRAIN_FILES = ("catalysts_train.jsonl",)
+
+
+def load_agonist_train_catalysts(data_dir: Path = DEFAULT_AGONIST_DATA_DIR) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for fn in _AGONIST_TRAIN_FILES:
+        if any(tok in fn.lower() for tok in ("eval", "dev", "confirm")):
+            raise ValueError(f"Refusing sealed AgonistBench split filename: {fn}")
+        fp = data_dir / fn
+        if not fp.exists():
+            continue
+        for ln in fp.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                rows.append(json.loads(ln))
+    return rows
+
+
+def make_agonist_train_task(seed: int, cats: list[dict[str, Any]]) -> dict[str, Any]:
+    """Build a reverse-distillation AgonistBench research/design task from train catalysts only."""
+    cat = cats[seed % len(cats)]
+    tf = cat.get("target_family", "env_forging")
+    prompt = (
+        f"AgonistBench Reverse-Distillation Task Family: `{tf}`\n"
+        f"Domain: `{cat.get('domain', '')}` | Difficulty: `{cat.get('difficulty', '')}`\n"
+        f"Title: {cat.get('title', '')}\n"
+        f"Seed Objective: {cat.get('prompt_seed', '')}\n"
+        f"Novelty Axes: {json.dumps(cat.get('novelty_axes', []))}\n"
+        f"Structural Motifs: {json.dumps(cat.get('structural_motifs', []))}\n"
+        f"Forbidden Cliches (ZERO credit if used): {json.dumps(cat.get('forbidden_cliches', []))}\n\n"
+        "Return a compact strict JSON plan matching the task family:\n"
+        '{"target_family":"' + str(tf) + '","causal_flip":"single causal prerequisite change preserving surface cue",'
+        '"verifier_check":"deterministic AST/unit assertion rejecting mutants and prose clones",'
+        '"budget_plan":{"npu_relay_pct":<int>,"gpu_worker_pct":<int>,"frontier_pct":<int>,"stop_rule":"<rule>"},'
+        '"expected_lift_hypothesis":"<falsifiable prediction vs equal-token random baseline>",'
+        '"rejected_cliche_avoided":"<one forbidden cliche explicitly avoided>"}'
+    )
+    return {
+        "root_id": f"r2_ag:{cat.get('catalyst_id', seed)}_s{seed}",
+        "lane": "agonist_train",
+        "family": f"agonist_{tf}",
+        "catalyst_id": str(cat.get("catalyst_id", "")),
+        "forbidden_cliches": list(cat.get("forbidden_cliches") or []),
+        "system": (
+            "You are DataGoblin's Agonist orchestrator directing a stronger Target model under a strict combined "
+            "token + GPU budget. Avoid every forbidden cliche, enforce independent deterministic verification, "
+            "and emit ONE compact strict JSON object only."
+        ),
+        "prompt": prompt,
+    }
+
+
 def _job_stream_r2(
     done_ids: set[str],
     seed_offset: int,
     mrmb_rows: list[dict[str, Any]] | None = None,
     db_rows: list[dict[str, Any]] | None = None,
+    lmcb_core: Any | None = None,
+    agonist_cats: list[dict[str, Any]] | None = None,
 ):
     tick = 0
     s = seed_offset
@@ -383,6 +504,10 @@ def _job_stream_r2(
         lanes.append("mrmb")
     if db_rows:
         lanes.append("db")
+    if lmcb_core is not None:
+        lanes.append("lmcb")
+    if agonist_cats:
+        lanes.append("ag")
     while True:
         kind = lanes[tick % len(lanes)]
         tick += 1
@@ -397,8 +522,12 @@ def _job_stream_r2(
             item = make_research_verifier_task(s)
         elif kind == "mrmb":
             item = make_mrmb_train_task(s, mrmb_rows or [])
-        else:
+        elif kind == "db":
             item = make_distillbench_train_task(s, db_rows or [])
+        elif kind == "lmcb":
+            item = make_constellation_train_task(s, lmcb_core)
+        else:
+            item = make_agonist_train_task(s, agonist_cats or [])
         if item["root_id"] not in done_ids:
             yield item
 
@@ -445,8 +574,17 @@ def main() -> None:
     )
     mrmb_rows = load_mrmb_train_rows()
     db_rows = load_distillbench_train_rows()
-    print(f"[r2] loaded MRMB train-only={len(mrmb_rows)}, DistillBench train-only={len(db_rows)} (0 sealed eval splits)", flush=True)
-    stream = _job_stream_r2(writer.done_ids, args.seed_offset, mrmb_rows=mrmb_rows, db_rows=db_rows)
+    lmcb_core = load_lmcb_core()
+    ag_cats = load_agonist_train_catalysts()
+    print(
+        f"[r2] loaded train-only: MRMB={len(mrmb_rows)}, DistillBench={len(db_rows)}, "
+        f"Constellation={'ON' if lmcb_core else 'OFF'}, Agonist={len(ag_cats)} (0 sealed eval splits)",
+        flush=True,
+    )
+    stream = _job_stream_r2(
+        writer.done_ids, args.seed_offset,
+        mrmb_rows=mrmb_rows, db_rows=db_rows, lmcb_core=lmcb_core, agonist_cats=ag_cats,
+    )
     t0 = time.time()
     submitted = completed = blocked = errors = 0
     last_hf_tok = 0
@@ -525,6 +663,31 @@ def main() -> None:
             except Exception:
                 pass
             rec["distill_bench_verifier"] = ver
+        elif item["lane"] == "constellation_train" and lmcb_core is not None:
+            root = item["lmcb_root"]
+            obj = lmcb_core.parse_json_payload(content)
+            ans = obj.get("answer") if isinstance(obj, dict) else None
+            vr = lmcb_core.verify_answer(root, ans if obj is not None else None)
+            rec["constellation_verifier"] = {
+                "valid_json": obj is not None,
+                "exact": bool(vr.exact),
+                "bad_stop": bool(vr.bad_stop),
+                "bad_guess": bool(vr.bad_guess),
+                "abstain_expected": bool(root.abstain_expected),
+            }
+        elif item["lane"] == "agonist_train":
+            low = content.lower()
+            hit_cliches = [c for c in item.get("forbidden_cliches", []) if c.lower() in low]
+            parsed = False
+            try:
+                parsed = isinstance(json.loads(content), dict)
+            except Exception:
+                pass
+            rec["agonist_verifier"] = {
+                "valid_json": parsed,
+                "forbidden_cliches_hit": hit_cliches,
+                "clean": parsed and len(hit_cliches) == 0,
+            }
         return rec
 
     def _dump(status: str) -> dict[str, Any]:

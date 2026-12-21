@@ -10,13 +10,18 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from prime_agent.round2 import (  # noqa: E402
+    _AGONIST_TRAIN_FILES,
     _DB_GOLD_KEYS,
     _DB_TRAIN_FILES,
     _MRMB_GOLD_KEYS,
     _MRMB_TRAIN_FILES,
+    load_agonist_train_catalysts,
     load_distillbench_train_rows,
+    load_lmcb_core,
     load_mrmb_train_rows,
+    make_agonist_train_task,
     make_cf_family_task,
+    make_constellation_train_task,
     make_distillbench_train_task,
     make_mrmb_train_task,
     make_research_verifier_task,
@@ -26,7 +31,7 @@ from prime_agent.round2 import (  # noqa: E402
 
 
 class TestRound2(unittest.TestCase):
-    def test_all_six_lanes_clean_and_unique(self) -> None:
+    def test_all_eight_lanes_clean_and_unique(self) -> None:
         a = make_cf_family_task(101)
         b = make_wiki_compact_task(102)
         c = make_smoldata_exec_task(103)
@@ -62,6 +67,23 @@ class TestRound2(unittest.TestCase):
         self.assertEqual(f["lane"], "distill_bench_train")
         for gk in _DB_GOLD_KEYS:
             self.assertNotIn(f'"{gk}"', f["prompt"])
+
+        # Strict sealed-split guard on Lane 7 (ConstellationBench procedural/train only)
+        lmcb = load_lmcb_core()
+        if lmcb is not None:
+            g = make_constellation_train_task(107, lmcb)
+            self.assertEqual(g["lane"], "constellation_train")
+            self.assertIn(g["lmcb_root"].split, ("procedural", "train"))
+
+        # Strict sealed-split guard on Lane 8 (AgonistBench train catalysts only)
+        for fn in _AGONIST_TRAIN_FILES:
+            self.assertIn("train", fn)
+            self.assertNotIn("dev", fn)
+            self.assertNotIn("confirm", fn)
+        ag = load_agonist_train_catalysts()
+        if ag:
+            h = make_agonist_train_task(108, ag)
+            self.assertEqual(h["lane"], "agonist_train")
 
 
 if __name__ == "__main__":
