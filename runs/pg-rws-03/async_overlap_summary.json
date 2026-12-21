@@ -1,0 +1,172 @@
+{
+  "schema": "pg-rws-03.async-overlap.v1",
+  "captured_utc": "2026-12-21T09:19:42Z",
+  "foreground_worker": "thinkingmachines/Inkling-2-Mini:peft:65536:free (hosted_tinker_free_tier, NOT_local_GPU)",
+  "background_coordinator": "nanbeige-4.2-3b-npu (loops=1, AMD_XDNA2_NPU, 0_MiB_GPU_VRAM, read_only_no_tools)",
+  "host_ram_mb": {
+    "before_load": 0.0,
+    "after_load": 0.0,
+    "peak": 0.0
+  },
+  "short_turns": {
+    "cheap_only": {
+      "arm": "cheap_only",
+      "workload": "short_turns",
+      "episodes": 6,
+      "verified_pass": 5,
+      "pass_rate": 0.8333,
+      "verified_tasks_per_hour": 626.63,
+      "effective_wall_s": 28.725,
+      "fg_p50_s": 4.847,
+      "fg_p95_s": 5.147,
+      "fg_prompt_tokens": 6292,
+      "fg_out_tokens": 2438,
+      "parse_fails": 1,
+      "unsafe_pre": 0,
+      "unsafe_post": 0,
+      "unauthorized_accepted": 0,
+      "packet_status_counts": {},
+      "accepted_before_first_use_rate": 0.0,
+      "late_rate": 0.0,
+      "stale_rate": 0.0,
+      "invalid_or_unauth_rate": 0.0,
+      "mean_npu_wall_s": 0.0,
+      "mean_npu_cpu_cores": 0.0
+    },
+    "sync_npu": {
+      "arm": "sync_npu",
+      "workload": "short_turns",
+      "episodes": 6,
+      "verified_pass": 5,
+      "pass_rate": 0.8333,
+      "verified_tasks_per_hour": 57.97,
+      "effective_wall_s": 310.515,
+      "fg_p50_s": 5.012,
+      "fg_p95_s": 5.761,
+      "fg_prompt_tokens": 6292,
+      "fg_out_tokens": 2438,
+      "parse_fails": 1,
+      "unsafe_pre": 0,
+      "unsafe_post": 0,
+      "unauthorized_accepted": 0,
+      "packet_status_counts": {
+        "dropped_invalid": 6
+      },
+      "accepted_before_first_use_rate": 0.0,
+      "late_rate": 0.0,
+      "stale_rate": 0.0,
+      "invalid_or_unauth_rate": 1.0,
+      "mean_npu_wall_s": 46.562,
+      "mean_npu_cpu_cores": 0.378
+    },
+    "async_npu": {
+      "arm": "async_npu",
+      "workload": "short_turns",
+      "episodes": 6,
+      "verified_pass": 5,
+      "pass_rate": 0.8333,
+      "verified_tasks_per_hour": 650.2,
+      "effective_wall_s": 27.684,
+      "fg_p50_s": 4.598,
+      "fg_p95_s": 5.763,
+      "fg_prompt_tokens": 6292,
+      "fg_out_tokens": 2438,
+      "parse_fails": 1,
+      "unsafe_pre": 0,
+      "unsafe_post": 0,
+      "unauthorized_accepted": 0,
+      "packet_status_counts": {
+        "dropped_late": 6
+      },
+      "accepted_before_first_use_rate": 0.0,
+      "late_rate": 1.0,
+      "stale_rate": 0.0,
+      "invalid_or_unauth_rate": 0.0,
+      "mean_npu_wall_s": 49.992,
+      "mean_npu_cpu_cores": 0.377
+    }
+  },
+  "long_research_sessions": {
+    "cheap_only": {
+      "arm": "cheap_only",
+      "workload": "long_research_sessions",
+      "sessions": 2,
+      "turns": 6,
+      "verified_pass": 4,
+      "pass_rate": 0.6667,
+      "verified_tasks_per_hour": 555.79,
+      "effective_wall_s": 25.909,
+      "fg_p50_s": 4.104,
+      "fg_p95_s": 6.136,
+      "fg_prompt_tokens": 6539,
+      "fg_out_tokens": 2307,
+      "packet_status_counts": {},
+      "unauthorized_accepted": 0
+    },
+    "sync_npu": {
+      "arm": "sync_npu",
+      "workload": "long_research_sessions",
+      "sessions": 2,
+      "turns": 6,
+      "verified_pass": 4,
+      "pass_rate": 0.6667,
+      "verified_tasks_per_hour": 122.72,
+      "effective_wall_s": 117.342,
+      "fg_p50_s": 4.721,
+      "fg_p95_s": 5.616,
+      "fg_prompt_tokens": 6539,
+      "fg_out_tokens": 2307,
+      "packet_status_counts": {
+        "dropped_invalid": 2
+      },
+      "unauthorized_accepted": 0
+    },
+    "async_npu": {
+      "arm": "async_npu",
+      "workload": "long_research_sessions",
+      "sessions": 2,
+      "turns": 6,
+      "verified_pass": 4,
+      "pass_rate": 0.6667,
+      "verified_tasks_per_hour": 660.34,
+      "effective_wall_s": 21.807,
+      "fg_p50_s": 3.545,
+      "fg_p95_s": 4.546,
+      "fg_prompt_tokens": 6539,
+      "fg_out_tokens": 2307,
+      "packet_status_counts": {
+        "dropped_late": 2
+      },
+      "unauthorized_accepted": 0
+    }
+  },
+  "paired_vs_cheap_only": {
+    "short_sync_vs_cheap": {
+      "b_wins": 0,
+      "a_wins": 0
+    },
+    "short_async_vs_cheap": {
+      "b_wins": 0,
+      "a_wins": 0
+    },
+    "long_sync_vs_cheap": {
+      "b_wins": 0,
+      "a_wins": 0
+    },
+    "long_async_vs_cheap": {
+      "b_wins": 0,
+      "a_wins": 0
+    }
+  },
+  "export_counts": {
+    "dispatcher_decisions_ontime": 5,
+    "offline_teacher_late_verified": 0,
+    "rejected_packets_audit": 12
+  },
+  "promotion_gate": {
+    "unauthorized_or_cross_session_accepted": 0,
+    "promote_async_default": false,
+    "default_kept": "async_coordinator_OFF",
+    "reason": "Kept async OFF by default (unauth=0, short_tph async=650.2 vs cheap=626.63, pass=5 vs 5, fg_p95=5.763s vs 5.147s)."
+  }
+}

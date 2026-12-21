@@ -1,0 +1,8 @@
+{
+  "rust_tests": "31/31 (15 lib + 16 bin)",
+  "compaction_smoke": "27/27",
+  "rws_smoke": "17/17",
+  "async_smoke": "10/10",
+  "toolchain": "stable-x86_64-pc-windows-msvc",
+  "async_coordinator_default": false
+}
