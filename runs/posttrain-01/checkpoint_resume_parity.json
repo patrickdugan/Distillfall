@@ -1,0 +1,11 @@
+{
+  "schema": "distillfall.resume_parity.v1",
+  "total_steps": 6,
+  "split_step": 3,
+  "checkpoint_sha256": "0c7093dceeb5d6fed90dc43e836b3edc199d67129bf5d931fc62bda327e6928a",
+  "max_loss_abs_diff": 0.0,
+  "max_param_abs_diff": 0.0,
+  "cursor_match": true,
+  "supervised_tokens_match": true,
+  "passed": true
+}

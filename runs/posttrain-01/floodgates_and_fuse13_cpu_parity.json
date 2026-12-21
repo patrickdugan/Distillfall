@@ -1,0 +1,41 @@
+{
+  "schema": "distillfall.fuse13_parity.v1",
+  "fuse13_pin": "7a0872632e345501bce81733db30800b2d7079ea",
+  "floodgates_04f_pin": "afdf03c1de49e8535688e561f95d2a8ae0671612",
+  "fuse_default_enabled": false,
+  "passed": true,
+  "fuse_admitted": true,
+  "exact_loss_match": true,
+  "loss_abs_diff": 0.0,
+  "bpd_loss_abs_diff": 0.0,
+  "logit_max_abs_diff": 0.0,
+  "grad_tensors_compared": 336,
+  "grad_missing_keys": [],
+  "grad_max_abs_diff": 0.0,
+  "fuse_off_step_ms": 213.93,
+  "fuse_on_step_ms": 396.82,
+  "fuse_on_cache_hits": 70,
+  "fuse_on_cache_misses": 99,
+  "fuse_on_cache_bypasses": 0,
+  "fuse_on_unique_bytes": 262144,
+  "write_receipts_match": true,
+  "full_weight_bypass_check": {
+    "passed": true,
+    "bypasses": 169,
+    "hits": 0,
+    "grad_max_abs_diff": 0.0
+  },
+  "floodgates_04e_max_logit_diff": 0.0,
+  "floodgates_04e_n_sites": 24,
+  "floodgates_04e_executed_visits": 24,
+  "floodgates_04f_zero_write_max_logit_diff": 0.0,
+  "floodgates_04f_zero_write_applied": 0,
+  "sham_control_metrics": {
+    "cos_target_sham": 1e-08,
+    "norm_target": 1.0,
+    "norm_sham": 1.0,
+    "rms_target": 0.88452,
+    "rms_sham_unit": 1.11543,
+    "rms_ratio": 1.26107
+  }
+}

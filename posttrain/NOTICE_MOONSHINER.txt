@@ -1,0 +1,18 @@
+Distillfall posttrain/repair_queue.py adapts selected queue, delta-check,
+and tool-pair validation primitives from:
+
+  Repository: https://github.com/greghavens/moonshiner
+  Commit:     9443e3e5ec64acf7e98882996c97a708f982bc4f
+  Source:     src/synthetic_corrections.py
+  Copyright:  Copyright 2026 Moonshiner Contributors
+  License:    Apache License, Version 2.0
+              http://www.apache.org/licenses/LICENSE-2.0
+
+Summary of modifications:
+  - Adapted CorrectionQueue -> MinimalRepairQueue (separate tail-retry queue)
+  - Adapted correction_delta / validate_correction_delta / validate_tool_pairs
+  - Excluded Moonshiner's runner, CLI, runtime providers, and HF publisher
+  - Added schema-only repair first, contamination/near-duplicate SplitGuard,
+    rights-cleared gating, and Pocket Goblin verifier separation across
+    append-only JSONL receipts (failures, repairs, backends, verifier_receipts,
+    token_accounting, admitted_repairs, rejected_repairs).

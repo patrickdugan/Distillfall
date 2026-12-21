@@ -1,0 +1,28 @@
+{
+  "available": true,
+  "evalmath_commit": "f115865b1bf8cdaca59cae97ff66fcda60e348a2",
+  "coverage": {
+    "hypotheses": 4,
+    "probes": 3,
+    "routed_probes": 3,
+    "total_pairs": 6,
+    "separated_pairs": 6,
+    "unresolved_pairs": [],
+    "equivalence_classes": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ]
+  },
+  "separated_all_pairs": true,
+  "qualifying_hypothesis_index": 2
+}
