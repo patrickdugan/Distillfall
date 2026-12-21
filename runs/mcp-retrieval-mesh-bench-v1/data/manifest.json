@@ -1,0 +1,33 @@
+{
+  "schema": "mrmb.manifest.v1",
+  "generated_utc": "2026-12-21T13:43:54Z",
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "n_roots": 192,
+      "n_projects": 16,
+      "n_solvable": 128,
+      "n_unsolvable": 64,
+      "n_adversarial": 0,
+      "sha256": "0902fb037da19405931ca02cc15e4d54c9ac889e1dd0022143defbb3e9b414de"
+    },
+    "dev": {
+      "file": "dev.jsonl",
+      "n_roots": 96,
+      "n_projects": 8,
+      "n_solvable": 64,
+      "n_unsolvable": 32,
+      "n_adversarial": 0,
+      "sha256": "f9adcbe99bc17a015e4806c307b731fe55623596045d2e2a3f438aad6e855f0e"
+    },
+    "sealed_eval": {
+      "file": "sealed_eval.jsonl",
+      "n_roots": 192,
+      "n_projects": 16,
+      "n_solvable": 128,
+      "n_unsolvable": 64,
+      "n_adversarial": 48,
+      "sha256": "bec335344a8bf791a490c3bb4d46f6f6f3f87026aeb9f6d13136dcfc117ae03d"
+    }
+  }
+}

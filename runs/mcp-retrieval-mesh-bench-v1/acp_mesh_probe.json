@@ -1,0 +1,28 @@
+{
+  "schema": "mrmb.acp_mesh_probe.v1",
+  "binary_name": "goblin-gdk.exe",
+  "passed": 18,
+  "total": 18,
+  "all_passed": true,
+  "wall_ms": 79.51,
+  "checks": {
+    "init_advertises_recursive_workspace": true,
+    "async_coordinator_default_off": true,
+    "cross_session_state_denied": true,
+    "cross_session_step_denied": true,
+    "cross_session_consume_denied": true,
+    "gate_rejects_superseded_step": true,
+    "gate_rejects_blocked_rights_step": true,
+    "gate_rejects_equal_authority_conflict": true,
+    "submit_read_only_no_tools": true,
+    "one_in_flight_enforced": true,
+    "superseded_packet_dropped": true,
+    "blocked_rights_packet_dropped": true,
+    "trm_stab_molt_ldt_accepted_under_4s": true,
+    "voltron_blocking_18s_rejected": true,
+    "nanbeige_blocking_37s_rejected": true,
+    "abstain_accepted_for_conflict": true,
+    "stale_revision_dropped": true,
+    "audit_logs_all_mesh_ops": true
+  }
+}

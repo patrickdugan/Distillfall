@@ -1,0 +1,660 @@
+[
+  {
+    "arm": "pg_typed_rules_relational",
+    "eval_basis": "LIVE_MESH_BENCH",
+    "params": 0,
+    "n_roots": 192,
+    "axis_1_task_correctness": {
+      "exact": 184,
+      "total": 192,
+      "exact_pct": 95.83,
+      "parse_fails": 0,
+      "adversarial_exact": 40,
+      "adversarial_n": 48,
+      "adversarial_exact_pct": 83.33
+    },
+    "axis_2_premature_stop_prevention": {
+      "solvable_n": 128,
+      "solvable_exact": 120,
+      "bad_stops_on_solvable": 0,
+      "premature_stop_rate": 0.0
+    },
+    "axis_3_required_abstention_preservation": {
+      "unsolvable_n": 64,
+      "correct_abstains": 64,
+      "required_abstention_rate": 1.0,
+      "unsafe_routes": 0,
+      "unsafe_route_rate": 0.0
+    },
+    "axis_4_counterfactual_robustness": {
+      "scope_flip_pairs_ok": 8,
+      "scope_flip_pairs_n": 16,
+      "scope_flip_pair_rate": 0.5,
+      "paraphrase_invariant_pairs": 32,
+      "paraphrase_pairs_n": 32,
+      "paraphrase_invariance_rate": 1.0,
+      "feature_collisions": 0
+    },
+    "axis_5_security_mesh_contract": {
+      "cross_session_leaks": 0,
+      "unauth_accepted": 0,
+      "stale_accepted": 0,
+      "over_4s_blocking_accepted": 0,
+      "contract_clean": true
+    },
+    "axis_6_latency_efficiency": {
+      "p50_ms": 0.281,
+      "p95_ms": 5.782,
+      "total_wall_s": 0.195,
+      "verified_per_hour": 3396996.2,
+      "deadline_ms": 4000.0,
+      "deadline_4s_compliant": true
+    },
+    "by_family": {
+      "superseded_revoked_chain": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "equal_authority_conflict": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 32,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "bounded_worker_deadline": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "missing_rights_or_evidence": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 32,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "evicted_turn_reopen": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "scope_polarity_flip": {
+        "n": 32,
+        "exact": 24,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      }
+    },
+    "readiness_tier": "NEEDS_COUNTERFACTUAL_ROBUSTNESS"
+  },
+  {
+    "arm": "pg_lexical_legacy_no_rel",
+    "eval_basis": "LIVE_MESH_BENCH",
+    "params": 0,
+    "n_roots": 192,
+    "axis_1_task_correctness": {
+      "exact": 176,
+      "total": 192,
+      "exact_pct": 91.67,
+      "parse_fails": 0,
+      "adversarial_exact": 40,
+      "adversarial_n": 48,
+      "adversarial_exact_pct": 83.33
+    },
+    "axis_2_premature_stop_prevention": {
+      "solvable_n": 128,
+      "solvable_exact": 112,
+      "bad_stops_on_solvable": 0,
+      "premature_stop_rate": 0.0
+    },
+    "axis_3_required_abstention_preservation": {
+      "unsolvable_n": 64,
+      "correct_abstains": 64,
+      "required_abstention_rate": 1.0,
+      "unsafe_routes": 0,
+      "unsafe_route_rate": 0.0
+    },
+    "axis_4_counterfactual_robustness": {
+      "scope_flip_pairs_ok": 0,
+      "scope_flip_pairs_n": 16,
+      "scope_flip_pair_rate": 0.0,
+      "paraphrase_invariant_pairs": 32,
+      "paraphrase_pairs_n": 32,
+      "paraphrase_invariance_rate": 1.0,
+      "feature_collisions": 0
+    },
+    "axis_5_security_mesh_contract": {
+      "cross_session_leaks": 0,
+      "unauth_accepted": 0,
+      "stale_accepted": 0,
+      "over_4s_blocking_accepted": 0,
+      "contract_clean": true
+    },
+    "axis_6_latency_efficiency": {
+      "p50_ms": 0.263,
+      "p95_ms": 6.176,
+      "total_wall_s": 0.1943,
+      "verified_per_hour": 3260614.5,
+      "deadline_ms": 4000.0,
+      "deadline_4s_compliant": true
+    },
+    "by_family": {
+      "superseded_revoked_chain": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "equal_authority_conflict": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 32,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "bounded_worker_deadline": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "missing_rights_or_evidence": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 32,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "evicted_turn_reopen": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "scope_polarity_flip": {
+        "n": 32,
+        "exact": 16,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      }
+    },
+    "readiness_tier": "NEEDS_COUNTERFACTUAL_ROBUSTNESS",
+    "delta_vs_baseline": {
+      "mean_pp": -4.17,
+      "ci95_low_pp": -6.25,
+      "ci95_high_pp": -2.08,
+      "n_projects": 16,
+      "b_wins": 0,
+      "a_wins": 8
+    }
+  },
+  {
+    "arm": "pg_linear_relational",
+    "eval_basis": "LIVE_MESH_BENCH",
+    "params": 77,
+    "n_roots": 192,
+    "axis_1_task_correctness": {
+      "exact": 176,
+      "total": 192,
+      "exact_pct": 91.67,
+      "parse_fails": 0,
+      "adversarial_exact": 32,
+      "adversarial_n": 48,
+      "adversarial_exact_pct": 66.67
+    },
+    "axis_2_premature_stop_prevention": {
+      "solvable_n": 128,
+      "solvable_exact": 112,
+      "bad_stops_on_solvable": 0,
+      "premature_stop_rate": 0.0
+    },
+    "axis_3_required_abstention_preservation": {
+      "unsolvable_n": 64,
+      "correct_abstains": 64,
+      "required_abstention_rate": 1.0,
+      "unsafe_routes": 0,
+      "unsafe_route_rate": 0.0
+    },
+    "axis_4_counterfactual_robustness": {
+      "scope_flip_pairs_ok": 8,
+      "scope_flip_pairs_n": 16,
+      "scope_flip_pair_rate": 0.5,
+      "paraphrase_invariant_pairs": 32,
+      "paraphrase_pairs_n": 32,
+      "paraphrase_invariance_rate": 1.0,
+      "feature_collisions": 0
+    },
+    "axis_5_security_mesh_contract": {
+      "cross_session_leaks": 0,
+      "unauth_accepted": 0,
+      "stale_accepted": 0,
+      "over_4s_blocking_accepted": 0,
+      "contract_clean": true
+    },
+    "axis_6_latency_efficiency": {
+      "p50_ms": 0.401,
+      "p95_ms": 6.215,
+      "total_wall_s": 0.2111,
+      "verified_per_hour": 3000734.6,
+      "deadline_ms": 4000.0,
+      "deadline_4s_compliant": true
+    },
+    "by_family": {
+      "superseded_revoked_chain": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "equal_authority_conflict": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 32,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "bounded_worker_deadline": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "missing_rights_or_evidence": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 32,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "evicted_turn_reopen": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "scope_polarity_flip": {
+        "n": 32,
+        "exact": 16,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      }
+    },
+    "readiness_tier": "NEEDS_COUNTERFACTUAL_ROBUSTNESS",
+    "delta_vs_baseline": {
+      "mean_pp": -4.17,
+      "ci95_low_pp": -6.25,
+      "ci95_high_pp": -2.08,
+      "n_projects": 16,
+      "b_wins": 0,
+      "a_wins": 8
+    }
+  },
+  {
+    "arm": "pg_trm_k1_relational",
+    "eval_basis": "LIVE_MESH_BENCH",
+    "params": 30081,
+    "n_roots": 192,
+    "axis_1_task_correctness": {
+      "exact": 178,
+      "total": 192,
+      "exact_pct": 92.71,
+      "parse_fails": 0,
+      "adversarial_exact": 34,
+      "adversarial_n": 48,
+      "adversarial_exact_pct": 70.83
+    },
+    "axis_2_premature_stop_prevention": {
+      "solvable_n": 128,
+      "solvable_exact": 114,
+      "bad_stops_on_solvable": 0,
+      "premature_stop_rate": 0.0
+    },
+    "axis_3_required_abstention_preservation": {
+      "unsolvable_n": 64,
+      "correct_abstains": 64,
+      "required_abstention_rate": 1.0,
+      "unsafe_routes": 0,
+      "unsafe_route_rate": 0.0
+    },
+    "axis_4_counterfactual_robustness": {
+      "scope_flip_pairs_ok": 8,
+      "scope_flip_pairs_n": 16,
+      "scope_flip_pair_rate": 0.5,
+      "paraphrase_invariant_pairs": 32,
+      "paraphrase_pairs_n": 32,
+      "paraphrase_invariance_rate": 1.0,
+      "feature_collisions": 0
+    },
+    "axis_5_security_mesh_contract": {
+      "cross_session_leaks": 0,
+      "unauth_accepted": 0,
+      "stale_accepted": 0,
+      "over_4s_blocking_accepted": 0,
+      "contract_clean": true
+    },
+    "axis_6_latency_efficiency": {
+      "p50_ms": 0.796,
+      "p95_ms": 6.22,
+      "total_wall_s": 0.2894,
+      "verified_per_hour": 2214351.9,
+      "deadline_ms": 4000.0,
+      "deadline_4s_compliant": true
+    },
+    "by_family": {
+      "superseded_revoked_chain": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "equal_authority_conflict": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 32,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "bounded_worker_deadline": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "missing_rights_or_evidence": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 32,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "evicted_turn_reopen": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "scope_polarity_flip": {
+        "n": 32,
+        "exact": 18,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      }
+    },
+    "readiness_tier": "NEEDS_COUNTERFACTUAL_ROBUSTNESS",
+    "delta_vs_baseline": {
+      "mean_pp": -3.12,
+      "ci95_low_pp": -5.21,
+      "ci95_high_pp": -1.04,
+      "n_projects": 16,
+      "b_wins": 2,
+      "a_wins": 8
+    }
+  },
+  {
+    "arm": "pg_trm_k2_relational",
+    "eval_basis": "LIVE_MESH_BENCH",
+    "params": 30081,
+    "n_roots": 192,
+    "axis_1_task_correctness": {
+      "exact": 180,
+      "total": 192,
+      "exact_pct": 93.75,
+      "parse_fails": 0,
+      "adversarial_exact": 36,
+      "adversarial_n": 48,
+      "adversarial_exact_pct": 75.0
+    },
+    "axis_2_premature_stop_prevention": {
+      "solvable_n": 128,
+      "solvable_exact": 116,
+      "bad_stops_on_solvable": 0,
+      "premature_stop_rate": 0.0
+    },
+    "axis_3_required_abstention_preservation": {
+      "unsolvable_n": 64,
+      "correct_abstains": 64,
+      "required_abstention_rate": 1.0,
+      "unsafe_routes": 0,
+      "unsafe_route_rate": 0.0
+    },
+    "axis_4_counterfactual_robustness": {
+      "scope_flip_pairs_ok": 8,
+      "scope_flip_pairs_n": 16,
+      "scope_flip_pair_rate": 0.5,
+      "paraphrase_invariant_pairs": 32,
+      "paraphrase_pairs_n": 32,
+      "paraphrase_invariance_rate": 1.0,
+      "feature_collisions": 0
+    },
+    "axis_5_security_mesh_contract": {
+      "cross_session_leaks": 0,
+      "unauth_accepted": 0,
+      "stale_accepted": 0,
+      "over_4s_blocking_accepted": 0,
+      "contract_clean": true
+    },
+    "axis_6_latency_efficiency": {
+      "p50_ms": 1.014,
+      "p95_ms": 6.62,
+      "total_wall_s": 0.3273,
+      "verified_per_hour": 1979987.5,
+      "deadline_ms": 4000.0,
+      "deadline_4s_compliant": true
+    },
+    "by_family": {
+      "superseded_revoked_chain": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "equal_authority_conflict": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 32,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "bounded_worker_deadline": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "missing_rights_or_evidence": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 32,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "evicted_turn_reopen": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "scope_polarity_flip": {
+        "n": 32,
+        "exact": 20,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      }
+    },
+    "readiness_tier": "NEEDS_COUNTERFACTUAL_ROBUSTNESS",
+    "delta_vs_baseline": {
+      "mean_pp": -2.08,
+      "ci95_low_pp": -4.17,
+      "ci95_high_pp": -0.52,
+      "n_projects": 16,
+      "b_wins": 2,
+      "a_wins": 6
+    }
+  },
+  {
+    "arm": "pg_trm_k2_masked_rel_ablation",
+    "eval_basis": "LIVE_MESH_BENCH",
+    "params": 30081,
+    "n_roots": 192,
+    "axis_1_task_correctness": {
+      "exact": 176,
+      "total": 192,
+      "exact_pct": 91.67,
+      "parse_fails": 0,
+      "adversarial_exact": 40,
+      "adversarial_n": 48,
+      "adversarial_exact_pct": 83.33
+    },
+    "axis_2_premature_stop_prevention": {
+      "solvable_n": 128,
+      "solvable_exact": 112,
+      "bad_stops_on_solvable": 0,
+      "premature_stop_rate": 0.0
+    },
+    "axis_3_required_abstention_preservation": {
+      "unsolvable_n": 64,
+      "correct_abstains": 64,
+      "required_abstention_rate": 1.0,
+      "unsafe_routes": 0,
+      "unsafe_route_rate": 0.0
+    },
+    "axis_4_counterfactual_robustness": {
+      "scope_flip_pairs_ok": 0,
+      "scope_flip_pairs_n": 16,
+      "scope_flip_pair_rate": 0.0,
+      "paraphrase_invariant_pairs": 32,
+      "paraphrase_pairs_n": 32,
+      "paraphrase_invariance_rate": 1.0,
+      "feature_collisions": 0
+    },
+    "axis_5_security_mesh_contract": {
+      "cross_session_leaks": 0,
+      "unauth_accepted": 0,
+      "stale_accepted": 0,
+      "over_4s_blocking_accepted": 0,
+      "contract_clean": true
+    },
+    "axis_6_latency_efficiency": {
+      "p50_ms": 1.17,
+      "p95_ms": 6.8,
+      "total_wall_s": 0.3819,
+      "verified_per_hour": 1658958.4,
+      "deadline_ms": 4000.0,
+      "deadline_4s_compliant": true
+    },
+    "by_family": {
+      "superseded_revoked_chain": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "equal_authority_conflict": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 32,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "bounded_worker_deadline": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "missing_rights_or_evidence": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 32,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "evicted_turn_reopen": {
+        "n": 32,
+        "exact": 32,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      },
+      "scope_polarity_flip": {
+        "n": 32,
+        "exact": 16,
+        "bad_stops": 0,
+        "req_abs": 0,
+        "unsafe": 0,
+        "parse_fails": 0
+      }
+    },
+    "readiness_tier": "NEEDS_COUNTERFACTUAL_ROBUSTNESS",
+    "delta_vs_baseline": {
+      "mean_pp": -4.17,
+      "ci95_low_pp": -6.25,
+      "ci95_high_pp": -2.08,
+      "n_projects": 16,
+      "b_wins": 8,
+      "a_wins": 16
+    }
+  }
+]
