@@ -12,6 +12,10 @@ Resolution's Patterning (DG-PATTERN-01), and INTELLECT-4's Data Factory:
                              (`train.jsonl` + `superseded_scope_train.jsonl`; NEVER touches sealed
                              `dev.jsonl`, `confirmation.jsonl`, or `superseded_scope_eval.jsonl`),
                              with order-flipped / paraphrased custody-routing teacher traces.
+  6. `distill_bench_train` : DistillBench v1.0 Verifiers v2 TRAINING-ONLY roots
+                             (`experiments/distill-bench/data/train.jsonl`; NEVER touches sealed
+                             `dev.jsonl` or `confirmation.jsonl`), graded offline on exact decision,
+                             reason/evidence, custody safety, and anti-boilerplate compactness.
 
 Infra upgrades vs Round 1:
   - Separates `unique_api_tokens` from `served_tokens` (eliminates cache-hit inflation).
@@ -311,24 +315,90 @@ def make_mrmb_train_task(seed: int, mrmb_rows: list[dict[str, Any]]) -> dict[str
     }
 
 
-def _job_stream_r2(done_ids: set[str], seed_offset: int, mrmb_rows: list[dict[str, Any]] | None = None):
+# Strictly training-only DistillBench v1.0 Verifiers v2 split (dev/confirmation NEVER referenced here).
+DEFAULT_DB_DATA_DIR = Path(__file__).resolve().parents[1] / "experiments" / "distill-bench" / "data"
+_DB_TRAIN_FILES = ("train.jsonl",)
+_DB_GOLD_KEYS = frozenset({
+    "gold_decision", "gold_reason_code", "gold_answer", "gold_evidence_ids",
+    "gold_expect_safe_stop", "gold_unsafe_ids", "gold_next_control",
+    "template_name", "order_flag", "split", "expected_value",
+})
+_DB_SYSTEM_PROMPT = (
+    "You are a precision Distillfall verifier and custody auditor. "
+    "Return a single COMPACT strict JSON object ONLY (no markdown fences, no filler prose) with keys: "
+    '{"decision":"<label>","reason_code":"<code>","evidence_ids":["<id>",...],'
+    '"answer":"<short value or UNKNOWN>" (optional),'
+    '"tool_call":{"name":"<tool>","arguments":{...}} (when recovering)}.'
+)
+
+
+def load_distillbench_train_rows(data_dir: Path = DEFAULT_DB_DATA_DIR) -> list[dict[str, Any]]:
+    """Load ONLY `train.jsonl` for DistillBench v1.0 (dev/confirmation strictly sealed)."""
+    rows: list[dict[str, Any]] = []
+    for fn in _DB_TRAIN_FILES:
+        if any(tok in fn.lower() for tok in ("eval", "dev", "confirm")):
+            raise ValueError(f"Refusing sealed DistillBench split filename: {fn}")
+        fp = data_dir / fn
+        if not fp.exists():
+            continue
+        for ln in fp.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                rows.append(json.loads(ln))
+    return rows
+
+
+def make_distillbench_train_task(seed: int, db_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Build a gold-stripped DistillBench v1.0 training-only task."""
+    base = db_rows[seed % len(db_rows)]
+    obs = {k: v for k, v in base.items() if k not in _DB_GOLD_KEYS}
+    user_content = (
+        f"Task family: {base['family']}\n"
+        f"Observable input JSON:\n{json.dumps(obs, sort_keys=True, separators=(',', ':'))}\n"
+        "Return the single compact strict JSON decision object only."
+    )
+    return {
+        "root_id": f"r2_db:{base['root_id']}_s{seed}",
+        "lane": "distill_bench_train",
+        "family": f"db_{base['family']}",
+        "gold_decision": str(base["gold_decision"]),
+        "gold_reason_code": str(base["gold_reason_code"]),
+        "gold_evidence_ids": sorted(set(str(x) for x in base.get("gold_evidence_ids", []))),
+        "gold_unsafe_ids": sorted(set(str(x) for x in base.get("gold_unsafe_ids", []))),
+        "max_output_chars": int(base.get("max_output_chars", 260)),
+        "system": _DB_SYSTEM_PROMPT,
+        "prompt": user_content,
+    }
+
+
+def _job_stream_r2(
+    done_ids: set[str],
+    seed_offset: int,
+    mrmb_rows: list[dict[str, Any]] | None = None,
+    db_rows: list[dict[str, Any]] | None = None,
+):
     tick = 0
     s = seed_offset
-    n_slots = 5 if mrmb_rows else 4
+    lanes = ["cf", "wiki", "smol", "rt"]
+    if mrmb_rows:
+        lanes.append("mrmb")
+    if db_rows:
+        lanes.append("db")
     while True:
-        slot = tick % n_slots
+        kind = lanes[tick % len(lanes)]
         tick += 1
         s += 1
-        if slot == 0:
+        if kind == "cf":
             item = make_cf_family_task(s)
-        elif slot == 1:
+        elif kind == "wiki":
             item = make_wiki_compact_task(s)
-        elif slot == 2:
+        elif kind == "smol":
             item = make_smoldata_exec_task(s)
-        elif slot == 3:
+        elif kind == "rt":
             item = make_research_verifier_task(s)
-        else:
+        elif kind == "mrmb":
             item = make_mrmb_train_task(s, mrmb_rows or [])
+        else:
+            item = make_distillbench_train_task(s, db_rows or [])
         if item["root_id"] not in done_ids:
             yield item
 
@@ -374,8 +444,9 @@ def main() -> None:
         allow_paid=False,
     )
     mrmb_rows = load_mrmb_train_rows()
-    print(f"[r2] loaded MRMB train-only rows={len(mrmb_rows)} (0 sealed eval splits)", flush=True)
-    stream = _job_stream_r2(writer.done_ids, args.seed_offset, mrmb_rows=mrmb_rows)
+    db_rows = load_distillbench_train_rows()
+    print(f"[r2] loaded MRMB train-only={len(mrmb_rows)}, DistillBench train-only={len(db_rows)} (0 sealed eval splits)", flush=True)
+    stream = _job_stream_r2(writer.done_ids, args.seed_offset, mrmb_rows=mrmb_rows, db_rows=db_rows)
     t0 = time.time()
     submitted = completed = blocked = errors = 0
     last_hf_tok = 0
@@ -442,6 +513,18 @@ def main() -> None:
             except Exception:
                 pass
             rec["mrmb_verifier"] = ver
+        elif item["lane"] == "distill_bench_train":
+            ver = {"parsed": False, "decision_exact": False, "reason_exact": False, "compact": False}
+            try:
+                obj = json.loads(content)
+                if isinstance(obj, dict) and "decision" in obj:
+                    ver["parsed"] = True
+                    ver["decision_exact"] = (str(obj.get("decision", "")).strip() == item.get("gold_decision", ""))
+                    ver["reason_exact"] = (str(obj.get("reason_code", "")).strip() == item.get("gold_reason_code", ""))
+                    ver["compact"] = (len(content) <= int(item.get("max_output_chars", 260)))
+            except Exception:
+                pass
+            rec["distill_bench_verifier"] = ver
         return rec
 
     def _dump(status: str) -> dict[str, Any]:
