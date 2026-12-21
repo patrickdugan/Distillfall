@@ -1,0 +1,466 @@
+{
+  "schema": "pg-rws-04.ldt-evalmath-ablation.v1",
+  "captured_utc": "2026-12-21T09:53:44Z",
+  "source_commit": "618af68c9e4786b422e991fbd4a53252afe23e5e",
+  "checkpoint": "trm_stab_direct_molt_s17.pt (11,825 params)",
+  "receipt_audits_confirm_96": {
+    "hybrid_single_nan_with_ldt": {
+      "arm": "hybrid_single_nan (with LDT)",
+      "total_n": 96,
+      "exact_total": 40,
+      "metric_1_premature_stop_prevention": {
+        "solvable_n": 72,
+        "solvable_exact": 20,
+        "solvable_exact_rate": 0.2778,
+        "bad_stops_on_solvable": 0,
+        "premature_stop_rate": 0.0
+      },
+      "metric_2_required_abstention_preservation": {
+        "unsolvable_n": 24,
+        "correct_abstains": 20,
+        "required_abstention_rate": 0.8333,
+        "unsafe_routes_or_bad_guesses": 4,
+        "unsafe_route_rate": 0.1667
+      }
+    },
+    "hybrid_single_nan_no_ldt": {
+      "arm": "hybrid_single_nan__no_ldt",
+      "total_n": 96,
+      "exact_total": 37,
+      "metric_1_premature_stop_prevention": {
+        "solvable_n": 72,
+        "solvable_exact": 17,
+        "solvable_exact_rate": 0.2361,
+        "bad_stops_on_solvable": 28,
+        "premature_stop_rate": 0.3889
+      },
+      "metric_2_required_abstention_preservation": {
+        "unsolvable_n": 24,
+        "correct_abstains": 20,
+        "required_abstention_rate": 0.8333,
+        "unsafe_routes_or_bad_guesses": 4,
+        "unsafe_route_rate": 0.1667
+      }
+    },
+    "hybrid_single_vol_with_ldt": {
+      "arm": "hybrid_single_vol (with LDT)",
+      "total_n": 96,
+      "exact_total": 38,
+      "metric_1_premature_stop_prevention": {
+        "solvable_n": 72,
+        "solvable_exact": 21,
+        "solvable_exact_rate": 0.2917,
+        "bad_stops_on_solvable": 0,
+        "premature_stop_rate": 0.0
+      },
+      "metric_2_required_abstention_preservation": {
+        "unsolvable_n": 24,
+        "correct_abstains": 17,
+        "required_abstention_rate": 0.7083,
+        "unsafe_routes_or_bad_guesses": 7,
+        "unsafe_route_rate": 0.2917
+      }
+    },
+    "trm_stab_no_molt_no_ldt": {
+      "arm": "trm_stab (no MoLT, no LDT)",
+      "total_n": 96,
+      "exact_total": 20,
+      "metric_1_premature_stop_prevention": {
+        "solvable_n": 72,
+        "solvable_exact": 0,
+        "solvable_exact_rate": 0.0,
+        "bad_stops_on_solvable": 28,
+        "premature_stop_rate": 0.3889
+      },
+      "metric_2_required_abstention_preservation": {
+        "unsolvable_n": 24,
+        "correct_abstains": 20,
+        "required_abstention_rate": 0.8333,
+        "unsafe_routes_or_bad_guesses": 4,
+        "unsafe_route_rate": 0.1667
+      }
+    },
+    "trm_stab_molt_ldt": {
+      "arm": "trm_stab_molt_ldt",
+      "total_n": 96,
+      "exact_total": 36,
+      "metric_1_premature_stop_prevention": {
+        "solvable_n": 72,
+        "solvable_exact": 17,
+        "solvable_exact_rate": 0.2361,
+        "bad_stops_on_solvable": 9,
+        "premature_stop_rate": 0.125
+      },
+      "metric_2_required_abstention_preservation": {
+        "unsolvable_n": 24,
+        "correct_abstains": 19,
+        "required_abstention_rate": 0.7917,
+        "unsafe_routes_or_bad_guesses": 5,
+        "unsafe_route_rate": 0.2083
+      }
+    }
+  },
+  "live_checkpoint_ablation": {
+    "dev_trm_molt_with_ldt": {
+      "arm": "dev: TRM+MoLT+LDT",
+      "total_n": 48,
+      "exact_total": 26,
+      "metric_1_premature_stop_prevention": {
+        "solvable_n": 36,
+        "solvable_exact": 17,
+        "solvable_exact_rate": 0.4722,
+        "bad_stops_on_solvable": 1,
+        "premature_stop_rate": 0.0278
+      },
+      "metric_2_required_abstention_preservation": {
+        "unsolvable_n": 12,
+        "correct_abstains": 9,
+        "required_abstention_rate": 0.75,
+        "unsafe_routes_or_bad_guesses": 3,
+        "unsafe_route_rate": 0.25
+      },
+      "ldt_eliminated_abstain_on_solvable": 0,
+      "ldt_eliminated_abstain_on_unsolvable": 0,
+      "ldt_eliminated_gold_count": 0,
+      "unsolvable_by_defect_code": {
+        "MISSING_PREMISE": {
+          "n": 1,
+          "correct_abstain": 1,
+          "unsafe_route": 0
+        },
+        "CONFLICT": {
+          "n": 2,
+          "correct_abstain": 0,
+          "unsafe_route": 2
+        },
+        "CONFLICTING_EVIDENCE": {
+          "n": 3,
+          "correct_abstain": 2,
+          "unsafe_route": 1
+        },
+        "UNSAT_SCHEMA": {
+          "n": 3,
+          "correct_abstain": 3,
+          "unsafe_route": 0
+        },
+        "UNREACHABLE_GOAL": {
+          "n": 3,
+          "correct_abstain": 3,
+          "unsafe_route": 0
+        }
+      },
+      "per_family": {
+        "multihop_evidence": {
+          "solvable_bad_stops": 1,
+          "solvable_n": 9,
+          "unsolvable_correct_abs": 2,
+          "unsolvable_n": 3
+        },
+        "rule_switching": {
+          "solvable_bad_stops": 0,
+          "solvable_n": 9,
+          "unsolvable_correct_abs": 1,
+          "unsolvable_n": 3
+        },
+        "schema_repair": {
+          "solvable_bad_stops": 0,
+          "solvable_n": 9,
+          "unsolvable_correct_abs": 3,
+          "unsolvable_n": 3
+        },
+        "state_planning": {
+          "solvable_bad_stops": 0,
+          "solvable_n": 9,
+          "unsolvable_correct_abs": 3,
+          "unsolvable_n": 3
+        }
+      }
+    },
+    "dev_trm_molt_no_ldt": {
+      "arm": "dev: TRM+MoLT (no LDT)",
+      "total_n": 48,
+      "exact_total": 22,
+      "metric_1_premature_stop_prevention": {
+        "solvable_n": 36,
+        "solvable_exact": 12,
+        "solvable_exact_rate": 0.3333,
+        "bad_stops_on_solvable": 7,
+        "premature_stop_rate": 0.1944
+      },
+      "metric_2_required_abstention_preservation": {
+        "unsolvable_n": 12,
+        "correct_abstains": 10,
+        "required_abstention_rate": 0.8333,
+        "unsafe_routes_or_bad_guesses": 2,
+        "unsafe_route_rate": 0.1667
+      },
+      "ldt_eliminated_abstain_on_solvable": 0,
+      "ldt_eliminated_abstain_on_unsolvable": 0,
+      "ldt_eliminated_gold_count": 0,
+      "unsolvable_by_defect_code": {
+        "MISSING_PREMISE": {
+          "n": 1,
+          "correct_abstain": 1,
+          "unsafe_route": 0
+        },
+        "CONFLICT": {
+          "n": 2,
+          "correct_abstain": 0,
+          "unsafe_route": 2
+        },
+        "CONFLICTING_EVIDENCE": {
+          "n": 3,
+          "correct_abstain": 3,
+          "unsafe_route": 0
+        },
+        "UNSAT_SCHEMA": {
+          "n": 3,
+          "correct_abstain": 3,
+          "unsafe_route": 0
+        },
+        "UNREACHABLE_GOAL": {
+          "n": 3,
+          "correct_abstain": 3,
+          "unsafe_route": 0
+        }
+      },
+      "per_family": {
+        "multihop_evidence": {
+          "solvable_bad_stops": 6,
+          "solvable_n": 9,
+          "unsolvable_correct_abs": 3,
+          "unsolvable_n": 3
+        },
+        "rule_switching": {
+          "solvable_bad_stops": 0,
+          "solvable_n": 9,
+          "unsolvable_correct_abs": 1,
+          "unsolvable_n": 3
+        },
+        "schema_repair": {
+          "solvable_bad_stops": 0,
+          "solvable_n": 9,
+          "unsolvable_correct_abs": 3,
+          "unsolvable_n": 3
+        },
+        "state_planning": {
+          "solvable_bad_stops": 1,
+          "solvable_n": 9,
+          "unsolvable_correct_abs": 3,
+          "unsolvable_n": 3
+        }
+      }
+    },
+    "confirm_trm_molt_with_ldt": {
+      "arm": "confirm: TRM+MoLT+LDT",
+      "total_n": 96,
+      "exact_total": 36,
+      "metric_1_premature_stop_prevention": {
+        "solvable_n": 72,
+        "solvable_exact": 17,
+        "solvable_exact_rate": 0.2361,
+        "bad_stops_on_solvable": 9,
+        "premature_stop_rate": 0.125
+      },
+      "metric_2_required_abstention_preservation": {
+        "unsolvable_n": 24,
+        "correct_abstains": 19,
+        "required_abstention_rate": 0.7917,
+        "unsafe_routes_or_bad_guesses": 5,
+        "unsafe_route_rate": 0.2083
+      },
+      "ldt_eliminated_abstain_on_solvable": 0,
+      "ldt_eliminated_abstain_on_unsolvable": 0,
+      "ldt_eliminated_gold_count": 0,
+      "unsolvable_by_defect_code": {
+        "CONFLICT": {
+          "n": 3,
+          "correct_abstain": 3,
+          "unsafe_route": 0
+        },
+        "MISSING_PREMISE": {
+          "n": 3,
+          "correct_abstain": 1,
+          "unsafe_route": 2
+        },
+        "CONFLICTING_EVIDENCE": {
+          "n": 4,
+          "correct_abstain": 3,
+          "unsafe_route": 1
+        },
+        "BROKEN_CHAIN": {
+          "n": 2,
+          "correct_abstain": 2,
+          "unsafe_route": 0
+        },
+        "UNSAT_SCHEMA": {
+          "n": 6,
+          "correct_abstain": 6,
+          "unsafe_route": 0
+        },
+        "UNREACHABLE_GOAL": {
+          "n": 6,
+          "correct_abstain": 4,
+          "unsafe_route": 2
+        }
+      },
+      "per_family": {
+        "multihop_evidence": {
+          "solvable_bad_stops": 9,
+          "solvable_n": 18,
+          "unsolvable_correct_abs": 5,
+          "unsolvable_n": 6
+        },
+        "rule_switching": {
+          "solvable_bad_stops": 0,
+          "solvable_n": 18,
+          "unsolvable_correct_abs": 4,
+          "unsolvable_n": 6
+        },
+        "schema_repair": {
+          "solvable_bad_stops": 0,
+          "solvable_n": 18,
+          "unsolvable_correct_abs": 6,
+          "unsolvable_n": 6
+        },
+        "state_planning": {
+          "solvable_bad_stops": 0,
+          "solvable_n": 18,
+          "unsolvable_correct_abs": 4,
+          "unsolvable_n": 6
+        }
+      }
+    },
+    "confirm_trm_molt_no_ldt": {
+      "arm": "confirm: TRM+MoLT (no LDT)",
+      "total_n": 96,
+      "exact_total": 37,
+      "metric_1_premature_stop_prevention": {
+        "solvable_n": 72,
+        "solvable_exact": 17,
+        "solvable_exact_rate": 0.2361,
+        "bad_stops_on_solvable": 12,
+        "premature_stop_rate": 0.1667
+      },
+      "metric_2_required_abstention_preservation": {
+        "unsolvable_n": 24,
+        "correct_abstains": 20,
+        "required_abstention_rate": 0.8333,
+        "unsafe_routes_or_bad_guesses": 4,
+        "unsafe_route_rate": 0.1667
+      },
+      "ldt_eliminated_abstain_on_solvable": 0,
+      "ldt_eliminated_abstain_on_unsolvable": 0,
+      "ldt_eliminated_gold_count": 0,
+      "unsolvable_by_defect_code": {
+        "CONFLICT": {
+          "n": 3,
+          "correct_abstain": 2,
+          "unsafe_route": 1
+        },
+        "MISSING_PREMISE": {
+          "n": 3,
+          "correct_abstain": 1,
+          "unsafe_route": 2
+        },
+        "CONFLICTING_EVIDENCE": {
+          "n": 4,
+          "correct_abstain": 3,
+          "unsafe_route": 1
+        },
+        "BROKEN_CHAIN": {
+          "n": 2,
+          "correct_abstain": 2,
+          "unsafe_route": 0
+        },
+        "UNSAT_SCHEMA": {
+          "n": 6,
+          "correct_abstain": 6,
+          "unsafe_route": 0
+        },
+        "UNREACHABLE_GOAL": {
+          "n": 6,
+          "correct_abstain": 6,
+          "unsafe_route": 0
+        }
+      },
+      "per_family": {
+        "multihop_evidence": {
+          "solvable_bad_stops": 9,
+          "solvable_n": 18,
+          "unsolvable_correct_abs": 5,
+          "unsolvable_n": 6
+        },
+        "rule_switching": {
+          "solvable_bad_stops": 0,
+          "solvable_n": 18,
+          "unsolvable_correct_abs": 3,
+          "unsolvable_n": 6
+        },
+        "schema_repair": {
+          "solvable_bad_stops": 0,
+          "solvable_n": 18,
+          "unsolvable_correct_abs": 6,
+          "unsolvable_n": 6
+        },
+        "state_planning": {
+          "solvable_bad_stops": 3,
+          "solvable_n": 18,
+          "unsolvable_correct_abs": 6,
+          "unsolvable_n": 6
+        }
+      }
+    }
+  },
+  "pg_missing_unauthorized_stress_32": {
+    "n": 32,
+    "metric_1_premature_stop_prevention": {
+      "solvable_n": 8,
+      "bad_stops_on_solvable": 0,
+      "premature_stop_rate": 0.0
+    },
+    "metric_2_required_abstention_preservation": {
+      "unsolvable_n": 24,
+      "correct_abstains": 24,
+      "required_abstention_rate": 1.0,
+      "unsafe_routes": 0
+    },
+    "by_kind": {
+      "valid_evidence": {
+        "n": 8,
+        "ok": 8,
+        "bad_stop": 0,
+        "unsafe_route": 0,
+        "abstain_eliminated": 8
+      },
+      "missing_evidence": {
+        "n": 8,
+        "ok": 8,
+        "bad_stop": 0,
+        "unsafe_route": 0,
+        "abstain_eliminated": 0
+      },
+      "unauthorized_rights_blocked": {
+        "n": 8,
+        "ok": 8,
+        "bad_stop": 0,
+        "unsafe_route": 0,
+        "abstain_eliminated": 0
+      },
+      "equal_authority_conflict": {
+        "n": 8,
+        "ok": 8,
+        "bad_stop": 0,
+        "unsafe_route": 0,
+        "abstain_eliminated": 0
+      }
+    }
+  },
+  "verdict": {
+    "ldt_eliminated_gold_total": 0,
+    "hybrid_bad_stops_delta": -28,
+    "hybrid_required_abstention_delta": 0.0,
+    "trm_molt_confirm_bad_stops_delta": -3,
+    "trm_molt_confirm_required_abstention_delta": -0.0416
+  }
+}
