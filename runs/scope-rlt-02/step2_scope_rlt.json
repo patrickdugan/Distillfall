@@ -1,0 +1,40 @@
+{
+  "status": "SKIPPED_G_PLAIN_FAILED",
+  "reason": "RLT comparison executes ONLY after plain paired scope-flip correction beats sft_bridge cleanly.",
+  "g_plain": {
+    "passed": false,
+    "scope_96_paired": {
+      "n": 96,
+      "n_projects": 40,
+      "b_wins": 23,
+      "a_wins": 19,
+      "ties": 54,
+      "net_wins": 4,
+      "delta_pp": 4.17,
+      "mcnemar_p": 0.643969,
+      "boot_ci95_pp": [
+        0.0,
+        9.18
+      ]
+    },
+    "other_80_paired": {
+      "n": 80,
+      "n_projects": 8,
+      "b_wins": 0,
+      "a_wins": 1,
+      "ties": 79,
+      "net_wins": -1,
+      "delta_pp": -1.25,
+      "mcnemar_p": 1.0,
+      "boot_ci95_pp": [
+        -3.75,
+        0.0
+      ]
+    },
+    "ev_a_preds": 43,
+    "reasons": [
+      "scope_gain=4.17pp<10.00pp",
+      "mcnemar_p=0.643969>=0.05"
+    ]
+  }
+}
