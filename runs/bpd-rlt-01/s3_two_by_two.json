@@ -1,0 +1,7 @@
+{
+  "schema": "distillfall.bpd_rlt_s3_2x2.v1",
+  "status": "SKIPPED_GATE_NOT_CLEARED",
+  "g_bpd_passed": false,
+  "g_rlt_passed": false,
+  "reason": "Matched 2x2 executes ONLY when both BPD and RLT clear their own controls separately."
+}

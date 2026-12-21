@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BPD-RLT-01-s2_rlt_verified_vs_rlt_off",
+  "independent_unit": "project-clustered disjoint pg-rws-03 dev project (n=8)",
+  "alpha": "0.05",
+  "scientific_min_effect": "0.05",
+  "target_effect": "0.10",
+  "measurement_resolution": "1/24",
+  "sham_quantile": "0.95",
+  "sham_confidence": "0.95",
+  "planned_comparisons": 2,
+  "confirm_units_planned": 16,
+  "pilot_from_development_only": true,
+  "heldout_sealed": false,
+  "units_independent": true,
+  "pilot": [
+    {
+      "unit_id": "dev-proj-pgws03_dev_000",
+      "paired_effect": "-1/18",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "dev-proj-pgws03_dev_001",
+      "paired_effect": "1/9",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "dev-proj-pgws03_dev_002",
+      "paired_effect": "1/18",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "dev-proj-pgws03_dev_003",
+      "paired_effect": "-1/18",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "dev-proj-pgws03_dev_004",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "dev-proj-pgws03_dev_005",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "dev-proj-pgws03_dev_006",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "dev-proj-pgws03_dev_007",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    }
+  ],
+  "confirmation_plan_status": "dev pilot receipt only; held_out_test (16 projects) remains sealed",
+  "sham_source": "matched sham/shuffled control arm on identical dev projects",
+  "selection_exposure": "train_fit (32 projects) fit, train_val (8 projects) selection, dev (8 projects) read once"
+}

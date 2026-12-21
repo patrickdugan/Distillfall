@@ -1,0 +1,130 @@
+{
+  "schema": "distillfall.bpd_rlt_manifest.v1",
+  "experiment_id": "BPD-RLT-01",
+  "branch": "review/distillfall-bpd-rlt-01",
+  "worktree_head": "bd6624177e96bf212c6bac4f2632b28f29ad204a",
+  "captured_utc": "2026-12-21T14:47:17Z",
+  "evidence_status": "development_pilot_only",
+  "heldout_sealed": true,
+  "confirmation_authorized": false,
+  "fuse13_default_enabled": false,
+  "optional_npu_teacher_provenance": {
+    "dexys_commit": "78d76835aff7d357a2640a87bd9b264780913ec8",
+    "backend_id": "dexy_npu:nanbeige-npu",
+    "gpu_vram_mib": 0,
+    "admitted_verified": 1,
+    "note": "Reused verified POSTTRAIN-01 off-critical-path receipt; pilot training uses deterministic verifier labels."
+  },
+  "splits": {
+    "fit_projects": 32,
+    "val_projects": 8,
+    "dev_projects": 8,
+    "train_fit_roots": 384,
+    "train_val_roots": 96,
+    "dev_roots": 96,
+    "train_fit_pairs": {
+      "sa_pairs_total": 128,
+      "sa_by_source_family": {
+        "equal_authority_conflict": 64,
+        "stale_record_trap": 64
+      },
+      "ev_pairs_total": 64,
+      "total_pairs": 192
+    },
+    "train_val_pairs": {
+      "sa_pairs_total": 32,
+      "sa_by_source_family": {
+        "equal_authority_conflict": 16,
+        "stale_record_trap": 16
+      },
+      "ev_pairs_total": 16,
+      "total_pairs": 48
+    },
+    "dev_pairs": {
+      "sa_pairs_total": 32,
+      "sa_by_source_family": {
+        "equal_authority_conflict": 16,
+        "stale_record_trap": 16
+      },
+      "ev_pairs_total": 16,
+      "total_pairs": 48
+    },
+    "fresh240_retention_n": 64,
+    "fresh240_goal_overlap": 0,
+    "held_out_test_sealed": true
+  },
+  "stages_completed": [
+    "vram_audit",
+    "s0_qualify",
+    "s1_bpd_frozen",
+    "s2_rlt_aux",
+    "s3_two_by_two",
+    "s4_evalmath_verdict"
+  ],
+  "s0_passed": true,
+  "gate_g_bpd": {
+    "passed": false,
+    "targeted_net": 0,
+    "sham_net": 0,
+    "late_visit_net": 0,
+    "unrelated_clean_delta_pp": 0.0,
+    "reasons": [
+      "targeted_net_repairs=0<2",
+      "targeted_net_does_not_beat_sham:0<=0",
+      "targeted_net_does_not_beat_late_visit:0<=0"
+    ]
+  },
+  "gate_g_rlt": {
+    "passed": false,
+    "delta_vs_off_pp": 0.69,
+    "net_wins_vs_off": 1,
+    "delta_vs_shuffled_pp": 0.69,
+    "net_wins_vs_shuffled": 1,
+    "fresh240_delta_pp": 0.0,
+    "r3_delta_pp": -1.04,
+    "reasons": [
+      "vs_off_failed:delta=0.69pp,net_wins=1",
+      "vs_shuffled_failed:delta=0.69pp,net_wins=1"
+    ]
+  },
+  "s3_status": "SKIPPED_GATE_NOT_CLEARED",
+  "vram_all_fit_16gib": true,
+  "vram_incremental_deltas": {
+    "off_off": {
+      "delta_peak_reserved_mib": 0.0,
+      "delta_peak_nvml_mib": 0.0,
+      "delta_peak_alloc_mib": 0.0
+    },
+    "bpd_off": {
+      "delta_peak_reserved_mib": 24.0,
+      "delta_peak_nvml_mib": 24.0,
+      "delta_peak_alloc_mib": 0.01
+    },
+    "off_rlt": {
+      "delta_peak_reserved_mib": 24.0,
+      "delta_peak_nvml_mib": 24.0,
+      "delta_peak_alloc_mib": 1.24
+    },
+    "bpd_rlt": {
+      "delta_peak_reserved_mib": 4.0,
+      "delta_peak_nvml_mib": 4.0,
+      "delta_peak_alloc_mib": 1.24
+    }
+  },
+  "evalmath_receipts_summary": {
+    "s1_strict_exit": 2,
+    "s1_verdict": "NO_POSITIVE_PILOT_SIGNAL",
+    "s2_strict_exit": 2,
+    "s2_verdict": "PILOT_EFFECT_BELOW_FLOOR"
+  },
+  "verdict": {
+    "verdict": "stop",
+    "promote": false,
+    "reasons": [
+      "g_bpd_failed:targeted_net_repairs=0<2,targeted_net_does_not_beat_sham:0<=0,targeted_net_does_not_beat_late_visit:0<=0",
+      "g_rlt_failed:vs_off_failed:delta=0.69pp,net_wins=1,vs_shuffled_failed:delta=0.69pp,net_wins=1"
+    ],
+    "best_arm": "none_beats_controls"
+  },
+  "wall_s": 2540.24
+}
