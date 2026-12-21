@@ -413,6 +413,7 @@ def probe_bpd_rlt_vram(
     if not torch.cuda.is_available():
         return {"status": "skipped_no_cuda", "bpd_mode": bpd_mode, "rlt_enabled": rlt_enabled}
     dev = torch.device("cuda:0")
+    torch.cuda.set_device(dev)
     gc.collect()
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats(dev)

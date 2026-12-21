@@ -599,6 +599,7 @@ def run_pilot(out_dir: Path, *, bridge_steps: int = 240, rlt_steps: int = 120) -
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA required for RTX 5080 native BF16 pilot (no silent CPU fallback).")
     device = torch.device("cuda:0")
+    torch.cuda.set_device(device)
     tok = AutoTokenizer.from_pretrained(str(ALEPH_TOK_DIR), trust_remote_code=False)
     splits = load_bpd_rlt_splits(DEFAULT_RWS03_DIR, DEFAULT_FRESH240_DIR)
 
