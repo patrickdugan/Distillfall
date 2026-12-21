@@ -1,0 +1,15 @@
+{
+  "schema": "mrmb.v1.2.superseded_scope_acp.manifest",
+  "generated_utc": "2026-12-21T13:58:31Z",
+  "locked_v1_1_confirmation_regression_sha256": "b1e91d06fba423f0fe7f7558fd235697dd591e129a868871fccd3e7e75f42b1a",
+  "locked_v1_1_confirmation_roots": 192,
+  "train_roots": 64,
+  "train_pairs": 32,
+  "train_last_is_gold": "32/64",
+  "train_sha256": "b8712564775b96244e5e69c9121bb8b04a66d6d85b7eb2d46d4527ef8494bda3",
+  "eval_roots": 64,
+  "eval_pairs": 32,
+  "eval_last_is_gold": "32/64",
+  "eval_sha256": "69abb5bf8ae0ed8c58ff87bc2e5038cc48904d3a24d888e67066cd2761e8baf7",
+  "timing_basis": "LIVE_RUST_ACP_WALL_CLOCK"
+}
