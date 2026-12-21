@@ -1,0 +1,66 @@
+{
+  "schema": "distillfall.bpd_rlt_evalmath_receipts.v1",
+  "probe_audit_f115865b": {
+    "available": true,
+    "evalmath_commit": "f115865b1bf8cdaca59cae97ff66fcda60e348a2",
+    "coverage": {
+      "hypotheses": 4,
+      "probes": 3,
+      "routed_probes": 3,
+      "total_pairs": 6,
+      "separated_pairs": 6,
+      "unresolved_pairs": [],
+      "equivalence_classes": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    "separated_all_pairs": true,
+    "qualifying_hypothesis_index": 2
+  },
+  "preflight_64108859": {
+    "s1_bpd": {
+      "available": true,
+      "planner_sha256": "9b6ce098facb1265b067866a8b9d42902f2f6f85993e23963db9d362016af602",
+      "contrast_id": "s1_bpd_targeted_vs_no_write",
+      "strict_exit_code": 2,
+      "verdict": "NO_POSITIVE_PILOT_SIGNAL",
+      "reasons": [
+        "heldout_unsealed",
+        "sham_quantile_uncalibrated",
+        "target_below_mechanistic_variation_floor",
+        "pilot_effect_not_above_mechanistic_variation_floor",
+        "zero_variance_pilot_power_uninformative",
+        "confirmation_underpowered"
+      ],
+      "confirmation_authorized": false,
+      "approx_worlds_for_80pct_power": null,
+      "mean_pilot_effect": 0.0
+    },
+    "s2_rlt": {
+      "available": true,
+      "planner_sha256": "9b6ce098facb1265b067866a8b9d42902f2f6f85993e23963db9d362016af602",
+      "contrast_id": "s2_rlt_verified_vs_rlt_off",
+      "strict_exit_code": 2,
+      "verdict": "PILOT_EFFECT_BELOW_FLOOR",
+      "reasons": [
+        "heldout_unsealed",
+        "sham_quantile_uncalibrated",
+        "pilot_effect_not_above_mechanistic_variation_floor"
+      ],
+      "confirmation_authorized": false,
+      "approx_worlds_for_80pct_power": 12,
+      "mean_pilot_effect": 0.006944444444444444
+    }
+  }
+}

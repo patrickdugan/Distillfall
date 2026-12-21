@@ -1,0 +1,352 @@
+{
+  "schema": "distillfall.bpd_rlt_vram_receipt.v1",
+  "gpu_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "gpu_total_mib": 16275.8,
+  "mode": "full_tied_bf16",
+  "trainable_params_base": 999352320,
+  "quantization": "NONE",
+  "cpu_offload": "NONE",
+  "adapter_substitution": "NONE",
+  "fuse13_enabled": false,
+  "configs": {
+    "off_off": {
+      "status": "ok",
+      "train_mode": "full_tied_bf16",
+      "optimizer_state_dtype": "bfloat16",
+      "master_weights": "none",
+      "quantization": "NONE",
+      "cpu_offload": "NONE",
+      "adapter_substitution": "NONE",
+      "fuse_enabled": false,
+      "checkpoint_save_mode": "model_weights_only_disk_roundtrip (low_disk_free_gib=6.90<8.0)",
+      "temp_free_gib_before_save": 6.9,
+      "seq_len": 1024,
+      "bpd_mode": "off",
+      "rlt_enabled": false,
+      "trainable_params": 999352320,
+      "bpd_gpu_buffer_bytes": 16392,
+      "rlt_gpu_bytes": 0,
+      "rlt_fp32_params": 0,
+      "peak_alloc_mib": 9793.36,
+      "peak_reserved_mib": 9808.0,
+      "peak_nvml_mib": 10487.0,
+      "fits_16gib_physical": true,
+      "stages": {
+        "after_load": {
+          "alloc_mib": 1944.77,
+          "peak_alloc_mib": 1944.92,
+          "reserved_mib": 1958.0,
+          "peak_reserved_mib": 1958.0,
+          "nvml_used_mib": 2627.0,
+          "nvml_free_mib": 13377.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_forward": {
+          "alloc_mib": 2349.04,
+          "peak_alloc_mib": 2541.04,
+          "reserved_mib": 2626.0,
+          "peak_reserved_mib": 2626.0,
+          "nvml_used_mib": 3295.0,
+          "nvml_free_mib": 12709.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_backward": {
+          "alloc_mib": 3984.02,
+          "peak_alloc_mib": 4368.02,
+          "reserved_mib": 4584.0,
+          "peak_reserved_mib": 4584.0,
+          "nvml_used_mib": 5263.0,
+          "nvml_free_mib": 10741.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_optimizer_step": {
+          "alloc_mib": 7857.24,
+          "peak_alloc_mib": 9793.36,
+          "reserved_mib": 9808.0,
+          "peak_reserved_mib": 9808.0,
+          "nvml_used_mib": 10487.0,
+          "nvml_free_mib": 5517.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_save": {
+          "alloc_mib": 7857.24,
+          "peak_alloc_mib": 9793.36,
+          "reserved_mib": 9808.0,
+          "peak_reserved_mib": 9808.0,
+          "nvml_used_mib": 10487.0,
+          "nvml_free_mib": 5517.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_resume": {
+          "alloc_mib": 7857.24,
+          "peak_alloc_mib": 9793.36,
+          "reserved_mib": 9808.0,
+          "peak_reserved_mib": 9808.0,
+          "nvml_used_mib": 10487.0,
+          "nvml_free_mib": 5517.0,
+          "nvml_total_mib": 16303.0
+        }
+      }
+    },
+    "bpd_off": {
+      "status": "ok",
+      "train_mode": "full_tied_bf16",
+      "optimizer_state_dtype": "bfloat16",
+      "master_weights": "none",
+      "quantization": "NONE",
+      "cpu_offload": "NONE",
+      "adapter_substitution": "NONE",
+      "fuse_enabled": false,
+      "checkpoint_save_mode": "model_weights_only_disk_roundtrip (low_disk_free_gib=6.87<8.0)",
+      "temp_free_gib_before_save": 6.87,
+      "seq_len": 1024,
+      "bpd_mode": "targeted",
+      "rlt_enabled": false,
+      "trainable_params": 999352320,
+      "bpd_gpu_buffer_bytes": 16392,
+      "rlt_gpu_bytes": 0,
+      "rlt_fp32_params": 0,
+      "peak_alloc_mib": 9793.37,
+      "peak_reserved_mib": 9832.0,
+      "peak_nvml_mib": 10511.0,
+      "fits_16gib_physical": true,
+      "stages": {
+        "after_load": {
+          "alloc_mib": 1952.9,
+          "peak_alloc_mib": 1953.04,
+          "reserved_mib": 1976.0,
+          "peak_reserved_mib": 1976.0,
+          "nvml_used_mib": 2655.0,
+          "nvml_free_mib": 13349.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_forward": {
+          "alloc_mib": 2357.18,
+          "peak_alloc_mib": 2549.17,
+          "reserved_mib": 2640.0,
+          "peak_reserved_mib": 2640.0,
+          "nvml_used_mib": 3319.0,
+          "nvml_free_mib": 12685.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_backward": {
+          "alloc_mib": 3985.03,
+          "peak_alloc_mib": 4369.03,
+          "reserved_mib": 4588.0,
+          "peak_reserved_mib": 4588.0,
+          "nvml_used_mib": 5267.0,
+          "nvml_free_mib": 10737.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_optimizer_step": {
+          "alloc_mib": 7857.25,
+          "peak_alloc_mib": 9793.37,
+          "reserved_mib": 9832.0,
+          "peak_reserved_mib": 9832.0,
+          "nvml_used_mib": 10511.0,
+          "nvml_free_mib": 5493.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_save": {
+          "alloc_mib": 7857.25,
+          "peak_alloc_mib": 9793.37,
+          "reserved_mib": 9832.0,
+          "peak_reserved_mib": 9832.0,
+          "nvml_used_mib": 10511.0,
+          "nvml_free_mib": 5493.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_resume": {
+          "alloc_mib": 7857.25,
+          "peak_alloc_mib": 9793.37,
+          "reserved_mib": 9832.0,
+          "peak_reserved_mib": 9832.0,
+          "nvml_used_mib": 10511.0,
+          "nvml_free_mib": 5493.0,
+          "nvml_total_mib": 16303.0
+        }
+      }
+    },
+    "off_rlt": {
+      "status": "ok",
+      "train_mode": "full_tied_bf16",
+      "optimizer_state_dtype": "bfloat16",
+      "master_weights": "none",
+      "quantization": "NONE",
+      "cpu_offload": "NONE",
+      "adapter_substitution": "NONE",
+      "fuse_enabled": false,
+      "checkpoint_save_mode": "model_weights_only_disk_roundtrip (low_disk_free_gib=6.88<8.0)",
+      "temp_free_gib_before_save": 6.88,
+      "seq_len": 1024,
+      "bpd_mode": "off",
+      "rlt_enabled": true,
+      "trainable_params": 999364613,
+      "bpd_gpu_buffer_bytes": 16392,
+      "rlt_gpu_bytes": 49172,
+      "rlt_fp32_params": 12293,
+      "peak_alloc_mib": 9794.6,
+      "peak_reserved_mib": 9832.0,
+      "peak_nvml_mib": 10511.0,
+      "fits_16gib_physical": true,
+      "stages": {
+        "after_load": {
+          "alloc_mib": 1952.94,
+          "peak_alloc_mib": 1953.04,
+          "reserved_mib": 1976.0,
+          "peak_reserved_mib": 1976.0,
+          "nvml_used_mib": 2655.0,
+          "nvml_free_mib": 13349.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_forward": {
+          "alloc_mib": 2358.24,
+          "peak_alloc_mib": 2550.24,
+          "reserved_mib": 2640.0,
+          "peak_reserved_mib": 2640.0,
+          "nvml_used_mib": 3319.0,
+          "nvml_free_mib": 12685.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_backward": {
+          "alloc_mib": 3986.11,
+          "peak_alloc_mib": 4370.11,
+          "reserved_mib": 4588.0,
+          "peak_reserved_mib": 4588.0,
+          "nvml_used_mib": 5267.0,
+          "nvml_free_mib": 10737.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_optimizer_step": {
+          "alloc_mib": 7858.44,
+          "peak_alloc_mib": 9794.6,
+          "reserved_mib": 9832.0,
+          "peak_reserved_mib": 9832.0,
+          "nvml_used_mib": 10511.0,
+          "nvml_free_mib": 5493.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_save": {
+          "alloc_mib": 7858.44,
+          "peak_alloc_mib": 9794.6,
+          "reserved_mib": 9832.0,
+          "peak_reserved_mib": 9832.0,
+          "nvml_used_mib": 10511.0,
+          "nvml_free_mib": 5493.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_resume": {
+          "alloc_mib": 7858.44,
+          "peak_alloc_mib": 9794.6,
+          "reserved_mib": 9832.0,
+          "peak_reserved_mib": 9832.0,
+          "nvml_used_mib": 10511.0,
+          "nvml_free_mib": 5493.0,
+          "nvml_total_mib": 16303.0
+        }
+      }
+    },
+    "bpd_rlt": {
+      "status": "ok",
+      "train_mode": "full_tied_bf16",
+      "optimizer_state_dtype": "bfloat16",
+      "master_weights": "none",
+      "quantization": "NONE",
+      "cpu_offload": "NONE",
+      "adapter_substitution": "NONE",
+      "fuse_enabled": false,
+      "checkpoint_save_mode": "model_weights_only_disk_roundtrip (low_disk_free_gib=6.90<8.0)",
+      "temp_free_gib_before_save": 6.9,
+      "seq_len": 1024,
+      "bpd_mode": "targeted",
+      "rlt_enabled": true,
+      "trainable_params": 999364613,
+      "bpd_gpu_buffer_bytes": 16392,
+      "rlt_gpu_bytes": 49172,
+      "rlt_fp32_params": 12293,
+      "peak_alloc_mib": 9794.6,
+      "peak_reserved_mib": 9812.0,
+      "peak_nvml_mib": 10491.0,
+      "fits_16gib_physical": true,
+      "stages": {
+        "after_load": {
+          "alloc_mib": 1953.94,
+          "peak_alloc_mib": 1954.04,
+          "reserved_mib": 1976.0,
+          "peak_reserved_mib": 1976.0,
+          "nvml_used_mib": 2655.0,
+          "nvml_free_mib": 13349.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_forward": {
+          "alloc_mib": 2358.25,
+          "peak_alloc_mib": 2550.25,
+          "reserved_mib": 2640.0,
+          "peak_reserved_mib": 2640.0,
+          "nvml_used_mib": 3319.0,
+          "nvml_free_mib": 12685.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_backward": {
+          "alloc_mib": 3986.12,
+          "peak_alloc_mib": 4370.12,
+          "reserved_mib": 4588.0,
+          "peak_reserved_mib": 4588.0,
+          "nvml_used_mib": 5267.0,
+          "nvml_free_mib": 10737.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_optimizer_step": {
+          "alloc_mib": 7858.44,
+          "peak_alloc_mib": 9794.6,
+          "reserved_mib": 9812.0,
+          "peak_reserved_mib": 9812.0,
+          "nvml_used_mib": 10491.0,
+          "nvml_free_mib": 5513.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_save": {
+          "alloc_mib": 7858.44,
+          "peak_alloc_mib": 9794.6,
+          "reserved_mib": 9812.0,
+          "peak_reserved_mib": 9812.0,
+          "nvml_used_mib": 10491.0,
+          "nvml_free_mib": 5513.0,
+          "nvml_total_mib": 16303.0
+        },
+        "after_resume": {
+          "alloc_mib": 7858.44,
+          "peak_alloc_mib": 9794.6,
+          "reserved_mib": 9812.0,
+          "peak_reserved_mib": 9812.0,
+          "nvml_used_mib": 10491.0,
+          "nvml_free_mib": 5513.0,
+          "nvml_total_mib": 16303.0
+        }
+      }
+    }
+  },
+  "incremental_deltas_vs_off_off": {
+    "off_off": {
+      "delta_peak_reserved_mib": 0.0,
+      "delta_peak_nvml_mib": 0.0,
+      "delta_peak_alloc_mib": 0.0
+    },
+    "bpd_off": {
+      "delta_peak_reserved_mib": 24.0,
+      "delta_peak_nvml_mib": 24.0,
+      "delta_peak_alloc_mib": 0.01
+    },
+    "off_rlt": {
+      "delta_peak_reserved_mib": 24.0,
+      "delta_peak_nvml_mib": 24.0,
+      "delta_peak_alloc_mib": 1.24
+    },
+    "bpd_rlt": {
+      "delta_peak_reserved_mib": 4.0,
+      "delta_peak_nvml_mib": 4.0,
+      "delta_peak_alloc_mib": 1.24
+    }
+  },
+  "all_fit_16gib": true
+}
