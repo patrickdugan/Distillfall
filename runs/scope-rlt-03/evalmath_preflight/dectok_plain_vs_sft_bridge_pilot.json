@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BPD-RLT-02-dectok_plain_vs_sft_bridge",
+  "independent_unit": "project-clustered disjoint scope_reversal projects (n=40)",
+  "alpha": "0.05",
+  "scientific_min_effect": "0.05",
+  "target_effect": "0.10",
+  "measurement_resolution": "1/2",
+  "sham_quantile": "0.95",
+  "sham_confidence": "0.95",
+  "planned_comparisons": 2,
+  "confirm_units_planned": 16,
+  "pilot_from_development_only": true,
+  "heldout_sealed": false,
+  "units_independent": true,
+  "pilot": [
+    {
+      "unit_id": "scope-proj-pgws03_dev_000",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_dev_001",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_dev_002",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_dev_003",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_dev_004",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_dev_005",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_dev_006",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_dev_007",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_00",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_01",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_02",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_03",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_04",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_05",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_06",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_07",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_08",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_09",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_10",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_11",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_12",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_13",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_14",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_15",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_16",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_17",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_18",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_19",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_20",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_21",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_22",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_23",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_24",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_25",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_26",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_27",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_28",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_29",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_30",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "scope-proj-pgws03_diag_31",
+      "paired_effect": "-1/2",
+      "sham_effects": [
+        "0"
+      ]
+    }
+  ],
+  "confirmation_plan_status": "dev pilot receipt only; held_out_test (16 projects) remains sealed",
+  "sham_source": "matched baseline or pair-swapped shuffled RLT arm",
+  "selection_exposure": "reused sft_bridge_parent from BPD-RLT-01; train_fit_ev_pairs (32 proj); dev_ev + former_latter_diag (40 proj)"
+}
