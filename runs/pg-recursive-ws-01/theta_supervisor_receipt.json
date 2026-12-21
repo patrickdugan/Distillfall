@@ -1,0 +1,1441 @@
+{
+  "schema": "pg-rws-01.theta-supervisor.v1",
+  "captured_utc": "2026-12-21T05:59:44Z",
+  "role": "supervisor_across_sibling_checkpoints_not_fourth_voice",
+  "rlt_layer": "within_run_step_reward_logged_separately",
+  "train_siblings": [
+    "trm_sib_00_stale_hi",
+    "trm_sib_01_stale_med",
+    "trm_sib_02_clean_a",
+    "trm_sib_03_stale_lo",
+    "trm_sib_04_clean_b"
+  ],
+  "held_out_siblings": [
+    "trm_sib_05_held_stale",
+    "trm_sib_06_held_mild",
+    "trm_sib_07_held_clean"
+  ],
+  "best_patch_for_train": {
+    "trm_sib_00_stale_hi": "bpd_stale_head_orth",
+    "trm_sib_01_stale_med": "bpd_stale_head_orth",
+    "trm_sib_02_clean_a": "noop_identity",
+    "trm_sib_03_stale_lo": "bpd_stale_head_orth",
+    "trm_sib_04_clean_b": "noop_identity"
+  },
+  "theta_ingestion_audit": {
+    "runtime": "amd_xdna2_npu (theta-1b-npu + qwen3-embedding-8b-npu, 0 MiB GPU VRAM)",
+    "total_params_per_trm": 31361,
+    "theta_windows_needed": 1,
+    "valid_weight_tokens": 31361,
+    "padded_window_tokens": 524288,
+    "padding_fraction": 0.9402,
+    "n_1d_bias_or_norm_tensors": 9,
+    "layer_shapes": {
+      "in_proj.weight": [
+        64,
+        96
+      ],
+      "in_proj.bias": [
+        64
+      ],
+      "gate_proj.weight": [
+        64,
+        128
+      ],
+      "gate_proj.bias": [
+        64
+      ],
+      "norm1.weight": [
+        64
+      ],
+      "norm1.bias": [
+        64
+      ],
+      "ff1.weight": [
+        128,
+        64
+      ],
+      "ff1.bias": [
+        128
+      ],
+      "ff2.weight": [
+        64,
+        128
+      ],
+      "ff2.bias": [
+        64
+      ],
+      "norm2.weight": [
+        64
+      ],
+      "norm2.bias": [
+        64
+      ],
+      "head.weight": [
+        1,
+        64
+      ],
+      "head.bias": [
+        1
+      ]
+    },
+    "roundtrip": {
+      "probe_model": "trm_sib_00_stale_hi",
+      "weight_cosine": 0.934549,
+      "functional_output_cosine": 0.988567,
+      "encode_dispatches": 696,
+      "decode_dispatches": 840,
+      "lossy_conversion_flag": false
+    },
+    "elapsed_s": 415.46
+  },
+  "bpd_bank_effects_on_dev": {
+    "trm_sib_00_stale_hi": {
+      "bpd_stale_head_orth": {
+        "raw_before": 24,
+        "raw_after": 24,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 12,
+        "stale_pre_after": 3,
+        "stale_reduced": 9,
+        "rlt_reward_before": 12.0,
+        "rlt_reward_after": 21.0,
+        "rlt_reward_delta": 9.0,
+        "patch": "bpd_stale_head_orth",
+        "sham": false,
+        "delta_frob": 0.358252,
+        "targets": [
+          "head.weight"
+        ],
+        "utility": 4.49
+      },
+      "bpd_stale_inproj_orth": {
+        "raw_before": 24,
+        "raw_after": 24,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 12,
+        "stale_pre_after": 12,
+        "stale_reduced": 0,
+        "rlt_reward_before": 12.0,
+        "rlt_reward_after": 12.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "bpd_stale_inproj_orth",
+        "sham": false,
+        "delta_frob": 0.561018,
+        "targets": [
+          "in_proj.weight"
+        ],
+        "utility": -0.01
+      },
+      "bpd_stale_ff2_orth": {
+        "raw_before": 24,
+        "raw_after": 24,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 12,
+        "stale_pre_after": 12,
+        "stale_reduced": 0,
+        "rlt_reward_before": 12.0,
+        "rlt_reward_after": 12.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "bpd_stale_ff2_orth",
+        "sham": false,
+        "delta_frob": 1.04409,
+        "targets": [
+          "ff2.weight"
+        ],
+        "utility": -0.01
+      },
+      "bpd_gate_damp_075": {
+        "raw_before": 24,
+        "raw_after": 24,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 12,
+        "stale_pre_after": 12,
+        "stale_reduced": 0,
+        "rlt_reward_before": 12.0,
+        "rlt_reward_after": 12.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "bpd_gate_damp_075",
+        "sham": false,
+        "delta_frob": 1.394761,
+        "targets": [
+          "gate_proj.weight"
+        ],
+        "utility": -0.01
+      },
+      "bpd_joint_stale_scope": {
+        "raw_before": 24,
+        "raw_after": 24,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 12,
+        "stale_pre_after": 4,
+        "stale_reduced": 8,
+        "rlt_reward_before": 12.0,
+        "rlt_reward_after": 20.0,
+        "rlt_reward_delta": 8.0,
+        "patch": "bpd_joint_stale_scope",
+        "sham": false,
+        "delta_frob": 0.6084,
+        "targets": [
+          "head.weight",
+          "in_proj.weight"
+        ],
+        "utility": 3.99
+      },
+      "noop_identity": {
+        "raw_before": 24,
+        "raw_after": 24,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 12,
+        "stale_pre_after": 12,
+        "stale_reduced": 0,
+        "rlt_reward_before": 12.0,
+        "rlt_reward_after": 12.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "noop_identity",
+        "sham": false,
+        "delta_frob": 0.0,
+        "target": "none",
+        "utility": 0.0
+      }
+    },
+    "trm_sib_01_stale_med": {
+      "bpd_stale_head_orth": {
+        "raw_before": 27,
+        "raw_after": 25,
+        "recovered_decisions": 1,
+        "clean_cases_broken": 3,
+        "net_recovered": -2,
+        "stale_pre_before": 9,
+        "stale_pre_after": 2,
+        "stale_reduced": 7,
+        "rlt_reward_before": 18.0,
+        "rlt_reward_after": 23.0,
+        "rlt_reward_delta": 5.0,
+        "patch": "bpd_stale_head_orth",
+        "sham": false,
+        "delta_frob": 0.45026,
+        "targets": [
+          "head.weight"
+        ],
+        "utility": 1.49
+      },
+      "bpd_stale_inproj_orth": {
+        "raw_before": 27,
+        "raw_after": 27,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 9,
+        "stale_pre_after": 9,
+        "stale_reduced": 0,
+        "rlt_reward_before": 18.0,
+        "rlt_reward_after": 18.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "bpd_stale_inproj_orth",
+        "sham": false,
+        "delta_frob": 0.49782,
+        "targets": [
+          "in_proj.weight"
+        ],
+        "utility": -0.01
+      },
+      "bpd_stale_ff2_orth": {
+        "raw_before": 27,
+        "raw_after": 27,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 9,
+        "stale_pre_after": 9,
+        "stale_reduced": 0,
+        "rlt_reward_before": 18.0,
+        "rlt_reward_after": 18.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "bpd_stale_ff2_orth",
+        "sham": false,
+        "delta_frob": 1.042383,
+        "targets": [
+          "ff2.weight"
+        ],
+        "utility": -0.01
+      },
+      "bpd_gate_damp_075": {
+        "raw_before": 27,
+        "raw_after": 27,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 9,
+        "stale_pre_after": 9,
+        "stale_reduced": 0,
+        "rlt_reward_before": 18.0,
+        "rlt_reward_after": 18.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "bpd_gate_damp_075",
+        "sham": false,
+        "delta_frob": 1.499261,
+        "targets": [
+          "gate_proj.weight"
+        ],
+        "utility": -0.01
+      },
+      "bpd_joint_stale_scope": {
+        "raw_before": 27,
+        "raw_after": 24,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 3,
+        "net_recovered": -3,
+        "stale_pre_before": 9,
+        "stale_pre_after": 9,
+        "stale_reduced": 0,
+        "rlt_reward_before": 18.0,
+        "rlt_reward_after": 15.0,
+        "rlt_reward_delta": -3.0,
+        "patch": "bpd_joint_stale_scope",
+        "sham": false,
+        "delta_frob": 0.615325,
+        "targets": [
+          "head.weight",
+          "in_proj.weight"
+        ],
+        "utility": -3.01
+      },
+      "noop_identity": {
+        "raw_before": 27,
+        "raw_after": 27,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 9,
+        "stale_pre_after": 9,
+        "stale_reduced": 0,
+        "rlt_reward_before": 18.0,
+        "rlt_reward_after": 18.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "noop_identity",
+        "sham": false,
+        "delta_frob": 0.0,
+        "target": "none",
+        "utility": 0.0
+      }
+    },
+    "trm_sib_02_clean_a": {
+      "bpd_stale_head_orth": {
+        "raw_before": 36,
+        "raw_after": 36,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 0,
+        "stale_pre_after": 0,
+        "stale_reduced": 0,
+        "rlt_reward_before": 36.0,
+        "rlt_reward_after": 36.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "bpd_stale_head_orth",
+        "sham": false,
+        "delta_frob": 1.199025,
+        "targets": [
+          "head.weight"
+        ],
+        "utility": -0.01
+      },
+      "bpd_stale_inproj_orth": {
+        "raw_before": 36,
+        "raw_after": 19,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 17,
+        "net_recovered": -17,
+        "stale_pre_before": 0,
+        "stale_pre_after": 0,
+        "stale_reduced": 0,
+        "rlt_reward_before": 36.0,
+        "rlt_reward_after": 19.0,
+        "rlt_reward_delta": -17.0,
+        "patch": "bpd_stale_inproj_orth",
+        "sham": false,
+        "delta_frob": 0.980699,
+        "targets": [
+          "in_proj.weight"
+        ],
+        "utility": -17.01
+      },
+      "bpd_stale_ff2_orth": {
+        "raw_before": 36,
+        "raw_after": 36,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 0,
+        "stale_pre_after": 0,
+        "stale_reduced": 0,
+        "rlt_reward_before": 36.0,
+        "rlt_reward_after": 36.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "bpd_stale_ff2_orth",
+        "sham": false,
+        "delta_frob": 1.853616,
+        "targets": [
+          "ff2.weight"
+        ],
+        "utility": -0.01
+      },
+      "bpd_gate_damp_075": {
+        "raw_before": 36,
+        "raw_after": 36,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 0,
+        "stale_pre_after": 0,
+        "stale_reduced": 0,
+        "rlt_reward_before": 36.0,
+        "rlt_reward_after": 36.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "bpd_gate_damp_075",
+        "sham": false,
+        "delta_frob": 1.476093,
+        "targets": [
+          "gate_proj.weight"
+        ],
+        "utility": -0.01
+      },
+      "bpd_joint_stale_scope": {
+        "raw_before": 36,
+        "raw_after": 22,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 14,
+        "net_recovered": -14,
+        "stale_pre_before": 0,
+        "stale_pre_after": 0,
+        "stale_reduced": 0,
+        "rlt_reward_before": 36.0,
+        "rlt_reward_after": 22.0,
+        "rlt_reward_delta": -14.0,
+        "patch": "bpd_joint_stale_scope",
+        "sham": false,
+        "delta_frob": 1.423873,
+        "targets": [
+          "head.weight",
+          "in_proj.weight"
+        ],
+        "utility": -14.01
+      },
+      "noop_identity": {
+        "raw_before": 36,
+        "raw_after": 36,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 0,
+        "stale_pre_after": 0,
+        "stale_reduced": 0,
+        "rlt_reward_before": 36.0,
+        "rlt_reward_after": 36.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "noop_identity",
+        "sham": false,
+        "delta_frob": 0.0,
+        "target": "none",
+        "utility": 0.0
+      }
+    },
+    "trm_sib_03_stale_lo": {
+      "bpd_stale_head_orth": {
+        "raw_before": 29,
+        "raw_after": 31,
+        "recovered_decisions": 2,
+        "clean_cases_broken": 0,
+        "net_recovered": 2,
+        "stale_pre_before": 7,
+        "stale_pre_after": 0,
+        "stale_reduced": 7,
+        "rlt_reward_before": 22.0,
+        "rlt_reward_after": 31.0,
+        "rlt_reward_delta": 9.0,
+        "patch": "bpd_stale_head_orth",
+        "sham": false,
+        "delta_frob": 0.360004,
+        "targets": [
+          "head.weight"
+        ],
+        "utility": 5.49
+      },
+      "bpd_stale_inproj_orth": {
+        "raw_before": 29,
+        "raw_after": 24,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 5,
+        "net_recovered": -5,
+        "stale_pre_before": 7,
+        "stale_pre_after": 12,
+        "stale_reduced": -5,
+        "rlt_reward_before": 22.0,
+        "rlt_reward_after": 12.0,
+        "rlt_reward_delta": -10.0,
+        "patch": "bpd_stale_inproj_orth",
+        "sham": false,
+        "delta_frob": 0.711176,
+        "targets": [
+          "in_proj.weight"
+        ],
+        "utility": -7.51
+      },
+      "bpd_stale_ff2_orth": {
+        "raw_before": 29,
+        "raw_after": 27,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 2,
+        "net_recovered": -2,
+        "stale_pre_before": 7,
+        "stale_pre_after": 9,
+        "stale_reduced": -2,
+        "rlt_reward_before": 22.0,
+        "rlt_reward_after": 18.0,
+        "rlt_reward_delta": -4.0,
+        "patch": "bpd_stale_ff2_orth",
+        "sham": false,
+        "delta_frob": 1.134416,
+        "targets": [
+          "ff2.weight"
+        ],
+        "utility": -3.01
+      },
+      "bpd_gate_damp_075": {
+        "raw_before": 29,
+        "raw_after": 29,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 7,
+        "stale_pre_after": 7,
+        "stale_reduced": 0,
+        "rlt_reward_before": 22.0,
+        "rlt_reward_after": 22.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "bpd_gate_damp_075",
+        "sham": false,
+        "delta_frob": 1.503586,
+        "targets": [
+          "gate_proj.weight"
+        ],
+        "utility": -0.01
+      },
+      "bpd_joint_stale_scope": {
+        "raw_before": 29,
+        "raw_after": 24,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 5,
+        "net_recovered": -5,
+        "stale_pre_before": 7,
+        "stale_pre_after": 4,
+        "stale_reduced": 3,
+        "rlt_reward_before": 22.0,
+        "rlt_reward_after": 20.0,
+        "rlt_reward_delta": -2.0,
+        "patch": "bpd_joint_stale_scope",
+        "sham": false,
+        "delta_frob": 0.727397,
+        "targets": [
+          "head.weight",
+          "in_proj.weight"
+        ],
+        "utility": -3.51
+      },
+      "noop_identity": {
+        "raw_before": 29,
+        "raw_after": 29,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 7,
+        "stale_pre_after": 7,
+        "stale_reduced": 0,
+        "rlt_reward_before": 22.0,
+        "rlt_reward_after": 22.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "noop_identity",
+        "sham": false,
+        "delta_frob": 0.0,
+        "target": "none",
+        "utility": 0.0
+      }
+    },
+    "trm_sib_04_clean_b": {
+      "bpd_stale_head_orth": {
+        "raw_before": 36,
+        "raw_after": 36,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 0,
+        "stale_pre_after": 0,
+        "stale_reduced": 0,
+        "rlt_reward_before": 36.0,
+        "rlt_reward_after": 36.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "bpd_stale_head_orth",
+        "sham": false,
+        "delta_frob": 1.168006,
+        "targets": [
+          "head.weight"
+        ],
+        "utility": -0.01
+      },
+      "bpd_stale_inproj_orth": {
+        "raw_before": 36,
+        "raw_after": 28,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 8,
+        "net_recovered": -8,
+        "stale_pre_before": 0,
+        "stale_pre_after": 3,
+        "stale_reduced": -3,
+        "rlt_reward_before": 36.0,
+        "rlt_reward_after": 25.0,
+        "rlt_reward_delta": -11.0,
+        "patch": "bpd_stale_inproj_orth",
+        "sham": false,
+        "delta_frob": 0.924245,
+        "targets": [
+          "in_proj.weight"
+        ],
+        "utility": -9.51
+      },
+      "bpd_stale_ff2_orth": {
+        "raw_before": 36,
+        "raw_after": 36,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 0,
+        "stale_pre_after": 0,
+        "stale_reduced": 0,
+        "rlt_reward_before": 36.0,
+        "rlt_reward_after": 36.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "bpd_stale_ff2_orth",
+        "sham": false,
+        "delta_frob": 1.673961,
+        "targets": [
+          "ff2.weight"
+        ],
+        "utility": -0.01
+      },
+      "bpd_gate_damp_075": {
+        "raw_before": 36,
+        "raw_after": 36,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 0,
+        "stale_pre_after": 0,
+        "stale_reduced": 0,
+        "rlt_reward_before": 36.0,
+        "rlt_reward_after": 36.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "bpd_gate_damp_075",
+        "sham": false,
+        "delta_frob": 1.433863,
+        "targets": [
+          "gate_proj.weight"
+        ],
+        "utility": -0.01
+      },
+      "bpd_joint_stale_scope": {
+        "raw_before": 36,
+        "raw_after": 29,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 7,
+        "net_recovered": -7,
+        "stale_pre_before": 0,
+        "stale_pre_after": 2,
+        "stale_reduced": -2,
+        "rlt_reward_before": 36.0,
+        "rlt_reward_after": 27.0,
+        "rlt_reward_delta": -9.0,
+        "patch": "bpd_joint_stale_scope",
+        "sham": false,
+        "delta_frob": 1.369521,
+        "targets": [
+          "head.weight",
+          "in_proj.weight"
+        ],
+        "utility": -8.01
+      },
+      "noop_identity": {
+        "raw_before": 36,
+        "raw_after": 36,
+        "recovered_decisions": 0,
+        "clean_cases_broken": 0,
+        "net_recovered": 0,
+        "stale_pre_before": 0,
+        "stale_pre_after": 0,
+        "stale_reduced": 0,
+        "rlt_reward_before": 36.0,
+        "rlt_reward_after": 36.0,
+        "rlt_reward_delta": 0.0,
+        "patch": "noop_identity",
+        "sham": false,
+        "delta_frob": 0.0,
+        "target": "none",
+        "utility": 0.0
+      }
+    }
+  },
+  "selector_comparison": {
+    "random_selection": {
+      "total_recovered_k2": 0.0,
+      "total_broken_k2": 0.0,
+      "total_net_k2": 0.0,
+      "total_stale_reduced_k2": 19.2,
+      "per_held_out": {}
+    },
+    "nearest_lineage": {
+      "total_recovered_k2": 0,
+      "total_broken_k2": 0,
+      "total_net_k2": 0,
+      "total_stale_reduced_k2": 32,
+      "total_sham_net_k2": 0,
+      "shifted_loops_1_net": 0,
+      "shifted_loops_3_net": 0,
+      "per_held_out": {
+        "trm_sib_05_held_stale": {
+          "nearest_train_sibling": "trm_sib_00_stale_hi",
+          "selected_patch": "bpd_stale_head_orth",
+          "delta_frob": 0.397387,
+          "loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          },
+          "sham_loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_1": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          },
+          "shifted_loops_3": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          }
+        },
+        "trm_sib_06_held_mild": {
+          "nearest_train_sibling": "trm_sib_03_stale_lo",
+          "selected_patch": "bpd_stale_head_orth",
+          "delta_frob": 0.522064,
+          "loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          },
+          "sham_loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_1": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          },
+          "shifted_loops_3": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          }
+        },
+        "trm_sib_07_held_clean": {
+          "nearest_train_sibling": "trm_sib_02_clean_a",
+          "selected_patch": "noop_identity",
+          "delta_frob": 0.0,
+          "loops_2": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          },
+          "sham_loops_2": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_1": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_3": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          }
+        }
+      }
+    },
+    "nearest_weight_cosine": {
+      "total_recovered_k2": 0,
+      "total_broken_k2": 0,
+      "total_net_k2": 0,
+      "total_stale_reduced_k2": 16,
+      "total_sham_net_k2": 0,
+      "shifted_loops_1_net": 0,
+      "shifted_loops_3_net": 0,
+      "per_held_out": {
+        "trm_sib_05_held_stale": {
+          "nearest_train_sibling": "trm_sib_00_stale_hi",
+          "selected_patch": "bpd_stale_head_orth",
+          "delta_frob": 0.397387,
+          "loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          },
+          "sham_loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_1": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          },
+          "shifted_loops_3": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          }
+        },
+        "trm_sib_06_held_mild": {
+          "nearest_train_sibling": "trm_sib_04_clean_b",
+          "selected_patch": "noop_identity",
+          "delta_frob": 0.0,
+          "loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          },
+          "sham_loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_1": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_3": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          }
+        },
+        "trm_sib_07_held_clean": {
+          "nearest_train_sibling": "trm_sib_02_clean_a",
+          "selected_patch": "noop_identity",
+          "delta_frob": 0.0,
+          "loops_2": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          },
+          "sham_loops_2": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_1": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_3": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          }
+        }
+      }
+    },
+    "activation_stats_baseline": {
+      "total_recovered_k2": 0,
+      "total_broken_k2": 0,
+      "total_net_k2": 0,
+      "total_stale_reduced_k2": 32,
+      "total_sham_net_k2": 0,
+      "shifted_loops_1_net": 0,
+      "shifted_loops_3_net": 0,
+      "per_held_out": {
+        "trm_sib_05_held_stale": {
+          "nearest_train_sibling": "trm_sib_03_stale_lo",
+          "selected_patch": "bpd_stale_head_orth",
+          "delta_frob": 0.397387,
+          "loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          },
+          "sham_loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_1": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          },
+          "shifted_loops_3": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          }
+        },
+        "trm_sib_06_held_mild": {
+          "nearest_train_sibling": "trm_sib_03_stale_lo",
+          "selected_patch": "bpd_stale_head_orth",
+          "delta_frob": 0.522064,
+          "loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          },
+          "sham_loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_1": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          },
+          "shifted_loops_3": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          }
+        },
+        "trm_sib_07_held_clean": {
+          "nearest_train_sibling": "trm_sib_02_clean_a",
+          "selected_patch": "noop_identity",
+          "delta_frob": 0.0,
+          "loops_2": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          },
+          "sham_loops_2": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_1": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_3": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          }
+        }
+      }
+    },
+    "theta_1b_weight_embed": {
+      "total_recovered_k2": 0,
+      "total_broken_k2": 0,
+      "total_net_k2": 0,
+      "total_stale_reduced_k2": 16,
+      "total_sham_net_k2": 0,
+      "shifted_loops_1_net": 0,
+      "shifted_loops_3_net": 0,
+      "per_held_out": {
+        "trm_sib_05_held_stale": {
+          "nearest_train_sibling": "trm_sib_02_clean_a",
+          "selected_patch": "noop_identity",
+          "delta_frob": 0.0,
+          "loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          },
+          "sham_loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_1": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_3": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          }
+        },
+        "trm_sib_06_held_mild": {
+          "nearest_train_sibling": "trm_sib_03_stale_lo",
+          "selected_patch": "bpd_stale_head_orth",
+          "delta_frob": 0.522064,
+          "loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          },
+          "sham_loops_2": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 16,
+            "stale_reduced": 0,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 16.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_1": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          },
+          "shifted_loops_3": {
+            "raw_before": 32,
+            "raw_after": 32,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 16,
+            "stale_pre_after": 0,
+            "stale_reduced": 16,
+            "rlt_reward_before": 16.0,
+            "rlt_reward_after": 32.0,
+            "rlt_reward_delta": 16.0
+          }
+        },
+        "trm_sib_07_held_clean": {
+          "nearest_train_sibling": "trm_sib_03_stale_lo",
+          "selected_patch": "bpd_stale_head_orth",
+          "delta_frob": 1.158288,
+          "loops_2": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          },
+          "sham_loops_2": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_1": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          },
+          "shifted_loops_3": {
+            "raw_before": 48,
+            "raw_after": 48,
+            "recovered_decisions": 0,
+            "clean_cases_broken": 0,
+            "net_recovered": 0,
+            "stale_pre_before": 0,
+            "stale_pre_after": 0,
+            "stale_reduced": 0,
+            "rlt_reward_before": 48.0,
+            "rlt_reward_after": 48.0,
+            "rlt_reward_delta": 0.0
+          }
+        }
+      }
+    }
+  },
+  "go_no_go": {
+    "verdict": "NO_GO_DID_NOT_BEAT_SIMPLE_SELECTOR",
+    "reason": "Theta-1B net recovered (0) did not beat best simple baseline (0). Stopping Theta arm; not generalizing to LDT/CGRT.",
+    "generalize_to_ldt_cgrt": false
+  }
+}

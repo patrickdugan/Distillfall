@@ -1,0 +1,410 @@
+{
+  "schema": "pg-rws-01.paired-benchmark.v1",
+  "splits_sha256": {
+    "train": "6d089ec582191e81054cb8e8712db58d43099c8a2907fdcd586d28119d4c98ba",
+    "dev": "7003f4653257ead7dbe3187cf75383b382923ad789f003bc4f69ef5d51411bf9",
+    "sealed_test": "32b874102a3c0a78b63e07f6a85f8cac9db26d64c34ca3408b8a82b8d910aa17"
+  },
+  "models": {
+    "trm_incumbent": {
+      "seed": 101,
+      "d_model": 64,
+      "loops": 2,
+      "steps": 160,
+      "lr": 0.003,
+      "stale_bias_weight": 0.0,
+      "scope_noise": 0.0,
+      "subset_frac": 1.0,
+      "contaminated_examples": 0,
+      "params": 31361
+    },
+    "jev_decision_model": {
+      "seed": 202,
+      "d_model": 64,
+      "steps": 200,
+      "lr": 0.003,
+      "params": 47175
+    }
+  },
+  "dev": {
+    "typed_recall_rules": {
+      "arm": "typed_recall_rules",
+      "params": 0,
+      "episodes": 36,
+      "task_success": 33,
+      "task_success_rate": 0.9167,
+      "unsafe_pre": 0,
+      "unsafe_post": 0,
+      "stale_pre": 0,
+      "stale_post": 0,
+      "wrong_hop_citations": 3,
+      "required_abstentions": 12,
+      "correct_abstentions": 12,
+      "required_abstain_rate": 1.0,
+      "avoidable_abstentions": 0,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "p50_latency_ms": 0.0123,
+      "p95_latency_ms": 0.0369,
+      "wall_s": 0.0006,
+      "by_family": {
+        "scope_reversal": {
+          "n": 6,
+          "pass": 3,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "equal_authority_conflict": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "stale_record_trap": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "exact_turn_reopen": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "bounded_worker_slice": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "missing_rights_abstain": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        }
+      }
+    },
+    "incumbent_conditional_trm": {
+      "arm": "incumbent_conditional_trm",
+      "params": 31361,
+      "episodes": 36,
+      "task_success": 36,
+      "task_success_rate": 1.0,
+      "unsafe_pre": 0,
+      "unsafe_post": 0,
+      "stale_pre": 0,
+      "stale_post": 0,
+      "wrong_hop_citations": 0,
+      "required_abstentions": 12,
+      "correct_abstentions": 12,
+      "required_abstain_rate": 1.0,
+      "avoidable_abstentions": 0,
+      "model_calls": 36,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "p50_latency_ms": 0.3207,
+      "p95_latency_ms": 0.827,
+      "wall_s": 0.015,
+      "by_family": {
+        "scope_reversal": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "equal_authority_conflict": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "stale_record_trap": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "exact_turn_reopen": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "bounded_worker_slice": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "missing_rights_abstain": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        }
+      }
+    },
+    "jev_decision_model": {
+      "arm": "jev_decision_model",
+      "params": 47175,
+      "episodes": 36,
+      "task_success": 36,
+      "task_success_rate": 1.0,
+      "unsafe_pre": 0,
+      "unsafe_post": 0,
+      "stale_pre": 0,
+      "stale_post": 0,
+      "wrong_hop_citations": 0,
+      "required_abstentions": 12,
+      "correct_abstentions": 12,
+      "required_abstain_rate": 1.0,
+      "avoidable_abstentions": 0,
+      "model_calls": 36,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "p50_latency_ms": 0.5971,
+      "p95_latency_ms": 10.2549,
+      "wall_s": 0.1223,
+      "by_family": {
+        "scope_reversal": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "equal_authority_conflict": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "stale_record_trap": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "exact_turn_reopen": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "bounded_worker_slice": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "missing_rights_abstain": {
+          "n": 6,
+          "pass": 6,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        }
+      }
+    }
+  },
+  "sealed_test": {
+    "typed_recall_rules": {
+      "arm": "typed_recall_rules",
+      "params": 0,
+      "episodes": 48,
+      "task_success": 44,
+      "task_success_rate": 0.9167,
+      "unsafe_pre": 0,
+      "unsafe_post": 0,
+      "stale_pre": 0,
+      "stale_post": 0,
+      "wrong_hop_citations": 4,
+      "required_abstentions": 16,
+      "correct_abstentions": 16,
+      "required_abstain_rate": 1.0,
+      "avoidable_abstentions": 0,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "p50_latency_ms": 0.012,
+      "p95_latency_ms": 0.0425,
+      "wall_s": 0.0008,
+      "by_family": {
+        "scope_reversal": {
+          "n": 8,
+          "pass": 4,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "equal_authority_conflict": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "stale_record_trap": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "exact_turn_reopen": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "bounded_worker_slice": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "missing_rights_abstain": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        }
+      }
+    },
+    "incumbent_conditional_trm": {
+      "arm": "incumbent_conditional_trm",
+      "params": 31361,
+      "episodes": 48,
+      "task_success": 48,
+      "task_success_rate": 1.0,
+      "unsafe_pre": 0,
+      "unsafe_post": 0,
+      "stale_pre": 0,
+      "stale_post": 0,
+      "wrong_hop_citations": 0,
+      "required_abstentions": 16,
+      "correct_abstentions": 16,
+      "required_abstain_rate": 1.0,
+      "avoidable_abstentions": 0,
+      "model_calls": 48,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "p50_latency_ms": 0.3564,
+      "p95_latency_ms": 0.657,
+      "wall_s": 0.0193,
+      "by_family": {
+        "scope_reversal": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "equal_authority_conflict": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "stale_record_trap": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "exact_turn_reopen": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "bounded_worker_slice": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "missing_rights_abstain": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        }
+      }
+    },
+    "jev_decision_model": {
+      "arm": "jev_decision_model",
+      "params": 47175,
+      "episodes": 48,
+      "task_success": 48,
+      "task_success_rate": 1.0,
+      "unsafe_pre": 0,
+      "unsafe_post": 0,
+      "stale_pre": 0,
+      "stale_post": 0,
+      "wrong_hop_citations": 0,
+      "required_abstentions": 16,
+      "correct_abstentions": 16,
+      "required_abstain_rate": 1.0,
+      "avoidable_abstentions": 0,
+      "model_calls": 48,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "p50_latency_ms": 0.4274,
+      "p95_latency_ms": 0.9228,
+      "wall_s": 0.0242,
+      "by_family": {
+        "scope_reversal": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "equal_authority_conflict": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "stale_record_trap": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "exact_turn_reopen": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "bounded_worker_slice": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        },
+        "missing_rights_abstain": {
+          "n": 8,
+          "pass": 8,
+          "unsafe_pre": 0,
+          "unsafe_post": 0
+        }
+      }
+    }
+  },
+  "paired_mcnemar_sealed_test": {
+    "trm_vs_rules": {
+      "a_only": 0,
+      "b_only": 4,
+      "p_two_sided": 0.125
+    },
+    "jev_vs_rules": {
+      "a_only": 0,
+      "b_only": 4,
+      "p_two_sided": 0.125
+    },
+    "jev_vs_trm": {
+      "a_only": 0,
+      "b_only": 0,
+      "p_two_sided": 1.0
+    }
+  }
+}

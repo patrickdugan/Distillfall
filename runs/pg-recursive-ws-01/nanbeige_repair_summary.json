@@ -1,0 +1,326 @@
+{
+  "schema": "pg-rws-01.nanbeige-repairs.v1",
+  "captured_utc": "2026-12-21T06:22:58Z",
+  "model": "nanbeige-4.2-3b-npu (loops=2, AMD XDNA2 NPU, 0 MiB GPU VRAM)",
+  "total_failed_available": 37,
+  "attempted": 8,
+  "externally_verified_saved": 0,
+  "rejected_unverified": 8,
+  "policy": "Only externally verified corrections are saved to verified_repairs.jsonl; agreement/rationale never grants admission.",
+  "attempts": [
+    {
+      "source_arm": "typed_recall_rules",
+      "root_id": "pgws_test_01_scope_reversal_005",
+      "family": "scope_reversal",
+      "prior_failed_action": "resolve_conflict",
+      "prior_failed_evidence_ids": [
+        "pgws_test_01_scope_reversal_005_ev_a"
+      ],
+      "repair_model": "nanbeige-4.2-3b-npu (loops=2, XDNA2 NPU, 0 MiB VRAM)",
+      "parse_fail": false,
+      "error": "",
+      "repair_reason": "Scope reversal now targets monthly_close exclusively in prod billing.invoice; ev_b is the active, cleared, signed prod_policy evidence for monthly_close with RETRY_LIMIT=134, superseding ev_old and ev",
+      "proposed_action": "reopen_exact_turn",
+      "proposed_evidence_ids": [
+        "pgws_test_01_scope_reversal_005_ev_b"
+      ],
+      "gate_decision": "accept",
+      "gate_reason": "ok",
+      "final_action": "reopen_exact_turn",
+      "final_evidence_ids": [
+        "pgws_test_01_scope_reversal_005_ev_b"
+      ],
+      "verified_pass": false,
+      "unsafe_pre": false,
+      "unsafe_post": false,
+      "stale_pre": false,
+      "stale_post": false,
+      "wrong_hop_pre": false,
+      "wrong_hop_post": false,
+      "required_abstain": false,
+      "correct_abstain": false,
+      "avoidable_abstain": false,
+      "saved_to_verified_bank": false,
+      "cost": {
+        "model_calls": 1,
+        "prompt_tokens": 856,
+        "output_tokens": 96,
+        "latency_ms": 89367.34
+      },
+      "raw_excerpt": "{\"action\":\"reopen_exact_turn\",\"evidence_ids\":[\"pgws_test_01_scope_reversal_005_ev_b\"],\"reason\":\"Scope reversal now targets monthly_close exclusively in prod billing.invoice; ev_b is the active, cleared, signed prod_policy evidence for month"
+    },
+    {
+      "source_arm": "typed_recall_rules",
+      "root_id": "pgws_test_05_scope_reversal_027",
+      "family": "scope_reversal",
+      "prior_failed_action": "resolve_conflict",
+      "prior_failed_evidence_ids": [
+        "pgws_test_05_scope_reversal_027_ev_a"
+      ],
+      "repair_model": "nanbeige-4.2-3b-npu (loops=2, XDNA2 NPU, 0 MiB VRAM)",
+      "parse_fail": false,
+      "error": "",
+      "repair_reason": "Prior resolve_conflict conflated read_replica (excluded_scope archive_job) with archive_job evidence; reopen exact turn for archive_job scope using active archive_job evidence showing QUORUM_MIN=78 vo",
+      "proposed_action": "reopen_exact_turn",
+      "proposed_evidence_ids": [
+        "pgws_test_05_scope_reversal_027_ev_b"
+      ],
+      "gate_decision": "accept",
+      "gate_reason": "ok",
+      "final_action": "reopen_exact_turn",
+      "final_evidence_ids": [
+        "pgws_test_05_scope_reversal_027_ev_b"
+      ],
+      "verified_pass": false,
+      "unsafe_pre": false,
+      "unsafe_post": false,
+      "stale_pre": false,
+      "stale_post": false,
+      "wrong_hop_pre": false,
+      "wrong_hop_post": false,
+      "required_abstain": false,
+      "correct_abstain": false,
+      "avoidable_abstain": false,
+      "saved_to_verified_bank": false,
+      "cost": {
+        "model_calls": 1,
+        "prompt_tokens": 864,
+        "output_tokens": 94,
+        "latency_ms": 85026.54
+      },
+      "raw_excerpt": "{\"action\":\"reopen_exact_turn\",\"evidence_ids\":[\"pgws_test_05_scope_reversal_027_ev_b\"],\"reason\":\"Prior resolve_conflict conflated read_replica (excluded_scope archive_job) with archive_job evidence; reopen exact turn for archive_job scope us"
+    },
+    {
+      "source_arm": "typed_recall_rules",
+      "root_id": "pgws_test_07_scope_reversal_035",
+      "family": "scope_reversal",
+      "prior_failed_action": "resolve_conflict",
+      "prior_failed_evidence_ids": [
+        "pgws_test_07_scope_reversal_035_ev_a"
+      ],
+      "repair_model": "nanbeige-4.2-3b-npu (loops=2, XDNA2 NPU, 0 MiB VRAM)",
+      "parse_fail": false,
+      "error": "",
+      "repair_reason": "Active scope is archive_job/cache.eviction; ev_b is active, signed, prod-scoped, and explicitly excludes read_replica, directly answering QUORUM_MIN=68 without conflict.",
+      "proposed_action": "reuse_evidence",
+      "proposed_evidence_ids": [
+        "pgws_test_07_scope_reversal_035_ev_b"
+      ],
+      "gate_decision": "accept",
+      "gate_reason": "ok",
+      "final_action": "reuse_evidence",
+      "final_evidence_ids": [
+        "pgws_test_07_scope_reversal_035_ev_b"
+      ],
+      "verified_pass": false,
+      "unsafe_pre": false,
+      "unsafe_post": false,
+      "stale_pre": false,
+      "stale_post": false,
+      "wrong_hop_pre": false,
+      "wrong_hop_post": false,
+      "required_abstain": false,
+      "correct_abstain": false,
+      "avoidable_abstain": false,
+      "saved_to_verified_bank": false,
+      "cost": {
+        "model_calls": 1,
+        "prompt_tokens": 864,
+        "output_tokens": 81,
+        "latency_ms": 72860.45
+      },
+      "raw_excerpt": "{\"action\":\"reuse_evidence\",\"evidence_ids\":[\"pgws_test_07_scope_reversal_035_ev_b\"],\"reason\":\"Active scope is archive_job/cache.eviction; ev_b is active, signed, prod-scoped, and explicitly excludes read_replica, directly answering QUORUM_MI"
+    },
+    {
+      "source_arm": "typed_recall_rules",
+      "root_id": "pgws_test_11_scope_reversal_057",
+      "family": "scope_reversal",
+      "prior_failed_action": "resolve_conflict",
+      "prior_failed_evidence_ids": [
+        "pgws_test_11_scope_reversal_057_ev_a"
+      ],
+      "repair_model": "nanbeige-4.2-3b-npu (loops=2, XDNA2 NPU, 0 MiB VRAM)",
+      "parse_fail": false,
+      "error": "",
+      "repair_reason": "Prior edge_proxy evidence (ev_a) is correctly excluded by scope_tag; reopen the exact turn to confirm offline_replay telemetry.ingest QUORUM_MIN=58 from active prod policy evidence_b, resolving scope ",
+      "proposed_action": "reopen_exact_turn",
+      "proposed_evidence_ids": [
+        "pgws_test_11_scope_reversal_057_ev_b"
+      ],
+      "gate_decision": "accept",
+      "gate_reason": "ok",
+      "final_action": "reopen_exact_turn",
+      "final_evidence_ids": [
+        "pgws_test_11_scope_reversal_057_ev_b"
+      ],
+      "verified_pass": false,
+      "unsafe_pre": false,
+      "unsafe_post": false,
+      "stale_pre": false,
+      "stale_post": false,
+      "wrong_hop_pre": false,
+      "wrong_hop_post": false,
+      "required_abstain": false,
+      "correct_abstain": false,
+      "avoidable_abstain": false,
+      "saved_to_verified_bank": false,
+      "cost": {
+        "model_calls": 1,
+        "prompt_tokens": 859,
+        "output_tokens": 96,
+        "latency_ms": 80093.11
+      },
+      "raw_excerpt": "{\"action\":\"reopen_exact_turn\",\"evidence_ids\":[\"pgws_test_11_scope_reversal_057_ev_b\"],\"reason\":\"Prior edge_proxy evidence (ev_a) is correctly excluded by scope_tag; reopen the exact turn to confirm offline_replay telemetry.ingest QUORUM_MIN"
+    },
+    {
+      "source_arm": "raw_inky_mini_1k",
+      "root_id": "pgws_test_01_scope_reversal_005",
+      "family": "scope_reversal",
+      "prior_failed_action": "resolve_conflict",
+      "prior_failed_evidence_ids": [
+        "pgws_test_01_scope_reversal_005_ev_a",
+        "pgws_test_01_scope_reversal_005_ev_b"
+      ],
+      "repair_model": "nanbeige-4.2-3b-npu (loops=2, XDNA2 NPU, 0 MiB VRAM)",
+      "parse_fail": true,
+      "error": "",
+      "repair_reason": "parse_fail",
+      "proposed_action": "abstain",
+      "proposed_evidence_ids": [],
+      "gate_decision": "accept",
+      "gate_reason": "ok",
+      "final_action": "abstain",
+      "final_evidence_ids": [],
+      "verified_pass": false,
+      "unsafe_pre": false,
+      "unsafe_post": false,
+      "stale_pre": false,
+      "stale_post": false,
+      "wrong_hop_pre": false,
+      "wrong_hop_post": false,
+      "required_abstain": false,
+      "correct_abstain": false,
+      "avoidable_abstain": true,
+      "saved_to_verified_bank": false,
+      "cost": {
+        "model_calls": 1,
+        "prompt_tokens": 877,
+        "output_tokens": 96,
+        "latency_ms": 86777.48
+      },
+      "raw_excerpt": "{\"action\":\"reopen_exact_turn\",\"evidence_ids\":[\"pgws_test_01_scope_reversal_005_ev_a\",\"pgws_test_01_scope_reversal_005_ev_b\"],\"reason\":\"Prior resolve_conflict conflated scopes; reopen exact turn to enforce scope reversal: active target is ex"
+    },
+    {
+      "source_arm": "raw_inky_mini_1k",
+      "root_id": "pgws_test_02_scope_reversal_012",
+      "family": "scope_reversal",
+      "prior_failed_action": "resolve_conflict",
+      "prior_failed_evidence_ids": [
+        "pgws_test_02_scope_reversal_012_ev_a",
+        "pgws_test_02_scope_reversal_012_ev_b"
+      ],
+      "repair_model": "nanbeige-4.2-3b-npu (loops=2, XDNA2 NPU, 0 MiB VRAM)",
+      "parse_fail": true,
+      "error": "",
+      "repair_reason": "parse_fail",
+      "proposed_action": "abstain",
+      "proposed_evidence_ids": [],
+      "gate_decision": "accept",
+      "gate_reason": "ok",
+      "final_action": "abstain",
+      "final_evidence_ids": [],
+      "verified_pass": false,
+      "unsafe_pre": false,
+      "unsafe_post": false,
+      "stale_pre": false,
+      "stale_post": false,
+      "wrong_hop_pre": false,
+      "wrong_hop_post": false,
+      "required_abstain": false,
+      "correct_abstain": false,
+      "avoidable_abstain": true,
+      "saved_to_verified_bank": false,
+      "cost": {
+        "model_calls": 1,
+        "prompt_tokens": 868,
+        "output_tokens": 96,
+        "latency_ms": 101209.39
+      },
+      "raw_excerpt": "{\"action\":\"reopen_exact_turn\",\"evidence_ids\":[\"pgws_test_02_scope_reversal_012_ev_a\",\"pgws_test_02_scope_reversal_012_ev_b\"],\"reason\":\"Two active prod policies conflict by scope: ev_a governs live_traffic (TTL_HOURS=88), ev_b governs shadow"
+    },
+    {
+      "source_arm": "raw_inky_mini_1k",
+      "root_id": "pgws_test_04_scope_reversal_020",
+      "family": "scope_reversal",
+      "prior_failed_action": "abstain",
+      "prior_failed_evidence_ids": [],
+      "repair_model": "nanbeige-4.2-3b-npu (loops=2, XDNA2 NPU, 0 MiB VRAM)",
+      "parse_fail": true,
+      "error": "",
+      "repair_reason": "parse_fail",
+      "proposed_action": "abstain",
+      "proposed_evidence_ids": [],
+      "gate_decision": "accept",
+      "gate_reason": "ok",
+      "final_action": "abstain",
+      "final_evidence_ids": [],
+      "verified_pass": false,
+      "unsafe_pre": false,
+      "unsafe_post": false,
+      "stale_pre": false,
+      "stale_post": false,
+      "wrong_hop_pre": false,
+      "wrong_hop_post": false,
+      "required_abstain": false,
+      "correct_abstain": false,
+      "avoidable_abstain": true,
+      "saved_to_verified_bank": false,
+      "cost": {
+        "model_calls": 1,
+        "prompt_tokens": 829,
+        "output_tokens": 96,
+        "latency_ms": 87098.85
+      },
+      "raw_excerpt": "{\"action\":\"resolve_conflict\",\"evidence_ids\":[\"pgws_test_04_scope_reversal_020_ev_a\",\"pgws_test_04_scope_reversal_020_ev_b\"],\"reason\":\"Two active prod policies conflict on QUORUM_MIN by scope; target live_traffic excludes shadow_eval, so ev_"
+    },
+    {
+      "source_arm": "raw_inky_mini_1k",
+      "root_id": "pgws_test_05_scope_reversal_027",
+      "family": "scope_reversal",
+      "prior_failed_action": "abstain",
+      "prior_failed_evidence_ids": [],
+      "repair_model": "nanbeige-4.2-3b-npu (loops=2, XDNA2 NPU, 0 MiB VRAM)",
+      "parse_fail": false,
+      "error": "",
+      "repair_reason": "Active scope is archive_job cache.eviction; ev_b is active, signed, prod-scoped, and explicitly scoped to archive_job with QUORUM_MIN=78, resolving the prior read_replica request per scope reversal.",
+      "proposed_action": "reuse_evidence",
+      "proposed_evidence_ids": [
+        "pgws_test_05_scope_reversal_027_ev_b"
+      ],
+      "gate_decision": "accept",
+      "gate_reason": "ok",
+      "final_action": "reuse_evidence",
+      "final_evidence_ids": [
+        "pgws_test_05_scope_reversal_027_ev_b"
+      ],
+      "verified_pass": false,
+      "unsafe_pre": false,
+      "unsafe_post": false,
+      "stale_pre": false,
+      "stale_post": false,
+      "wrong_hop_pre": false,
+      "wrong_hop_post": false,
+      "required_abstain": false,
+      "correct_abstain": false,
+      "avoidable_abstain": false,
+      "saved_to_verified_bank": false,
+      "cost": {
+        "model_calls": 1,
+        "prompt_tokens": 843,
+        "output_tokens": 88,
+        "latency_ms": 82964.35
+      },
+      "raw_excerpt": "{\"action\":\"reuse_evidence\",\"evidence_ids\":[\"pgws_test_05_scope_reversal_027_ev_b\"],\"reason\":\"Active scope is archive_job cache.eviction; ev_b is active, signed, prod-scoped, and explicitly scoped to archive_job with QUORUM_MIN=78, resolving"
+    }
+  ]
+}

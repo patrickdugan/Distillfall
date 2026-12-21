@@ -1,0 +1,29 @@
+{
+  "passed": 17,
+  "total": 17,
+  "compaction_passed": 27,
+  "compaction_total": 27,
+  "rust_tests_passed": "30/30 (14 lib + 16 bin)",
+  "toolchain": "stable-x86_64-pc-windows-msvc",
+  "base_commit": "5761b1f",
+  "branch": "research/pocket-goblin-recursive-workspace",
+  "checks": {
+    "init_advertises_recursive_workspace": true,
+    "turn1_retained_in_recall": true,
+    "turn2_triggered_compaction": true,
+    "turn1_evicted_from_live_user_history": true,
+    "workspace_typed_fields_present": true,
+    "cross_session_state_denied": true,
+    "cross_session_step_denied": true,
+    "reopen_exact_turn_recovers_evicted_pin": true,
+    "gate_rejects_superseded": true,
+    "gate_rejects_blocked_rights": true,
+    "gate_rejects_equal_authority_conflict": true,
+    "abstain_accepted_for_conflict": true,
+    "worker_sees_only_scoped_slice": true,
+    "worker_budget_enforced": true,
+    "worker_out_of_scope_rejected": true,
+    "worker_in_scope_accepted": true,
+    "audit_records_workspace_ops": true
+  }
+}
