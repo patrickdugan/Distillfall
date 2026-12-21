@@ -19,7 +19,9 @@ import gc
 import hashlib
 import json
 import math
+import os
 import random
+import shutil
 import tempfile
 import time
 from pathlib import Path
@@ -301,6 +303,17 @@ def compute_weight_movement(ref_state: dict[str, torch.Tensor], model: nn.Module
     }
 
 
+def _sha256_streaming(path: Path, chunk_bytes: int = 16 * 1024 * 1024) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        while True:
+            buf = fh.read(chunk_bytes)
+            if not buf:
+                break
+            h.update(buf)
+    return h.hexdigest()
+
+
 def save_bpd_rlt_checkpoint(
     ckpt_dir: Path,
     *,
@@ -313,8 +326,9 @@ def save_bpd_rlt_checkpoint(
     config_sha256: str,
     bpd_controller: FloodgatesBPDController | None = None,
     rlt_head: RLTAuxHead | None = None,
+    include_optimizer: bool = True,
 ) -> str:
-    """Atomic checkpoint storing weights, optimizer, scheduler, RNG, cursor, BPD, and RLT state."""
+    """Atomic checkpoint storing weights, optional optimizer, scheduler, RNG, cursor, BPD, and RLT state."""
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     state = {
         "schema": "distillfall.bpd_rlt_checkpoint.v1",
@@ -322,9 +336,10 @@ def save_bpd_rlt_checkpoint(
         "supervised_tokens": int(supervised_tokens),
         "data_cursor": int(data_cursor),
         "config_sha256": config_sha256,
+        "include_optimizer": bool(include_optimizer),
         "model_state": {k: v.detach().cpu() for k, v in model.state_dict().items()},
-        "optimizer_state": optimizer.state_dict(),
-        "scheduler_state": scheduler.state_dict() if scheduler is not None else None,
+        "optimizer_state": optimizer.state_dict() if include_optimizer else None,
+        "scheduler_state": scheduler.state_dict() if (include_optimizer and scheduler is not None) else None,
         "bpd_state": {k: v.detach().cpu() for k, v in bpd_controller.state_dict().items()} if bpd_controller is not None else None,
         "rlt_state": {k: v.detach().cpu() for k, v in rlt_head.state_dict().items()} if rlt_head is not None else None,
         "rng_python": random.getstate(),
@@ -333,9 +348,27 @@ def save_bpd_rlt_checkpoint(
     }
     target = ckpt_dir / f"step_{global_step:06d}.pt"
     pending = ckpt_dir / f"step_{global_step:06d}.pt.pending"
-    torch.save(state, pending)
-    pending.replace(target)
-    h = hashlib.sha256(target.read_bytes()).hexdigest()
+    try:
+        with pending.open("wb") as fh:
+            torch.save(state, fh)
+            fh.flush()
+        for attempt in range(10):
+            try:
+                os.replace(pending, target)
+                break
+            except PermissionError:
+                if attempt == 9:
+                    raise
+                time.sleep(0.3)
+    except Exception:
+        if pending.exists():
+            try:
+                pending.unlink()
+            except OSError:
+                pass
+        raise
+    del state
+    h = _sha256_streaming(target)
     (ckpt_dir / "latest.json").write_text(json.dumps({
         "latest_file": target.name,
         "sha256": h,
@@ -343,6 +376,7 @@ def save_bpd_rlt_checkpoint(
         "supervised_tokens": int(supervised_tokens),
         "data_cursor": int(data_cursor),
         "config_sha256": config_sha256,
+        "include_optimizer": bool(include_optimizer),
     }, indent=2) + "\n", encoding="utf-8")
     return h
 
@@ -361,7 +395,7 @@ def load_bpd_rlt_checkpoint(
     if expected_config_sha256 is not None and state.get("config_sha256") != expected_config_sha256:
         raise ValueError(f"checkpoint config_sha256 mismatch: {state.get('config_sha256')} != {expected_config_sha256}")
     model.load_state_dict(state["model_state"])
-    if optimizer is not None:
+    if optimizer is not None and state.get("optimizer_state") is not None:
         optimizer.load_state_dict(state["optimizer_state"])
     if scheduler is not None and state.get("scheduler_state") is not None:
         scheduler.load_state_dict(state["scheduler_state"])
@@ -453,16 +487,22 @@ def probe_bpd_rlt_vram(
         opt.step()
         stages["after_optimizer_step"] = snapshot_vram_stage(dev)
 
+        ckpt_save_mode = "full_with_optimizer"
+        free_gib = shutil.disk_usage(tempfile.gettempdir()).free / (1024.0 ** 3)
+        inc_opt = free_gib >= 8.0
+        if not inc_opt:
+            ckpt_save_mode = f"model_weights_only_disk_roundtrip (low_disk_free_gib={free_gib:.2f}<8.0)"
         with tempfile.TemporaryDirectory(prefix="df-bpdrlt-vram-") as td:
             ckpt_dir = Path(td)
             save_bpd_rlt_checkpoint(
                 ckpt_dir, model=model, optimizer=opt, scheduler=None,
                 global_step=1, supervised_tokens=seq_len - 1, data_cursor=1,
                 config_sha256="vram-receipt", bpd_controller=bpd, rlt_head=rlt,
+                include_optimizer=inc_opt,
             )
             stages["after_save"] = snapshot_vram_stage(dev)
             load_bpd_rlt_checkpoint(
-                ckpt_dir / "step_000001.pt", model=model, optimizer=opt,
+                ckpt_dir / "step_000001.pt", model=model, optimizer=(opt if inc_opt else None),
                 bpd_controller=bpd, rlt_head=rlt, expected_config_sha256="vram-receipt",
             )
             stages["after_resume"] = snapshot_vram_stage(dev)
@@ -479,6 +519,8 @@ def probe_bpd_rlt_vram(
             "cpu_offload": "NONE",
             "adapter_substitution": "NONE",
             "fuse_enabled": False,
+            "checkpoint_save_mode": ckpt_save_mode,
+            "temp_free_gib_before_save": round(free_gib, 2),
             "seq_len": seq_len,
             "bpd_mode": bpd_mode,
             "rlt_enabled": rlt_enabled,

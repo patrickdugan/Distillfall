@@ -367,6 +367,7 @@ def _train_tied_bf16_loop(
             ckpt_dir, model=model, optimizer=opt, scheduler=None,
             global_step=total_opt_steps, supervised_tokens=sup_tokens, data_cursor=cursor,
             config_sha256=config_sha256, bpd_controller=bpd, rlt_head=rlt_head,
+            include_optimizer=False,
         )
     move = compute_weight_movement(ref_sample, model)
     return {
@@ -723,6 +724,7 @@ def run_pilot(out_dir: Path, *, bridge_steps: int = 240, rlt_steps: int = 120) -
                 bridge_ckpt_dir, model=raw_model,
                 optimizer=torch.optim.AdamW([p for p in raw_model.parameters() if p.requires_grad], lr=1e-4),
                 scheduler=None, global_step=0, supervised_tokens=0, data_cursor=0, config_sha256="sft-bridge-v1",
+                include_optimizer=False,
             )
             s0_rec = {
                 "schema": "distillfall.bpd_rlt_s0.v1",
@@ -917,7 +919,7 @@ def run_pilot(out_dir: Path, *, bridge_steps: int = 240, rlt_steps: int = 120) -
                 m, full_stream, device=device,
                 total_opt_steps=rlt_steps, grad_accum=2, lr=1.0e-4, min_lr=2e-5,
                 bpd=None, rlt_head=rhead, rlt_labels=labels_use, rlt_lambda=lam,
-                ckpt_dir=ckpt_root / f"s2_{arm_name}", config_sha256=f"s2-{arm_name}-v1", log_every=24,
+                ckpt_dir=None, config_sha256=f"s2-{arm_name}-v1", log_every=24,
             )
             # Auxiliary head is COMPLETELY discarded at evaluation!
             del rhead
@@ -1032,7 +1034,7 @@ def run_pilot(out_dir: Path, *, bridge_steps: int = 240, rlt_steps: int = 120) -
                 m, full_stream, device=device, total_opt_steps=rlt_steps, grad_accum=2, lr=1.0e-4, min_lr=2e-5,
                 bpd=bpd if b_on else None, bpd_lambda=0.2 if b_on else 0.0,
                 rlt_head=rhead, rlt_labels=ver_labels if r_on else None, rlt_lambda=0.5 if r_on else 0.0,
-                ckpt_dir=ckpt_root / f"s3_{aname}", config_sha256=f"s3-{aname}-v1", log_every=24,
+                ckpt_dir=None, config_sha256=f"s3-{aname}-v1", log_every=24,
             )
             del rhead
             d_r = _evaluate_episode_list(m, tok, splits["dev_roots"], device=device, recurrence_r=2)
