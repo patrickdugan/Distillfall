@@ -1,0 +1,134 @@
+{
+  "schema": "distillfall.scope_rlt03_manifest.v1",
+  "experiment_id": "BPD-RLT-03",
+  "branch": "review/distillfall-scope-rlt-03",
+  "worktree_head": "be4af5405716794ce246d28b4a7496cea52f4f2d",
+  "captured_utc": "2026-12-21T17:01:34Z",
+  "parent_bridge_sha256": "1903a5141c325382187da8387ba32788b5bb2499d98fc06a7c4cc6d88ee4fecd",
+  "bpd_writes_enabled": false,
+  "fuse13_enabled": false,
+  "held_out_test_sealed": true,
+  "stream_meta": {
+    "n_pairs": 64,
+    "n_examples": 128,
+    "diff_positions": [
+      36
+    ],
+    "ab_token_id_pairs": [
+      [
+        81,
+        82
+      ],
+      [
+        82,
+        81
+      ]
+    ],
+    "slot_counts": {
+      "1": 64,
+      "0": 64
+    },
+    "exact_50_50": true,
+    "ln2_chance_ce": 0.693147
+  },
+  "gate_g_plain_dectok": {
+    "passed": false,
+    "both_exact_pairs": 0,
+    "scope_96_paired": {
+      "n": 96,
+      "n_projects": 40,
+      "b_wins": 0,
+      "a_wins": 47,
+      "ties": 49,
+      "net_wins": -47,
+      "delta_pp": -48.96,
+      "mcnemar_p": 0.0,
+      "boot_ci95_pp": [
+        -50.0,
+        -46.67
+      ]
+    },
+    "other_80_paired": {
+      "n": 80,
+      "n_projects": 8,
+      "b_wins": 0,
+      "a_wins": 28,
+      "ties": 52,
+      "net_wins": -28,
+      "delta_pp": -35.0,
+      "mcnemar_p": 0.0,
+      "boot_ci95_pp": [
+        -38.75,
+        -31.25
+      ]
+    },
+    "fresh_240_paired": {
+      "n": 64,
+      "n_projects": 24,
+      "b_wins": 0,
+      "a_wins": 0,
+      "ties": 64,
+      "net_wins": 0,
+      "delta_pp": 0.0,
+      "mcnemar_p": 1.0,
+      "boot_ci95_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "r3_roots_96_paired": {
+      "n": 96,
+      "n_projects": 8,
+      "b_wins": 0,
+      "a_wins": 38,
+      "ties": 58,
+      "net_wins": -38,
+      "delta_pp": -39.58,
+      "mcnemar_p": 0.0,
+      "boot_ci95_pp": [
+        -43.75,
+        -36.46
+      ]
+    },
+    "reasons": [
+      "both_exact=0<18",
+      "scope_gain=-48.96pp<15.00pp",
+      "other_80_regression=-35.00pp<-5.00pp",
+      "r3_roots_96_regression=-39.58pp<-5.00pp"
+    ]
+  },
+  "step2_status": "SKIPPED_G_PLAIN_DECTOK_FAILED",
+  "gate_g_rlt_dectok": null,
+  "evalmath_preflight_64108859": {
+    "dectok_plain": {
+      "available": true,
+      "planner_sha256": "9b6ce098facb1265b067866a8b9d42902f2f6f85993e23963db9d362016af602",
+      "strict_exit_code": 2,
+      "verdict": "NO_POSITIVE_PILOT_SIGNAL",
+      "reasons": [
+        "heldout_unsealed",
+        "sham_quantile_uncalibrated",
+        "target_below_mechanistic_variation_floor",
+        "pilot_effect_not_above_mechanistic_variation_floor",
+        "confirmation_underpowered"
+      ],
+      "mean_pilot_effect": -0.4875,
+      "approx_worlds_for_80pct_power": null,
+      "confirmation_authorized": false
+    },
+    "dectok_rlt": null
+  },
+  "verdict": {
+    "verdict": "stop",
+    "promote": false,
+    "g_plain_dectok_passed": false,
+    "g_rlt_dectok_passed": false,
+    "reasons": [
+      "both_exact=0<18",
+      "scope_gain=-48.96pp<15.00pp",
+      "other_80_regression=-35.00pp<-5.00pp",
+      "r3_roots_96_regression=-39.58pp<-5.00pp"
+    ]
+  },
+  "wall_s": 639.98
+}

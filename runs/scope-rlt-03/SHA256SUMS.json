@@ -1,0 +1,16 @@
+{
+  "schema": "distillfall.scope_rlt03_sha256_manifest.v1",
+  "algorithm": "sha256",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".gitignore": "3c7668b08f6ddcf1b51dc625b70d8457bb8d12ab8500e21927104c6474cf95e0",
+    "evalmath_preflight/dectok_plain_vs_sft_bridge_pilot.json": "a856527c28a28a5cd7cf33f902f74f180235343ccc91e4bf9de367f1b6ecda79",
+    "evalmath_preflight/dectok_plain_vs_sft_bridge_report_v2.json": "d1ab132d23d162655b90868cde2657d90827dfdddf8a1cd4e28f63e40d9b8d94",
+    "PROTOCOL.md": "d8cc2b1042b691c353aae79633f582456cd3f17a6b74b07c7e3e1f6b2e3cd0eb",
+    "REPORT.md": "63e215a4dce0ad9920d1c1f34638fb493b7d68847ec267a47ef3c1ef779dee0b",
+    "run_manifest.json": "62898789a64cb805c1533ffecab40ca4c5f9df31c3e5101854262207c2013586",
+    "sft_bridge_baseline.json": "ea9a06284a73b6e6661cd27ad6b2989ec3c7d059076763f722de3d1763df3beb",
+    "step1_scope_dectok_plain.json": "f92ec45070a95923520ac76184b96b0fa6301f58db5bfc45325ade86e1973d08",
+    "step2_scope_dectok_rlt.json": "2a50d9a44d975294e60b498b28f189042bf9c8cabfbaf344e443de32eaa93f0c"
+  }
+}

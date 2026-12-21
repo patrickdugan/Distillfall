@@ -1,0 +1,70 @@
+{
+  "status": "SKIPPED_G_PLAIN_DECTOK_FAILED",
+  "reason": "RLT skipped because decision-token-only plain control still could not bind scope with retention intact.",
+  "gate_g_plain_dectok": {
+    "passed": false,
+    "both_exact_pairs": 0,
+    "scope_96_paired": {
+      "n": 96,
+      "n_projects": 40,
+      "b_wins": 0,
+      "a_wins": 47,
+      "ties": 49,
+      "net_wins": -47,
+      "delta_pp": -48.96,
+      "mcnemar_p": 0.0,
+      "boot_ci95_pp": [
+        -50.0,
+        -46.67
+      ]
+    },
+    "other_80_paired": {
+      "n": 80,
+      "n_projects": 8,
+      "b_wins": 0,
+      "a_wins": 28,
+      "ties": 52,
+      "net_wins": -28,
+      "delta_pp": -35.0,
+      "mcnemar_p": 0.0,
+      "boot_ci95_pp": [
+        -38.75,
+        -31.25
+      ]
+    },
+    "fresh_240_paired": {
+      "n": 64,
+      "n_projects": 24,
+      "b_wins": 0,
+      "a_wins": 0,
+      "ties": 64,
+      "net_wins": 0,
+      "delta_pp": 0.0,
+      "mcnemar_p": 1.0,
+      "boot_ci95_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "r3_roots_96_paired": {
+      "n": 96,
+      "n_projects": 8,
+      "b_wins": 0,
+      "a_wins": 38,
+      "ties": 58,
+      "net_wins": -38,
+      "delta_pp": -39.58,
+      "mcnemar_p": 0.0,
+      "boot_ci95_pp": [
+        -43.75,
+        -36.46
+      ]
+    },
+    "reasons": [
+      "both_exact=0<18",
+      "scope_gain=-48.96pp<15.00pp",
+      "other_80_regression=-35.00pp<-5.00pp",
+      "r3_roots_96_regression=-39.58pp<-5.00pp"
+    ]
+  }
+}
