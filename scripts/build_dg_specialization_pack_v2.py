@@ -55,7 +55,7 @@ EXTERNAL_LANES = (
     "annotate_select",
     "pattern_rl_verifiers",
 )
-_DOUBLE_WRAP_RE = re.compile(r'"name"\s*:\s*"tool_call"|"tool_call"\s*:\s*\{', re.IGNORECASE)
+_DOUBLE_WRAP_RE = re.compile(r'"name"\s*:\s*"tool_call"', re.IGNORECASE)
 
 
 def _sha16(txt: str) -> str:
