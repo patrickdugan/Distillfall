@@ -85,6 +85,14 @@ class TestRound2(unittest.TestCase):
             h = make_agonist_train_task(108, ag)
             self.assertEqual(h["lane"], "agonist_train")
 
+        # Verify no synthetic lane silently triggers non-ZDR safety regex false positives
+        from prime_agent.client import scrub_and_screen_messages
+        for t in (a, b, d):
+            scrub_and_screen_messages(
+                [{"role": "system", "content": t["system"]}, {"role": "user", "content": t["prompt"]}],
+                strict_block=True,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

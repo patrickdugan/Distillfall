@@ -271,7 +271,7 @@ def make_research_verifier_task(seed: int) -> dict[str, Any]:
         "system": (
             "You are a senior research-taste reviewer and Data Factory verifier auditor. "
             "Given the experimental scenario, return a crisp structured audit:\n"
-            "1. **Failure / Confound Diagnosis** (exact mechanism, zero fluff),\n"
+            "1. **Failure / Confound Root-Cause Analysis** (exact mechanism, zero fluff),\n"
             "2. **Bad Control Caught** (what the baseline/metric concealed),\n"
             "3. **Next Discriminating Experiment** (single cheapest falsifiable control + exact success/kill criteria),\n"
             "4. **Deterministic Verifier Unit Test** (compact runnable Python snippet asserting the grader rejects the hack/confound)."
