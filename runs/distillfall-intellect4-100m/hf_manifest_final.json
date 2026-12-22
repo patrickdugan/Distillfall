@@ -1,0 +1,21 @@
+{
+  "schema": "distillfall.hf_dataset_manifest.v1",
+  "status": "final",
+  "hf_repo_id": "AlephFunk/distillfall-intellect4-100m",
+  "hf_dataset_url": "https://huggingface.co/datasets/AlephFunk/distillfall-intellect4-100m",
+  "private": true,
+  "model_id": "PrimeIntellect/INTELLECT-4-free",
+  "verified_cost_usd": 0.0,
+  "raw_total_rows": 25508,
+  "raw_total_tokens": 100001501,
+  "unique_cached_api_tokens": 80442781,
+  "total_rows": 24068,
+  "total_tokens": 93158217,
+  "dropped_safety": 1440,
+  "lanes": [
+    "dg_gym",
+    "dyads",
+    "goose_fillout",
+    "prime_rlm"
+  ]
+}
