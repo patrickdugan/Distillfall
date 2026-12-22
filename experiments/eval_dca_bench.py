@@ -37,9 +37,15 @@ DCA_META_URL = "https://raw.githubusercontent.com/TRAIS-Lab/dca-bench/main/bench
 SYSTEM_PROMPT = (
     "You are an expert dataset-quality auditor evaluating a real open-source dataset artifact. "
     "Inspect the platform metadata and involved file snippets, and identify the primary dataset defect. "
+    "Choose `predicted_tag` from DCA-Bench's exact 18-tag vocabulary ONLY: "
+    "data-problem/wrong-value, data-problem/hidden-corruption, document-problem/insufficient-info, "
+    "cross-file-discrepancy, data-problem/apparent-corruption, document-problem/wrong-info, "
+    "internal-discrepancy, typo, infrastructure-problem/script-code, data-problem/missing-value, "
+    "wrong-format, ethical-legal-risk, data-problem, inappropriate-file, "
+    "infrastructure-problem/data-access, document-problem, data-problem/data-leakage, data-problem/wrong-format. "
     "Return ONE compact strict JSON object ONLY (no markdown fences, no prose):\n"
     '{"primary_category":"<data-problem|document-problem|infrastructure-problem|ethical-legal-risk|other>",'
-    '"predicted_tag":"<category>/<subtype>",'
+    '"predicted_tag":"<exact tag from list above>",'
     '"cited_files":["<filename>",...],'
     '"diagnosis_summary":"<one concise sentence citing the exact issue>"}'
 )
