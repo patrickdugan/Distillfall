@@ -1,0 +1,118 @@
+{
+  "ok": true,
+  "repo_id": "AlephFunk/distillfall-r4-envs-inky",
+  "dataset_url": "https://huggingface.co/datasets/AlephFunk/distillfall-r4-envs-inky",
+  "manifest": {
+    "schema": "distillfall.hf_dataset_snapshot.v1",
+    "created_utc": "2026-12-23T01:11:17Z",
+    "total_rows": 25181,
+    "total_tokens": 59392617,
+    "dropped_safety": 252,
+    "files": [
+      {
+        "file": "shards/deshuffle_papers_0000.jsonl",
+        "rows": 1906,
+        "bytes": 52304620,
+        "sha256": "e86bca6c3d809041b51f802f169ce940bb60654c607c6c23f57fe8beb3aabff4"
+      },
+      {
+        "file": "shards/deshuffle_papers_0001.jsonl",
+        "rows": 419,
+        "bytes": 11853291,
+        "sha256": "dc9bbbb05ead6365203225a400a230a883a4d16ceb0e92dc706d7942ccc508dc"
+      },
+      {
+        "file": "shards/hotpotqa_multihop_0000.jsonl",
+        "rows": 6126,
+        "bytes": 43681805,
+        "sha256": "f22f599760c3c8216be62bb2cfafebd5d79f21ceacdd557c6a03095f236f30d8"
+      },
+      {
+        "file": "shards/pattern_rl_verifiers_0000.jsonl",
+        "rows": 1975,
+        "bytes": 51217775,
+        "sha256": "f2b7ca93a996fd46769755961e38750f0aacb8387feb895b2676f566d109c49a"
+      },
+      {
+        "file": "shards/pattern_rl_verifiers_0001.jsonl",
+        "rows": 437,
+        "bytes": 11327961,
+        "sha256": "d88fe1cbc77199d1a1e8ff45c997fc8245c6d6fd0cfcdef9a96cc54596035ed8"
+      },
+      {
+        "file": "shards/skyrl_sql_0000.jsonl",
+        "rows": 3785,
+        "bytes": 45752429,
+        "sha256": "23778128ebd29b980527ea3599fca33c23cc027b2957f7bb38b21f638e38d891"
+      },
+      {
+        "file": "shards/uncertainty_bench_0000.jsonl",
+        "rows": 7911,
+        "bytes": 51288472,
+        "sha256": "95c0035f309911a09a3a380ee685b7fe52d5d93b5180398e3e2b85a1b6508c1a"
+      },
+      {
+        "file": "shards/uncertainty_bench_0001.jsonl",
+        "rows": 317,
+        "bytes": 2074041,
+        "sha256": "0fb7ff810a993e80ad2ef93b3455196e5093cd74af2a1005c3fdbafeef1468c8"
+      },
+      {
+        "file": "shards/wiki_race_0000.jsonl",
+        "rows": 1819,
+        "bytes": 52271240,
+        "sha256": "68f2ceb74b31ded67a68fcaa9caa7665d7c1e14599cb5c0526a73bdf30ca0c93"
+      },
+      {
+        "file": "shards/wiki_race_0001.jsonl",
+        "rows": 486,
+        "bytes": 13780147,
+        "sha256": "1312dc1e36c760e167381ff82ae75172ac0348ccd8f125b94b8d2f7c7f560676"
+      }
+    ]
+  },
+  "audit": {
+    "deshuffle_papers": {
+      "n": 2334,
+      "stop": 1068,
+      "parsed": 1208,
+      "pass_or_ok": 569,
+      "sum_r": 1060.6419999999987
+    },
+    "hotpotqa_multihop": {
+      "n": 6153,
+      "stop": 5927,
+      "parsed": 5941,
+      "pass_or_ok": 4457,
+      "sum_r": 5186.352200000029
+    },
+    "pattern_rl_verifiers": {
+      "n": 2467,
+      "stop": 533,
+      "parsed": 1744,
+      "pass_or_ok": 0,
+      "sum_r": 0.0
+    },
+    "skyrl_sql": {
+      "n": 3845,
+      "stop": 3297,
+      "parsed": 3314,
+      "pass_or_ok": 0,
+      "sum_r": 0.0
+    },
+    "uncertainty_bench": {
+      "n": 8323,
+      "stop": 7601,
+      "parsed": 7611,
+      "pass_or_ok": 6842,
+      "sum_r": 7536.848899999871
+    },
+    "wiki_race": {
+      "n": 2311,
+      "stop": 338,
+      "parsed": 389,
+      "pass_or_ok": 0,
+      "sum_r": 0.0
+    }
+  }
+}
