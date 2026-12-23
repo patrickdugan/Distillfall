@@ -313,8 +313,10 @@ def main() -> None:
             user_init += (
                 "\n\nFORMAT RULE: Every reply must be EXACTLY ONE raw JSON object starting with '{' and ending with '}' "
                 '(e.g., {"action":"inspect_spectrum_and_conditioning"}). NO narration prose before or after. '
-                "After inspecting, read and OBEY `cgc02_block0_min_bits`, `pef01_b_min_exact`, `nor_min_basin_bits`, "
-                "`cgc04_exact_quotient_rank`, and `ebc01_capacity_k` verbatim before calling `submit_candidate`."
+                "Call `consult_theory_ledger`, `inspect_spectrum_and_conditioning`, and `inspect_dynamics_and_switches` "
+                "AT MOST ONCE each, then immediately apply direct compactification operators (reading and obeying "
+                "`cgc02_block0_min_bits`, `pef01_b_min_exact`, `nor_min_basin_bits`, `cgc04_exact_quotient_rank`, "
+                "and `ebc01_capacity_k` verbatim!) and finish with `submit_candidate` before turn 14."
             )
         msgs: list[dict[str, str]] = [
             {"role": "system", "content": SYSTEM_PROMPT},
