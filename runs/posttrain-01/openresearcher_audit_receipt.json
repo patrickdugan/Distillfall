@@ -1,0 +1,258 @@
+{
+  "schema": "distillfall.openresearcher_audit.v1",
+  "dataset": "OpenResearcher/OpenResearcher-Dataset",
+  "hf_revision": "1edca18c5d7c9c105762da4f3c5c2b83855b3c6e",
+  "declared_license": "mit",
+  "total_dataset_rows": 97630,
+  "configs_count": 16,
+  "download_gib": 6.945,
+  "uncompressed_gib": 15.295,
+  "modality": "published_text_trajectory_only",
+  "has_teacher_logits": false,
+  "has_activation_traces": false,
+  "training_ready": false,
+  "sampled_config": "seed_42",
+  "sampled_rows": 5,
+  "disposition_counts": {
+    "admit_pending_rights_and_qid_split": 4,
+    "quarantine": 1
+  },
+  "rows_with_local_fs_paths": 1,
+  "rows_exceeding_32k_chars": 5,
+  "min_messages": 71,
+  "max_messages": 332,
+  "min_json_chars": 102507,
+  "max_json_chars": 426921,
+  "observed_recipients": [
+    "assistant",
+    "browser.find",
+    "browser.open",
+    "browser.search"
+  ],
+  "row_summaries": [
+    {
+      "config": "seed_42",
+      "qid": 0,
+      "question_sha256_16": "67ad81a16752638e",
+      "status": "success",
+      "has_error": false,
+      "attempts": 1,
+      "latency_s": 10544.01,
+      "n_messages": 332,
+      "json_chars": 426921,
+      "exceeds_window_chars": true,
+      "roles": {
+        "assistant": 220,
+        "developer": 1,
+        "system": 1,
+        "tool": 109,
+        "user": 1
+      },
+      "channels": {
+        "None": 3,
+        "analysis": 328,
+        "final": 1
+      },
+      "recipients": [
+        "assistant",
+        "browser.open",
+        "browser.search"
+      ],
+      "has_teacher_logits": false,
+      "has_activation_traces": false,
+      "local_fs_path_count_question": 1,
+      "local_fs_path_count_messages": 11,
+      "scrubbed_path_hints": [
+        "author_home_mirage_wikitables:.xlsx"
+      ],
+      "eval_or_source_hints": [
+        "mirage",
+        "wikitables"
+      ],
+      "disposition": "quarantine",
+      "reasons": [
+        "question_references_local_file"
+      ]
+    },
+    {
+      "config": "seed_42",
+      "qid": 1,
+      "question_sha256_16": "7e2ee494a5f7efa8",
+      "status": "success",
+      "has_error": false,
+      "attempts": 1,
+      "latency_s": 1910.02,
+      "n_messages": 101,
+      "json_chars": 165642,
+      "exceeds_window_chars": true,
+      "roles": {
+        "assistant": 66,
+        "developer": 1,
+        "system": 1,
+        "tool": 32,
+        "user": 1
+      },
+      "channels": {
+        "None": 3,
+        "analysis": 97,
+        "final": 1
+      },
+      "recipients": [
+        "assistant",
+        "browser.find",
+        "browser.open",
+        "browser.search"
+      ],
+      "has_teacher_logits": false,
+      "has_activation_traces": false,
+      "local_fs_path_count_question": 0,
+      "local_fs_path_count_messages": 0,
+      "scrubbed_path_hints": [],
+      "eval_or_source_hints": [],
+      "disposition": "admit_pending_rights_and_qid_split",
+      "reasons": []
+    },
+    {
+      "config": "seed_42",
+      "qid": 2,
+      "question_sha256_16": "a384ba0c441e5a16",
+      "status": "success",
+      "has_error": false,
+      "attempts": 1,
+      "latency_s": 484.22,
+      "n_messages": 71,
+      "json_chars": 102507,
+      "exceeds_window_chars": true,
+      "roles": {
+        "assistant": 46,
+        "developer": 1,
+        "system": 1,
+        "tool": 22,
+        "user": 1
+      },
+      "channels": {
+        "None": 3,
+        "analysis": 67,
+        "final": 1
+      },
+      "recipients": [
+        "assistant",
+        "browser.find",
+        "browser.open",
+        "browser.search"
+      ],
+      "has_teacher_logits": false,
+      "has_activation_traces": false,
+      "local_fs_path_count_question": 0,
+      "local_fs_path_count_messages": 0,
+      "scrubbed_path_hints": [],
+      "eval_or_source_hints": [],
+      "disposition": "admit_pending_rights_and_qid_split",
+      "reasons": []
+    },
+    {
+      "config": "seed_42",
+      "qid": 3,
+      "question_sha256_16": "ff49fb05b16c6f28",
+      "status": "success",
+      "has_error": false,
+      "attempts": 1,
+      "latency_s": 5257.49,
+      "n_messages": 247,
+      "json_chars": 349743,
+      "exceeds_window_chars": true,
+      "roles": {
+        "assistant": 164,
+        "developer": 1,
+        "system": 1,
+        "tool": 80,
+        "user": 1
+      },
+      "channels": {
+        "None": 3,
+        "analysis": 243,
+        "final": 1
+      },
+      "recipients": [
+        "assistant",
+        "browser.find",
+        "browser.open",
+        "browser.search"
+      ],
+      "has_teacher_logits": false,
+      "has_activation_traces": false,
+      "local_fs_path_count_question": 0,
+      "local_fs_path_count_messages": 0,
+      "scrubbed_path_hints": [],
+      "eval_or_source_hints": [],
+      "disposition": "admit_pending_rights_and_qid_split",
+      "reasons": []
+    },
+    {
+      "config": "seed_42",
+      "qid": 4,
+      "question_sha256_16": "62457937e0af5fb1",
+      "status": "success",
+      "has_error": false,
+      "attempts": 1,
+      "latency_s": 5634.9,
+      "n_messages": 233,
+      "json_chars": 377487,
+      "exceeds_window_chars": true,
+      "roles": {
+        "assistant": 154,
+        "developer": 1,
+        "system": 1,
+        "tool": 76,
+        "user": 1
+      },
+      "channels": {
+        "None": 3,
+        "analysis": 229,
+        "final": 1
+      },
+      "recipients": [
+        "assistant",
+        "browser.open",
+        "browser.search"
+      ],
+      "has_teacher_logits": false,
+      "has_activation_traces": false,
+      "local_fs_path_count_question": 0,
+      "local_fs_path_count_messages": 0,
+      "scrubbed_path_hints": [],
+      "eval_or_source_hints": [],
+      "disposition": "admit_pending_rights_and_qid_split",
+      "reasons": []
+    }
+  ],
+  "scrubbed_note": "No raw episode text, answers, or author host paths are stored in this receipt.",
+  "cross_seed_duplication": {
+    "n_configs": 2,
+    "n_unique_qids": 5,
+    "n_shared_qids_across_configs": 5,
+    "shared_qids_sample": {
+      "0": [
+        "seed_42",
+        "seed_43"
+      ],
+      "1": [
+        "seed_42",
+        "seed_43"
+      ],
+      "2": [
+        "seed_42",
+        "seed_43"
+      ],
+      "3": [
+        "seed_42",
+        "seed_43"
+      ],
+      "4": [
+        "seed_42",
+        "seed_43"
+      ]
+    },
+    "requires_qid_group_split": true
+  }
+}

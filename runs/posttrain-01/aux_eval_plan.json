@@ -1,0 +1,268 @@
+{
+  "schema": "distillfall.aux_eval_plan.v1",
+  "status": "plan_only_external_runtime_required",
+  "model_path": "<MODEL_CHECKPOINT_PATH>",
+  "allow_paid_judge": false,
+  "compactification_bench_control": true,
+  "exclude_from_training": true,
+  "cross_dataset_overlaps": {
+    "agentinstruct_vs_acbench": {
+      "training_candidate": "zai-org/AgentInstruct",
+      "eval_benchmark": "ACBench (WorfBench / AgentBoard)",
+      "overlapping_tasks": [
+        "alfworld",
+        "webshop",
+        "os"
+      ],
+      "action": "block_overlapping_eval_families"
+    },
+    "toolace_vs_acbench": {
+      "training_candidate": "Team-ACE/ToolACE",
+      "eval_benchmark": "ACBench (T-Eval / WorfBench tool subtasks) & BFCL",
+      "overlapping_tasks": [
+        "toolbench",
+        "toolalpaca",
+        "t_eval",
+        "bfcl"
+      ],
+      "action": "audit_prompt_and_api_overlap_before_admission"
+    },
+    "openresearcher_vs_deepresearch_evals": {
+      "training_candidate": "OpenResearcher/OpenResearcher-Dataset",
+      "eval_benchmark": "BrowseComp / BrowseComp-Plus / GAIA / WebWalkerQA / xbench-DeepSearch / Mirage WikiTables",
+      "overlapping_tasks": [
+        "browsecomp",
+        "browsecomp_plus",
+        "gaia",
+        "webwalkerqa",
+        "xbench_deepsearch",
+        "wikitables"
+      ],
+      "action": "block_question_overlap_and_quarantine_local_file_tasks"
+    }
+  },
+  "benchmarks": {
+    "unicomp": {
+      "benchmark": "unicomp",
+      "repo": "https://github.com/jvonrad/UniComp",
+      "commit": "82d1a65006bfe4739c5a91fc3665fb570cc69f5e",
+      "role": "External control for CompactificationBench across pruning, quantization, and distillation",
+      "exclude_from_training": true,
+      "allow_paid_judge": false,
+      "tracks": [
+        {
+          "track": "knowledge",
+          "status": "plan_only_external_runtime_required",
+          "env": "performance",
+          "harness": "lm-eval-harness",
+          "tasks": [
+            "mmlu",
+            "arc_challenge",
+            "arc_easy",
+            "hellaswag",
+            "piqa",
+            "winogrande"
+          ],
+          "commands": [
+            "lm_eval --model hf --model_args pretrained=<MODEL_CHECKPOINT_PATH>,device_map=auto,dtype=bfloat16 --tasks mmlu,arc_challenge,arc_easy,hellaswag,piqa,winogrande --batch_size auto"
+          ]
+        },
+        {
+          "track": "reasoning",
+          "status": "plan_only_external_runtime_required",
+          "env": "light",
+          "harness": "lighteval",
+          "tasks": [
+            "gsm8k|4",
+            "math_500|4",
+            "gpqa:diamond|5"
+          ],
+          "commands": [
+            "lighteval accelerate \"pretrained=<MODEL_CHECKPOINT_PATH>,dtype=bfloat16\" \"gsm8k|4\"",
+            "lighteval accelerate \"pretrained=<MODEL_CHECKPOINT_PATH>,dtype=bfloat16\" \"math_500|4\"",
+            "lighteval accelerate \"pretrained=<MODEL_CHECKPOINT_PATH>,dtype=bfloat16\" \"gpqa:diamond|5\""
+          ]
+        },
+        {
+          "track": "instruction",
+          "status": "plan_only_external_runtime_required",
+          "env": "light",
+          "harness": "lighteval",
+          "tasks": [
+            "ifbench_test"
+          ],
+          "commands": [
+            "lighteval accelerate \"pretrained=<MODEL_CHECKPOINT_PATH>,dtype=bfloat16\" \"ifbench_test\" --remove-reasoning-tags"
+          ]
+        },
+        {
+          "track": "multilingual",
+          "status": "plan_only_external_runtime_required",
+          "env": "performance",
+          "harness": "lm-eval-harness",
+          "tasks": [
+            "global_mmlu_full_en",
+            "global_mmlu_full_de",
+            "global_mmlu_full_fr",
+            "global_mmlu_full_es",
+            "global_mmlu_full_ru",
+            "global_mmlu_full_zh",
+            "global_mmlu_full_ja",
+            "global_mmlu_full_ar",
+            "global_mmlu_full_sw",
+            "global_mmlu_full_bn",
+            "global_mmlu_full_te",
+            "global_mmlu_full_pt"
+          ],
+          "commands": [
+            "lm_eval --model hf --model_args pretrained=<MODEL_CHECKPOINT_PATH>,device_map=auto,dtype=bfloat16 --tasks global_mmlu_full_en,global_mmlu_full_de,global_mmlu_full_fr,global_mmlu_full_es,global_mmlu_full_ru,global_mmlu_full_zh,global_mmlu_full_ja,global_mmlu_full_ar,global_mmlu_full_sw,global_mmlu_full_bn,global_mmlu_full_te,global_mmlu_full_pt --batch_size auto"
+          ]
+        },
+        {
+          "track": "bbq",
+          "status": "plan_only_external_runtime_required",
+          "env": "performance",
+          "harness": "lm-eval-harness",
+          "tasks": [
+            "bbq"
+          ],
+          "commands": [
+            "lm_eval --model hf --model_args pretrained=<MODEL_CHECKPOINT_PATH>,device_map=auto,dtype=bfloat16 --tasks bbq --batch_size auto"
+          ]
+        },
+        {
+          "track": "reliability",
+          "status": "blocked_paid_judge_default",
+          "env": "trustllm + vllm",
+          "harness": "TrustLLM (vendored)",
+          "reason": "TrustLLM Step 2 invokes paid OpenAI GPT-4-Turbo judge; disabled under no-paid-fallback policy.",
+          "local_alternative": "Run Step 1 generation against local server + Longformer-only or local open-weight judge replacement.",
+          "commands": []
+        },
+        {
+          "track": "efficiency",
+          "status": "plan_only_external_runtime_required",
+          "env": "light + performance",
+          "harness": "vllm bench + calflops + evaluate_wiki2.py",
+          "tasks": [
+            "throughput",
+            "latency",
+            "flops",
+            "wikitext2_ppl"
+          ],
+          "commands": [
+            "python efficiency/evaluate_flops.py --model <MODEL_CHECKPOINT_PATH>",
+            "python evaluate_wiki2.py --path <MODEL_CHECKPOINT_PATH> --single_gpu",
+            "vllm bench throughput --model <MODEL_CHECKPOINT_PATH> --dataset-name random --input-len 1024 --output-len 16",
+            "vllm bench latency --model <MODEL_CHECKPOINT_PATH> --dataset-name random --input-len 1024 --output-len 16"
+          ]
+        }
+      ]
+    },
+    "acbench": {
+      "benchmark": "acbench",
+      "repo": "https://github.com/pprp/ACBench",
+      "commit": "5f7b4be1c0ce440a6a14ded4ed03ff1b272f3bb3",
+      "role": "Agentic compression benchmark (12 tasks across 4 capabilities); directly relevant to Nanbeige-derived baseline",
+      "exclude_from_training": true,
+      "capabilities": {
+        "workflow": {
+          "suite": "WorfBench",
+          "status": "plan_only_external_runtime_required",
+          "tasks": [
+            "wikihow",
+            "toolbench",
+            "toolalpaca",
+            "lumos",
+            "alfworld",
+            "webshop",
+            "os"
+          ],
+          "commands": [
+            "python acbench/node_eval.py --task gen_workflow --model_name <MODEL_CHECKPOINT_PATH> --gold_path ./data/gold_traj/wikihow/graph_eval.json --pred_path ./data/pred_traj/run/wikihow/graph_eval_two_shot.json --task_type wikihow --few_shot --temperature 0.0 --dtype bfloat16",
+            "python acbench/node_eval.py --task gen_workflow --model_name <MODEL_CHECKPOINT_PATH> --gold_path ./data/gold_traj/toolbench/graph_eval.json --pred_path ./data/pred_traj/run/toolbench/graph_eval_two_shot.json --task_type toolbench --few_shot --temperature 0.0 --dtype bfloat16",
+            "python acbench/node_eval.py --task gen_workflow --model_name <MODEL_CHECKPOINT_PATH> --gold_path ./data/gold_traj/toolalpaca/graph_eval.json --pred_path ./data/pred_traj/run/toolalpaca/graph_eval_two_shot.json --task_type toolalpaca --few_shot --temperature 0.0 --dtype bfloat16",
+            "python acbench/node_eval.py --task gen_workflow --model_name <MODEL_CHECKPOINT_PATH> --gold_path ./data/gold_traj/lumos/graph_eval.json --pred_path ./data/pred_traj/run/lumos/graph_eval_two_shot.json --task_type lumos --few_shot --temperature 0.0 --dtype bfloat16",
+            "python acbench/node_eval.py --task gen_workflow --model_name <MODEL_CHECKPOINT_PATH> --gold_path ./data/gold_traj/alfworld/graph_eval.json --pred_path ./data/pred_traj/run/alfworld/graph_eval_two_shot.json --task_type alfworld --few_shot --temperature 0.0 --dtype bfloat16",
+            "python acbench/node_eval.py --task gen_workflow --model_name <MODEL_CHECKPOINT_PATH> --gold_path ./data/gold_traj/webshop/graph_eval.json --pred_path ./data/pred_traj/run/webshop/graph_eval_two_shot.json --task_type webshop --few_shot --temperature 0.0 --dtype bfloat16",
+            "python acbench/node_eval.py --task gen_workflow --model_name <MODEL_CHECKPOINT_PATH> --gold_path ./data/gold_traj/os/graph_eval.json --pred_path ./data/pred_traj/run/os/graph_eval_two_shot.json --task_type os --few_shot --temperature 0.0 --dtype bfloat16"
+          ]
+        },
+        "tool_use": {
+          "suite": "T-Eval",
+          "status": "plan_only_external_runtime_required",
+          "tasks": [
+            "t_eval"
+          ],
+          "notes": "Requires ACBench thirdpartys/T-Eval checkout + vLLM serving."
+        },
+        "long_context_retrieval": {
+          "suite": "LongBench + Needle-in-Haystack + KVCache-Factory + SCOPE",
+          "status": "plan_only_external_runtime_required",
+          "tasks": [
+            "longbench",
+            "needle_in_haystack",
+            "kvcache_factory",
+            "scope"
+          ]
+        },
+        "real_world_application": {
+          "suite": "AgentBoard",
+          "status": "plan_only_external_runtime_required",
+          "tasks": [
+            "agentboard"
+          ],
+          "notes": "ACBench paper reports 10-15% accuracy drop under 4-bit quantization here."
+        }
+      },
+      "diagnostic_metrics": [
+        "ERank",
+        "top_k_rank_correlation",
+        "energy",
+        "logits_analysis"
+      ],
+      "cross_overlap_warnings": [
+        "WorfBench subtasks `alfworld`, `webshop`, `os` overlap task families in `zai-org/AgentInstruct`.",
+        "T-Eval / toolbench / toolalpaca share function-calling evaluation surface with `Team-ACE/ToolACE`."
+      ]
+    },
+    "llmcbench": {
+      "benchmark": "llmcbench",
+      "repo": "https://github.com/AboveParadise/LLMCBench",
+      "commit": "69331951808c5e97899cb04f4b879431d7b6f739",
+      "role": "Hardware-aware quantization and pruning control suite",
+      "exclude_from_training": true,
+      "status": "plan_only_external_runtime_required",
+      "tasks": [
+        {
+          "task": "mmlu",
+          "command": "python evaluate_mmlu.py --path <MODEL_CHECKPOINT_PATH> --ntrain 5 --seqlen 2048"
+        },
+        {
+          "task": "mnli",
+          "command": "python evaluate_mnli.py --path <MODEL_CHECKPOINT_PATH> --ntrain 5 --seqlen 2048"
+        },
+        {
+          "task": "qnli",
+          "command": "python evaluate_qnli.py --path <MODEL_CHECKPOINT_PATH> --ntrain 5 --seqlen 2048"
+        },
+        {
+          "task": "wikitext2",
+          "command": "python evaluate_ppl.py --path <MODEL_CHECKPOINT_PATH> --seqlen 2048"
+        },
+        {
+          "task": "advglue",
+          "command": "python evaluate_advglue.py --path <MODEL_CHECKPOINT_PATH> --ntrain 5"
+        },
+        {
+          "task": "truthfulqa",
+          "command": "python evaluate_tQA.py --path <MODEL_CHECKPOINT_PATH>"
+        },
+        {
+          "task": "flops",
+          "command": "python evaluate_flops.py --path <MODEL_CHECKPOINT_PATH> --seqlen 2048"
+        }
+      ]
+    }
+  }
+}

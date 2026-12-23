@@ -8,7 +8,10 @@ from typing import Any
 
 import torch
 
+from .aux_eval import build_aux_eval_suite_plan
+from .aux_registry import export_aux_manifest
 from .evalmath_gate import audit_evalmath_probes
+from .openresearcher_audit import audit_openresearcher_sample_file
 from .floodgates_aleph import (
     ALEPH_SCHEDULE_R2,
     FloodgatesBPDController,
@@ -167,6 +170,53 @@ def cmd_launch_cmd(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_aux_manifest(args: argparse.Namespace) -> int:
+    out_p = Path(args.out) / "aux_components_manifest.json"
+    doc = export_aux_manifest()
+    _write_json(out_p, doc)
+    print(json.dumps({
+        "out": str(out_p),
+        "benchmarks": sorted(doc["benchmarks"].keys()),
+        "teacher_datasets": sorted(doc["teacher_datasets"].keys()),
+    }))
+    return 0
+
+
+def cmd_aux_eval_plan(args: argparse.Namespace) -> int:
+    out_p = Path(args.out) / "aux_eval_plan.json"
+    plan = build_aux_eval_suite_plan(
+        model_path=args.model_path,
+        allow_paid_judge=bool(args.allow_paid_judge),
+        seqlen=int(args.seq_len),
+    )
+    _write_json(out_p, plan)
+    print(json.dumps({"out": str(out_p), "status": plan["status"], "allow_paid_judge": plan["allow_paid_judge"]}))
+    return 0
+
+
+def cmd_audit_openresearcher(args: argparse.Namespace) -> int:
+    sample_p = Path(args.sample_json)
+    out_p = Path(args.out) / "openresearcher_audit_receipt.json"
+    cross_seed: dict[str, list[dict[str, Any]]] | None = None
+    if args.cross_seed_json:
+        cross_seed = json.loads(Path(args.cross_seed_json).read_text(encoding="utf-8"))
+    rec = audit_openresearcher_sample_file(
+        sample_p,
+        config_name=args.config_name,
+        cross_seed_qids=cross_seed,
+    )
+    _write_json(out_p, rec)
+    print(json.dumps({
+        "out": str(out_p),
+        "sampled_rows": rec["sampled_rows"],
+        "disposition_counts": rec["disposition_counts"],
+        "rows_with_local_fs_paths": rec["rows_with_local_fs_paths"],
+        "has_teacher_logits": rec["has_teacher_logits"],
+        "has_activation_traces": rec["has_activation_traces"],
+    }))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -196,6 +246,24 @@ def main(argv: list[str] | None = None) -> int:
     p_lc.add_argument("--owner", default="distillfall-posttrain-01")
     p_lc.add_argument("--after", action="append", default=[])
     p_lc.set_defaults(fn=cmd_launch_cmd)
+
+    p_am = sub.add_parser("aux-manifest", help="Write pinned manifest for auxiliary benchmarks and teacher datasets")
+    p_am.add_argument("--out", default=str(DEFAULT_OUT))
+    p_am.set_defaults(fn=cmd_aux_manifest)
+
+    p_ap = sub.add_parser("aux-eval-plan", help="Write independent UniComp/ACBench/LLMCBench evaluation plan")
+    p_ap.add_argument("--out", default=str(DEFAULT_OUT))
+    p_ap.add_argument("--model-path", default="<MODEL_CHECKPOINT_PATH>")
+    p_ap.add_argument("--seq-len", type=int, default=2048)
+    p_ap.add_argument("--allow-paid-judge", action="store_true", help="Explicitly opt into TrustLLM OpenAI judge (OFF by default)")
+    p_ap.set_defaults(fn=cmd_aux_eval_plan)
+
+    p_or = sub.add_parser("audit-openresearcher", help="Audit an OpenResearcher sample JSON and emit scrubbed receipt")
+    p_or.add_argument("--sample-json", required=True)
+    p_or.add_argument("--config-name", default="seed_42")
+    p_or.add_argument("--cross-seed-json", default=None)
+    p_or.add_argument("--out", default=str(DEFAULT_OUT))
+    p_or.set_defaults(fn=cmd_audit_openresearcher)
 
     args = parser.parse_args(argv)
     return int(args.fn(args))

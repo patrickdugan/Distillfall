@@ -347,6 +347,18 @@ def build_manifest(
         "data_pins": data_hashes,
         "npu_status": npu_status or {"status": "unmeasured"},
         "gpu_status": gpu_status or {"status": "unmeasured"},
+        "auxiliary_components": {
+            "registry_module": "posttrain.aux_registry",
+            "benchmarks": ["unicomp@82d1a650", "acbench@5f7b4be1", "llmcbench@69331951"],
+            "teacher_datasets": [
+                "openresearcher@1edca18c",
+                "openthoughts3@61bcf9d4",
+                "nemotron_post_training_v1@74e23eb6",
+                "toolace@6bda777c",
+                "agentinstruct@e252cf78 (blocked: missing declared license)",
+            ],
+            "note": "Published teacher trajectories are text-only (no logits or activation traces); auxiliary eval benchmarks are excluded from training.",
+        },
         "extra": extra or {},
     }
 
