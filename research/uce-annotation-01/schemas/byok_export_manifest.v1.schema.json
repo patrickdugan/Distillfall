@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/patrickdugan/Distillfall/research/uce-annotation-01/schemas/byok_export_manifest.v1.schema.json",
+  "title": "Opt-In BYOK/BYOC Contributor Export Manifest v1",
+  "description": "User-reviewed manifest exported by a researcher participating in the 1,000-2,000 contributor incremental corpus index. Contains sparse concept IDs, quantized scores, dedup hashes, lineage keys, and contributor-scoped ACL metadata only; raw private texts, prompts, and API keys are forbidden.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "contributor_id",
+    "consent_epoch",
+    "reviewer_confirmed",
+    "raw_text_included",
+    "secrets_scan_passed",
+    "model_repo",
+    "model_revision",
+    "labels_sha256",
+    "access_rights",
+    "entries",
+    "manifest_sha256"
+  ],
+  "properties": {
+    "schema": { "const": "distillfall.byok_export_manifest.v1" },
+    "contributor_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$" },
+    "consent_epoch": { "type": "integer", "minimum": 1 },
+    "reviewer_confirmed": { "const": true },
+    "raw_text_included": { "const": false },
+    "secrets_scan_passed": { "const": true },
+    "model_repo": { "type": "string", "minLength": 1 },
+    "model_revision": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "labels_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "access_rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["visibility", "license_tag", "allowed_tenants", "allow_training", "allow_retrieval", "revocable"],
+      "properties": {
+        "visibility": { "type": "string", "enum": ["private_local", "consortium_aggregate", "acl_shared", "public_cc_by"] },
+        "license_tag": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "allowed_tenants": { "type": "array", "items": { "type": "string" } },
+        "allow_training": { "type": "boolean" },
+        "allow_retrieval": { "type": "boolean" },
+        "revocable": { "const": true }
+      }
+    },
+    "revoked_doc_digests": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["doc_sha256", "relaxed_text_sha256", "simhash64_hex", "lineage_group_hash", "token_count", "concept_ids", "quantized_scores_u8", "certifies_nothing"],
+        "properties": {
+          "doc_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "relaxed_text_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "simhash64_hex": { "type": "string", "pattern": "^[a-f0-9]{16}$" },
+          "lineage_group_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "token_count": { "type": "integer", "minimum": 0 },
+          "concept_ids": { "type": "array", "maxItems": 128, "items": { "type": "integer", "minimum": 0 } },
+          "quantized_scores_u8": { "type": "array", "maxItems": 128, "items": { "type": "integer", "minimum": 0, "maximum": 255 } },
+          "certifies_nothing": { "const": true }
+        }
+      }
+    },
+    "manifest_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

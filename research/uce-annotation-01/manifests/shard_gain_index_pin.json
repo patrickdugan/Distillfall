@@ -1,0 +1,9 @@
+{
+  "schema": "distillfall.shard_gain_index_pin.v1",
+  "source_repo": "MoralityLabAI/DataGoblin",
+  "source_commit": "156066e34861d3498c70b85f87aa24d976885073",
+  "source_file": "papers/pretraining/data/shard_gain_index.json",
+  "sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+  "bytes": 359272,
+  "integration_mode": "optional_backward_compatible_sidecar"
+}

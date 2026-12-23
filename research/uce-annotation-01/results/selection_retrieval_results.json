@@ -1,0 +1,353 @@
+{
+  "evidence_retrieval_same_family_test": {
+    "random": {
+      "n_queries": 599,
+      "hit_at_1": 0.025,
+      "recall_at_5": 0.027,
+      "recall_at_10": 0.0266,
+      "mrr_at_10": 0.072,
+      "ndcg_at_10": 0.0263
+    },
+    "lexical_tfidf": {
+      "n_queries": 599,
+      "hit_at_1": 0.7963,
+      "recall_at_5": 0.7193,
+      "recall_at_10": 0.7486,
+      "mrr_at_10": 0.8473,
+      "ndcg_at_10": 0.7411
+    },
+    "uce_binary_cosine": {
+      "n_queries": 599,
+      "hit_at_1": 0.626,
+      "recall_at_5": 0.5679,
+      "recall_at_10": 0.5583,
+      "mrr_at_10": 0.7121,
+      "ndcg_at_10": 0.5644
+    },
+    "uce_continuous_cosine": {
+      "n_queries": 599,
+      "hit_at_1": 0.788,
+      "recall_at_5": 0.6927,
+      "recall_at_10": 0.697,
+      "mrr_at_10": 0.8472,
+      "ndcg_at_10": 0.7003
+    },
+    "dense_gemma768_cosine": {
+      "n_queries": 599,
+      "hit_at_1": 0.7679,
+      "recall_at_5": 0.6832,
+      "recall_at_10": 0.6796,
+      "mrr_at_10": 0.834,
+      "ndcg_at_10": 0.6864
+    }
+  },
+  "equal_budget_selection": {
+    "budgets": [
+      25,
+      50,
+      100,
+      200,
+      400
+    ],
+    "train_pool_size": 978,
+    "total_train_families": 91,
+    "curves": {
+      "uce_max_coverage": [
+        {
+          "budget": 25,
+          "unique_families": 18,
+          "unique_classes": 7,
+          "unique_uce_concepts": 428,
+          "rare_hist_concepts": 98,
+          "mean_pairwise_dense_sim": 0.5854,
+          "test_macro_f1_dense_clf": 0.0892,
+          "test_macro_f1_uce_clf": 0.0842
+        },
+        {
+          "budget": 50,
+          "unique_families": 29,
+          "unique_classes": 8,
+          "unique_uce_concepts": 729,
+          "rare_hist_concepts": 178,
+          "mean_pairwise_dense_sim": 0.5858,
+          "test_macro_f1_dense_clf": 0.1316,
+          "test_macro_f1_uce_clf": 0.1343
+        },
+        {
+          "budget": 100,
+          "unique_families": 39,
+          "unique_classes": 9,
+          "unique_uce_concepts": 1205,
+          "rare_hist_concepts": 289,
+          "mean_pairwise_dense_sim": 0.5888,
+          "test_macro_f1_dense_clf": 0.187,
+          "test_macro_f1_uce_clf": 0.1505
+        },
+        {
+          "budget": 200,
+          "unique_families": 54,
+          "unique_classes": 11,
+          "unique_uce_concepts": 1847,
+          "rare_hist_concepts": 459,
+          "mean_pairwise_dense_sim": 0.5946,
+          "test_macro_f1_dense_clf": 0.3609,
+          "test_macro_f1_uce_clf": 0.3387
+        },
+        {
+          "budget": 400,
+          "unique_families": 75,
+          "unique_classes": 11,
+          "unique_uce_concepts": 2386,
+          "rare_hist_concepts": 602,
+          "mean_pairwise_dense_sim": 0.6033,
+          "test_macro_f1_dense_clf": 0.7075,
+          "test_macro_f1_uce_clf": 0.6454
+        }
+      ],
+      "uce_kcenter_diversity": [
+        {
+          "budget": 25,
+          "unique_families": 15,
+          "unique_classes": 7,
+          "unique_uce_concepts": 270,
+          "rare_hist_concepts": 57,
+          "mean_pairwise_dense_sim": 0.6084,
+          "test_macro_f1_dense_clf": 0.1175,
+          "test_macro_f1_uce_clf": 0.1322
+        },
+        {
+          "budget": 50,
+          "unique_families": 30,
+          "unique_classes": 10,
+          "unique_uce_concepts": 435,
+          "rare_hist_concepts": 87,
+          "mean_pairwise_dense_sim": 0.612,
+          "test_macro_f1_dense_clf": 0.2778,
+          "test_macro_f1_uce_clf": 0.2207
+        },
+        {
+          "budget": 100,
+          "unique_families": 45,
+          "unique_classes": 11,
+          "unique_uce_concepts": 893,
+          "rare_hist_concepts": 202,
+          "mean_pairwise_dense_sim": 0.6046,
+          "test_macro_f1_dense_clf": 0.5051,
+          "test_macro_f1_uce_clf": 0.4085
+        },
+        {
+          "budget": 200,
+          "unique_families": 58,
+          "unique_classes": 11,
+          "unique_uce_concepts": 1542,
+          "rare_hist_concepts": 372,
+          "mean_pairwise_dense_sim": 0.603,
+          "test_macro_f1_dense_clf": 0.5704,
+          "test_macro_f1_uce_clf": 0.5798
+        },
+        {
+          "budget": 400,
+          "unique_families": 79,
+          "unique_classes": 11,
+          "unique_uce_concepts": 2285,
+          "rare_hist_concepts": 569,
+          "mean_pairwise_dense_sim": 0.606,
+          "test_macro_f1_dense_clf": 0.6966,
+          "test_macro_f1_uce_clf": 0.7063
+        }
+      ],
+      "dense_gemma768_kcenter": [
+        {
+          "budget": 25,
+          "unique_families": 18,
+          "unique_classes": 8,
+          "unique_uce_concepts": 295,
+          "rare_hist_concepts": 77,
+          "mean_pairwise_dense_sim": 0.552,
+          "test_macro_f1_dense_clf": 0.1082,
+          "test_macro_f1_uce_clf": 0.1322
+        },
+        {
+          "budget": 50,
+          "unique_families": 25,
+          "unique_classes": 9,
+          "unique_uce_concepts": 529,
+          "rare_hist_concepts": 135,
+          "mean_pairwise_dense_sim": 0.5659,
+          "test_macro_f1_dense_clf": 0.1197,
+          "test_macro_f1_uce_clf": 0.1378
+        },
+        {
+          "budget": 100,
+          "unique_families": 35,
+          "unique_classes": 10,
+          "unique_uce_concepts": 937,
+          "rare_hist_concepts": 231,
+          "mean_pairwise_dense_sim": 0.5759,
+          "test_macro_f1_dense_clf": 0.1837,
+          "test_macro_f1_uce_clf": 0.1847
+        },
+        {
+          "budget": 200,
+          "unique_families": 51,
+          "unique_classes": 10,
+          "unique_uce_concepts": 1561,
+          "rare_hist_concepts": 387,
+          "mean_pairwise_dense_sim": 0.589,
+          "test_macro_f1_dense_clf": 0.242,
+          "test_macro_f1_uce_clf": 0.2722
+        },
+        {
+          "budget": 400,
+          "unique_families": 73,
+          "unique_classes": 11,
+          "unique_uce_concepts": 2295,
+          "rare_hist_concepts": 576,
+          "mean_pairwise_dense_sim": 0.6012,
+          "test_macro_f1_dense_clf": 0.6024,
+          "test_macro_f1_uce_clf": 0.6036
+        }
+      ],
+      "lexical_tfidf_kcenter": [
+        {
+          "budget": 25,
+          "unique_families": 21,
+          "unique_classes": 11,
+          "unique_uce_concepts": 244,
+          "rare_hist_concepts": 43,
+          "mean_pairwise_dense_sim": 0.6182,
+          "test_macro_f1_dense_clf": 0.4523,
+          "test_macro_f1_uce_clf": 0.4041
+        },
+        {
+          "budget": 50,
+          "unique_families": 35,
+          "unique_classes": 11,
+          "unique_uce_concepts": 455,
+          "rare_hist_concepts": 76,
+          "mean_pairwise_dense_sim": 0.6061,
+          "test_macro_f1_dense_clf": 0.4482,
+          "test_macro_f1_uce_clf": 0.4357
+        },
+        {
+          "budget": 100,
+          "unique_families": 48,
+          "unique_classes": 11,
+          "unique_uce_concepts": 841,
+          "rare_hist_concepts": 172,
+          "mean_pairwise_dense_sim": 0.6027,
+          "test_macro_f1_dense_clf": 0.5032,
+          "test_macro_f1_uce_clf": 0.5278
+        },
+        {
+          "budget": 200,
+          "unique_families": 64,
+          "unique_classes": 11,
+          "unique_uce_concepts": 1466,
+          "rare_hist_concepts": 319,
+          "mean_pairwise_dense_sim": 0.6009,
+          "test_macro_f1_dense_clf": 0.4703,
+          "test_macro_f1_uce_clf": 0.4584
+        },
+        {
+          "budget": 400,
+          "unique_families": 79,
+          "unique_classes": 11,
+          "unique_uce_concepts": 2248,
+          "rare_hist_concepts": 564,
+          "mean_pairwise_dense_sim": 0.6036,
+          "test_macro_f1_dense_clf": 0.6837,
+          "test_macro_f1_uce_clf": 0.5873
+        }
+      ],
+      "random_5seed_mean": [
+        {
+          "budget": 25,
+          "unique_families": 18.6,
+          "unique_families_std": 2.0591,
+          "unique_classes": 8.8,
+          "unique_classes_std": 0.7483,
+          "unique_uce_concepts": 154.8,
+          "unique_uce_concepts_std": 32.7316,
+          "rare_hist_concepts": 29.8,
+          "rare_hist_concepts_std": 10.6094,
+          "mean_pairwise_dense_sim": 0.6522,
+          "mean_pairwise_dense_sim_std": 0.0246,
+          "test_macro_f1_dense_clf": 0.3434,
+          "test_macro_f1_dense_clf_std": 0.0895,
+          "test_macro_f1_uce_clf": 0.3443,
+          "test_macro_f1_uce_clf_std": 0.0453
+        },
+        {
+          "budget": 50,
+          "unique_families": 31.2,
+          "unique_families_std": 1.6,
+          "unique_classes": 10.0,
+          "unique_classes_std": 0.6325,
+          "unique_uce_concepts": 299.2,
+          "unique_uce_concepts_std": 25.6078,
+          "rare_hist_concepts": 55.2,
+          "rare_hist_concepts_std": 7.0824,
+          "mean_pairwise_dense_sim": 0.6427,
+          "mean_pairwise_dense_sim_std": 0.0123,
+          "test_macro_f1_dense_clf": 0.5298,
+          "test_macro_f1_dense_clf_std": 0.0747,
+          "test_macro_f1_uce_clf": 0.4646,
+          "test_macro_f1_uce_clf_std": 0.0443
+        },
+        {
+          "budget": 100,
+          "unique_families": 44.4,
+          "unique_families_std": 2.245,
+          "unique_classes": 11.0,
+          "unique_classes_std": 0.0,
+          "unique_uce_concepts": 487.0,
+          "unique_uce_concepts_std": 31.0934,
+          "rare_hist_concepts": 100.6,
+          "rare_hist_concepts_std": 9.9519,
+          "mean_pairwise_dense_sim": 0.6494,
+          "mean_pairwise_dense_sim_std": 0.0072,
+          "test_macro_f1_dense_clf": 0.6609,
+          "test_macro_f1_dense_clf_std": 0.0305,
+          "test_macro_f1_uce_clf": 0.5623,
+          "test_macro_f1_uce_clf_std": 0.0343
+        },
+        {
+          "budget": 200,
+          "unique_families": 57.4,
+          "unique_families_std": 1.4967,
+          "unique_classes": 11.0,
+          "unique_classes_std": 0.0,
+          "unique_uce_concepts": 805.2,
+          "unique_uce_concepts_std": 48.3049,
+          "rare_hist_concepts": 173.4,
+          "rare_hist_concepts_std": 17.3851,
+          "mean_pairwise_dense_sim": 0.651,
+          "mean_pairwise_dense_sim_std": 0.0053,
+          "test_macro_f1_dense_clf": 0.737,
+          "test_macro_f1_dense_clf_std": 0.0351,
+          "test_macro_f1_uce_clf": 0.6371,
+          "test_macro_f1_uce_clf_std": 0.018
+        },
+        {
+          "budget": 400,
+          "unique_families": 71.2,
+          "unique_families_std": 3.1875,
+          "unique_classes": 11.0,
+          "unique_classes_std": 0.0,
+          "unique_uce_concepts": 1310.6,
+          "unique_uce_concepts_std": 52.5875,
+          "rare_hist_concepts": 296.6,
+          "rare_hist_concepts_std": 12.093,
+          "mean_pairwise_dense_sim": 0.6512,
+          "mean_pairwise_dense_sim_std": 0.0033,
+          "test_macro_f1_dense_clf": 0.786,
+          "test_macro_f1_dense_clf_std": 0.0301,
+          "test_macro_f1_uce_clf": 0.6836,
+          "test_macro_f1_uce_clf_std": 0.0119
+        }
+      ]
+    }
+  },
+  "safety_policy": "No UCE label or diversity score alone certifies correctness, rights, safety, or provenance."
+}

@@ -1,0 +1,13 @@
+task,method,coverage,macro_f1_all,macro_f1_covered,macro_precision_all,macro_recall_all,ece_10bin,brier,nll
+stratum_4way,existing_rule_tagger,0.6557,0.7119,0.9097,0.9052,0.6054,0.0767,0.3465,1.0845
+stratum_4way,uce_only_zeroshot,0.3987,0.3088,0.5262,0.609,0.2226,0.1777,0.7891,3.5015
+stratum_4way,uce_binary_plus_logreg,1.0,0.915,0.915,0.9189,0.9156,0.022,0.116,0.2141
+stratum_4way,uce_scores_plus_logreg,1.0,0.9734,0.9734,0.974,0.9738,0.0125,0.0379,0.0712
+stratum_4way,tfidf_lexical_plus_logreg,1.0,0.9834,0.9834,0.9837,0.9838,0.0069,0.0271,0.0514
+stratum_4way,dense_gemma768_plus_logreg,1.0,0.9784,0.9784,0.9784,0.9787,0.0206,0.044,0.0972
+domain_11way,existing_rule_tagger,0.9687,0.5693,0.5763,0.652,0.6004,0.1683,0.5311,3.0215
+domain_11way,uce_only_zeroshot,0.6277,0.2786,0.3417,0.4104,0.2525,0.2411,0.9696,4.7709
+domain_11way,uce_binary_plus_logreg,1.0,0.7261,0.7261,0.8009,0.7352,0.0171,0.162,0.3864
+domain_11way,uce_scores_plus_logreg,1.0,0.8569,0.8569,0.9095,0.8453,0.0262,0.0777,0.1481
+domain_11way,tfidf_lexical_plus_logreg,1.0,0.7816,0.7816,0.7647,0.8035,0.0215,0.0706,0.1603
+domain_11way,dense_gemma768_plus_logreg,1.0,0.8376,0.8376,0.9206,0.8397,0.0217,0.0694,0.1249

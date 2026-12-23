@@ -1,0 +1,88 @@
+{
+  "prototype_2000_docs_40_contributors": {
+    "ingest_seconds": 11.541,
+    "ingest_docs_per_sec": 173.3,
+    "ingest_counts": {
+      "inserted": 2000,
+      "exact_dup": 0,
+      "near_dup": 253,
+      "revoked": 0,
+      "skipped_existing": 0
+    },
+    "total_export_manifest_bytes": 3606622,
+    "bytes_per_doc_manifest_json": 1803.3,
+    "sqlite_index_bytes": 10772480,
+    "bytes_per_doc_sqlite": 5386.2,
+    "mean_acl_query_latency_ms": 1.52,
+    "revoked_contributor_docs_test": 50,
+    "stats_after_revocation": {
+      "total_docs": 2000,
+      "live_unique_docs": 1698,
+      "duplicates": 253,
+      "revoked": 50,
+      "postings": 223616
+    }
+  },
+  "scale_projections": [
+    {
+      "n_contributors": 1000,
+      "docs_per_contributor": 10000,
+      "total_docs": 10000000,
+      "raw_postings_gb": 7.15,
+      "compressed_postings_gb": 3.93,
+      "metadata_gb": 1.34,
+      "total_index_gb": 5.28,
+      "assumptions": {
+        "avg_nnz_stored": 128,
+        "bytes_per_posting_raw": 6,
+        "compression_ratio": 0.55,
+        "metadata_bytes_per_doc": 144
+      }
+    },
+    {
+      "n_contributors": 1000,
+      "docs_per_contributor": 50000,
+      "total_docs": 50000000,
+      "raw_postings_gb": 35.76,
+      "compressed_postings_gb": 19.67,
+      "metadata_gb": 6.71,
+      "total_index_gb": 26.38,
+      "assumptions": {
+        "avg_nnz_stored": 128,
+        "bytes_per_posting_raw": 6,
+        "compression_ratio": 0.55,
+        "metadata_bytes_per_doc": 144
+      }
+    },
+    {
+      "n_contributors": 2000,
+      "docs_per_contributor": 50000,
+      "total_docs": 100000000,
+      "raw_postings_gb": 71.53,
+      "compressed_postings_gb": 39.34,
+      "metadata_gb": 13.41,
+      "total_index_gb": 52.75,
+      "assumptions": {
+        "avg_nnz_stored": 128,
+        "bytes_per_posting_raw": 6,
+        "compression_ratio": 0.55,
+        "metadata_bytes_per_doc": 144
+      }
+    },
+    {
+      "n_contributors": 2000,
+      "docs_per_contributor": 100000,
+      "total_docs": 200000000,
+      "raw_postings_gb": 143.05,
+      "compressed_postings_gb": 78.68,
+      "metadata_gb": 26.82,
+      "total_index_gb": 105.5,
+      "assumptions": {
+        "avg_nnz_stored": 128,
+        "bytes_per_posting_raw": 6,
+        "compression_ratio": 0.55,
+        "metadata_bytes_per_doc": 144
+      }
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/patrickdugan/Distillfall/research/uce-annotation-01/schemas/uce_annotation.v1.schema.json",
+  "title": "Distillfall UCE Sparse Concept Annotation Sidecar v1",
+  "description": "Immutable sidecar annotation attaching sparse Universal Concept Encoder outputs, exact source offsets, and cryptographic digests to a local training record without modifying raw texts or existing verified labels. No UCE label alone may certify correctness, rights, safety, or provenance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "record_id",
+    "source_ref",
+    "source_sha256",
+    "text_sha256",
+    "char_length",
+    "token_count",
+    "model_pin",
+    "preprocessing",
+    "threshold",
+    "top_k",
+    "chunks",
+    "document_concepts",
+    "existing_labels_preserved",
+    "existing_labels_sha256",
+    "certification_flags"
+  ],
+  "properties": {
+    "schema": { "const": "distillfall.uce_annotation.v1" },
+    "record_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "source_ref": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "source_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "text_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "char_length": { "type": "integer", "minimum": 0 },
+    "token_count": { "type": "integer", "minimum": 0 },
+    "model_pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repo_id",
+        "revision",
+        "encoder_sha256",
+        "embedder_sha256",
+        "labels_sha256",
+        "num_features",
+        "adapter_version",
+        "dtype_embedder",
+        "dtype_head",
+        "device"
+      ],
+      "properties": {
+        "repo_id": { "type": "string", "minLength": 1 },
+        "revision": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "encoder_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "embedder_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "labels_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "num_features": { "type": "integer", "minimum": 1 },
+        "adapter_version": { "type": "string", "minLength": 1 },
+        "dtype_embedder": { "type": "string", "enum": ["bfloat16", "float32", "float16"] },
+        "dtype_head": { "type": "string", "const": "float32" },
+        "device": { "type": "string", "minLength": 1 }
+      }
+    },
+    "preprocessing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prompt_prefix", "max_seq_length", "chunk_max_tokens", "chunk_stride_tokens", "pooling"],
+      "properties": {
+        "prompt_prefix": { "type": "string" },
+        "max_seq_length": { "type": "integer", "minimum": 1, "maximum": 8192 },
+        "chunk_max_tokens": { "type": "integer", "minimum": 16, "maximum": 8180 },
+        "chunk_stride_tokens": { "type": "integer", "minimum": 1 },
+        "pooling": { "type": "string", "const": "max_across_chunks" }
+      }
+    },
+    "threshold": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "top_k": { "type": "integer", "minimum": 1, "maximum": 128 },
+    "chunks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "chunk_index",
+          "char_start",
+          "char_end",
+          "token_start",
+          "token_end",
+          "chunk_sha256",
+          "concept_ids",
+          "scores",
+          "active_concept_ids"
+        ],
+        "properties": {
+          "chunk_index": { "type": "integer", "minimum": 0 },
+          "char_start": { "type": "integer", "minimum": 0 },
+          "char_end": { "type": "integer", "minimum": 0 },
+          "token_start": { "type": "integer", "minimum": 0 },
+          "token_end": { "type": "integer", "minimum": 0 },
+          "chunk_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "concept_ids": {
+            "type": "array",
+            "maxItems": 128,
+            "items": { "type": "integer", "minimum": 0 }
+          },
+          "scores": {
+            "type": "array",
+            "maxItems": 128,
+            "items": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          },
+          "active_concept_ids": {
+            "type": "array",
+            "maxItems": 128,
+            "items": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "document_concepts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["concept_ids", "scores", "active_concept_ids", "best_chunk_index"],
+      "properties": {
+        "concept_ids": {
+          "type": "array",
+          "maxItems": 128,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "scores": {
+          "type": "array",
+          "maxItems": 128,
+          "items": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+        },
+        "active_concept_ids": {
+          "type": "array",
+          "maxItems": 128,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "best_chunk_index": {
+          "type": "array",
+          "maxItems": 128,
+          "items": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "calibration_ref": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "method": { "type": "string" },
+        "cal_split_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "temperature": { "type": "number", "exclusiveMinimum": 0.0 },
+        "calibrated_scores_are_probabilities": { "type": "boolean" }
+      }
+    },
+    "existing_labels_preserved": { "type": "object" },
+    "existing_labels_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "certification_flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "certifies_correctness",
+        "certifies_rights",
+        "certifies_safety",
+        "certifies_provenance"
+      ],
+      "properties": {
+        "certifies_correctness": { "const": false },
+        "certifies_rights": { "const": false },
+        "certifies_safety": { "const": false },
+        "certifies_provenance": { "const": false }
+      }
+    }
+  }
+}

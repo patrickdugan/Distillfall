@@ -1,0 +1,51 @@
+{
+  "schema": "distillfall.uce_within_source_verifier_ablation.v1",
+  "note": "Controls for the cross-family positive-rate shortcut (e.g. agonist=0.0%, smoldata=98.2%). Shows pooled 0.8146 AUROC largely disappears on factual/SQL verification.",
+  "by_verifier_source": {
+    "constellation_verifier.exact": {
+      "n_train": 40,
+      "n_test": 26,
+      "pos_rate_test": 0.654,
+      "uce_scores_auroc": 0.6405,
+      "dense_768_auroc": 0.6797
+    },
+    "hotpot_score.em": {
+      "n_train": 60,
+      "n_test": 36,
+      "pos_rate_test": 0.528,
+      "uce_scores_auroc": 0.5325,
+      "dense_768_auroc": 0.4923
+    },
+    "mrmb_verifier.act_ev_exact": {
+      "n_train": 29,
+      "n_test": 19,
+      "pos_rate_test": 0.895,
+      "uce_scores_auroc": 0.9412,
+      "dense_768_auroc": 0.8824,
+      "caveat": "Only 2 negatives in test (n=19); reflects response-format/abstention template."
+    },
+    "smoldata_score.exact_substr": {
+      "n_train": 87,
+      "n_test": 56,
+      "pos_rate_test": 0.982,
+      "uce_scores_auroc": 0.5636,
+      "dense_768_auroc": 0.7455,
+      "caveat": "Only 1 negative in test (degenerate)."
+    },
+    "sql_score.parsed": {
+      "n_train": 49,
+      "n_test": 25,
+      "pos_rate_test": 0.64,
+      "uce_scores_auroc": 0.4375,
+      "dense_768_auroc": 0.6111
+    },
+    "uncertainty_score.correct": {
+      "n_train": 41,
+      "n_test": 44,
+      "pos_rate_test": 0.659,
+      "uce_scores_auroc": 0.7977,
+      "dense_768_auroc": 0.8207,
+      "caveat": "Lineage split by subject; reflects subject difficulty/self-reported confidence cues rather than answer verification."
+    }
+  }
+}

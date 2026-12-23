@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/patrickdugan/Distillfall/research/uce-annotation-01/schemas/shard_index_extension.v1.schema.json",
+  "title": "Optional Backward-Compatible UCE Sidecar Extension for Shard Gain Index v2",
+  "description": "Strictly optional sidecar payload attachable to a shard record without mutating legacy datagoblin.pretraining.shard_gain_index.v2 or MyLittlePreTrain manifest fields. Absent extensions leave existing consumers unaffected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "base_index_schema",
+    "base_index_sha256",
+    "shard_id",
+    "coverage_status",
+    "model_repo",
+    "model_revision",
+    "labels_sha256",
+    "association_disclaimer"
+  ],
+  "properties": {
+    "schema": { "const": "distillfall.shard_uce_sidecar.v1" },
+    "base_index_schema": { "type": "string", "minLength": 1 },
+    "base_index_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "shard_id": { "type": "string", "minLength": 1 },
+    "coverage_status": {
+      "type": "string",
+      "enum": ["observed_full", "observed_sample", "unavailable_raw_text"]
+    },
+    "model_repo": { "type": "string", "minLength": 1 },
+    "model_revision": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "labels_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "n_docs_encoded": { "type": "integer", "minimum": 0 },
+    "n_tokens_encoded": { "type": "integer", "minimum": 0 },
+    "entropy_bits": { "type": "number", "minimum": 0.0 },
+    "unique_active_concepts": { "type": "integer", "minimum": 0 },
+    "mean_active_per_doc": { "type": "number", "minimum": 0.0 },
+    "histogram_top_concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["concept_id", "doc_count", "prevalence"],
+        "properties": {
+          "concept_id": { "type": "integer", "minimum": 0 },
+          "doc_count": { "type": "integer", "minimum": 0 },
+          "prevalence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+        }
+      }
+    },
+    "top_cooccurrence_pmi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["concept_a", "concept_b", "co_count", "pmi"],
+        "properties": {
+          "concept_a": { "type": "integer", "minimum": 0 },
+          "concept_b": { "type": "integer", "minimum": 0 },
+          "co_count": { "type": "integer", "minimum": 0 },
+          "pmi": { "type": "number" }
+        }
+      }
+    },
+    "controls_present": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "association_disclaimer": {
+      "const": "observational_hypothesis_only_not_causal_attribution"
+    }
+  }
+}

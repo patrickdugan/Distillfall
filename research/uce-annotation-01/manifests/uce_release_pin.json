@@ -1,0 +1,274 @@
+{
+  "schema": "distillfall.uce_release_pin.v1",
+  "primary_release": {
+    "repo_id": "klpeng/uce-gemma",
+    "revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+    "last_modified_utc": "2026-12-21T15:37:16.000Z",
+    "gated": false,
+    "license": "Apache-2.0",
+    "bundled_embedder": {
+      "repo_id": "google/embeddinggemma-2",
+      "revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "license": "Apache-2.0",
+      "architecture": "EmbeddingGemma2TextModel",
+      "num_hidden_layers": 24,
+      "hidden_size": 512,
+      "embedding_dim": 768,
+      "sliding_window": 512,
+      "layer_type_pattern": "5 sliding : 1 full attention",
+      "vocab_size": 262144,
+      "max_position_embeddings_backbone": 262144
+    },
+    "concept_head": {
+      "type": "single_affine_linear_layer",
+      "input_dim": 768,
+      "num_features": 62311,
+      "top_k": 128,
+      "binary_threshold": 0.92278,
+      "threshold_selection_caveat": "Historical Gemma binary threshold 0.92278 was selected using aggregate teacher/student counts on the 3M test split (MODEL_CARD Section 4.4); for untouched-test studies, recalibrate thresholds on a separate cal split.",
+      "score_calibration": "uncalibrated_weighted_bce_sigmoid",
+      "positive_weight_formula": "sqrt((N-positive_count)/positive_count), clipped [1,100]"
+    },
+    "concept_vocabulary": {
+      "total_retained": 62311,
+      "categories": [
+        {
+          "category_id": 0,
+          "category": "semantic",
+          "name": "Semantic content",
+          "start_id": 0,
+          "end_id_exclusive": 37463,
+          "count": 37463
+        },
+        {
+          "category_id": 1,
+          "category": "lexical",
+          "name": "Lexical patterns",
+          "start_id": 37463,
+          "end_id_exclusive": 58347,
+          "count": 20884
+        },
+        {
+          "category_id": 2,
+          "category": "language_structure",
+          "name": "Language and structure",
+          "start_id": 58347,
+          "end_id_exclusive": 62311,
+          "count": 3964
+        }
+      ],
+      "source_sae_width": 131072,
+      "labeled_teacher_concepts": 80513,
+      "excluded_original_concept_ids": [
+        34355
+      ],
+      "excluded_feature_ids": [
+        55853
+      ],
+      "fidelity_filter": "F1 >= 0.70 (gpt-6-luna, pre-pruning, excludes borderline middle)",
+      "fidelity_summary": {
+        "concepts": 62311,
+        "metric": "f1",
+        "minimum_f1": 0.7,
+        "maximum_f1": 1.0,
+        "mean_f1": 0.8892679217940788,
+        "median_f1": 0.9090909090909092
+      },
+      "column_id_stability_note": "Column IDs are release-specific; join across releases on original_concept_id."
+    },
+    "input_limits": {
+      "prompt_prefix": "title: none | text: ",
+      "max_seq_length_tokens": 8192,
+      "overlength_behavior": "raises ValueError above 8,192 tokens including prompt; explicit chunking required",
+      "pooling": "mean_including_prompt",
+      "placeholder_token_ids_masked_to_pad": [
+        258880,
+        258884,
+        258881
+      ],
+      "normalization": "two bfloat16 L2 normalizations, then float32 L2 normalization"
+    },
+    "parameter_counts": {
+      "total_params": 318919807,
+      "breakdown": {
+        "gemma_embedder/model.safetensors": {
+          "bytes": 542050256,
+          "tensors": 413,
+          "params": 271002648,
+          "dtypes": {
+            "BF16": 271002648
+          },
+          "sha256": "6ea747ffa2874be5a2143e5a8947d950efde1cf9c506ffc8812c859618615759"
+        },
+        "encoder.safetensors": {
+          "bytes": 191668820,
+          "tensors": 2,
+          "params": 47917159,
+          "dtypes": {
+            "F32": 47917159
+          },
+          "sha256": "507cae4b1a87e2977cfe16a42b7dfdf7382a9e9a87dd41218ff01746d6b41199"
+        }
+      },
+      "total_package_bytes": 807154652,
+      "labels_csv_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e"
+    },
+    "sha256sums_count": 30,
+    "sha256sums": {
+      ".gitattributes": "ee742bd0a0f41d6d43e90a5bc98f6c49545da00715cc4cd13c15f15134601fb2",
+      ".gitignore": "97727d08ab3f0ea008b915c5596db6495162065a42d9fef0e174f36429197064",
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "MODEL_CARD.md": "b40c70198e5b3bae4b582d1405aeac0747cff221b73edeaa8e882e0b4887a361",
+      "NOTICE": "3c2e4d5db92b8a8d4f1d50635e1b671811e66c8fa17412d28419a121bed540ce",
+      "README.md": "cb338be5762e59e078508bde577e030df43046681f3763a1618b4f2e772fe042",
+      "_model.py": "41a21a3e83353be4bb5cbc35394076fedaa64e9d7aa53c0ffa3eb214418bfd15",
+      "categories.json": "c0e315f69ba132f269b252513210d893cb856232e74e3d43d1b57e2f42e26823",
+      "concept_metadata.py": "81ff5e47e4eb521a59283a3ca7987f484bcf9cf3e1901b9494483d58795fd87f",
+      "config.json": "0afe4df71068609df746586fa0506ed0f3a5bd1405c260ef58484aebe543ae24",
+      "encoder.safetensors": "507cae4b1a87e2977cfe16a42b7dfdf7382a9e9a87dd41218ff01746d6b41199",
+      "example_outputs.json": "f591836a15ec51e742817f1f884ba1df6881be1fe882c2c8c4bdcc999784c41f",
+      "fidelities.csv": "f94a34d21da8353c80efd22eb2607fd07ed934f69bd8112b54a6cae3f2df75e0",
+      "fidelities.json": "7a1f81deb3769c60744b6fbaaa33cb9a4f9779768bbe2df0aee69ceb1b76e899",
+      "fidelity_summary.json": "8eadd1ec4d638d9fd36e0181f2c7c2595777b62d744615708592a8ae7e796e65",
+      "gemma_embedder/config.json": "56e5c13095a2893237a73c0dbcb85390aad49dec5a057349e9add60621cb2850",
+      "gemma_embedder/model.safetensors": "6ea747ffa2874be5a2143e5a8947d950efde1cf9c506ffc8812c859618615759",
+      "gemma_embedder/tokenizer.json": "4d777ef5bdc1aa36227abdfb77c3e49e7b9c892d16e1b6bda41c393504828be4",
+      "gemma_embedder/tokenizer.model": "e594c8a90eb08d8bda498ff4747977dc827ae0c3c56b5c0d41a605a22d02ef03",
+      "gemma_embedder/tokenizer_config.json": "da75e6d7b70664992ad75e35a89a9a4cc4638f003546454b2743f5f5c34ee77c",
+      "labels.csv": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "package_provenance.json": "e9c1a9d6fcd02b7b2a5fd5f8d25f422ecd57e2f31e202201ded16b235f93e173",
+      "prevalences.csv": "a86012464e93f1a2076196e3d2819454cb03513d1e49366b85beaddcbf957ae6",
+      "prevalences.json": "449ba7f150940d88bed46d7ecea446e052a5b0b9655bf2f6b7cc793ed459e8e9",
+      "prevalences.npz": "ffebb99b1bb652dbf77eb117ab5756922d862a26984847fd91ff7cbba2dc9a42",
+      "previous_ids.csv": "e7ce17ce0f2ba6f19939a0d90d9c2b87457b38999630f9027219e066209200bd",
+      "release_verification.json": "bcc22385294172a6dc5cd8f476ce85c08a814d6478b7d057a3f620fdb6765156",
+      "requirements-metadata.txt": "29383dfe29e30c7b4a5de020dfcacdc753fecfb1ccb929c7a18f01c329a755eb",
+      "requirements.txt": "9ae649d3fe4f7d761633425e0e282f5c65329398f8ed89e97a0cfbf5a0713561",
+      "uce_gemma.py": "efc9349a80e887b31987e2b4ec8109f94cba0e228579197619068a157bf7ea0e"
+    },
+    "package_provenance": {
+      "name": "uce-gemma",
+      "num_features": 62311,
+      "embedding_model": "google/embeddinggemma-2",
+      "encoder_sha256": "507cae4b1a87e2977cfe16a42b7dfdf7382a9e9a87dd41218ff01746d6b41199",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "category_annotation_model": "gpt-6-luna",
+      "category_annotation_reasoning_effort": "none",
+      "excluded_original_concept_ids": [
+        34355
+      ],
+      "excluded_feature_ids": [
+        55853
+      ],
+      "previous_id_mapping": "previous_ids.csv",
+      "previous_num_features": 62312
+    },
+    "upstream_release_verification": {
+      "retained_concepts": 62311,
+      "excluded_original_id": 34355,
+      "source_weights_sha256": "f1f947131927c8a3a3154ce23b62045944398a3cbd1eb9e3e5149c4ff69b1583",
+      "weights_sha256": "507cae4b1a87e2977cfe16a42b7dfdf7382a9e9a87dd41218ff01746d6b41199",
+      "retained_weights_exact": true,
+      "full_metadata_alignment": true,
+      "category_ranges_checked": true,
+      "previous_ids_checked": true,
+      "inference_rows": 1000,
+      "top_k": 128,
+      "full_topk_checked": true,
+      "output_shape": [
+        1000,
+        62311
+      ],
+      "cpu_text_examples": 5
+    }
+  },
+  "sibling_releases_not_selected": [
+    {
+      "repo_id": "klpeng/llama-nemotron-uce",
+      "revision": "b45a1b83e616590d2da2887d49651ac3e44e0e6e",
+      "num_features": 64735,
+      "approx_params": "7.77B",
+      "hf_storage_bytes": 16121003489,
+      "license": "Non-commercial research use (NVIDIA + Built with Llama terms)",
+      "max_seq_length_tokens": 256,
+      "why_not_primary": "Non-commercial license, 16.1 GB download, GPU-oriented 7.77B backbone, 256-token causal limit."
+    },
+    {
+      "repo_id": "klpeng/uce-gemini",
+      "revision": "502edae17cd6bec8ad2fbd7d42b3bce84a7928b5",
+      "num_features": 69397,
+      "hf_storage_bytes": 1777961215,
+      "license": "Apache-2.0 for packaged head/metadata; hosted Gemini API terms apply separately",
+      "why_not_primary": "Requires paid external gemini-embedding-2 API calls for 3,072-d vectors (violates local-only / zero-paid-compute goal)."
+    },
+    {
+      "repo_id": "klpeng/uce-gemini-80k",
+      "revision": "348ad563bc6b1682d8a5b1c4e89498be6a388fc9",
+      "num_features": 80513,
+      "hf_storage_bytes": 1180628981,
+      "license": "unspecified in HF cardData",
+      "why_not_primary": "Unfiltered teacher dictionary requiring external Gemini API embeddings."
+    }
+  ],
+  "backends_verified_locally": {
+    "pytorch_cpu_bfloat16": {
+      "compatible": true,
+      "status": "primary_benchmarked",
+      "notes": "torch 2.15.0+cpu + transformers 5.24.1 (upstream pins 5.20.2). Fast Rust GemmaTokenizer works without sentencepiece. 5/5 Jaccard=1.0000 parity on example_outputs.json (max top-10 diff <= 0.00265)."
+    },
+    "pytorch_cpu_float32": {
+      "compatible": true,
+      "status": "micro_benchmarked",
+      "notes": "Tested for speed/precision trade-off against bfloat16 on AMD Ryzen AI 9 365 CPU."
+    },
+    "pytorch_cuda": {
+      "compatible": true,
+      "status": "not_run_gpu_contended",
+      "notes": "Upstream default device='cuda'. Local RTX 5080 Laptop GPU had active holder + 5 queued leases in vramorama; skipped to avoid contention and preserve zero-disruption scheduling."
+    },
+    "onnxruntime": {
+      "compatible": false,
+      "status": "no_npu_ep_installed",
+      "notes": "Read-only check of local onnxruntime 1.32.0 reported ['AzureExecutionProvider', 'CPUExecutionProvider'] only; no VitisAI/QNN/DirectML EP."
+    },
+    "amd_xdna2_npu_flm": {
+      "compatible": false,
+      "status": "unsupported_architecture",
+      "notes": "Dexy-s-NPU-Runners (aie2p) lacks an EmbeddingGemma2TextModel runner and 768->62,311 FP32 concept head. Existing nemotron-3.5-embed-1b-npu uses an incompatible embedding space."
+    },
+    "apple_mps": {
+      "compatible": true,
+      "status": "unavailable_on_windows",
+      "notes": "Upstream loader uses float32 text model on MPS."
+    }
+  },
+  "efficiency_claim_audit": {
+    "source_url": "https://kennypeng.me/uce",
+    "paper_url": "https://arxiv.org/abs/2610.05794",
+    "code_url": "https://github.com/kennylpeng/UCE",
+    "quoted_claim": "They can run on your laptop, and are more than 10,000 times more token efficient than language models and decision models on the same task.",
+    "published_throughput_table_found": false,
+    "interpretation": "Equating >10,000x 'token efficiency' with wall-clock throughput or cost-per-input-token is invalid. Sending a document once per concept across 62,311 binary judgments multiplies LLM input+output tokens by ~62,311x (yielding >10,000x token savings per concept evaluated). Against a single batched LLM call tagging 10-30 schema labels, or against a local TF-IDF / linear classifier, actual input-token throughput and cost savings are orders of magnitude smaller and must be measured directly on target hardware (see results/throughput_benchmark.json).",
+    "upstream_eval_snapshot": {
+      "source": "kennylpeng/UCE results/published-checkpoints-2026-12-21/overall.md",
+      "uce_gemma_overall": {
+        "significant_correct_pct": 81.0,
+        "significant_incorrect_pct": 0.8,
+        "top50_balanced_f1": 0.854,
+        "cv_explained_variance_pct": 38.46
+      },
+      "llama_nemotron_uce_overall": {
+        "significant_correct_pct": 83.1,
+        "significant_incorrect_pct": 1.5,
+        "top50_balanced_f1": 0.862,
+        "cv_explained_variance_pct": 39.22
+      }
+    }
+  },
+  "shard_gain_index_ref": {
+    "repo": "MoralityLabAI/DataGoblin",
+    "commit_ref": "156066e34861d3498c70b85f87aa24d976885073",
+    "local_file_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+    "local_file_bytes": 359272
+  }
+}

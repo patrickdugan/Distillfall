@@ -1,0 +1,6624 @@
+{
+  "profiles_by_local_bucket": {
+    "bg_custom_research": {
+      "n_docs_encoded": 150,
+      "n_tokens_encoded": 38362,
+      "unique_active_concepts": 69,
+      "mean_active_per_doc": 6.92,
+      "entropy_bits": 5.5184,
+      "effective_concepts": 45.84,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 7113,
+          "doc_count": 38,
+          "prevalence": 0.25333,
+          "label": "Reasoning about recreational math and logic puzzles"
+        },
+        {
+          "concept_id": 37481,
+          "doc_count": 35,
+          "prevalence": 0.23333,
+          "label": "Digit 6"
+        },
+        {
+          "concept_id": 12,
+          "doc_count": 34,
+          "prevalence": 0.22667,
+          "label": "Mentions or depicts the number three"
+        },
+        {
+          "concept_id": 2989,
+          "doc_count": 30,
+          "prevalence": 0.2,
+          "label": "Greatest common divisor (GCD/GCF/HCF)"
+        },
+        {
+          "concept_id": 4166,
+          "doc_count": 30,
+          "prevalence": 0.2,
+          "label": "Greatest common divisor (GCD)"
+        },
+        {
+          "concept_id": 4761,
+          "doc_count": 30,
+          "prevalence": 0.2,
+          "label": "Remainders in mathematics"
+        },
+        {
+          "concept_id": 23529,
+          "doc_count": 30,
+          "prevalence": 0.2,
+          "label": "XOR (exclusive-OR) operation"
+        },
+        {
+          "concept_id": 1612,
+          "doc_count": 30,
+          "prevalence": 0.2,
+          "label": "Verification: confirming validity or identity"
+        },
+        {
+          "concept_id": 10054,
+          "doc_count": 30,
+          "prevalence": 0.2,
+          "label": "Euclidean division algorithm and its properties"
+        },
+        {
+          "concept_id": 38358,
+          "doc_count": 30,
+          "prevalence": 0.2,
+          "label": "Use of “propose” and its forms"
+        },
+        {
+          "concept_id": 39520,
+          "doc_count": 30,
+          "prevalence": 0.2,
+          "label": "The word “pair” and its plural “pairs”"
+        },
+        {
+          "concept_id": 40494,
+          "doc_count": 30,
+          "prevalence": 0.2,
+          "label": "The word “reference” and its translations"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 18,
+          "concept_b": 40384,
+          "co_count": 5,
+          "pmi": 3.2288,
+          "label_a": "Mentions of two or a pair",
+          "label_b": "The word “binary” and its transliterations"
+        },
+        {
+          "concept_a": 5392,
+          "concept_b": 7681,
+          "co_count": 4,
+          "pmi": 3.1414,
+          "label_a": "Mathematical problem-solving, especially modular arithmetic and CRT",
+          "label_b": "Mathematical order relations and comparisons"
+        },
+        {
+          "concept_a": 806,
+          "concept_b": 38578,
+          "co_count": 4,
+          "pmi": 2.7694,
+          "label_a": "Budgets and budgeting",
+          "label_b": "“Experiment” and its derivatives across languages"
+        },
+        {
+          "concept_a": 2600,
+          "concept_b": 9819,
+          "co_count": 10,
+          "pmi": 2.7179,
+          "label_a": "Classical propositional logic and truth-table reasoning",
+          "label_b": "Theoretical computer science and algorithm analysis"
+        },
+        {
+          "concept_a": 2600,
+          "concept_b": 37515,
+          "co_count": 4,
+          "pmi": 2.6439,
+          "label_a": "Classical propositional logic and truth-table reasoning",
+          "label_b": "The letter X, especially in short titles or names"
+        },
+        {
+          "concept_a": 18,
+          "concept_b": 37484,
+          "co_count": 3,
+          "pmi": 2.6439,
+          "label_a": "Mentions of two or a pair",
+          "label_b": "The numeral 4"
+        },
+        {
+          "concept_a": 42529,
+          "concept_b": 58682,
+          "co_count": 7,
+          "pmi": 2.585,
+          "label_a": "Mathematical uses of “Euclidean”",
+          "label_b": "Step-by-step quantitative problem solutions"
+        },
+        {
+          "concept_a": 38018,
+          "concept_b": 39385,
+          "co_count": 4,
+          "pmi": 2.585,
+          "label_a": "The word “Bill”",
+          "label_b": "The word “survive” and its inflections"
+        },
+        {
+          "concept_a": 6069,
+          "concept_b": 42529,
+          "co_count": 3,
+          "pmi": 2.585,
+          "label_a": "Fibonacci numbers and sequences",
+          "label_b": "Mathematical uses of “Euclidean”"
+        },
+        {
+          "concept_a": 39801,
+          "concept_b": 58682,
+          "co_count": 5,
+          "pmi": 2.5735,
+          "label_a": "Count and counting terminology",
+          "label_b": "Step-by-step quantitative problem solutions"
+        }
+      ]
+    },
+    "bg_failure_directed_repair": {
+      "n_docs_encoded": 180,
+      "n_tokens_encoded": 30958,
+      "unique_active_concepts": 20,
+      "mean_active_per_doc": 5.65,
+      "entropy_bits": 3.315,
+      "effective_concepts": 9.95,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 7113,
+          "doc_count": 180,
+          "prevalence": 1.0,
+          "label": "Reasoning about recreational math and logic puzzles"
+        },
+        {
+          "concept_id": 4954,
+          "doc_count": 161,
+          "prevalence": 0.89444,
+          "label": "Mathematical reasoning about binary strings and 0–1 sequences"
+        },
+        {
+          "concept_id": 26754,
+          "doc_count": 160,
+          "prevalence": 0.88889,
+          "label": "Binary arithmetic and numerical representations"
+        },
+        {
+          "concept_id": 37526,
+          "doc_count": 131,
+          "prevalence": 0.72778,
+          "label": "Smallness / “small” and its equivalents"
+        },
+        {
+          "concept_id": 42104,
+          "doc_count": 118,
+          "prevalence": 0.65556,
+          "label": "The word “bit(s),” especially as a digital information unit"
+        },
+        {
+          "concept_id": 38154,
+          "doc_count": 105,
+          "prevalence": 0.58333,
+          "label": "The word “answer” and answer-related phrasing"
+        },
+        {
+          "concept_id": 37481,
+          "doc_count": 36,
+          "prevalence": 0.2,
+          "label": "Digit 6"
+        },
+        {
+          "concept_id": 42918,
+          "doc_count": 20,
+          "prevalence": 0.11111,
+          "label": "Texts containing “lex” (including lexical variants)"
+        },
+        {
+          "concept_id": 37782,
+          "doc_count": 19,
+          "prevalence": 0.10556,
+          "label": "The word “short” and its inflections/translations"
+        },
+        {
+          "concept_id": 37518,
+          "doc_count": 18,
+          "prevalence": 0.1,
+          "label": "Mentions of the number 11"
+        },
+        {
+          "concept_id": 37488,
+          "doc_count": 16,
+          "prevalence": 0.08889,
+          "label": "The numeral 10 / “ten”"
+        },
+        {
+          "concept_id": 37484,
+          "doc_count": 15,
+          "prevalence": 0.08333,
+          "label": "The numeral 4"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 37480,
+          "concept_b": 42918,
+          "co_count": 4,
+          "pmi": 2.1699,
+          "label_a": "The digit 7",
+          "label_b": "Texts containing “lex” (including lexical variants)"
+        },
+        {
+          "concept_a": 37480,
+          "concept_b": 37518,
+          "co_count": 3,
+          "pmi": 1.9069,
+          "label_a": "The digit 7",
+          "label_b": "Mentions of the number 11"
+        },
+        {
+          "concept_a": 37484,
+          "concept_b": 37782,
+          "co_count": 4,
+          "pmi": 1.337,
+          "label_a": "The numeral 4",
+          "label_b": "The word “short” and its inflections/translations"
+        },
+        {
+          "concept_a": 37518,
+          "concept_b": 42918,
+          "co_count": 4,
+          "pmi": 1.0,
+          "label_a": "Mentions of the number 11",
+          "label_b": "Texts containing “lex” (including lexical variants)"
+        },
+        {
+          "concept_a": 37484,
+          "concept_b": 42918,
+          "co_count": 3,
+          "pmi": 0.848,
+          "label_a": "The numeral 4",
+          "label_b": "Texts containing “lex” (including lexical variants)"
+        },
+        {
+          "concept_a": 37482,
+          "concept_b": 38154,
+          "co_count": 11,
+          "pmi": 0.6521,
+          "label_a": "The digit 5",
+          "label_b": "The word “answer” and answer-related phrasing"
+        },
+        {
+          "concept_a": 37782,
+          "concept_b": 42104,
+          "co_count": 19,
+          "pmi": 0.6092,
+          "label_a": "The word “short” and its inflections/translations",
+          "label_b": "The word “bit(s),” especially as a digital information unit"
+        },
+        {
+          "concept_a": 37484,
+          "concept_b": 42104,
+          "co_count": 15,
+          "pmi": 0.6092,
+          "label_a": "The numeral 4",
+          "label_b": "The word “bit(s),” especially as a digital information unit"
+        },
+        {
+          "concept_a": 5019,
+          "concept_b": 42104,
+          "co_count": 6,
+          "pmi": 0.6092,
+          "label_a": "Finite automata and DFA/NFA theory",
+          "label_b": "The word “bit(s),” especially as a digital information unit"
+        },
+        {
+          "concept_a": 12,
+          "concept_b": 42104,
+          "co_count": 3,
+          "pmi": 0.6092,
+          "label_a": "Mentions or depicts the number three",
+          "label_b": "The word “bit(s),” especially as a digital information unit"
+        }
+      ]
+    },
+    "bg_general_libretexts": {
+      "n_docs_encoded": 200,
+      "n_tokens_encoded": 125268,
+      "unique_active_concepts": 1538,
+      "mean_active_per_doc": 13.735,
+      "entropy_bits": 9.8911,
+      "effective_concepts": 949.58,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58492,
+          "doc_count": 98,
+          "prevalence": 0.49,
+          "label": "Long-form informational prose"
+        },
+        {
+          "concept_id": 58919,
+          "doc_count": 51,
+          "prevalence": 0.255,
+          "label": "Long, article-like text passages"
+        },
+        {
+          "concept_id": 59950,
+          "doc_count": 35,
+          "prevalence": 0.175,
+          "label": "Educational document previews and study materials"
+        },
+        {
+          "concept_id": 58380,
+          "doc_count": 28,
+          "prevalence": 0.14,
+          "label": "Detailed encyclopedia-style factual prose"
+        },
+        {
+          "concept_id": 58743,
+          "doc_count": 26,
+          "prevalence": 0.13,
+          "label": "Structured educational slide or lecture text"
+        },
+        {
+          "concept_id": 58420,
+          "doc_count": 20,
+          "prevalence": 0.1,
+          "label": "Explanatory prose about technical and scientific concepts"
+        },
+        {
+          "concept_id": 59299,
+          "doc_count": 20,
+          "prevalence": 0.1,
+          "label": "Long-form, structured informational text"
+        },
+        {
+          "concept_id": 59404,
+          "doc_count": 17,
+          "prevalence": 0.085,
+          "label": "Course learning objectives and outcomes"
+        },
+        {
+          "concept_id": 37535,
+          "doc_count": 16,
+          "prevalence": 0.08,
+          "label": "Numbered-list markers and enumerations"
+        },
+        {
+          "concept_id": 39423,
+          "doc_count": 16,
+          "prevalence": 0.08,
+          "label": "The word “chapter” and its plural"
+        },
+        {
+          "concept_id": 59179,
+          "doc_count": 15,
+          "prevalence": 0.075,
+          "label": "Student essay prose"
+        },
+        {
+          "concept_id": 59444,
+          "doc_count": 15,
+          "prevalence": 0.075,
+          "label": "Structured formal-document text, especially contents and page-heading fragments"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 99,
+          "concept_b": 41701,
+          "co_count": 3,
+          "pmi": 6.0589,
+          "label_a": "Temperature and thermal regulation",
+          "label_b": "“Thermal” and heat/temperature-related text"
+        },
+        {
+          "concept_a": 3405,
+          "concept_b": 7949,
+          "co_count": 3,
+          "pmi": 6.0589,
+          "label_a": "Prefix terminology and meaning",
+          "label_b": "Meanings and origins of English roots, prefixes, and suffixes"
+        },
+        {
+          "concept_a": 6975,
+          "concept_b": 59838,
+          "co_count": 3,
+          "pmi": 6.0589,
+          "label_a": "Linguistic suffixes: meanings and word formation",
+          "label_b": "Suffixes and their meanings or uses"
+        },
+        {
+          "concept_a": 39910,
+          "concept_b": 44402,
+          "co_count": 3,
+          "pmi": 6.0589,
+          "label_a": "The word and concept of “speech”",
+          "label_b": "The word “speak”"
+        },
+        {
+          "concept_a": 10311,
+          "concept_b": 38427,
+          "co_count": 4,
+          "pmi": 5.6439,
+          "label_a": "Technical and construction drawings",
+          "label_b": "The word “draw” and its inflections"
+        },
+        {
+          "concept_a": 1971,
+          "concept_b": 45549,
+          "co_count": 3,
+          "pmi": 5.6439,
+          "label_a": "Public drinking-water supply systems",
+          "label_b": "Sanitation and sanitary terminology"
+        },
+        {
+          "concept_a": 10746,
+          "concept_b": 37724,
+          "co_count": 3,
+          "pmi": 5.6439,
+          "label_a": "College and higher education",
+          "label_b": "The word “college” and its translations"
+        },
+        {
+          "concept_a": 58866,
+          "concept_b": 60658,
+          "co_count": 3,
+          "pmi": 5.6439,
+          "label_a": "Verb grammar and identification",
+          "label_b": "Verb conjugation and inflection"
+        },
+        {
+          "concept_a": 5719,
+          "concept_b": 10311,
+          "co_count": 4,
+          "pmi": 5.3219,
+          "label_a": "Computer-aided design (CAD)",
+          "label_b": "Technical and construction drawings"
+        },
+        {
+          "concept_a": 5719,
+          "concept_b": 38427,
+          "co_count": 4,
+          "pmi": 5.3219,
+          "label_a": "Computer-aided design (CAD)",
+          "label_b": "The word “draw” and its inflections"
+        }
+      ]
+    },
+    "bg_procedural": {
+      "n_docs_encoded": 150,
+      "n_tokens_encoded": 21902,
+      "unique_active_concepts": 37,
+      "mean_active_per_doc": 7.033,
+      "entropy_bits": 4.4443,
+      "effective_concepts": 21.77,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 60837,
+          "doc_count": 126,
+          "prevalence": 0.84,
+          "label": "JSON format and its basic use"
+        },
+        {
+          "concept_id": 1169,
+          "doc_count": 92,
+          "prevalence": 0.61333,
+          "label": "Modular arithmetic and solving congruences"
+        },
+        {
+          "concept_id": 7502,
+          "doc_count": 62,
+          "prevalence": 0.41333,
+          "label": "Numerical sequence pattern analysis"
+        },
+        {
+          "concept_id": 5933,
+          "doc_count": 62,
+          "prevalence": 0.41333,
+          "label": "Fitting mathematical curves or functions to data"
+        },
+        {
+          "concept_id": 39261,
+          "doc_count": 62,
+          "prevalence": 0.41333,
+          "label": "Predicting and prediction"
+        },
+        {
+          "concept_id": 40550,
+          "doc_count": 62,
+          "prevalence": 0.41333,
+          "label": "“Output” and its meaning"
+        },
+        {
+          "concept_id": 45564,
+          "doc_count": 62,
+          "prevalence": 0.41333,
+          "label": "Mentions or asks about queries"
+        },
+        {
+          "concept_id": 38154,
+          "doc_count": 62,
+          "prevalence": 0.41333,
+          "label": "The word “answer” and answer-related phrasing"
+        },
+        {
+          "concept_id": 58633,
+          "doc_count": 62,
+          "prevalence": 0.41333,
+          "label": "Worked quantitative problem solutions"
+        },
+        {
+          "concept_id": 39377,
+          "doc_count": 60,
+          "prevalence": 0.4,
+          "label": "Mathematical coefficients"
+        },
+        {
+          "concept_id": 59034,
+          "doc_count": 48,
+          "prevalence": 0.32,
+          "label": "Mathematics exercise and problem-solving prompts"
+        },
+        {
+          "concept_id": 37527,
+          "doc_count": 45,
+          "prevalence": 0.3,
+          "label": "Text featuring the letter Q, especially Q-initial words"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 1776,
+          "concept_b": 42104,
+          "co_count": 3,
+          "pmi": 3.3219,
+          "label_a": "Assessing correctness or incorrectness",
+          "label_b": "The word “bit(s),” especially as a digital information unit"
+        },
+        {
+          "concept_a": 1776,
+          "concept_b": 46871,
+          "co_count": 8,
+          "pmi": 3.0,
+          "label_a": "Assessing correctness or incorrectness",
+          "label_b": "The word “prior” and its inflected or related forms"
+        },
+        {
+          "concept_a": 37598,
+          "concept_b": 39279,
+          "co_count": 7,
+          "pmi": 2.9809,
+          "label_a": "Mentions of the number 19",
+          "label_b": "The word “match” and its translated or inflected forms"
+        },
+        {
+          "concept_a": 7113,
+          "concept_b": 42104,
+          "co_count": 3,
+          "pmi": 2.7694,
+          "label_a": "Reasoning about recreational math and logic puzzles",
+          "label_b": "The word “bit(s),” especially as a digital information unit"
+        },
+        {
+          "concept_a": 39279,
+          "concept_b": 46871,
+          "co_count": 3,
+          "pmi": 2.6845,
+          "label_a": "The word “match” and its translated or inflected forms",
+          "label_b": "The word “prior” and its inflected or related forms"
+        },
+        {
+          "concept_a": 1776,
+          "concept_b": 7113,
+          "co_count": 14,
+          "pmi": 2.6699,
+          "label_a": "Assessing correctness or incorrectness",
+          "label_b": "Reasoning about recreational math and logic puzzles"
+        },
+        {
+          "concept_a": 3039,
+          "concept_b": 41446,
+          "co_count": 24,
+          "pmi": 2.6439,
+          "label_a": "Fraction arithmetic, especially multiplication and simplification",
+          "label_b": "The word “correction” and its multilingual variants"
+        },
+        {
+          "concept_a": 3039,
+          "concept_b": 7113,
+          "co_count": 22,
+          "pmi": 2.6439,
+          "label_a": "Fraction arithmetic, especially multiplication and simplification",
+          "label_b": "Reasoning about recreational math and logic puzzles"
+        },
+        {
+          "concept_a": 7113,
+          "concept_b": 41446,
+          "co_count": 22,
+          "pmi": 2.6439,
+          "label_a": "Reasoning about recreational math and logic puzzles",
+          "label_b": "The word “correction” and its multilingual variants"
+        },
+        {
+          "concept_a": 3039,
+          "concept_b": 37598,
+          "co_count": 19,
+          "pmi": 2.6439,
+          "label_a": "Fraction arithmetic, especially multiplication and simplification",
+          "label_b": "Mentions of the number 19"
+        }
+      ]
+    },
+    "bg_verified_formal": {
+      "n_docs_encoded": 120,
+      "n_tokens_encoded": 52131,
+      "unique_active_concepts": 37,
+      "mean_active_per_doc": 6.925,
+      "entropy_bits": 3.4741,
+      "effective_concepts": 11.11,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 39403,
+          "doc_count": 111,
+          "prevalence": 0.925,
+          "label": "The word “fact” and its equivalents"
+        },
+        {
+          "concept_id": 38806,
+          "doc_count": 111,
+          "prevalence": 0.925,
+          "label": "Mentions of “rule” or “rules”"
+        },
+        {
+          "concept_id": 60837,
+          "doc_count": 111,
+          "prevalence": 0.925,
+          "label": "JSON format and its basic use"
+        },
+        {
+          "concept_id": 60443,
+          "doc_count": 111,
+          "prevalence": 0.925,
+          "label": "Requests for technical or mathematical problem-solving"
+        },
+        {
+          "concept_id": 37559,
+          "doc_count": 101,
+          "prevalence": 0.84167,
+          "label": "Salient numerals, especially two-digit numbers in short fragments"
+        },
+        {
+          "concept_id": 39382,
+          "doc_count": 90,
+          "prevalence": 0.75,
+          "label": "The word “logic” and related terms"
+        },
+        {
+          "concept_id": 41297,
+          "doc_count": 71,
+          "prevalence": 0.59167,
+          "label": "The word “atomic” and its uses"
+        },
+        {
+          "concept_id": 37480,
+          "doc_count": 54,
+          "prevalence": 0.45,
+          "label": "The digit 7"
+        },
+        {
+          "concept_id": 6816,
+          "doc_count": 21,
+          "prevalence": 0.175,
+          "label": "Formal logic proofs and reasoning"
+        },
+        {
+          "concept_id": 37484,
+          "doc_count": 7,
+          "prevalence": 0.05833,
+          "label": "The numeral 4"
+        },
+        {
+          "concept_id": 37481,
+          "doc_count": 5,
+          "prevalence": 0.04167,
+          "label": "Digit 6"
+        },
+        {
+          "concept_id": 37792,
+          "doc_count": 4,
+          "prevalence": 0.03333,
+          "label": "Literal digit 4"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 37484,
+          "concept_b": 37792,
+          "co_count": 4,
+          "pmi": 4.0995,
+          "label_a": "The numeral 4",
+          "label_b": "Literal digit 4"
+        },
+        {
+          "concept_a": 37480,
+          "concept_b": 38025,
+          "co_count": 3,
+          "pmi": 1.152,
+          "label_a": "The digit 7",
+          "label_b": "Text containing the digit sequence “70”"
+        },
+        {
+          "concept_a": 37480,
+          "concept_b": 37481,
+          "co_count": 3,
+          "pmi": 0.415,
+          "label_a": "The digit 7",
+          "label_b": "Digit 6"
+        },
+        {
+          "concept_a": 6816,
+          "concept_b": 39382,
+          "co_count": 20,
+          "pmi": 0.3446,
+          "label_a": "Formal logic proofs and reasoning",
+          "label_b": "The word “logic” and related terms"
+        },
+        {
+          "concept_a": 6816,
+          "concept_b": 37480,
+          "co_count": 12,
+          "pmi": 0.3446,
+          "label_a": "Formal logic proofs and reasoning",
+          "label_b": "The digit 7"
+        },
+        {
+          "concept_a": 37480,
+          "concept_b": 41297,
+          "co_count": 39,
+          "pmi": 0.2877,
+          "label_a": "The digit 7",
+          "label_b": "The word “atomic” and its uses"
+        },
+        {
+          "concept_a": 37481,
+          "concept_b": 37559,
+          "co_count": 5,
+          "pmi": 0.2487,
+          "label_a": "Digit 6",
+          "label_b": "Salient numerals, especially two-digit numbers in short fragments"
+        },
+        {
+          "concept_a": 37559,
+          "concept_b": 38025,
+          "co_count": 3,
+          "pmi": 0.2487,
+          "label_a": "Salient numerals, especially two-digit numbers in short fragments",
+          "label_b": "Text containing the digit sequence “70”"
+        },
+        {
+          "concept_a": 37480,
+          "concept_b": 37559,
+          "co_count": 52,
+          "pmi": 0.1942,
+          "label_a": "The digit 7",
+          "label_b": "Salient numerals, especially two-digit numbers in short fragments"
+        },
+        {
+          "concept_a": 37559,
+          "concept_b": 39382,
+          "co_count": 83,
+          "pmi": 0.1319,
+          "label_a": "Salient numerals, especially two-digit numbers in short fragments",
+          "label_b": "The word “logic” and related terms"
+        }
+      ]
+    },
+    "bpd_dg_gym_aleph_dyadic": {
+      "n_docs_encoded": 40,
+      "n_tokens_encoded": 15935,
+      "unique_active_concepts": 122,
+      "mean_active_per_doc": 7.1,
+      "entropy_bits": 6.0599,
+      "effective_concepts": 66.71,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 608,
+          "doc_count": 25,
+          "prevalence": 0.625,
+          "label": "Tools and questions about tools"
+        },
+        {
+          "concept_id": 58384,
+          "doc_count": 21,
+          "prevalence": 0.525,
+          "label": "Enumerated list and checklist structure"
+        },
+        {
+          "concept_id": 58825,
+          "doc_count": 18,
+          "prevalence": 0.45,
+          "label": "Step-by-step technology instructions"
+        },
+        {
+          "concept_id": 59007,
+          "doc_count": 14,
+          "prevalence": 0.35,
+          "label": "Structured lists of items, often with brief explanations"
+        },
+        {
+          "concept_id": 71,
+          "doc_count": 13,
+          "prevalence": 0.325,
+          "label": "Doing again or bringing back (recurrence and restoration)"
+        },
+        {
+          "concept_id": 40828,
+          "doc_count": 10,
+          "prevalence": 0.25,
+          "label": "The word “trace” and its inflections"
+        },
+        {
+          "concept_id": 41368,
+          "doc_count": 9,
+          "prevalence": 0.225,
+          "label": "The “rep” character sequence"
+        },
+        {
+          "concept_id": 1612,
+          "doc_count": 7,
+          "prevalence": 0.175,
+          "label": "Verification: confirming validity or identity"
+        },
+        {
+          "concept_id": 13567,
+          "doc_count": 6,
+          "prevalence": 0.15,
+          "label": "IT system and software logs"
+        },
+        {
+          "concept_id": 59254,
+          "doc_count": 4,
+          "prevalence": 0.1,
+          "label": "Emacs configuration and troubleshooting answers"
+        },
+        {
+          "concept_id": 42943,
+          "doc_count": 4,
+          "prevalence": 0.1,
+          "label": "The word “tool”"
+        },
+        {
+          "concept_id": 40221,
+          "doc_count": 4,
+          "prevalence": 0.1,
+          "label": "“PDF” (Portable Document Format / probability density function)"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 6037,
+          "concept_b": 9678,
+          "co_count": 3,
+          "pmi": 3.737,
+          "label_a": "XML (Extensible Markup Language)",
+          "label_b": "Programming functions, procedures, and subprograms"
+        },
+        {
+          "concept_a": 6037,
+          "concept_b": 37923,
+          "co_count": 3,
+          "pmi": 3.737,
+          "label_a": "XML (Extensible Markup Language)",
+          "label_b": "Call / calling and naming expressions"
+        },
+        {
+          "concept_a": 6037,
+          "concept_b": 38195,
+          "co_count": 3,
+          "pmi": 3.737,
+          "label_a": "XML (Extensible Markup Language)",
+          "label_b": "Mentions of “function” and its variants"
+        },
+        {
+          "concept_a": 6037,
+          "concept_b": 39233,
+          "co_count": 3,
+          "pmi": 3.737,
+          "label_a": "XML (Extensible Markup Language)",
+          "label_b": "Discussion of functions, especially their roles or types"
+        },
+        {
+          "concept_a": 6037,
+          "concept_b": 45564,
+          "co_count": 3,
+          "pmi": 3.737,
+          "label_a": "XML (Extensible Markup Language)",
+          "label_b": "Mentions or asks about queries"
+        },
+        {
+          "concept_a": 6037,
+          "concept_b": 59908,
+          "co_count": 3,
+          "pmi": 3.737,
+          "label_a": "XML (Extensible Markup Language)",
+          "label_b": "Software API reference documentation"
+        },
+        {
+          "concept_a": 9678,
+          "concept_b": 37923,
+          "co_count": 3,
+          "pmi": 3.737,
+          "label_a": "Programming functions, procedures, and subprograms",
+          "label_b": "Call / calling and naming expressions"
+        },
+        {
+          "concept_a": 9678,
+          "concept_b": 38195,
+          "co_count": 3,
+          "pmi": 3.737,
+          "label_a": "Programming functions, procedures, and subprograms",
+          "label_b": "Mentions of “function” and its variants"
+        },
+        {
+          "concept_a": 9678,
+          "concept_b": 39233,
+          "co_count": 3,
+          "pmi": 3.737,
+          "label_a": "Programming functions, procedures, and subprograms",
+          "label_b": "Discussion of functions, especially their roles or types"
+        },
+        {
+          "concept_a": 9678,
+          "concept_b": 45564,
+          "co_count": 3,
+          "pmi": 3.737,
+          "label_a": "Programming functions, procedures, and subprograms",
+          "label_b": "Mentions or asks about queries"
+        }
+      ]
+    },
+    "bpd_dg_gym_data_ogre_03_npu_star": {
+      "n_docs_encoded": 30,
+      "n_tokens_encoded": 7550,
+      "unique_active_concepts": 217,
+      "mean_active_per_doc": 11.133,
+      "entropy_bits": 7.2134,
+      "effective_concepts": 148.41,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58547,
+          "doc_count": 17,
+          "prevalence": 0.56667,
+          "label": "Quiz and multiple-choice assessment wording"
+        },
+        {
+          "concept_id": 58693,
+          "doc_count": 14,
+          "prevalence": 0.46667,
+          "label": "Educational question-and-answer responses"
+        },
+        {
+          "concept_id": 59354,
+          "doc_count": 14,
+          "prevalence": 0.46667,
+          "label": "Educational multiple-choice and quiz questions"
+        },
+        {
+          "concept_id": 6270,
+          "doc_count": 10,
+          "prevalence": 0.33333,
+          "label": "Worked solutions to academic math problems"
+        },
+        {
+          "concept_id": 3068,
+          "doc_count": 9,
+          "prevalence": 0.3,
+          "label": "Python programming language and its ecosystem"
+        },
+        {
+          "concept_id": 38154,
+          "doc_count": 8,
+          "prevalence": 0.26667,
+          "label": "The word “answer” and answer-related phrasing"
+        },
+        {
+          "concept_id": 37484,
+          "doc_count": 7,
+          "prevalence": 0.23333,
+          "label": "The numeral 4"
+        },
+        {
+          "concept_id": 37680,
+          "doc_count": 6,
+          "prevalence": 0.2,
+          "label": "Choosing, choice, or selection"
+        },
+        {
+          "concept_id": 1108,
+          "doc_count": 5,
+          "prevalence": 0.16667,
+          "label": "Educational science questions about how structure and properties explain function"
+        },
+        {
+          "concept_id": 41409,
+          "doc_count": 4,
+          "prevalence": 0.13333,
+          "label": "“List” and its multilingual equivalents"
+        },
+        {
+          "concept_id": 38070,
+          "doc_count": 4,
+          "prevalence": 0.13333,
+          "label": "“Chemical” and its translated equivalents"
+        },
+        {
+          "concept_id": 60960,
+          "doc_count": 4,
+          "prevalence": 0.13333,
+          "label": "Weegy-style Q&A text"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 38154,
+          "concept_b": 60960,
+          "co_count": 4,
+          "pmi": 1.9069,
+          "label_a": "The word “answer” and answer-related phrasing",
+          "label_b": "Weegy-style Q&A text"
+        },
+        {
+          "concept_a": 57,
+          "concept_b": 38154,
+          "co_count": 3,
+          "pmi": 1.9069,
+          "label_a": "Endings and finality",
+          "label_b": "The word “answer” and answer-related phrasing"
+        },
+        {
+          "concept_a": 3068,
+          "concept_b": 41409,
+          "co_count": 4,
+          "pmi": 1.737,
+          "label_a": "Python programming language and its ecosystem",
+          "label_b": "“List” and its multilingual equivalents"
+        },
+        {
+          "concept_a": 37484,
+          "concept_b": 60960,
+          "co_count": 3,
+          "pmi": 1.6845,
+          "label_a": "The numeral 4",
+          "label_b": "Weegy-style Q&A text"
+        },
+        {
+          "concept_a": 37803,
+          "concept_b": 38154,
+          "co_count": 3,
+          "pmi": 1.4919,
+          "label_a": "Science and the word “science”",
+          "label_b": "The word “answer” and answer-related phrasing"
+        },
+        {
+          "concept_a": 1108,
+          "concept_b": 37484,
+          "co_count": 3,
+          "pmi": 1.3626,
+          "label_a": "Educational science questions about how structure and properties explain function",
+          "label_b": "The numeral 4"
+        },
+        {
+          "concept_a": 37680,
+          "concept_b": 38154,
+          "co_count": 4,
+          "pmi": 1.3219,
+          "label_a": "Choosing, choice, or selection",
+          "label_b": "The word “answer” and answer-related phrasing"
+        },
+        {
+          "concept_a": 6270,
+          "concept_b": 38070,
+          "co_count": 3,
+          "pmi": 1.1699,
+          "label_a": "Worked solutions to academic math problems",
+          "label_b": "“Chemical” and its translated equivalents"
+        },
+        {
+          "concept_a": 1108,
+          "concept_b": 58693,
+          "co_count": 5,
+          "pmi": 1.0995,
+          "label_a": "Educational science questions about how structure and properties explain function",
+          "label_b": "Educational question-and-answer responses"
+        },
+        {
+          "concept_a": 1108,
+          "concept_b": 59354,
+          "co_count": 5,
+          "pmi": 1.0995,
+          "label_a": "Educational science questions about how structure and properties explain function",
+          "label_b": "Educational multiple-choice and quiz questions"
+        }
+      ]
+    },
+    "bpd_dg_gym_gb_v5": {
+      "n_docs_encoded": 50,
+      "n_tokens_encoded": 34273,
+      "unique_active_concepts": 78,
+      "mean_active_per_doc": 7.62,
+      "entropy_bits": 5.0649,
+      "effective_concepts": 33.47,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 608,
+          "doc_count": 40,
+          "prevalence": 0.8,
+          "label": "Tools and questions about tools"
+        },
+        {
+          "concept_id": 37845,
+          "doc_count": 34,
+          "prevalence": 0.68,
+          "label": "The word “report” and its translations"
+        },
+        {
+          "concept_id": 40929,
+          "doc_count": 30,
+          "prevalence": 0.6,
+          "label": "The word family “submit” and “submission”"
+        },
+        {
+          "concept_id": 4680,
+          "doc_count": 28,
+          "prevalence": 0.56,
+          "label": "Competition and contest references"
+        },
+        {
+          "concept_id": 3068,
+          "doc_count": 23,
+          "prevalence": 0.46,
+          "label": "Python programming language and its ecosystem"
+        },
+        {
+          "concept_id": 17494,
+          "doc_count": 18,
+          "prevalence": 0.36,
+          "label": "Workflow and workflow management technology"
+        },
+        {
+          "concept_id": 58457,
+          "doc_count": 18,
+          "prevalence": 0.36,
+          "label": "Detailed, step-by-step problem-solving advice"
+        },
+        {
+          "concept_id": 806,
+          "doc_count": 17,
+          "prevalence": 0.34,
+          "label": "Budgets and budgeting"
+        },
+        {
+          "concept_id": 38169,
+          "doc_count": 14,
+          "prevalence": 0.28,
+          "label": "The word “check” and its spelling variants"
+        },
+        {
+          "concept_id": 1612,
+          "doc_count": 14,
+          "prevalence": 0.28,
+          "label": "Verification: confirming validity or identity"
+        },
+        {
+          "concept_id": 37809,
+          "doc_count": 14,
+          "prevalence": 0.28,
+          "label": "Research and the term “research”"
+        },
+        {
+          "concept_id": 37928,
+          "doc_count": 13,
+          "prevalence": 0.26,
+          "label": "English word “public”"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 37501,
+          "concept_b": 59519,
+          "co_count": 3,
+          "pmi": 4.0589,
+          "label_a": "The number 12",
+          "label_b": "Evaluating arithmetic expressions using order of operations"
+        },
+        {
+          "concept_a": 198,
+          "concept_b": 38464,
+          "co_count": 4,
+          "pmi": 3.6439,
+          "label_a": "The concept and calculation of averages (means)",
+          "label_b": "The word “root” and its forms"
+        },
+        {
+          "concept_a": 12,
+          "concept_b": 38775,
+          "co_count": 3,
+          "pmi": 3.6439,
+          "label_a": "Mentions or depicts the number three",
+          "label_b": "Mentions of the number 3"
+        },
+        {
+          "concept_a": 198,
+          "concept_b": 40091,
+          "co_count": 3,
+          "pmi": 3.6439,
+          "label_a": "The concept and calculation of averages (means)",
+          "label_b": "Mentions of “mean” (especially statistical average)"
+        },
+        {
+          "concept_a": 38464,
+          "concept_b": 40091,
+          "co_count": 3,
+          "pmi": 3.6439,
+          "label_a": "The word “root” and its forms",
+          "label_b": "Mentions of “mean” (especially statistical average)"
+        },
+        {
+          "concept_a": 1598,
+          "concept_b": 38257,
+          "co_count": 4,
+          "pmi": 3.3219,
+          "label_a": "Computer files and file management",
+          "label_b": "The word “file” and file-related text"
+        },
+        {
+          "concept_a": 37928,
+          "concept_b": 38257,
+          "co_count": 5,
+          "pmi": 1.9434,
+          "label_a": "English word “public”",
+          "label_b": "The word “file” and file-related text"
+        },
+        {
+          "concept_a": 1598,
+          "concept_b": 37928,
+          "co_count": 4,
+          "pmi": 1.9434,
+          "label_a": "Computer files and file management",
+          "label_b": "English word “public”"
+        },
+        {
+          "concept_a": 1612,
+          "concept_b": 38503,
+          "co_count": 9,
+          "pmi": 1.8365,
+          "label_a": "Verification: confirming validity or identity",
+          "label_b": "The word “solve” and its forms"
+        },
+        {
+          "concept_a": 1598,
+          "concept_b": 37809,
+          "co_count": 4,
+          "pmi": 1.8365,
+          "label_a": "Computer files and file management",
+          "label_b": "Research and the term “research”"
+        }
+      ]
+    },
+    "df_agonist_train": {
+      "n_docs_encoded": 46,
+      "n_tokens_encoded": 26532,
+      "unique_active_concepts": 68,
+      "mean_active_per_doc": 5.196,
+      "entropy_bits": 4.599,
+      "effective_concepts": 24.23,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 37864,
+          "doc_count": 45,
+          "prevalence": 0.97826,
+          "label": "The word “plan” and its forms"
+        },
+        {
+          "concept_id": 60443,
+          "doc_count": 40,
+          "prevalence": 0.86957,
+          "label": "Requests for technical or mathematical problem-solving"
+        },
+        {
+          "concept_id": 59570,
+          "doc_count": 27,
+          "prevalence": 0.58696,
+          "label": "Telegraphic, flashcard-style study notes"
+        },
+        {
+          "concept_id": 806,
+          "doc_count": 14,
+          "prevalence": 0.30435,
+          "label": "Budgets and budgeting"
+        },
+        {
+          "concept_id": 10248,
+          "doc_count": 13,
+          "prevalence": 0.28261,
+          "label": "Classical artificial intelligence concepts and methods"
+        },
+        {
+          "concept_id": 37585,
+          "doc_count": 7,
+          "prevalence": 0.15217,
+          "label": "The word “design” and its translations/inflections"
+        },
+        {
+          "concept_id": 38358,
+          "doc_count": 7,
+          "prevalence": 0.15217,
+          "label": "Use of “propose” and its forms"
+        },
+        {
+          "concept_id": 39892,
+          "doc_count": 6,
+          "prevalence": 0.13043,
+          "label": "The word “counter” and counter- compounds"
+        },
+        {
+          "concept_id": 4680,
+          "doc_count": 3,
+          "prevalence": 0.06522,
+          "label": "Competition and contest references"
+        },
+        {
+          "concept_id": 37473,
+          "doc_count": 3,
+          "prevalence": 0.06522,
+          "label": "Text or names beginning with V"
+        },
+        {
+          "concept_id": 39726,
+          "doc_count": 3,
+          "prevalence": 0.06522,
+          "label": "The word “scheme” and its variants"
+        },
+        {
+          "concept_id": 1612,
+          "doc_count": 3,
+          "prevalence": 0.06522,
+          "label": "Verification: confirming validity or identity"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 10248,
+          "concept_b": 37585,
+          "co_count": 4,
+          "pmi": 1.0158,
+          "label_a": "Classical artificial intelligence concepts and methods",
+          "label_b": "The word “design” and its translations/inflections"
+        },
+        {
+          "concept_a": 39726,
+          "concept_b": 59570,
+          "co_count": 3,
+          "pmi": 0.7687,
+          "label_a": "The word “scheme” and its variants",
+          "label_b": "Telegraphic, flashcard-style study notes"
+        },
+        {
+          "concept_a": 59570,
+          "concept_b": 61742,
+          "co_count": 3,
+          "pmi": 0.7687,
+          "label_a": "Telegraphic, flashcard-style study notes",
+          "label_b": "Stepwise protocols and instructions with specific quantities or timing"
+        },
+        {
+          "concept_a": 38358,
+          "concept_b": 59570,
+          "co_count": 6,
+          "pmi": 0.5463,
+          "label_a": "Use of “propose” and its forms",
+          "label_b": "Telegraphic, flashcard-style study notes"
+        },
+        {
+          "concept_a": 10248,
+          "concept_b": 59570,
+          "co_count": 10,
+          "pmi": 0.3902,
+          "label_a": "Classical artificial intelligence concepts and methods",
+          "label_b": "Telegraphic, flashcard-style study notes"
+        },
+        {
+          "concept_a": 37585,
+          "concept_b": 60443,
+          "co_count": 7,
+          "pmi": 0.2016,
+          "label_a": "The word “design” and its translations/inflections",
+          "label_b": "Requests for technical or mathematical problem-solving"
+        },
+        {
+          "concept_a": 38358,
+          "concept_b": 60443,
+          "co_count": 7,
+          "pmi": 0.2016,
+          "label_a": "Use of “propose” and its forms",
+          "label_b": "Requests for technical or mathematical problem-solving"
+        },
+        {
+          "concept_a": 39892,
+          "concept_b": 60443,
+          "co_count": 6,
+          "pmi": 0.2016,
+          "label_a": "The word “counter” and counter- compounds",
+          "label_b": "Requests for technical or mathematical problem-solving"
+        },
+        {
+          "concept_a": 1612,
+          "concept_b": 60443,
+          "co_count": 3,
+          "pmi": 0.2016,
+          "label_a": "Verification: confirming validity or identity",
+          "label_b": "Requests for technical or mathematical problem-solving"
+        },
+        {
+          "concept_a": 1823,
+          "concept_b": 60443,
+          "co_count": 3,
+          "pmi": 0.2016,
+          "label_a": "Artificial intelligence and machine learning topics",
+          "label_b": "Requests for technical or mathematical problem-solving"
+        }
+      ]
+    },
+    "df_cf_families": {
+      "n_docs_encoded": 95,
+      "n_tokens_encoded": 70379,
+      "unique_active_concepts": 37,
+      "mean_active_per_doc": 4.579,
+      "entropy_bits": 4.1705,
+      "effective_concepts": 18.01,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58693,
+          "doc_count": 66,
+          "prevalence": 0.69474,
+          "label": "Educational question-and-answer responses"
+        },
+        {
+          "concept_id": 38154,
+          "doc_count": 54,
+          "prevalence": 0.56842,
+          "label": "The word “answer” and answer-related phrasing"
+        },
+        {
+          "concept_id": 41165,
+          "doc_count": 50,
+          "prevalence": 0.52632,
+          "label": "The word “variant” and its inflections"
+        },
+        {
+          "concept_id": 58547,
+          "doc_count": 48,
+          "prevalence": 0.50526,
+          "label": "Quiz and multiple-choice assessment wording"
+        },
+        {
+          "concept_id": 207,
+          "doc_count": 28,
+          "prevalence": 0.29474,
+          "label": "Remaining or continuing over time"
+        },
+        {
+          "concept_id": 4858,
+          "doc_count": 27,
+          "prevalence": 0.28421,
+          "label": "Mathematical invariance and invariants"
+        },
+        {
+          "concept_id": 43740,
+          "doc_count": 19,
+          "prevalence": 0.2,
+          "label": "The word family “relevant / relevance”"
+        },
+        {
+          "concept_id": 37535,
+          "doc_count": 18,
+          "prevalence": 0.18947,
+          "label": "Numbered-list markers and enumerations"
+        },
+        {
+          "concept_id": 39947,
+          "doc_count": 17,
+          "prevalence": 0.17895,
+          "label": "The word “variation” and its translated or inflected forms"
+        },
+        {
+          "concept_id": 26,
+          "doc_count": 17,
+          "prevalence": 0.17895,
+          "label": "Healthcare and medical topics"
+        },
+        {
+          "concept_id": 39864,
+          "doc_count": 7,
+          "prevalence": 0.07368,
+          "label": "The word “Baker”"
+        },
+        {
+          "concept_id": 37559,
+          "doc_count": 7,
+          "prevalence": 0.07368,
+          "label": "Salient numerals, especially two-digit numbers in short fragments"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 40,
+          "concept_b": 37535,
+          "co_count": 5,
+          "pmi": 2.3999,
+          "label_a": "Rail transport and railway-related content",
+          "label_b": "Numbered-list markers and enumerations"
+        },
+        {
+          "concept_a": 26,
+          "concept_b": 37482,
+          "co_count": 3,
+          "pmi": 2.0674,
+          "label_a": "Healthcare and medical topics",
+          "label_b": "The digit 5"
+        },
+        {
+          "concept_a": 4858,
+          "concept_b": 37496,
+          "co_count": 5,
+          "pmi": 1.815,
+          "label_a": "Mathematical invariance and invariants",
+          "label_b": "Change and its word forms/translations"
+        },
+        {
+          "concept_a": 26,
+          "concept_b": 37473,
+          "co_count": 3,
+          "pmi": 1.7454,
+          "label_a": "Healthcare and medical topics",
+          "label_b": "Text or names beginning with V"
+        },
+        {
+          "concept_a": 908,
+          "concept_b": 43740,
+          "co_count": 3,
+          "pmi": 1.585,
+          "label_a": "Mathematical explanations and proofs",
+          "label_b": "The word family “relevant / relevance”"
+        },
+        {
+          "concept_a": 40,
+          "concept_b": 4858,
+          "co_count": 4,
+          "pmi": 1.493,
+          "label_a": "Rail transport and railway-related content",
+          "label_b": "Mathematical invariance and invariants"
+        },
+        {
+          "concept_a": 37655,
+          "concept_b": 39947,
+          "co_count": 3,
+          "pmi": 1.4824,
+          "label_a": "Mentions of “sun” or “solar”",
+          "label_b": "The word “variation” and its translated or inflected forms"
+        },
+        {
+          "concept_a": 4858,
+          "concept_b": 37473,
+          "co_count": 3,
+          "pmi": 1.078,
+          "label_a": "Mathematical invariance and invariants",
+          "label_b": "Text or names beginning with V"
+        },
+        {
+          "concept_a": 26,
+          "concept_b": 207,
+          "co_count": 10,
+          "pmi": 0.997,
+          "label_a": "Healthcare and medical topics",
+          "label_b": "Remaining or continuing over time"
+        },
+        {
+          "concept_a": 908,
+          "concept_b": 58547,
+          "co_count": 5,
+          "pmi": 0.9849,
+          "label_a": "Mathematical explanations and proofs",
+          "label_b": "Quiz and multiple-choice assessment wording"
+        }
+      ]
+    },
+    "df_constellation_train": {
+      "n_docs_encoded": 80,
+      "n_tokens_encoded": 44596,
+      "unique_active_concepts": 11,
+      "mean_active_per_doc": 4.65,
+      "entropy_bits": 2.9122,
+      "effective_concepts": 7.53,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 38806,
+          "doc_count": 80,
+          "prevalence": 1.0,
+          "label": "Mentions of “rule” or “rules”"
+        },
+        {
+          "concept_id": 38422,
+          "doc_count": 76,
+          "prevalence": 0.95,
+          "label": "Mentions of “rule” or “rules”"
+        },
+        {
+          "concept_id": 40519,
+          "doc_count": 63,
+          "prevalence": 0.7875,
+          "label": "Letter–number alphanumeric codes"
+        },
+        {
+          "concept_id": 37527,
+          "doc_count": 53,
+          "prevalence": 0.6625,
+          "label": "Text featuring the letter Q, especially Q-initial words"
+        },
+        {
+          "concept_id": 37484,
+          "doc_count": 28,
+          "prevalence": 0.35,
+          "label": "The numeral 4"
+        },
+        {
+          "concept_id": 37686,
+          "doc_count": 24,
+          "prevalence": 0.3,
+          "label": "The “Ab”/“Ab-” letter sequence, especially at the start of a name or title"
+        },
+        {
+          "concept_id": 38154,
+          "doc_count": 23,
+          "prevalence": 0.2875,
+          "label": "The word “answer” and answer-related phrasing"
+        },
+        {
+          "concept_id": 39144,
+          "doc_count": 18,
+          "prevalence": 0.225,
+          "label": "The word “mode” and its plural"
+        },
+        {
+          "concept_id": 38120,
+          "doc_count": 3,
+          "prevalence": 0.0375,
+          "label": "The word “event(s)” and event-list headings"
+        },
+        {
+          "concept_id": 37482,
+          "doc_count": 2,
+          "prevalence": 0.025,
+          "label": "The digit 5"
+        },
+        {
+          "concept_id": 42025,
+          "doc_count": 2,
+          "prevalence": 0.025,
+          "label": "The word “junction” and its title/name variants"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 37686,
+          "concept_b": 38154,
+          "co_count": 12,
+          "pmi": 0.7984,
+          "label_a": "The “Ab”/“Ab-” letter sequence, especially at the start of a name or title",
+          "label_b": "The word “answer” and answer-related phrasing"
+        },
+        {
+          "concept_a": 37527,
+          "concept_b": 37686,
+          "co_count": 21,
+          "pmi": 0.4014,
+          "label_a": "Text featuring the letter Q, especially Q-initial words",
+          "label_b": "The “Ab”/“Ab-” letter sequence, especially at the start of a name or title"
+        },
+        {
+          "concept_a": 38120,
+          "concept_b": 40519,
+          "co_count": 3,
+          "pmi": 0.3446,
+          "label_a": "The word “event(s)” and event-list headings",
+          "label_b": "Letter–number alphanumeric codes"
+        },
+        {
+          "concept_a": 37484,
+          "concept_b": 37527,
+          "co_count": 21,
+          "pmi": 0.179,
+          "label_a": "The numeral 4",
+          "label_b": "Text featuring the letter Q, especially Q-initial words"
+        },
+        {
+          "concept_a": 37527,
+          "concept_b": 39144,
+          "co_count": 13,
+          "pmi": 0.1245,
+          "label_a": "Text featuring the letter Q, especially Q-initial words",
+          "label_b": "The word “mode” and its plural"
+        },
+        {
+          "concept_a": 39144,
+          "concept_b": 40519,
+          "co_count": 15,
+          "pmi": 0.0816,
+          "label_a": "The word “mode” and its plural",
+          "label_b": "Letter–number alphanumeric codes"
+        },
+        {
+          "concept_a": 38422,
+          "concept_b": 40519,
+          "co_count": 63,
+          "pmi": 0.074,
+          "label_a": "Mentions of “rule” or “rules”",
+          "label_b": "Letter–number alphanumeric codes"
+        },
+        {
+          "concept_a": 38422,
+          "concept_b": 39144,
+          "co_count": 18,
+          "pmi": 0.074,
+          "label_a": "Mentions of “rule” or “rules”",
+          "label_b": "The word “mode” and its plural"
+        },
+        {
+          "concept_a": 38120,
+          "concept_b": 38422,
+          "co_count": 3,
+          "pmi": 0.074,
+          "label_a": "The word “event(s)” and event-list headings",
+          "label_b": "Mentions of “rule” or “rules”"
+        },
+        {
+          "concept_a": 37527,
+          "concept_b": 38422,
+          "co_count": 51,
+          "pmi": 0.0185,
+          "label_a": "Text featuring the letter Q, especially Q-initial words",
+          "label_b": "Mentions of “rule” or “rules”"
+        }
+      ]
+    },
+    "df_distill_bench_recovery": {
+      "n_docs_encoded": 16,
+      "n_tokens_encoded": 4752,
+      "unique_active_concepts": 24,
+      "mean_active_per_doc": 2.938,
+      "entropy_bits": 4.1453,
+      "effective_concepts": 17.69,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 60837,
+          "doc_count": 10,
+          "prevalence": 0.625,
+          "label": "JSON format and its basic use"
+        },
+        {
+          "concept_id": 30681,
+          "doc_count": 4,
+          "prevalence": 0.25,
+          "label": "Software bug reports, feature requests, and issue-status updates"
+        },
+        {
+          "concept_id": 39379,
+          "doc_count": 3,
+          "prevalence": 0.1875,
+          "label": "The word “recovery” and its variants"
+        },
+        {
+          "concept_id": 568,
+          "doc_count": 3,
+          "prevalence": 0.1875,
+          "label": "Decision and its multilingual variants"
+        },
+        {
+          "concept_id": 59652,
+          "doc_count": 3,
+          "prevalence": 0.1875,
+          "label": "Natural-language questions seeking a numerical answer"
+        },
+        {
+          "concept_id": 58663,
+          "doc_count": 3,
+          "prevalence": 0.1875,
+          "label": "“What is/was” factual lookup questions"
+        },
+        {
+          "concept_id": 37525,
+          "doc_count": 2,
+          "prevalence": 0.125,
+          "label": "Mentions of the number 13"
+        },
+        {
+          "concept_id": 37481,
+          "doc_count": 2,
+          "prevalence": 0.125,
+          "label": "Digit 6"
+        },
+        {
+          "concept_id": 41135,
+          "doc_count": 2,
+          "prevalence": 0.125,
+          "label": "Admit/admission word family"
+        },
+        {
+          "concept_id": 37538,
+          "doc_count": 1,
+          "prevalence": 0.0625,
+          "label": "Percentage / percent expressions"
+        },
+        {
+          "concept_id": 37559,
+          "doc_count": 1,
+          "prevalence": 0.0625,
+          "label": "Salient numerals, especially two-digit numbers in short fragments"
+        },
+        {
+          "concept_id": 37544,
+          "doc_count": 1,
+          "prevalence": 0.0625,
+          "label": "Occurrences of the number 14"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 58663,
+          "concept_b": 59652,
+          "co_count": 3,
+          "pmi": 2.415,
+          "label_a": "“What is/was” factual lookup questions",
+          "label_b": "Natural-language questions seeking a numerical answer"
+        },
+        {
+          "concept_a": 568,
+          "concept_b": 60837,
+          "co_count": 3,
+          "pmi": 0.6781,
+          "label_a": "Decision and its multilingual variants",
+          "label_b": "JSON format and its basic use"
+        },
+        {
+          "concept_a": 39379,
+          "concept_b": 60837,
+          "co_count": 3,
+          "pmi": 0.6781,
+          "label_a": "The word “recovery” and its variants",
+          "label_b": "JSON format and its basic use"
+        }
+      ]
+    },
+    "df_mrmb_train": {
+      "n_docs_encoded": 59,
+      "n_tokens_encoded": 23280,
+      "unique_active_concepts": 19,
+      "mean_active_per_doc": 2.898,
+      "entropy_bits": 3.3479,
+      "effective_concepts": 10.18,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 71,
+          "doc_count": 49,
+          "prevalence": 0.83051,
+          "label": "Doing again or bringing back (recurrence and restoration)"
+        },
+        {
+          "concept_id": 42402,
+          "doc_count": 25,
+          "prevalence": 0.42373,
+          "label": "The word “scope” and its usage"
+        },
+        {
+          "concept_id": 60837,
+          "doc_count": 21,
+          "prevalence": 0.35593,
+          "label": "JSON format and its basic use"
+        },
+        {
+          "concept_id": 30681,
+          "doc_count": 15,
+          "prevalence": 0.25424,
+          "label": "Software bug reports, feature requests, and issue-status updates"
+        },
+        {
+          "concept_id": 221,
+          "doc_count": 14,
+          "prevalence": 0.23729,
+          "label": "Return / coming back"
+        },
+        {
+          "concept_id": 17494,
+          "doc_count": 10,
+          "prevalence": 0.16949,
+          "label": "Workflow and workflow management technology"
+        },
+        {
+          "concept_id": 37482,
+          "doc_count": 6,
+          "prevalence": 0.10169,
+          "label": "The digit 5"
+        },
+        {
+          "concept_id": 568,
+          "doc_count": 6,
+          "prevalence": 0.10169,
+          "label": "Decision and its multilingual variants"
+        },
+        {
+          "concept_id": 38352,
+          "doc_count": 5,
+          "prevalence": 0.08475,
+          "label": "The word “action” and its variants"
+        },
+        {
+          "concept_id": 41406,
+          "doc_count": 4,
+          "prevalence": 0.0678,
+          "label": "The word “missing”"
+        },
+        {
+          "concept_id": 37480,
+          "doc_count": 4,
+          "prevalence": 0.0678,
+          "label": "The digit 7"
+        },
+        {
+          "concept_id": 37481,
+          "doc_count": 3,
+          "prevalence": 0.05085,
+          "label": "Digit 6"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 37481,
+          "concept_b": 38352,
+          "co_count": 3,
+          "pmi": 3.5607,
+          "label_a": "Digit 6",
+          "label_b": "The word “action” and its variants"
+        },
+        {
+          "concept_a": 568,
+          "concept_b": 41406,
+          "co_count": 4,
+          "pmi": 3.2977,
+          "label_a": "Decision and its multilingual variants",
+          "label_b": "The word “missing”"
+        },
+        {
+          "concept_a": 221,
+          "concept_b": 37480,
+          "co_count": 4,
+          "pmi": 2.0753,
+          "label_a": "Return / coming back",
+          "label_b": "The digit 7"
+        },
+        {
+          "concept_a": 568,
+          "concept_b": 30681,
+          "co_count": 6,
+          "pmi": 1.9758,
+          "label_a": "Decision and its multilingual variants",
+          "label_b": "Software bug reports, feature requests, and issue-status updates"
+        },
+        {
+          "concept_a": 30681,
+          "concept_b": 41406,
+          "co_count": 4,
+          "pmi": 1.9758,
+          "label_a": "Software bug reports, feature requests, and issue-status updates",
+          "label_b": "The word “missing”"
+        },
+        {
+          "concept_a": 221,
+          "concept_b": 17494,
+          "co_count": 9,
+          "pmi": 1.9233,
+          "label_a": "Return / coming back",
+          "label_b": "Workflow and workflow management technology"
+        },
+        {
+          "concept_a": 30681,
+          "concept_b": 38352,
+          "co_count": 4,
+          "pmi": 1.6538,
+          "label_a": "Software bug reports, feature requests, and issue-status updates",
+          "label_b": "The word “action” and its variants"
+        },
+        {
+          "concept_a": 37480,
+          "concept_b": 60837,
+          "co_count": 4,
+          "pmi": 1.4903,
+          "label_a": "The digit 7",
+          "label_b": "JSON format and its basic use"
+        },
+        {
+          "concept_a": 41406,
+          "concept_b": 60837,
+          "co_count": 4,
+          "pmi": 1.4903,
+          "label_a": "The word “missing”",
+          "label_b": "JSON format and its basic use"
+        },
+        {
+          "concept_a": 38352,
+          "concept_b": 42402,
+          "co_count": 5,
+          "pmi": 1.2388,
+          "label_a": "The word “action” and its variants",
+          "label_b": "The word “scope” and its usage"
+        }
+      ]
+    },
+    "df_prime_rlm_smoldata": {
+      "n_docs_encoded": 10,
+      "n_tokens_encoded": 1437,
+      "unique_active_concepts": 25,
+      "mean_active_per_doc": 7.0,
+      "entropy_bits": 3.9744,
+      "effective_concepts": 15.72,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 42,
+          "doc_count": 10,
+          "prevalence": 1.0,
+          "label": "Money and monetary matters"
+        },
+        {
+          "concept_id": 49961,
+          "doc_count": 10,
+          "prevalence": 1.0,
+          "label": "“USD” abbreviation and currency code"
+        },
+        {
+          "concept_id": 37831,
+          "doc_count": 8,
+          "prevalence": 0.8,
+          "label": "“Calculate” and calculation vocabulary"
+        },
+        {
+          "concept_id": 25090,
+          "doc_count": 8,
+          "prevalence": 0.8,
+          "label": "Explaining quantitative calculations and statistical reasoning"
+        },
+        {
+          "concept_id": 246,
+          "doc_count": 7,
+          "prevalence": 0.7,
+          "label": "Explaining errors and correcting incorrect solutions"
+        },
+        {
+          "concept_id": 59652,
+          "doc_count": 4,
+          "prevalence": 0.4,
+          "label": "Natural-language questions seeking a numerical answer"
+        },
+        {
+          "concept_id": 7795,
+          "doc_count": 3,
+          "prevalence": 0.3,
+          "label": "Numerical rounding"
+        },
+        {
+          "concept_id": 58457,
+          "doc_count": 2,
+          "prevalence": 0.2,
+          "label": "Detailed, step-by-step problem-solving advice"
+        },
+        {
+          "concept_id": 41387,
+          "doc_count": 2,
+          "prevalence": 0.2,
+          "label": "The word “currency” and its uses"
+        },
+        {
+          "concept_id": 7426,
+          "doc_count": 1,
+          "prevalence": 0.1,
+          "label": "Event tickets and ticketing"
+        },
+        {
+          "concept_id": 37655,
+          "doc_count": 1,
+          "prevalence": 0.1,
+          "label": "Mentions of “sun” or “solar”"
+        },
+        {
+          "concept_id": 37890,
+          "doc_count": 1,
+          "prevalence": 0.1,
+          "label": "The word “block” and its uses"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 7795,
+          "concept_b": 25090,
+          "co_count": 3,
+          "pmi": 0.3219,
+          "label_a": "Numerical rounding",
+          "label_b": "Explaining quantitative calculations and statistical reasoning"
+        },
+        {
+          "concept_a": 7795,
+          "concept_b": 37831,
+          "co_count": 3,
+          "pmi": 0.3219,
+          "label_a": "Numerical rounding",
+          "label_b": "“Calculate” and calculation vocabulary"
+        },
+        {
+          "concept_a": 25090,
+          "concept_b": 37831,
+          "co_count": 7,
+          "pmi": 0.1293,
+          "label_a": "Explaining quantitative calculations and statistical reasoning",
+          "label_b": "“Calculate” and calculation vocabulary"
+        },
+        {
+          "concept_a": 246,
+          "concept_b": 37831,
+          "co_count": 6,
+          "pmi": 0.0995,
+          "label_a": "Explaining errors and correcting incorrect solutions",
+          "label_b": "“Calculate” and calculation vocabulary"
+        },
+        {
+          "concept_a": 42,
+          "concept_b": 49961,
+          "co_count": 10,
+          "pmi": 0.0,
+          "label_a": "Money and monetary matters",
+          "label_b": "“USD” abbreviation and currency code"
+        },
+        {
+          "concept_a": 42,
+          "concept_b": 25090,
+          "co_count": 8,
+          "pmi": 0.0,
+          "label_a": "Money and monetary matters",
+          "label_b": "Explaining quantitative calculations and statistical reasoning"
+        },
+        {
+          "concept_a": 42,
+          "concept_b": 37831,
+          "co_count": 8,
+          "pmi": 0.0,
+          "label_a": "Money and monetary matters",
+          "label_b": "“Calculate” and calculation vocabulary"
+        },
+        {
+          "concept_a": 25090,
+          "concept_b": 49961,
+          "co_count": 8,
+          "pmi": 0.0,
+          "label_a": "Explaining quantitative calculations and statistical reasoning",
+          "label_b": "“USD” abbreviation and currency code"
+        },
+        {
+          "concept_a": 37831,
+          "concept_b": 49961,
+          "co_count": 8,
+          "pmi": 0.0,
+          "label_a": "“Calculate” and calculation vocabulary",
+          "label_b": "“USD” abbreviation and currency code"
+        },
+        {
+          "concept_a": 42,
+          "concept_b": 246,
+          "co_count": 7,
+          "pmi": 0.0,
+          "label_a": "Money and monetary matters",
+          "label_b": "Explaining errors and correcting incorrect solutions"
+        }
+      ]
+    },
+    "df_wiki_compact_cited": {
+      "n_docs_encoded": 100,
+      "n_tokens_encoded": 17004,
+      "unique_active_concepts": 129,
+      "mean_active_per_doc": 7.52,
+      "entropy_bits": 5.9366,
+      "effective_concepts": 61.25,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58663,
+          "doc_count": 78,
+          "prevalence": 0.78,
+          "label": "“What is/was” factual lookup questions"
+        },
+        {
+          "concept_id": 42371,
+          "doc_count": 68,
+          "prevalence": 0.68,
+          "label": "The word “threshold” and its translations or compounds"
+        },
+        {
+          "concept_id": 38542,
+          "doc_count": 56,
+          "prevalence": 0.56,
+          "label": "The word “active” and its inflected forms"
+        },
+        {
+          "concept_id": 38870,
+          "doc_count": 23,
+          "prevalence": 0.23,
+          "label": "The word “peak” and its compounds"
+        },
+        {
+          "concept_id": 43989,
+          "doc_count": 23,
+          "prevalence": 0.23,
+          "label": "The word “active” and its multilingual variants"
+        },
+        {
+          "concept_id": 26,
+          "doc_count": 18,
+          "prevalence": 0.18,
+          "label": "Healthcare and medical topics"
+        },
+        {
+          "concept_id": 7953,
+          "doc_count": 16,
+          "prevalence": 0.16,
+          "label": "Electronic health records (EHRs) and their use in healthcare"
+        },
+        {
+          "concept_id": 41223,
+          "doc_count": 15,
+          "prevalence": 0.15,
+          "label": "The word “primary” and its variants"
+        },
+        {
+          "concept_id": 39132,
+          "doc_count": 14,
+          "prevalence": 0.14,
+          "label": "The word “target” and its lexical variants"
+        },
+        {
+          "concept_id": 39000,
+          "doc_count": 14,
+          "prevalence": 0.14,
+          "label": "The word “solar”"
+        },
+        {
+          "concept_id": 37655,
+          "doc_count": 14,
+          "prevalence": 0.14,
+          "label": "Mentions of “sun” or “solar”"
+        },
+        {
+          "concept_id": 78,
+          "doc_count": 12,
+          "prevalence": 0.12,
+          "label": "Water and mentions of water"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 3,
+          "concept_b": 38468,
+          "co_count": 4,
+          "pmi": 4.6439,
+          "label_a": "Sea and maritime-related content",
+          "label_b": "The word “port” and port-related places or facilities"
+        },
+        {
+          "concept_a": 3,
+          "concept_b": 41132,
+          "co_count": 4,
+          "pmi": 4.6439,
+          "label_a": "Sea and maritime-related content",
+          "label_b": "Harbor/harbour and translated forms"
+        },
+        {
+          "concept_a": 38468,
+          "concept_b": 41132,
+          "co_count": 4,
+          "pmi": 4.6439,
+          "label_a": "The word “port” and port-related places or facilities",
+          "label_b": "Harbor/harbour and translated forms"
+        },
+        {
+          "concept_a": 3,
+          "concept_b": 135,
+          "co_count": 3,
+          "pmi": 4.6439,
+          "label_a": "Sea and maritime-related content",
+          "label_b": "North / northern direction and its multilingual equivalents"
+        },
+        {
+          "concept_a": 3,
+          "concept_b": 5527,
+          "co_count": 3,
+          "pmi": 4.6439,
+          "label_a": "Sea and maritime-related content",
+          "label_b": "Tons as a unit of measurement and conversion"
+        },
+        {
+          "concept_a": 135,
+          "concept_b": 38468,
+          "co_count": 3,
+          "pmi": 4.6439,
+          "label_a": "North / northern direction and its multilingual equivalents",
+          "label_b": "The word “port” and port-related places or facilities"
+        },
+        {
+          "concept_a": 135,
+          "concept_b": 41132,
+          "co_count": 3,
+          "pmi": 4.6439,
+          "label_a": "North / northern direction and its multilingual equivalents",
+          "label_b": "Harbor/harbour and translated forms"
+        },
+        {
+          "concept_a": 4107,
+          "concept_b": 37513,
+          "co_count": 3,
+          "pmi": 4.6439,
+          "label_a": "Stack Exchange network and its communities",
+          "label_b": "Awards and award-related text"
+        },
+        {
+          "concept_a": 5527,
+          "concept_b": 38468,
+          "co_count": 3,
+          "pmi": 4.6439,
+          "label_a": "Tons as a unit of measurement and conversion",
+          "label_b": "The word “port” and port-related places or facilities"
+        },
+        {
+          "concept_a": 5527,
+          "concept_b": 41132,
+          "co_count": 3,
+          "pmi": 4.6439,
+          "label_a": "Tons as a unit of measurement and conversion",
+          "label_b": "Harbor/harbour and translated forms"
+        }
+      ]
+    },
+    "r3_prefclean_helpsteer2_clean": {
+      "n_docs_encoded": 34,
+      "n_tokens_encoded": 15123,
+      "unique_active_concepts": 336,
+      "mean_active_per_doc": 11.441,
+      "entropy_bits": 8.3031,
+      "effective_concepts": 315.86,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 39084,
+          "doc_count": 5,
+          "prevalence": 0.14706,
+          "label": "“User” and translated or compound forms"
+        },
+        {
+          "concept_id": 45785,
+          "doc_count": 4,
+          "prevalence": 0.11765,
+          "label": "The word “prompt” and its forms"
+        },
+        {
+          "concept_id": 208,
+          "doc_count": 3,
+          "prevalence": 0.08824,
+          "label": "Advantages and benefits"
+        },
+        {
+          "concept_id": 376,
+          "doc_count": 3,
+          "prevalence": 0.08824,
+          "label": "Fakeness, counterfeits, and deception"
+        },
+        {
+          "concept_id": 38243,
+          "doc_count": 3,
+          "prevalence": 0.08824,
+          "label": "Question-related wording (especially “question(s)”)"
+        },
+        {
+          "concept_id": 38732,
+          "doc_count": 3,
+          "prevalence": 0.08824,
+          "label": "The word “response” and its forms"
+        },
+        {
+          "concept_id": 37585,
+          "doc_count": 3,
+          "prevalence": 0.08824,
+          "label": "The word “design” and its translations/inflections"
+        },
+        {
+          "concept_id": 38245,
+          "doc_count": 3,
+          "prevalence": 0.08824,
+          "label": "The word “help” and related forms"
+        },
+        {
+          "concept_id": 58944,
+          "doc_count": 3,
+          "prevalence": 0.08824,
+          "label": "Structured explanatory text with numbered or bulleted lists"
+        },
+        {
+          "concept_id": 42066,
+          "doc_count": 2,
+          "prevalence": 0.05882,
+          "label": "The text sequence “AI” (case-insensitive)"
+        },
+        {
+          "concept_id": 44684,
+          "doc_count": 2,
+          "prevalence": 0.05882,
+          "label": "The word “help” and its translated equivalents"
+        },
+        {
+          "concept_id": 43514,
+          "doc_count": 2,
+          "prevalence": 0.05882,
+          "label": "Meaning and use of “appropriate” (suitable or proper)"
+        }
+      ],
+      "top_cooccurrence_pmi": []
+    },
+    "r3_prefclean_helpsteer2_disagree": {
+      "n_docs_encoded": 33,
+      "n_tokens_encoded": 15649,
+      "unique_active_concepts": 269,
+      "mean_active_per_doc": 9.485,
+      "entropy_bits": 7.9697,
+      "effective_concepts": 250.68,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 45785,
+          "doc_count": 6,
+          "prevalence": 0.18182,
+          "label": "The word “prompt” and its forms"
+        },
+        {
+          "concept_id": 39084,
+          "doc_count": 4,
+          "prevalence": 0.12121,
+          "label": "“User” and translated or compound forms"
+        },
+        {
+          "concept_id": 4107,
+          "doc_count": 4,
+          "prevalence": 0.12121,
+          "label": "Stack Exchange network and its communities"
+        },
+        {
+          "concept_id": 38243,
+          "doc_count": 4,
+          "prevalence": 0.12121,
+          "label": "Question-related wording (especially “question(s)”)"
+        },
+        {
+          "concept_id": 38334,
+          "doc_count": 3,
+          "prevalence": 0.09091,
+          "label": "Mentions of “risk” and risk-related concepts"
+        },
+        {
+          "concept_id": 43696,
+          "doc_count": 2,
+          "prevalence": 0.06061,
+          "label": "Forms of “encourage” and “discourage”"
+        },
+        {
+          "concept_id": 42630,
+          "doc_count": 2,
+          "prevalence": 0.06061,
+          "label": "The word “question” and its equivalents"
+        },
+        {
+          "concept_id": 60443,
+          "doc_count": 2,
+          "prevalence": 0.06061,
+          "label": "Requests for technical or mathematical problem-solving"
+        },
+        {
+          "concept_id": 39159,
+          "doc_count": 2,
+          "prevalence": 0.06061,
+          "label": "The word “explain” and its forms"
+        },
+        {
+          "concept_id": 39773,
+          "doc_count": 2,
+          "prevalence": 0.06061,
+          "label": "The word “summary” and its equivalents"
+        },
+        {
+          "concept_id": 39366,
+          "doc_count": 2,
+          "prevalence": 0.06061,
+          "label": "The word “implement” and its forms"
+        },
+        {
+          "concept_id": 39475,
+          "doc_count": 2,
+          "prevalence": 0.06061,
+          "label": "The word “question(s)”"
+        }
+      ],
+      "top_cooccurrence_pmi": []
+    },
+    "r3_prefclean_ultrafeedback": {
+      "n_docs_encoded": 33,
+      "n_tokens_encoded": 9734,
+      "unique_active_concepts": 211,
+      "mean_active_per_doc": 8.667,
+      "entropy_bits": 7.3916,
+      "effective_concepts": 167.91,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 18,
+          "doc_count": 11,
+          "prevalence": 0.33333,
+          "label": "Mentions of two or a pair"
+        },
+        {
+          "concept_id": 38154,
+          "doc_count": 10,
+          "prevalence": 0.30303,
+          "label": "The word “answer” and answer-related phrasing"
+        },
+        {
+          "concept_id": 246,
+          "doc_count": 7,
+          "prevalence": 0.21212,
+          "label": "Explaining errors and correcting incorrect solutions"
+        },
+        {
+          "concept_id": 58352,
+          "doc_count": 7,
+          "prevalence": 0.21212,
+          "label": "Text asking or explaining the difference between things"
+        },
+        {
+          "concept_id": 58547,
+          "doc_count": 6,
+          "prevalence": 0.18182,
+          "label": "Quiz and multiple-choice assessment wording"
+        },
+        {
+          "concept_id": 35,
+          "doc_count": 6,
+          "prevalence": 0.18182,
+          "label": "Animal-related content"
+        },
+        {
+          "concept_id": 58693,
+          "doc_count": 5,
+          "prevalence": 0.15152,
+          "label": "Educational question-and-answer responses"
+        },
+        {
+          "concept_id": 63,
+          "doc_count": 4,
+          "prevalence": 0.12121,
+          "label": "Absence and negation (especially “without” / “no”)"
+        },
+        {
+          "concept_id": 37967,
+          "doc_count": 3,
+          "prevalence": 0.09091,
+          "label": "The word “gas”"
+        },
+        {
+          "concept_id": 3,
+          "doc_count": 3,
+          "prevalence": 0.09091,
+          "label": "Sea and maritime-related content"
+        },
+        {
+          "concept_id": 37545,
+          "doc_count": 3,
+          "prevalence": 0.09091,
+          "label": "Negation markers, especially “not” and contractions"
+        },
+        {
+          "concept_id": 58420,
+          "doc_count": 3,
+          "prevalence": 0.09091,
+          "label": "Explanatory prose about technical and scientific concepts"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 58352,
+          "concept_b": 58547,
+          "co_count": 3,
+          "pmi": 1.237,
+          "label_a": "Text asking or explaining the difference between things",
+          "label_b": "Quiz and multiple-choice assessment wording"
+        },
+        {
+          "concept_a": 18,
+          "concept_b": 58352,
+          "co_count": 4,
+          "pmi": 0.7776,
+          "label_a": "Mentions of two or a pair",
+          "label_b": "Text asking or explaining the difference between things"
+        },
+        {
+          "concept_a": 18,
+          "concept_b": 35,
+          "co_count": 3,
+          "pmi": 0.585,
+          "label_a": "Mentions of two or a pair",
+          "label_b": "Animal-related content"
+        },
+        {
+          "concept_a": 18,
+          "concept_b": 246,
+          "co_count": 3,
+          "pmi": 0.3626,
+          "label_a": "Mentions of two or a pair",
+          "label_b": "Explaining errors and correcting incorrect solutions"
+        }
+      ]
+    },
+    "r4_deshuffle_papers": {
+      "n_docs_encoded": 60,
+      "n_tokens_encoded": 38980,
+      "unique_active_concepts": 283,
+      "mean_active_per_doc": 8.783,
+      "entropy_bits": 7.3588,
+      "effective_concepts": 164.15,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58420,
+          "doc_count": 31,
+          "prevalence": 0.51667,
+          "label": "Explanatory prose about technical and scientific concepts"
+        },
+        {
+          "concept_id": 1823,
+          "doc_count": 24,
+          "prevalence": 0.4,
+          "label": "Artificial intelligence and machine learning topics"
+        },
+        {
+          "concept_id": 2268,
+          "doc_count": 22,
+          "prevalence": 0.36667,
+          "label": "Technical and mathematical literature references"
+        },
+        {
+          "concept_id": 38194,
+          "doc_count": 21,
+          "prevalence": 0.35,
+          "label": "Mentions of “paper”"
+        },
+        {
+          "concept_id": 210,
+          "doc_count": 13,
+          "prevalence": 0.21667,
+          "label": "Neuroscience and nervous-system topics"
+        },
+        {
+          "concept_id": 58432,
+          "doc_count": 12,
+          "prevalence": 0.2,
+          "label": "Scholarly and technical research writing"
+        },
+        {
+          "concept_id": 9129,
+          "doc_count": 9,
+          "prevalence": 0.15,
+          "label": "Neural networks and related concepts"
+        },
+        {
+          "concept_id": 60839,
+          "doc_count": 8,
+          "prevalence": 0.13333,
+          "label": "Questions and explanations about technical research papers"
+        },
+        {
+          "concept_id": 39261,
+          "doc_count": 7,
+          "prevalence": 0.11667,
+          "label": "Predicting and prediction"
+        },
+        {
+          "concept_id": 58492,
+          "doc_count": 7,
+          "prevalence": 0.11667,
+          "label": "Long-form informational prose"
+        },
+        {
+          "concept_id": 5848,
+          "doc_count": 6,
+          "prevalence": 0.1,
+          "label": "Papers and publications"
+        },
+        {
+          "concept_id": 58403,
+          "doc_count": 6,
+          "prevalence": 0.1,
+          "label": "Detailed technical or academic questions seeking explanation"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 997,
+          "concept_b": 46395,
+          "co_count": 3,
+          "pmi": 3.9069,
+          "label_a": "Disadvantages and drawbacks (including multilingual mentions)",
+          "label_b": "“Limitation(s)” and questions or discussion about constraints and shortcomings"
+        },
+        {
+          "concept_a": 58492,
+          "concept_b": 58919,
+          "co_count": 3,
+          "pmi": 3.0995,
+          "label_a": "Long-form informational prose",
+          "label_b": "Long, article-like text passages"
+        },
+        {
+          "concept_a": 210,
+          "concept_b": 2885,
+          "co_count": 4,
+          "pmi": 2.2065,
+          "label_a": "Neuroscience and nervous-system topics",
+          "label_b": "Cognitive psychology topics and research"
+        },
+        {
+          "concept_a": 10248,
+          "concept_b": 38194,
+          "co_count": 3,
+          "pmi": 1.5146,
+          "label_a": "Classical artificial intelligence concepts and methods",
+          "label_b": "Mentions of “paper”"
+        },
+        {
+          "concept_a": 2268,
+          "concept_b": 6686,
+          "co_count": 3,
+          "pmi": 1.4475,
+          "label_a": "Technical and mathematical literature references",
+          "label_b": "Unresolved mathematical and theoretical-computer-science problems"
+        },
+        {
+          "concept_a": 2268,
+          "concept_b": 38859,
+          "co_count": 3,
+          "pmi": 1.4475,
+          "label_a": "Technical and mathematical literature references",
+          "label_b": "The word “agent” or “agents”"
+        },
+        {
+          "concept_a": 38194,
+          "concept_b": 58572,
+          "co_count": 3,
+          "pmi": 1.0995,
+          "label_a": "Mentions of “paper”",
+          "label_b": "Research-study findings and conclusions"
+        },
+        {
+          "concept_a": 1765,
+          "concept_b": 58420,
+          "co_count": 3,
+          "pmi": 0.9527,
+          "label_a": "Disease-related text, especially list-of-diseases headings",
+          "label_b": "Explanatory prose about technical and scientific concepts"
+        },
+        {
+          "concept_a": 37912,
+          "concept_b": 58420,
+          "co_count": 3,
+          "pmi": 0.9527,
+          "label_a": "The word “data” and its usage",
+          "label_b": "Explanatory prose about technical and scientific concepts"
+        },
+        {
+          "concept_a": 5848,
+          "concept_b": 38194,
+          "co_count": 4,
+          "pmi": 0.9296,
+          "label_a": "Papers and publications",
+          "label_b": "Mentions of “paper”"
+        }
+      ]
+    },
+    "r4_hotpotqa_multihop": {
+      "n_docs_encoded": 120,
+      "n_tokens_encoded": 81324,
+      "unique_active_concepts": 710,
+      "mean_active_per_doc": 10.208,
+      "entropy_bits": 8.3604,
+      "effective_concepts": 328.65,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58492,
+          "doc_count": 115,
+          "prevalence": 0.95833,
+          "label": "Long-form informational prose"
+        },
+        {
+          "concept_id": 58919,
+          "doc_count": 60,
+          "prevalence": 0.5,
+          "label": "Long, article-like text passages"
+        },
+        {
+          "concept_id": 58380,
+          "doc_count": 40,
+          "prevalence": 0.33333,
+          "label": "Detailed encyclopedia-style factual prose"
+        },
+        {
+          "concept_id": 6,
+          "doc_count": 26,
+          "prevalence": 0.21667,
+          "label": "Film and cinema-related content"
+        },
+        {
+          "concept_id": 58437,
+          "doc_count": 26,
+          "prevalence": 0.21667,
+          "label": "Factual questions / interrogative prompts"
+        },
+        {
+          "concept_id": 2,
+          "doc_count": 22,
+          "prevalence": 0.18333,
+          "label": "Music and music-related content"
+        },
+        {
+          "concept_id": 332,
+          "doc_count": 17,
+          "prevalence": 0.14167,
+          "label": "Entity-dense, encyclopedic reference text"
+        },
+        {
+          "concept_id": 1,
+          "doc_count": 13,
+          "prevalence": 0.10833,
+          "label": "Women and female figures"
+        },
+        {
+          "concept_id": 59299,
+          "doc_count": 11,
+          "prevalence": 0.09167,
+          "label": "Long-form, structured informational text"
+        },
+        {
+          "concept_id": 17,
+          "doc_count": 8,
+          "prevalence": 0.06667,
+          "label": "Universities and colleges / higher education"
+        },
+        {
+          "concept_id": 0,
+          "doc_count": 7,
+          "prevalence": 0.05833,
+          "label": "UK- and Britain-related content"
+        },
+        {
+          "concept_id": 46,
+          "doc_count": 6,
+          "prevalence": 0.05,
+          "label": "Botany and plant-related content"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 46,
+          "concept_b": 318,
+          "co_count": 3,
+          "pmi": 4.3219,
+          "label_a": "Botany and plant-related content",
+          "label_b": "Biological genus classification and identification"
+        },
+        {
+          "concept_a": 17,
+          "concept_b": 475,
+          "co_count": 3,
+          "pmi": 3.9069,
+          "label_a": "Universities and colleges / higher education",
+          "label_b": "Universities and higher education"
+        },
+        {
+          "concept_a": 2,
+          "concept_b": 54,
+          "co_count": 5,
+          "pmi": 2.4475,
+          "label_a": "Music and music-related content",
+          "label_b": "Music-album references and text"
+        },
+        {
+          "concept_a": 6,
+          "concept_b": 101,
+          "co_count": 4,
+          "pmi": 1.8845,
+          "label_a": "Film and cinema-related content",
+          "label_b": "Actors and casting roles in film and television"
+        },
+        {
+          "concept_a": 6,
+          "concept_b": 105,
+          "co_count": 3,
+          "pmi": 1.7914,
+          "label_a": "Film and cinema-related content",
+          "label_b": "Horror and macabre media"
+        },
+        {
+          "concept_a": 46,
+          "concept_b": 58437,
+          "co_count": 4,
+          "pmi": 1.6215,
+          "label_a": "Botany and plant-related content",
+          "label_b": "Factual questions / interrogative prompts"
+        },
+        {
+          "concept_a": 5,
+          "concept_b": 58380,
+          "co_count": 3,
+          "pmi": 1.585,
+          "label_a": "France- and French-related topics",
+          "label_b": "Detailed encyclopedia-style factual prose"
+        },
+        {
+          "concept_a": 205,
+          "concept_b": 58380,
+          "co_count": 3,
+          "pmi": 1.585,
+          "label_a": "Tennis-related text",
+          "label_b": "Detailed encyclopedia-style factual prose"
+        },
+        {
+          "concept_a": 6,
+          "concept_b": 512,
+          "co_count": 3,
+          "pmi": 1.4695,
+          "label_a": "Film and cinema-related content",
+          "label_b": "Documentary films"
+        },
+        {
+          "concept_a": 37477,
+          "concept_b": 58380,
+          "co_count": 3,
+          "pmi": 1.1699,
+          "label_a": "Numeral 8",
+          "label_b": "Detailed encyclopedia-style factual prose"
+        }
+      ]
+    },
+    "r4_skyrl_sql": {
+      "n_docs_encoded": 100,
+      "n_tokens_encoded": 76982,
+      "unique_active_concepts": 285,
+      "mean_active_per_doc": 7.55,
+      "entropy_bits": 6.7732,
+      "effective_concepts": 109.38,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 1079,
+          "doc_count": 99,
+          "prevalence": 0.99,
+          "label": "SQL and relational databases"
+        },
+        {
+          "concept_id": 1243,
+          "doc_count": 59,
+          "prevalence": 0.59,
+          "label": "Database-related concepts and text"
+        },
+        {
+          "concept_id": 42817,
+          "doc_count": 23,
+          "prevalence": 0.23,
+          "label": "The word “table” and its plural across contexts"
+        },
+        {
+          "concept_id": 58457,
+          "doc_count": 19,
+          "prevalence": 0.19,
+          "label": "Detailed, step-by-step problem-solving advice"
+        },
+        {
+          "concept_id": 58492,
+          "doc_count": 18,
+          "prevalence": 0.18,
+          "label": "Long-form informational prose"
+        },
+        {
+          "concept_id": 58384,
+          "doc_count": 16,
+          "prevalence": 0.16,
+          "label": "Enumerated list and checklist structure"
+        },
+        {
+          "concept_id": 39084,
+          "doc_count": 16,
+          "prevalence": 0.16,
+          "label": "“User” and translated or compound forms"
+        },
+        {
+          "concept_id": 76,
+          "doc_count": 15,
+          "prevalence": 0.15,
+          "label": "Multilingual superlatives (most, -est, greatest)"
+        },
+        {
+          "concept_id": 6399,
+          "doc_count": 14,
+          "prevalence": 0.14,
+          "label": "Microsoft SQL Server topics and usage"
+        },
+        {
+          "concept_id": 332,
+          "doc_count": 13,
+          "prevalence": 0.13,
+          "label": "Entity-dense, encyclopedic reference text"
+        },
+        {
+          "concept_id": 198,
+          "doc_count": 13,
+          "prevalence": 0.13,
+          "label": "The concept and calculation of averages (means)"
+        },
+        {
+          "concept_id": 12,
+          "doc_count": 12,
+          "prevalence": 0.12,
+          "label": "Mentions or depicts the number three"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 58919,
+          "concept_b": 60443,
+          "co_count": 3,
+          "pmi": 3.4215,
+          "label_a": "Long, article-like text passages",
+          "label_b": "Requests for technical or mathematical problem-solving"
+        },
+        {
+          "concept_a": 6699,
+          "concept_b": 37482,
+          "co_count": 3,
+          "pmi": 3.3219,
+          "label_a": "SQL (Structured Query Language) and its use with databases",
+          "label_b": "The digit 5"
+        },
+        {
+          "concept_a": 38491,
+          "concept_b": 43246,
+          "co_count": 6,
+          "pmi": 3.2288,
+          "label_a": "The word “access” and its equivalents",
+          "label_b": "The word “Access” and names or topics containing it"
+        },
+        {
+          "concept_a": 15202,
+          "concept_b": 38491,
+          "co_count": 4,
+          "pmi": 3.0589,
+          "label_a": "Microsoft Access database topics and how-to questions",
+          "label_b": "The word “access” and its equivalents"
+        },
+        {
+          "concept_a": 15202,
+          "concept_b": 43246,
+          "co_count": 4,
+          "pmi": 3.0589,
+          "label_a": "Microsoft Access database topics and how-to questions",
+          "label_b": "The word “Access” and names or topics containing it"
+        },
+        {
+          "concept_a": 198,
+          "concept_b": 4789,
+          "co_count": 3,
+          "pmi": 2.9434,
+          "label_a": "The concept and calculation of averages (means)",
+          "label_b": "Averages and calculating means"
+        },
+        {
+          "concept_a": 37479,
+          "concept_b": 59652,
+          "co_count": 3,
+          "pmi": 2.8365,
+          "label_a": "Names and naming",
+          "label_b": "Natural-language questions seeking a numerical answer"
+        },
+        {
+          "concept_a": 76,
+          "concept_b": 37616,
+          "co_count": 3,
+          "pmi": 2.737,
+          "label_a": "Multilingual superlatives (most, -est, greatest)",
+          "label_b": "The word “type” and type/category labels"
+        },
+        {
+          "concept_a": 58492,
+          "concept_b": 58919,
+          "co_count": 4,
+          "pmi": 2.4739,
+          "label_a": "Long-form informational prose",
+          "label_b": "Long, article-like text passages"
+        },
+        {
+          "concept_a": 37746,
+          "concept_b": 58457,
+          "co_count": 3,
+          "pmi": 2.3959,
+          "label_a": "The word “project” and its translations",
+          "label_b": "Detailed, step-by-step problem-solving advice"
+        }
+      ]
+    },
+    "r4_uncertainty_bench": {
+      "n_docs_encoded": 120,
+      "n_tokens_encoded": 22612,
+      "unique_active_concepts": 880,
+      "mean_active_per_doc": 13.325,
+      "entropy_bits": 8.6531,
+      "effective_concepts": 402.57,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58547,
+          "doc_count": 102,
+          "prevalence": 0.85,
+          "label": "Quiz and multiple-choice assessment wording"
+        },
+        {
+          "concept_id": 58693,
+          "doc_count": 79,
+          "prevalence": 0.65833,
+          "label": "Educational question-and-answer responses"
+        },
+        {
+          "concept_id": 6270,
+          "doc_count": 67,
+          "prevalence": 0.55833,
+          "label": "Worked solutions to academic math problems"
+        },
+        {
+          "concept_id": 59354,
+          "doc_count": 49,
+          "prevalence": 0.40833,
+          "label": "Educational multiple-choice and quiz questions"
+        },
+        {
+          "concept_id": 38423,
+          "doc_count": 26,
+          "prevalence": 0.21667,
+          "label": "The letter D in short text or as a standalone token"
+        },
+        {
+          "concept_id": 40590,
+          "doc_count": 23,
+          "prevalence": 0.19167,
+          "label": "The word “confidence” and its related uses"
+        },
+        {
+          "concept_id": 43,
+          "doc_count": 17,
+          "prevalence": 0.14167,
+          "label": "Law and the legal system"
+        },
+        {
+          "concept_id": 58437,
+          "doc_count": 15,
+          "prevalence": 0.125,
+          "label": "Factual questions / interrogative prompts"
+        },
+        {
+          "concept_id": 42630,
+          "doc_count": 14,
+          "prevalence": 0.11667,
+          "label": "The word “question” and its equivalents"
+        },
+        {
+          "concept_id": 41193,
+          "doc_count": 12,
+          "prevalence": 0.1,
+          "label": "The word “moral” and its forms"
+        },
+        {
+          "concept_id": 37680,
+          "doc_count": 12,
+          "prevalence": 0.1,
+          "label": "Choosing, choice, or selection"
+        },
+        {
+          "concept_id": 37482,
+          "doc_count": 11,
+          "prevalence": 0.09167,
+          "label": "The digit 5"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 210,
+          "concept_b": 38330,
+          "co_count": 3,
+          "pmi": 5.3219,
+          "label_a": "Neuroscience and nervous-system topics",
+          "label_b": "The word “brain”"
+        },
+        {
+          "concept_a": 9304,
+          "concept_b": 10996,
+          "co_count": 3,
+          "pmi": 5.3219,
+          "label_a": "Persuasion and convincing others",
+          "label_b": "Logical fallacies and faulty reasoning"
+        },
+        {
+          "concept_a": 9304,
+          "concept_b": 40021,
+          "co_count": 3,
+          "pmi": 5.3219,
+          "label_a": "Persuasion and convincing others",
+          "label_b": "The word “appeal” and its meanings"
+        },
+        {
+          "concept_a": 10996,
+          "concept_b": 40021,
+          "co_count": 3,
+          "pmi": 5.3219,
+          "label_a": "Logical fallacies and faulty reasoning",
+          "label_b": "The word “appeal” and its meanings"
+        },
+        {
+          "concept_a": 9304,
+          "concept_b": 40189,
+          "co_count": 3,
+          "pmi": 4.9069,
+          "label_a": "Persuasion and convincing others",
+          "label_b": "The word “argument” and its inflections"
+        },
+        {
+          "concept_a": 10996,
+          "concept_b": 40189,
+          "co_count": 3,
+          "pmi": 4.9069,
+          "label_a": "Logical fallacies and faulty reasoning",
+          "label_b": "The word “argument” and its inflections"
+        },
+        {
+          "concept_a": 40021,
+          "concept_b": 40189,
+          "co_count": 3,
+          "pmi": 4.9069,
+          "label_a": "The word “appeal” and its meanings",
+          "label_b": "The word “argument” and its inflections"
+        },
+        {
+          "concept_a": 59034,
+          "concept_b": 60302,
+          "co_count": 3,
+          "pmi": 4.4919,
+          "label_a": "Mathematics exercise and problem-solving prompts",
+          "label_b": "Quantitative word problems requiring calculation"
+        },
+        {
+          "concept_a": 153,
+          "concept_b": 38877,
+          "co_count": 3,
+          "pmi": 4.3219,
+          "label_a": "Psychology and mental health",
+          "label_b": "The word “behavior” and its meaning"
+        },
+        {
+          "concept_a": 3499,
+          "concept_b": 37810,
+          "co_count": 5,
+          "pmi": 3.737,
+          "label_a": "The word “harmful” and the concept of causing harm",
+          "label_b": "The word “standard” and close variants or translations"
+        }
+      ]
+    },
+    "r5_smoldata_audit": {
+      "n_docs_encoded": 174,
+      "n_tokens_encoded": 206909,
+      "unique_active_concepts": 134,
+      "mean_active_per_doc": 5.511,
+      "entropy_bits": 5.2771,
+      "effective_concepts": 38.78,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 25090,
+          "doc_count": 139,
+          "prevalence": 0.79885,
+          "label": "Explaining quantitative calculations and statistical reasoning"
+        },
+        {
+          "concept_id": 246,
+          "doc_count": 136,
+          "prevalence": 0.78161,
+          "label": "Explaining errors and correcting incorrect solutions"
+        },
+        {
+          "concept_id": 49961,
+          "doc_count": 76,
+          "prevalence": 0.43678,
+          "label": "“USD” abbreviation and currency code"
+        },
+        {
+          "concept_id": 59652,
+          "doc_count": 67,
+          "prevalence": 0.38506,
+          "label": "Natural-language questions seeking a numerical answer"
+        },
+        {
+          "concept_id": 42,
+          "doc_count": 36,
+          "prevalence": 0.2069,
+          "label": "Money and monetary matters"
+        },
+        {
+          "concept_id": 39185,
+          "doc_count": 22,
+          "prevalence": 0.12644,
+          "label": "The word “ticket”"
+        },
+        {
+          "concept_id": 7426,
+          "doc_count": 21,
+          "prevalence": 0.12069,
+          "label": "Event tickets and ticketing"
+        },
+        {
+          "concept_id": 1007,
+          "doc_count": 21,
+          "prevalence": 0.12069,
+          "label": "Error-related text"
+        },
+        {
+          "concept_id": 38967,
+          "doc_count": 19,
+          "prevalence": 0.1092,
+          "label": "The word “filter” and its translations or variants"
+        },
+        {
+          "concept_id": 39309,
+          "doc_count": 18,
+          "prevalence": 0.10345,
+          "label": "The word “join” and its inflections"
+        },
+        {
+          "concept_id": 40633,
+          "doc_count": 17,
+          "prevalence": 0.0977,
+          "label": "The word “trap” and its variants"
+        },
+        {
+          "concept_id": 37485,
+          "doc_count": 17,
+          "prevalence": 0.0977,
+          "label": "“st” letter sequence, especially in names"
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 376,
+          "concept_b": 40804,
+          "co_count": 3,
+          "pmi": 5.121,
+          "label_a": "Fakeness, counterfeits, and deception",
+          "label_b": "The word “false” and related terms for something untrue or fake"
+        },
+        {
+          "concept_a": 37468,
+          "concept_b": 38542,
+          "co_count": 3,
+          "pmi": 3.8986,
+          "label_a": "W-initial strings and terms",
+          "label_b": "The word “active” and its inflected forms"
+        },
+        {
+          "concept_a": 78,
+          "concept_b": 59780,
+          "co_count": 3,
+          "pmi": 3.6356,
+          "label_a": "Water and mentions of water",
+          "label_b": "Tabular, data-dense reference lists"
+        },
+        {
+          "concept_a": 7795,
+          "concept_b": 39025,
+          "co_count": 3,
+          "pmi": 3.6356,
+          "label_a": "Numerical rounding",
+          "label_b": "The word “round,” especially numbered round labels"
+        },
+        {
+          "concept_a": 8622,
+          "concept_b": 40212,
+          "co_count": 3,
+          "pmi": 3.5685,
+          "label_a": "Transportation fares and fare systems",
+          "label_b": "The word “parent” and its variants"
+        },
+        {
+          "concept_a": 8622,
+          "concept_b": 38068,
+          "co_count": 4,
+          "pmi": 3.3985,
+          "label_a": "Transportation fares and fare systems",
+          "label_b": "The word “bus” and bus-related text"
+        },
+        {
+          "concept_a": 258,
+          "concept_b": 37485,
+          "co_count": 3,
+          "pmi": 3.3555,
+          "label_a": "Stadiums and stadium-related text",
+          "label_b": "“st” letter sequence, especially in names"
+        },
+        {
+          "concept_a": 37485,
+          "concept_b": 38105,
+          "co_count": 3,
+          "pmi": 3.3555,
+          "label_a": "“st” letter sequence, especially in names",
+          "label_b": "Mentions of “table” and translated equivalents"
+        },
+        {
+          "concept_a": 258,
+          "concept_b": 39309,
+          "co_count": 3,
+          "pmi": 3.273,
+          "label_a": "Stadiums and stadium-related text",
+          "label_b": "The word “join” and its inflections"
+        },
+        {
+          "concept_a": 40212,
+          "concept_b": 42035,
+          "co_count": 3,
+          "pmi": 3.2206,
+          "label_a": "The word “parent” and its variants",
+          "label_b": "The word or title “Trip”"
+        }
+      ]
+    }
+  },
+  "sample_sidecars": [
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:bg_custom_research",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 150,
+      "n_tokens_encoded": 38362,
+      "entropy_bits": 5.5184,
+      "unique_active_concepts": 69,
+      "mean_active_per_doc": 6.92,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 7113,
+          "doc_count": 38,
+          "prevalence": 0.25333
+        },
+        {
+          "concept_id": 37481,
+          "doc_count": 35,
+          "prevalence": 0.23333
+        },
+        {
+          "concept_id": 12,
+          "doc_count": 34,
+          "prevalence": 0.22667
+        },
+        {
+          "concept_id": 2989,
+          "doc_count": 30,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 4166,
+          "doc_count": 30,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 4761,
+          "doc_count": 30,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 23529,
+          "doc_count": 30,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 1612,
+          "doc_count": 30,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 10054,
+          "doc_count": 30,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 38358,
+          "doc_count": 30,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 39520,
+          "doc_count": 30,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 40494,
+          "doc_count": 30,
+          "prevalence": 0.2
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 18,
+          "concept_b": 40384,
+          "co_count": 5,
+          "pmi": 3.2288
+        },
+        {
+          "concept_a": 5392,
+          "concept_b": 7681,
+          "co_count": 4,
+          "pmi": 3.1414
+        },
+        {
+          "concept_a": 806,
+          "concept_b": 38578,
+          "co_count": 4,
+          "pmi": 2.7694
+        },
+        {
+          "concept_a": 2600,
+          "concept_b": 9819,
+          "co_count": 10,
+          "pmi": 2.7179
+        },
+        {
+          "concept_a": 2600,
+          "concept_b": 37515,
+          "co_count": 4,
+          "pmi": 2.6439
+        },
+        {
+          "concept_a": 18,
+          "concept_b": 37484,
+          "co_count": 3,
+          "pmi": 2.6439
+        },
+        {
+          "concept_a": 42529,
+          "concept_b": 58682,
+          "co_count": 7,
+          "pmi": 2.585
+        },
+        {
+          "concept_a": 38018,
+          "concept_b": 39385,
+          "co_count": 4,
+          "pmi": 2.585
+        },
+        {
+          "concept_a": 6069,
+          "concept_b": 42529,
+          "co_count": 3,
+          "pmi": 2.585
+        },
+        {
+          "concept_a": 39801,
+          "concept_b": 58682,
+          "co_count": 5,
+          "pmi": 2.5735
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:bg_failure_directed_repair",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 180,
+      "n_tokens_encoded": 30958,
+      "entropy_bits": 3.315,
+      "unique_active_concepts": 20,
+      "mean_active_per_doc": 5.65,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 7113,
+          "doc_count": 180,
+          "prevalence": 1.0
+        },
+        {
+          "concept_id": 4954,
+          "doc_count": 161,
+          "prevalence": 0.89444
+        },
+        {
+          "concept_id": 26754,
+          "doc_count": 160,
+          "prevalence": 0.88889
+        },
+        {
+          "concept_id": 37526,
+          "doc_count": 131,
+          "prevalence": 0.72778
+        },
+        {
+          "concept_id": 42104,
+          "doc_count": 118,
+          "prevalence": 0.65556
+        },
+        {
+          "concept_id": 38154,
+          "doc_count": 105,
+          "prevalence": 0.58333
+        },
+        {
+          "concept_id": 37481,
+          "doc_count": 36,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 42918,
+          "doc_count": 20,
+          "prevalence": 0.11111
+        },
+        {
+          "concept_id": 37782,
+          "doc_count": 19,
+          "prevalence": 0.10556
+        },
+        {
+          "concept_id": 37518,
+          "doc_count": 18,
+          "prevalence": 0.1
+        },
+        {
+          "concept_id": 37488,
+          "doc_count": 16,
+          "prevalence": 0.08889
+        },
+        {
+          "concept_id": 37484,
+          "doc_count": 15,
+          "prevalence": 0.08333
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 37480,
+          "concept_b": 42918,
+          "co_count": 4,
+          "pmi": 2.1699
+        },
+        {
+          "concept_a": 37480,
+          "concept_b": 37518,
+          "co_count": 3,
+          "pmi": 1.9069
+        },
+        {
+          "concept_a": 37484,
+          "concept_b": 37782,
+          "co_count": 4,
+          "pmi": 1.337
+        },
+        {
+          "concept_a": 37518,
+          "concept_b": 42918,
+          "co_count": 4,
+          "pmi": 1.0
+        },
+        {
+          "concept_a": 37484,
+          "concept_b": 42918,
+          "co_count": 3,
+          "pmi": 0.848
+        },
+        {
+          "concept_a": 37482,
+          "concept_b": 38154,
+          "co_count": 11,
+          "pmi": 0.6521
+        },
+        {
+          "concept_a": 37782,
+          "concept_b": 42104,
+          "co_count": 19,
+          "pmi": 0.6092
+        },
+        {
+          "concept_a": 37484,
+          "concept_b": 42104,
+          "co_count": 15,
+          "pmi": 0.6092
+        },
+        {
+          "concept_a": 5019,
+          "concept_b": 42104,
+          "co_count": 6,
+          "pmi": 0.6092
+        },
+        {
+          "concept_a": 12,
+          "concept_b": 42104,
+          "co_count": 3,
+          "pmi": 0.6092
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:bg_general_libretexts",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 200,
+      "n_tokens_encoded": 125268,
+      "entropy_bits": 9.8911,
+      "unique_active_concepts": 1538,
+      "mean_active_per_doc": 13.735,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58492,
+          "doc_count": 98,
+          "prevalence": 0.49
+        },
+        {
+          "concept_id": 58919,
+          "doc_count": 51,
+          "prevalence": 0.255
+        },
+        {
+          "concept_id": 59950,
+          "doc_count": 35,
+          "prevalence": 0.175
+        },
+        {
+          "concept_id": 58380,
+          "doc_count": 28,
+          "prevalence": 0.14
+        },
+        {
+          "concept_id": 58743,
+          "doc_count": 26,
+          "prevalence": 0.13
+        },
+        {
+          "concept_id": 58420,
+          "doc_count": 20,
+          "prevalence": 0.1
+        },
+        {
+          "concept_id": 59299,
+          "doc_count": 20,
+          "prevalence": 0.1
+        },
+        {
+          "concept_id": 59404,
+          "doc_count": 17,
+          "prevalence": 0.085
+        },
+        {
+          "concept_id": 37535,
+          "doc_count": 16,
+          "prevalence": 0.08
+        },
+        {
+          "concept_id": 39423,
+          "doc_count": 16,
+          "prevalence": 0.08
+        },
+        {
+          "concept_id": 59179,
+          "doc_count": 15,
+          "prevalence": 0.075
+        },
+        {
+          "concept_id": 59444,
+          "doc_count": 15,
+          "prevalence": 0.075
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 99,
+          "concept_b": 41701,
+          "co_count": 3,
+          "pmi": 6.0589
+        },
+        {
+          "concept_a": 3405,
+          "concept_b": 7949,
+          "co_count": 3,
+          "pmi": 6.0589
+        },
+        {
+          "concept_a": 6975,
+          "concept_b": 59838,
+          "co_count": 3,
+          "pmi": 6.0589
+        },
+        {
+          "concept_a": 39910,
+          "concept_b": 44402,
+          "co_count": 3,
+          "pmi": 6.0589
+        },
+        {
+          "concept_a": 10311,
+          "concept_b": 38427,
+          "co_count": 4,
+          "pmi": 5.6439
+        },
+        {
+          "concept_a": 1971,
+          "concept_b": 45549,
+          "co_count": 3,
+          "pmi": 5.6439
+        },
+        {
+          "concept_a": 10746,
+          "concept_b": 37724,
+          "co_count": 3,
+          "pmi": 5.6439
+        },
+        {
+          "concept_a": 58866,
+          "concept_b": 60658,
+          "co_count": 3,
+          "pmi": 5.6439
+        },
+        {
+          "concept_a": 5719,
+          "concept_b": 10311,
+          "co_count": 4,
+          "pmi": 5.3219
+        },
+        {
+          "concept_a": 5719,
+          "concept_b": 38427,
+          "co_count": 4,
+          "pmi": 5.3219
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:bg_procedural",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 150,
+      "n_tokens_encoded": 21902,
+      "entropy_bits": 4.4443,
+      "unique_active_concepts": 37,
+      "mean_active_per_doc": 7.033,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 60837,
+          "doc_count": 126,
+          "prevalence": 0.84
+        },
+        {
+          "concept_id": 1169,
+          "doc_count": 92,
+          "prevalence": 0.61333
+        },
+        {
+          "concept_id": 7502,
+          "doc_count": 62,
+          "prevalence": 0.41333
+        },
+        {
+          "concept_id": 5933,
+          "doc_count": 62,
+          "prevalence": 0.41333
+        },
+        {
+          "concept_id": 39261,
+          "doc_count": 62,
+          "prevalence": 0.41333
+        },
+        {
+          "concept_id": 40550,
+          "doc_count": 62,
+          "prevalence": 0.41333
+        },
+        {
+          "concept_id": 45564,
+          "doc_count": 62,
+          "prevalence": 0.41333
+        },
+        {
+          "concept_id": 38154,
+          "doc_count": 62,
+          "prevalence": 0.41333
+        },
+        {
+          "concept_id": 58633,
+          "doc_count": 62,
+          "prevalence": 0.41333
+        },
+        {
+          "concept_id": 39377,
+          "doc_count": 60,
+          "prevalence": 0.4
+        },
+        {
+          "concept_id": 59034,
+          "doc_count": 48,
+          "prevalence": 0.32
+        },
+        {
+          "concept_id": 37527,
+          "doc_count": 45,
+          "prevalence": 0.3
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 1776,
+          "concept_b": 42104,
+          "co_count": 3,
+          "pmi": 3.3219
+        },
+        {
+          "concept_a": 1776,
+          "concept_b": 46871,
+          "co_count": 8,
+          "pmi": 3.0
+        },
+        {
+          "concept_a": 37598,
+          "concept_b": 39279,
+          "co_count": 7,
+          "pmi": 2.9809
+        },
+        {
+          "concept_a": 7113,
+          "concept_b": 42104,
+          "co_count": 3,
+          "pmi": 2.7694
+        },
+        {
+          "concept_a": 39279,
+          "concept_b": 46871,
+          "co_count": 3,
+          "pmi": 2.6845
+        },
+        {
+          "concept_a": 1776,
+          "concept_b": 7113,
+          "co_count": 14,
+          "pmi": 2.6699
+        },
+        {
+          "concept_a": 3039,
+          "concept_b": 41446,
+          "co_count": 24,
+          "pmi": 2.6439
+        },
+        {
+          "concept_a": 3039,
+          "concept_b": 7113,
+          "co_count": 22,
+          "pmi": 2.6439
+        },
+        {
+          "concept_a": 7113,
+          "concept_b": 41446,
+          "co_count": 22,
+          "pmi": 2.6439
+        },
+        {
+          "concept_a": 3039,
+          "concept_b": 37598,
+          "co_count": 19,
+          "pmi": 2.6439
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:bg_verified_formal",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 120,
+      "n_tokens_encoded": 52131,
+      "entropy_bits": 3.4741,
+      "unique_active_concepts": 37,
+      "mean_active_per_doc": 6.925,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 39403,
+          "doc_count": 111,
+          "prevalence": 0.925
+        },
+        {
+          "concept_id": 38806,
+          "doc_count": 111,
+          "prevalence": 0.925
+        },
+        {
+          "concept_id": 60837,
+          "doc_count": 111,
+          "prevalence": 0.925
+        },
+        {
+          "concept_id": 60443,
+          "doc_count": 111,
+          "prevalence": 0.925
+        },
+        {
+          "concept_id": 37559,
+          "doc_count": 101,
+          "prevalence": 0.84167
+        },
+        {
+          "concept_id": 39382,
+          "doc_count": 90,
+          "prevalence": 0.75
+        },
+        {
+          "concept_id": 41297,
+          "doc_count": 71,
+          "prevalence": 0.59167
+        },
+        {
+          "concept_id": 37480,
+          "doc_count": 54,
+          "prevalence": 0.45
+        },
+        {
+          "concept_id": 6816,
+          "doc_count": 21,
+          "prevalence": 0.175
+        },
+        {
+          "concept_id": 37484,
+          "doc_count": 7,
+          "prevalence": 0.05833
+        },
+        {
+          "concept_id": 37481,
+          "doc_count": 5,
+          "prevalence": 0.04167
+        },
+        {
+          "concept_id": 37792,
+          "doc_count": 4,
+          "prevalence": 0.03333
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 37484,
+          "concept_b": 37792,
+          "co_count": 4,
+          "pmi": 4.0995
+        },
+        {
+          "concept_a": 37480,
+          "concept_b": 38025,
+          "co_count": 3,
+          "pmi": 1.152
+        },
+        {
+          "concept_a": 37480,
+          "concept_b": 37481,
+          "co_count": 3,
+          "pmi": 0.415
+        },
+        {
+          "concept_a": 6816,
+          "concept_b": 39382,
+          "co_count": 20,
+          "pmi": 0.3446
+        },
+        {
+          "concept_a": 6816,
+          "concept_b": 37480,
+          "co_count": 12,
+          "pmi": 0.3446
+        },
+        {
+          "concept_a": 37480,
+          "concept_b": 41297,
+          "co_count": 39,
+          "pmi": 0.2877
+        },
+        {
+          "concept_a": 37481,
+          "concept_b": 37559,
+          "co_count": 5,
+          "pmi": 0.2487
+        },
+        {
+          "concept_a": 37559,
+          "concept_b": 38025,
+          "co_count": 3,
+          "pmi": 0.2487
+        },
+        {
+          "concept_a": 37480,
+          "concept_b": 37559,
+          "co_count": 52,
+          "pmi": 0.1942
+        },
+        {
+          "concept_a": 37559,
+          "concept_b": 39382,
+          "co_count": 83,
+          "pmi": 0.1319
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:bpd_dg_gym_aleph_dyadic",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 40,
+      "n_tokens_encoded": 15935,
+      "entropy_bits": 6.0599,
+      "unique_active_concepts": 122,
+      "mean_active_per_doc": 7.1,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 608,
+          "doc_count": 25,
+          "prevalence": 0.625
+        },
+        {
+          "concept_id": 58384,
+          "doc_count": 21,
+          "prevalence": 0.525
+        },
+        {
+          "concept_id": 58825,
+          "doc_count": 18,
+          "prevalence": 0.45
+        },
+        {
+          "concept_id": 59007,
+          "doc_count": 14,
+          "prevalence": 0.35
+        },
+        {
+          "concept_id": 71,
+          "doc_count": 13,
+          "prevalence": 0.325
+        },
+        {
+          "concept_id": 40828,
+          "doc_count": 10,
+          "prevalence": 0.25
+        },
+        {
+          "concept_id": 41368,
+          "doc_count": 9,
+          "prevalence": 0.225
+        },
+        {
+          "concept_id": 1612,
+          "doc_count": 7,
+          "prevalence": 0.175
+        },
+        {
+          "concept_id": 13567,
+          "doc_count": 6,
+          "prevalence": 0.15
+        },
+        {
+          "concept_id": 59254,
+          "doc_count": 4,
+          "prevalence": 0.1
+        },
+        {
+          "concept_id": 42943,
+          "doc_count": 4,
+          "prevalence": 0.1
+        },
+        {
+          "concept_id": 40221,
+          "doc_count": 4,
+          "prevalence": 0.1
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 6037,
+          "concept_b": 9678,
+          "co_count": 3,
+          "pmi": 3.737
+        },
+        {
+          "concept_a": 6037,
+          "concept_b": 37923,
+          "co_count": 3,
+          "pmi": 3.737
+        },
+        {
+          "concept_a": 6037,
+          "concept_b": 38195,
+          "co_count": 3,
+          "pmi": 3.737
+        },
+        {
+          "concept_a": 6037,
+          "concept_b": 39233,
+          "co_count": 3,
+          "pmi": 3.737
+        },
+        {
+          "concept_a": 6037,
+          "concept_b": 45564,
+          "co_count": 3,
+          "pmi": 3.737
+        },
+        {
+          "concept_a": 6037,
+          "concept_b": 59908,
+          "co_count": 3,
+          "pmi": 3.737
+        },
+        {
+          "concept_a": 9678,
+          "concept_b": 37923,
+          "co_count": 3,
+          "pmi": 3.737
+        },
+        {
+          "concept_a": 9678,
+          "concept_b": 38195,
+          "co_count": 3,
+          "pmi": 3.737
+        },
+        {
+          "concept_a": 9678,
+          "concept_b": 39233,
+          "co_count": 3,
+          "pmi": 3.737
+        },
+        {
+          "concept_a": 9678,
+          "concept_b": 45564,
+          "co_count": 3,
+          "pmi": 3.737
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:bpd_dg_gym_data_ogre_03_npu_star",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 30,
+      "n_tokens_encoded": 7550,
+      "entropy_bits": 7.2134,
+      "unique_active_concepts": 217,
+      "mean_active_per_doc": 11.133,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58547,
+          "doc_count": 17,
+          "prevalence": 0.56667
+        },
+        {
+          "concept_id": 58693,
+          "doc_count": 14,
+          "prevalence": 0.46667
+        },
+        {
+          "concept_id": 59354,
+          "doc_count": 14,
+          "prevalence": 0.46667
+        },
+        {
+          "concept_id": 6270,
+          "doc_count": 10,
+          "prevalence": 0.33333
+        },
+        {
+          "concept_id": 3068,
+          "doc_count": 9,
+          "prevalence": 0.3
+        },
+        {
+          "concept_id": 38154,
+          "doc_count": 8,
+          "prevalence": 0.26667
+        },
+        {
+          "concept_id": 37484,
+          "doc_count": 7,
+          "prevalence": 0.23333
+        },
+        {
+          "concept_id": 37680,
+          "doc_count": 6,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 1108,
+          "doc_count": 5,
+          "prevalence": 0.16667
+        },
+        {
+          "concept_id": 41409,
+          "doc_count": 4,
+          "prevalence": 0.13333
+        },
+        {
+          "concept_id": 38070,
+          "doc_count": 4,
+          "prevalence": 0.13333
+        },
+        {
+          "concept_id": 60960,
+          "doc_count": 4,
+          "prevalence": 0.13333
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 38154,
+          "concept_b": 60960,
+          "co_count": 4,
+          "pmi": 1.9069
+        },
+        {
+          "concept_a": 57,
+          "concept_b": 38154,
+          "co_count": 3,
+          "pmi": 1.9069
+        },
+        {
+          "concept_a": 3068,
+          "concept_b": 41409,
+          "co_count": 4,
+          "pmi": 1.737
+        },
+        {
+          "concept_a": 37484,
+          "concept_b": 60960,
+          "co_count": 3,
+          "pmi": 1.6845
+        },
+        {
+          "concept_a": 37803,
+          "concept_b": 38154,
+          "co_count": 3,
+          "pmi": 1.4919
+        },
+        {
+          "concept_a": 1108,
+          "concept_b": 37484,
+          "co_count": 3,
+          "pmi": 1.3626
+        },
+        {
+          "concept_a": 37680,
+          "concept_b": 38154,
+          "co_count": 4,
+          "pmi": 1.3219
+        },
+        {
+          "concept_a": 6270,
+          "concept_b": 38070,
+          "co_count": 3,
+          "pmi": 1.1699
+        },
+        {
+          "concept_a": 1108,
+          "concept_b": 58693,
+          "co_count": 5,
+          "pmi": 1.0995
+        },
+        {
+          "concept_a": 1108,
+          "concept_b": 59354,
+          "co_count": 5,
+          "pmi": 1.0995
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:bpd_dg_gym_gb_v5",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 50,
+      "n_tokens_encoded": 34273,
+      "entropy_bits": 5.0649,
+      "unique_active_concepts": 78,
+      "mean_active_per_doc": 7.62,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 608,
+          "doc_count": 40,
+          "prevalence": 0.8
+        },
+        {
+          "concept_id": 37845,
+          "doc_count": 34,
+          "prevalence": 0.68
+        },
+        {
+          "concept_id": 40929,
+          "doc_count": 30,
+          "prevalence": 0.6
+        },
+        {
+          "concept_id": 4680,
+          "doc_count": 28,
+          "prevalence": 0.56
+        },
+        {
+          "concept_id": 3068,
+          "doc_count": 23,
+          "prevalence": 0.46
+        },
+        {
+          "concept_id": 17494,
+          "doc_count": 18,
+          "prevalence": 0.36
+        },
+        {
+          "concept_id": 58457,
+          "doc_count": 18,
+          "prevalence": 0.36
+        },
+        {
+          "concept_id": 806,
+          "doc_count": 17,
+          "prevalence": 0.34
+        },
+        {
+          "concept_id": 38169,
+          "doc_count": 14,
+          "prevalence": 0.28
+        },
+        {
+          "concept_id": 1612,
+          "doc_count": 14,
+          "prevalence": 0.28
+        },
+        {
+          "concept_id": 37809,
+          "doc_count": 14,
+          "prevalence": 0.28
+        },
+        {
+          "concept_id": 37928,
+          "doc_count": 13,
+          "prevalence": 0.26
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 37501,
+          "concept_b": 59519,
+          "co_count": 3,
+          "pmi": 4.0589
+        },
+        {
+          "concept_a": 198,
+          "concept_b": 38464,
+          "co_count": 4,
+          "pmi": 3.6439
+        },
+        {
+          "concept_a": 12,
+          "concept_b": 38775,
+          "co_count": 3,
+          "pmi": 3.6439
+        },
+        {
+          "concept_a": 198,
+          "concept_b": 40091,
+          "co_count": 3,
+          "pmi": 3.6439
+        },
+        {
+          "concept_a": 38464,
+          "concept_b": 40091,
+          "co_count": 3,
+          "pmi": 3.6439
+        },
+        {
+          "concept_a": 1598,
+          "concept_b": 38257,
+          "co_count": 4,
+          "pmi": 3.3219
+        },
+        {
+          "concept_a": 37928,
+          "concept_b": 38257,
+          "co_count": 5,
+          "pmi": 1.9434
+        },
+        {
+          "concept_a": 1598,
+          "concept_b": 37928,
+          "co_count": 4,
+          "pmi": 1.9434
+        },
+        {
+          "concept_a": 1612,
+          "concept_b": 38503,
+          "co_count": 9,
+          "pmi": 1.8365
+        },
+        {
+          "concept_a": 1598,
+          "concept_b": 37809,
+          "co_count": 4,
+          "pmi": 1.8365
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:df_agonist_train",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 46,
+      "n_tokens_encoded": 26532,
+      "entropy_bits": 4.599,
+      "unique_active_concepts": 68,
+      "mean_active_per_doc": 5.196,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 37864,
+          "doc_count": 45,
+          "prevalence": 0.97826
+        },
+        {
+          "concept_id": 60443,
+          "doc_count": 40,
+          "prevalence": 0.86957
+        },
+        {
+          "concept_id": 59570,
+          "doc_count": 27,
+          "prevalence": 0.58696
+        },
+        {
+          "concept_id": 806,
+          "doc_count": 14,
+          "prevalence": 0.30435
+        },
+        {
+          "concept_id": 10248,
+          "doc_count": 13,
+          "prevalence": 0.28261
+        },
+        {
+          "concept_id": 37585,
+          "doc_count": 7,
+          "prevalence": 0.15217
+        },
+        {
+          "concept_id": 38358,
+          "doc_count": 7,
+          "prevalence": 0.15217
+        },
+        {
+          "concept_id": 39892,
+          "doc_count": 6,
+          "prevalence": 0.13043
+        },
+        {
+          "concept_id": 4680,
+          "doc_count": 3,
+          "prevalence": 0.06522
+        },
+        {
+          "concept_id": 37473,
+          "doc_count": 3,
+          "prevalence": 0.06522
+        },
+        {
+          "concept_id": 39726,
+          "doc_count": 3,
+          "prevalence": 0.06522
+        },
+        {
+          "concept_id": 1612,
+          "doc_count": 3,
+          "prevalence": 0.06522
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 10248,
+          "concept_b": 37585,
+          "co_count": 4,
+          "pmi": 1.0158
+        },
+        {
+          "concept_a": 39726,
+          "concept_b": 59570,
+          "co_count": 3,
+          "pmi": 0.7687
+        },
+        {
+          "concept_a": 59570,
+          "concept_b": 61742,
+          "co_count": 3,
+          "pmi": 0.7687
+        },
+        {
+          "concept_a": 38358,
+          "concept_b": 59570,
+          "co_count": 6,
+          "pmi": 0.5463
+        },
+        {
+          "concept_a": 10248,
+          "concept_b": 59570,
+          "co_count": 10,
+          "pmi": 0.3902
+        },
+        {
+          "concept_a": 37585,
+          "concept_b": 60443,
+          "co_count": 7,
+          "pmi": 0.2016
+        },
+        {
+          "concept_a": 38358,
+          "concept_b": 60443,
+          "co_count": 7,
+          "pmi": 0.2016
+        },
+        {
+          "concept_a": 39892,
+          "concept_b": 60443,
+          "co_count": 6,
+          "pmi": 0.2016
+        },
+        {
+          "concept_a": 1612,
+          "concept_b": 60443,
+          "co_count": 3,
+          "pmi": 0.2016
+        },
+        {
+          "concept_a": 1823,
+          "concept_b": 60443,
+          "co_count": 3,
+          "pmi": 0.2016
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:df_cf_families",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 95,
+      "n_tokens_encoded": 70379,
+      "entropy_bits": 4.1705,
+      "unique_active_concepts": 37,
+      "mean_active_per_doc": 4.579,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58693,
+          "doc_count": 66,
+          "prevalence": 0.69474
+        },
+        {
+          "concept_id": 38154,
+          "doc_count": 54,
+          "prevalence": 0.56842
+        },
+        {
+          "concept_id": 41165,
+          "doc_count": 50,
+          "prevalence": 0.52632
+        },
+        {
+          "concept_id": 58547,
+          "doc_count": 48,
+          "prevalence": 0.50526
+        },
+        {
+          "concept_id": 207,
+          "doc_count": 28,
+          "prevalence": 0.29474
+        },
+        {
+          "concept_id": 4858,
+          "doc_count": 27,
+          "prevalence": 0.28421
+        },
+        {
+          "concept_id": 43740,
+          "doc_count": 19,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 37535,
+          "doc_count": 18,
+          "prevalence": 0.18947
+        },
+        {
+          "concept_id": 39947,
+          "doc_count": 17,
+          "prevalence": 0.17895
+        },
+        {
+          "concept_id": 26,
+          "doc_count": 17,
+          "prevalence": 0.17895
+        },
+        {
+          "concept_id": 39864,
+          "doc_count": 7,
+          "prevalence": 0.07368
+        },
+        {
+          "concept_id": 37559,
+          "doc_count": 7,
+          "prevalence": 0.07368
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 40,
+          "concept_b": 37535,
+          "co_count": 5,
+          "pmi": 2.3999
+        },
+        {
+          "concept_a": 26,
+          "concept_b": 37482,
+          "co_count": 3,
+          "pmi": 2.0674
+        },
+        {
+          "concept_a": 4858,
+          "concept_b": 37496,
+          "co_count": 5,
+          "pmi": 1.815
+        },
+        {
+          "concept_a": 26,
+          "concept_b": 37473,
+          "co_count": 3,
+          "pmi": 1.7454
+        },
+        {
+          "concept_a": 908,
+          "concept_b": 43740,
+          "co_count": 3,
+          "pmi": 1.585
+        },
+        {
+          "concept_a": 40,
+          "concept_b": 4858,
+          "co_count": 4,
+          "pmi": 1.493
+        },
+        {
+          "concept_a": 37655,
+          "concept_b": 39947,
+          "co_count": 3,
+          "pmi": 1.4824
+        },
+        {
+          "concept_a": 4858,
+          "concept_b": 37473,
+          "co_count": 3,
+          "pmi": 1.078
+        },
+        {
+          "concept_a": 26,
+          "concept_b": 207,
+          "co_count": 10,
+          "pmi": 0.997
+        },
+        {
+          "concept_a": 908,
+          "concept_b": 58547,
+          "co_count": 5,
+          "pmi": 0.9849
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:df_constellation_train",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 80,
+      "n_tokens_encoded": 44596,
+      "entropy_bits": 2.9122,
+      "unique_active_concepts": 11,
+      "mean_active_per_doc": 4.65,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 38806,
+          "doc_count": 80,
+          "prevalence": 1.0
+        },
+        {
+          "concept_id": 38422,
+          "doc_count": 76,
+          "prevalence": 0.95
+        },
+        {
+          "concept_id": 40519,
+          "doc_count": 63,
+          "prevalence": 0.7875
+        },
+        {
+          "concept_id": 37527,
+          "doc_count": 53,
+          "prevalence": 0.6625
+        },
+        {
+          "concept_id": 37484,
+          "doc_count": 28,
+          "prevalence": 0.35
+        },
+        {
+          "concept_id": 37686,
+          "doc_count": 24,
+          "prevalence": 0.3
+        },
+        {
+          "concept_id": 38154,
+          "doc_count": 23,
+          "prevalence": 0.2875
+        },
+        {
+          "concept_id": 39144,
+          "doc_count": 18,
+          "prevalence": 0.225
+        },
+        {
+          "concept_id": 38120,
+          "doc_count": 3,
+          "prevalence": 0.0375
+        },
+        {
+          "concept_id": 37482,
+          "doc_count": 2,
+          "prevalence": 0.025
+        },
+        {
+          "concept_id": 42025,
+          "doc_count": 2,
+          "prevalence": 0.025
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 37686,
+          "concept_b": 38154,
+          "co_count": 12,
+          "pmi": 0.7984
+        },
+        {
+          "concept_a": 37527,
+          "concept_b": 37686,
+          "co_count": 21,
+          "pmi": 0.4014
+        },
+        {
+          "concept_a": 38120,
+          "concept_b": 40519,
+          "co_count": 3,
+          "pmi": 0.3446
+        },
+        {
+          "concept_a": 37484,
+          "concept_b": 37527,
+          "co_count": 21,
+          "pmi": 0.179
+        },
+        {
+          "concept_a": 37527,
+          "concept_b": 39144,
+          "co_count": 13,
+          "pmi": 0.1245
+        },
+        {
+          "concept_a": 39144,
+          "concept_b": 40519,
+          "co_count": 15,
+          "pmi": 0.0816
+        },
+        {
+          "concept_a": 38422,
+          "concept_b": 40519,
+          "co_count": 63,
+          "pmi": 0.074
+        },
+        {
+          "concept_a": 38422,
+          "concept_b": 39144,
+          "co_count": 18,
+          "pmi": 0.074
+        },
+        {
+          "concept_a": 38120,
+          "concept_b": 38422,
+          "co_count": 3,
+          "pmi": 0.074
+        },
+        {
+          "concept_a": 37527,
+          "concept_b": 38422,
+          "co_count": 51,
+          "pmi": 0.0185
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:df_distill_bench_recovery",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 16,
+      "n_tokens_encoded": 4752,
+      "entropy_bits": 4.1453,
+      "unique_active_concepts": 24,
+      "mean_active_per_doc": 2.938,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 60837,
+          "doc_count": 10,
+          "prevalence": 0.625
+        },
+        {
+          "concept_id": 30681,
+          "doc_count": 4,
+          "prevalence": 0.25
+        },
+        {
+          "concept_id": 39379,
+          "doc_count": 3,
+          "prevalence": 0.1875
+        },
+        {
+          "concept_id": 568,
+          "doc_count": 3,
+          "prevalence": 0.1875
+        },
+        {
+          "concept_id": 59652,
+          "doc_count": 3,
+          "prevalence": 0.1875
+        },
+        {
+          "concept_id": 58663,
+          "doc_count": 3,
+          "prevalence": 0.1875
+        },
+        {
+          "concept_id": 37525,
+          "doc_count": 2,
+          "prevalence": 0.125
+        },
+        {
+          "concept_id": 37481,
+          "doc_count": 2,
+          "prevalence": 0.125
+        },
+        {
+          "concept_id": 41135,
+          "doc_count": 2,
+          "prevalence": 0.125
+        },
+        {
+          "concept_id": 37538,
+          "doc_count": 1,
+          "prevalence": 0.0625
+        },
+        {
+          "concept_id": 37559,
+          "doc_count": 1,
+          "prevalence": 0.0625
+        },
+        {
+          "concept_id": 37544,
+          "doc_count": 1,
+          "prevalence": 0.0625
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 58663,
+          "concept_b": 59652,
+          "co_count": 3,
+          "pmi": 2.415
+        },
+        {
+          "concept_a": 568,
+          "concept_b": 60837,
+          "co_count": 3,
+          "pmi": 0.6781
+        },
+        {
+          "concept_a": 39379,
+          "concept_b": 60837,
+          "co_count": 3,
+          "pmi": 0.6781
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:df_mrmb_train",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 59,
+      "n_tokens_encoded": 23280,
+      "entropy_bits": 3.3479,
+      "unique_active_concepts": 19,
+      "mean_active_per_doc": 2.898,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 71,
+          "doc_count": 49,
+          "prevalence": 0.83051
+        },
+        {
+          "concept_id": 42402,
+          "doc_count": 25,
+          "prevalence": 0.42373
+        },
+        {
+          "concept_id": 60837,
+          "doc_count": 21,
+          "prevalence": 0.35593
+        },
+        {
+          "concept_id": 30681,
+          "doc_count": 15,
+          "prevalence": 0.25424
+        },
+        {
+          "concept_id": 221,
+          "doc_count": 14,
+          "prevalence": 0.23729
+        },
+        {
+          "concept_id": 17494,
+          "doc_count": 10,
+          "prevalence": 0.16949
+        },
+        {
+          "concept_id": 37482,
+          "doc_count": 6,
+          "prevalence": 0.10169
+        },
+        {
+          "concept_id": 568,
+          "doc_count": 6,
+          "prevalence": 0.10169
+        },
+        {
+          "concept_id": 38352,
+          "doc_count": 5,
+          "prevalence": 0.08475
+        },
+        {
+          "concept_id": 41406,
+          "doc_count": 4,
+          "prevalence": 0.0678
+        },
+        {
+          "concept_id": 37480,
+          "doc_count": 4,
+          "prevalence": 0.0678
+        },
+        {
+          "concept_id": 37481,
+          "doc_count": 3,
+          "prevalence": 0.05085
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 37481,
+          "concept_b": 38352,
+          "co_count": 3,
+          "pmi": 3.5607
+        },
+        {
+          "concept_a": 568,
+          "concept_b": 41406,
+          "co_count": 4,
+          "pmi": 3.2977
+        },
+        {
+          "concept_a": 221,
+          "concept_b": 37480,
+          "co_count": 4,
+          "pmi": 2.0753
+        },
+        {
+          "concept_a": 568,
+          "concept_b": 30681,
+          "co_count": 6,
+          "pmi": 1.9758
+        },
+        {
+          "concept_a": 30681,
+          "concept_b": 41406,
+          "co_count": 4,
+          "pmi": 1.9758
+        },
+        {
+          "concept_a": 221,
+          "concept_b": 17494,
+          "co_count": 9,
+          "pmi": 1.9233
+        },
+        {
+          "concept_a": 30681,
+          "concept_b": 38352,
+          "co_count": 4,
+          "pmi": 1.6538
+        },
+        {
+          "concept_a": 37480,
+          "concept_b": 60837,
+          "co_count": 4,
+          "pmi": 1.4903
+        },
+        {
+          "concept_a": 41406,
+          "concept_b": 60837,
+          "co_count": 4,
+          "pmi": 1.4903
+        },
+        {
+          "concept_a": 38352,
+          "concept_b": 42402,
+          "co_count": 5,
+          "pmi": 1.2388
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:df_prime_rlm_smoldata",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 10,
+      "n_tokens_encoded": 1437,
+      "entropy_bits": 3.9744,
+      "unique_active_concepts": 25,
+      "mean_active_per_doc": 7.0,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 42,
+          "doc_count": 10,
+          "prevalence": 1.0
+        },
+        {
+          "concept_id": 49961,
+          "doc_count": 10,
+          "prevalence": 1.0
+        },
+        {
+          "concept_id": 37831,
+          "doc_count": 8,
+          "prevalence": 0.8
+        },
+        {
+          "concept_id": 25090,
+          "doc_count": 8,
+          "prevalence": 0.8
+        },
+        {
+          "concept_id": 246,
+          "doc_count": 7,
+          "prevalence": 0.7
+        },
+        {
+          "concept_id": 59652,
+          "doc_count": 4,
+          "prevalence": 0.4
+        },
+        {
+          "concept_id": 7795,
+          "doc_count": 3,
+          "prevalence": 0.3
+        },
+        {
+          "concept_id": 58457,
+          "doc_count": 2,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 41387,
+          "doc_count": 2,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 7426,
+          "doc_count": 1,
+          "prevalence": 0.1
+        },
+        {
+          "concept_id": 37655,
+          "doc_count": 1,
+          "prevalence": 0.1
+        },
+        {
+          "concept_id": 37890,
+          "doc_count": 1,
+          "prevalence": 0.1
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 7795,
+          "concept_b": 25090,
+          "co_count": 3,
+          "pmi": 0.3219
+        },
+        {
+          "concept_a": 7795,
+          "concept_b": 37831,
+          "co_count": 3,
+          "pmi": 0.3219
+        },
+        {
+          "concept_a": 25090,
+          "concept_b": 37831,
+          "co_count": 7,
+          "pmi": 0.1293
+        },
+        {
+          "concept_a": 246,
+          "concept_b": 37831,
+          "co_count": 6,
+          "pmi": 0.0995
+        },
+        {
+          "concept_a": 42,
+          "concept_b": 49961,
+          "co_count": 10,
+          "pmi": 0.0
+        },
+        {
+          "concept_a": 42,
+          "concept_b": 25090,
+          "co_count": 8,
+          "pmi": 0.0
+        },
+        {
+          "concept_a": 42,
+          "concept_b": 37831,
+          "co_count": 8,
+          "pmi": 0.0
+        },
+        {
+          "concept_a": 25090,
+          "concept_b": 49961,
+          "co_count": 8,
+          "pmi": 0.0
+        },
+        {
+          "concept_a": 37831,
+          "concept_b": 49961,
+          "co_count": 8,
+          "pmi": 0.0
+        },
+        {
+          "concept_a": 42,
+          "concept_b": 246,
+          "co_count": 7,
+          "pmi": 0.0
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:df_wiki_compact_cited",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 100,
+      "n_tokens_encoded": 17004,
+      "entropy_bits": 5.9366,
+      "unique_active_concepts": 129,
+      "mean_active_per_doc": 7.52,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58663,
+          "doc_count": 78,
+          "prevalence": 0.78
+        },
+        {
+          "concept_id": 42371,
+          "doc_count": 68,
+          "prevalence": 0.68
+        },
+        {
+          "concept_id": 38542,
+          "doc_count": 56,
+          "prevalence": 0.56
+        },
+        {
+          "concept_id": 38870,
+          "doc_count": 23,
+          "prevalence": 0.23
+        },
+        {
+          "concept_id": 43989,
+          "doc_count": 23,
+          "prevalence": 0.23
+        },
+        {
+          "concept_id": 26,
+          "doc_count": 18,
+          "prevalence": 0.18
+        },
+        {
+          "concept_id": 7953,
+          "doc_count": 16,
+          "prevalence": 0.16
+        },
+        {
+          "concept_id": 41223,
+          "doc_count": 15,
+          "prevalence": 0.15
+        },
+        {
+          "concept_id": 39132,
+          "doc_count": 14,
+          "prevalence": 0.14
+        },
+        {
+          "concept_id": 39000,
+          "doc_count": 14,
+          "prevalence": 0.14
+        },
+        {
+          "concept_id": 37655,
+          "doc_count": 14,
+          "prevalence": 0.14
+        },
+        {
+          "concept_id": 78,
+          "doc_count": 12,
+          "prevalence": 0.12
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 3,
+          "concept_b": 38468,
+          "co_count": 4,
+          "pmi": 4.6439
+        },
+        {
+          "concept_a": 3,
+          "concept_b": 41132,
+          "co_count": 4,
+          "pmi": 4.6439
+        },
+        {
+          "concept_a": 38468,
+          "concept_b": 41132,
+          "co_count": 4,
+          "pmi": 4.6439
+        },
+        {
+          "concept_a": 3,
+          "concept_b": 135,
+          "co_count": 3,
+          "pmi": 4.6439
+        },
+        {
+          "concept_a": 3,
+          "concept_b": 5527,
+          "co_count": 3,
+          "pmi": 4.6439
+        },
+        {
+          "concept_a": 135,
+          "concept_b": 38468,
+          "co_count": 3,
+          "pmi": 4.6439
+        },
+        {
+          "concept_a": 135,
+          "concept_b": 41132,
+          "co_count": 3,
+          "pmi": 4.6439
+        },
+        {
+          "concept_a": 4107,
+          "concept_b": 37513,
+          "co_count": 3,
+          "pmi": 4.6439
+        },
+        {
+          "concept_a": 5527,
+          "concept_b": 38468,
+          "co_count": 3,
+          "pmi": 4.6439
+        },
+        {
+          "concept_a": 5527,
+          "concept_b": 41132,
+          "co_count": 3,
+          "pmi": 4.6439
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:r3_prefclean_helpsteer2_clean",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 34,
+      "n_tokens_encoded": 15123,
+      "entropy_bits": 8.3031,
+      "unique_active_concepts": 336,
+      "mean_active_per_doc": 11.441,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 39084,
+          "doc_count": 5,
+          "prevalence": 0.14706
+        },
+        {
+          "concept_id": 45785,
+          "doc_count": 4,
+          "prevalence": 0.11765
+        },
+        {
+          "concept_id": 208,
+          "doc_count": 3,
+          "prevalence": 0.08824
+        },
+        {
+          "concept_id": 376,
+          "doc_count": 3,
+          "prevalence": 0.08824
+        },
+        {
+          "concept_id": 38243,
+          "doc_count": 3,
+          "prevalence": 0.08824
+        },
+        {
+          "concept_id": 38732,
+          "doc_count": 3,
+          "prevalence": 0.08824
+        },
+        {
+          "concept_id": 37585,
+          "doc_count": 3,
+          "prevalence": 0.08824
+        },
+        {
+          "concept_id": 38245,
+          "doc_count": 3,
+          "prevalence": 0.08824
+        },
+        {
+          "concept_id": 58944,
+          "doc_count": 3,
+          "prevalence": 0.08824
+        },
+        {
+          "concept_id": 42066,
+          "doc_count": 2,
+          "prevalence": 0.05882
+        },
+        {
+          "concept_id": 44684,
+          "doc_count": 2,
+          "prevalence": 0.05882
+        },
+        {
+          "concept_id": 43514,
+          "doc_count": 2,
+          "prevalence": 0.05882
+        }
+      ],
+      "top_cooccurrence_pmi": []
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:r3_prefclean_helpsteer2_disagree",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 33,
+      "n_tokens_encoded": 15649,
+      "entropy_bits": 7.9697,
+      "unique_active_concepts": 269,
+      "mean_active_per_doc": 9.485,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 45785,
+          "doc_count": 6,
+          "prevalence": 0.18182
+        },
+        {
+          "concept_id": 39084,
+          "doc_count": 4,
+          "prevalence": 0.12121
+        },
+        {
+          "concept_id": 4107,
+          "doc_count": 4,
+          "prevalence": 0.12121
+        },
+        {
+          "concept_id": 38243,
+          "doc_count": 4,
+          "prevalence": 0.12121
+        },
+        {
+          "concept_id": 38334,
+          "doc_count": 3,
+          "prevalence": 0.09091
+        },
+        {
+          "concept_id": 43696,
+          "doc_count": 2,
+          "prevalence": 0.06061
+        },
+        {
+          "concept_id": 42630,
+          "doc_count": 2,
+          "prevalence": 0.06061
+        },
+        {
+          "concept_id": 60443,
+          "doc_count": 2,
+          "prevalence": 0.06061
+        },
+        {
+          "concept_id": 39159,
+          "doc_count": 2,
+          "prevalence": 0.06061
+        },
+        {
+          "concept_id": 39773,
+          "doc_count": 2,
+          "prevalence": 0.06061
+        },
+        {
+          "concept_id": 39366,
+          "doc_count": 2,
+          "prevalence": 0.06061
+        },
+        {
+          "concept_id": 39475,
+          "doc_count": 2,
+          "prevalence": 0.06061
+        }
+      ],
+      "top_cooccurrence_pmi": []
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:r3_prefclean_ultrafeedback",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 33,
+      "n_tokens_encoded": 9734,
+      "entropy_bits": 7.3916,
+      "unique_active_concepts": 211,
+      "mean_active_per_doc": 8.667,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 18,
+          "doc_count": 11,
+          "prevalence": 0.33333
+        },
+        {
+          "concept_id": 38154,
+          "doc_count": 10,
+          "prevalence": 0.30303
+        },
+        {
+          "concept_id": 246,
+          "doc_count": 7,
+          "prevalence": 0.21212
+        },
+        {
+          "concept_id": 58352,
+          "doc_count": 7,
+          "prevalence": 0.21212
+        },
+        {
+          "concept_id": 58547,
+          "doc_count": 6,
+          "prevalence": 0.18182
+        },
+        {
+          "concept_id": 35,
+          "doc_count": 6,
+          "prevalence": 0.18182
+        },
+        {
+          "concept_id": 58693,
+          "doc_count": 5,
+          "prevalence": 0.15152
+        },
+        {
+          "concept_id": 63,
+          "doc_count": 4,
+          "prevalence": 0.12121
+        },
+        {
+          "concept_id": 37967,
+          "doc_count": 3,
+          "prevalence": 0.09091
+        },
+        {
+          "concept_id": 3,
+          "doc_count": 3,
+          "prevalence": 0.09091
+        },
+        {
+          "concept_id": 37545,
+          "doc_count": 3,
+          "prevalence": 0.09091
+        },
+        {
+          "concept_id": 58420,
+          "doc_count": 3,
+          "prevalence": 0.09091
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 58352,
+          "concept_b": 58547,
+          "co_count": 3,
+          "pmi": 1.237
+        },
+        {
+          "concept_a": 18,
+          "concept_b": 58352,
+          "co_count": 4,
+          "pmi": 0.7776
+        },
+        {
+          "concept_a": 18,
+          "concept_b": 35,
+          "co_count": 3,
+          "pmi": 0.585
+        },
+        {
+          "concept_a": 18,
+          "concept_b": 246,
+          "co_count": 3,
+          "pmi": 0.3626
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:r4_deshuffle_papers",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 60,
+      "n_tokens_encoded": 38980,
+      "entropy_bits": 7.3588,
+      "unique_active_concepts": 283,
+      "mean_active_per_doc": 8.783,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58420,
+          "doc_count": 31,
+          "prevalence": 0.51667
+        },
+        {
+          "concept_id": 1823,
+          "doc_count": 24,
+          "prevalence": 0.4
+        },
+        {
+          "concept_id": 2268,
+          "doc_count": 22,
+          "prevalence": 0.36667
+        },
+        {
+          "concept_id": 38194,
+          "doc_count": 21,
+          "prevalence": 0.35
+        },
+        {
+          "concept_id": 210,
+          "doc_count": 13,
+          "prevalence": 0.21667
+        },
+        {
+          "concept_id": 58432,
+          "doc_count": 12,
+          "prevalence": 0.2
+        },
+        {
+          "concept_id": 9129,
+          "doc_count": 9,
+          "prevalence": 0.15
+        },
+        {
+          "concept_id": 60839,
+          "doc_count": 8,
+          "prevalence": 0.13333
+        },
+        {
+          "concept_id": 39261,
+          "doc_count": 7,
+          "prevalence": 0.11667
+        },
+        {
+          "concept_id": 58492,
+          "doc_count": 7,
+          "prevalence": 0.11667
+        },
+        {
+          "concept_id": 5848,
+          "doc_count": 6,
+          "prevalence": 0.1
+        },
+        {
+          "concept_id": 58403,
+          "doc_count": 6,
+          "prevalence": 0.1
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 997,
+          "concept_b": 46395,
+          "co_count": 3,
+          "pmi": 3.9069
+        },
+        {
+          "concept_a": 58492,
+          "concept_b": 58919,
+          "co_count": 3,
+          "pmi": 3.0995
+        },
+        {
+          "concept_a": 210,
+          "concept_b": 2885,
+          "co_count": 4,
+          "pmi": 2.2065
+        },
+        {
+          "concept_a": 10248,
+          "concept_b": 38194,
+          "co_count": 3,
+          "pmi": 1.5146
+        },
+        {
+          "concept_a": 2268,
+          "concept_b": 6686,
+          "co_count": 3,
+          "pmi": 1.4475
+        },
+        {
+          "concept_a": 2268,
+          "concept_b": 38859,
+          "co_count": 3,
+          "pmi": 1.4475
+        },
+        {
+          "concept_a": 38194,
+          "concept_b": 58572,
+          "co_count": 3,
+          "pmi": 1.0995
+        },
+        {
+          "concept_a": 1765,
+          "concept_b": 58420,
+          "co_count": 3,
+          "pmi": 0.9527
+        },
+        {
+          "concept_a": 37912,
+          "concept_b": 58420,
+          "co_count": 3,
+          "pmi": 0.9527
+        },
+        {
+          "concept_a": 5848,
+          "concept_b": 38194,
+          "co_count": 4,
+          "pmi": 0.9296
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:r4_hotpotqa_multihop",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 120,
+      "n_tokens_encoded": 81324,
+      "entropy_bits": 8.3604,
+      "unique_active_concepts": 710,
+      "mean_active_per_doc": 10.208,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58492,
+          "doc_count": 115,
+          "prevalence": 0.95833
+        },
+        {
+          "concept_id": 58919,
+          "doc_count": 60,
+          "prevalence": 0.5
+        },
+        {
+          "concept_id": 58380,
+          "doc_count": 40,
+          "prevalence": 0.33333
+        },
+        {
+          "concept_id": 6,
+          "doc_count": 26,
+          "prevalence": 0.21667
+        },
+        {
+          "concept_id": 58437,
+          "doc_count": 26,
+          "prevalence": 0.21667
+        },
+        {
+          "concept_id": 2,
+          "doc_count": 22,
+          "prevalence": 0.18333
+        },
+        {
+          "concept_id": 332,
+          "doc_count": 17,
+          "prevalence": 0.14167
+        },
+        {
+          "concept_id": 1,
+          "doc_count": 13,
+          "prevalence": 0.10833
+        },
+        {
+          "concept_id": 59299,
+          "doc_count": 11,
+          "prevalence": 0.09167
+        },
+        {
+          "concept_id": 17,
+          "doc_count": 8,
+          "prevalence": 0.06667
+        },
+        {
+          "concept_id": 0,
+          "doc_count": 7,
+          "prevalence": 0.05833
+        },
+        {
+          "concept_id": 46,
+          "doc_count": 6,
+          "prevalence": 0.05
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 46,
+          "concept_b": 318,
+          "co_count": 3,
+          "pmi": 4.3219
+        },
+        {
+          "concept_a": 17,
+          "concept_b": 475,
+          "co_count": 3,
+          "pmi": 3.9069
+        },
+        {
+          "concept_a": 2,
+          "concept_b": 54,
+          "co_count": 5,
+          "pmi": 2.4475
+        },
+        {
+          "concept_a": 6,
+          "concept_b": 101,
+          "co_count": 4,
+          "pmi": 1.8845
+        },
+        {
+          "concept_a": 6,
+          "concept_b": 105,
+          "co_count": 3,
+          "pmi": 1.7914
+        },
+        {
+          "concept_a": 46,
+          "concept_b": 58437,
+          "co_count": 4,
+          "pmi": 1.6215
+        },
+        {
+          "concept_a": 5,
+          "concept_b": 58380,
+          "co_count": 3,
+          "pmi": 1.585
+        },
+        {
+          "concept_a": 205,
+          "concept_b": 58380,
+          "co_count": 3,
+          "pmi": 1.585
+        },
+        {
+          "concept_a": 6,
+          "concept_b": 512,
+          "co_count": 3,
+          "pmi": 1.4695
+        },
+        {
+          "concept_a": 37477,
+          "concept_b": 58380,
+          "co_count": 3,
+          "pmi": 1.1699
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:r4_skyrl_sql",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 100,
+      "n_tokens_encoded": 76982,
+      "entropy_bits": 6.7732,
+      "unique_active_concepts": 285,
+      "mean_active_per_doc": 7.55,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 1079,
+          "doc_count": 99,
+          "prevalence": 0.99
+        },
+        {
+          "concept_id": 1243,
+          "doc_count": 59,
+          "prevalence": 0.59
+        },
+        {
+          "concept_id": 42817,
+          "doc_count": 23,
+          "prevalence": 0.23
+        },
+        {
+          "concept_id": 58457,
+          "doc_count": 19,
+          "prevalence": 0.19
+        },
+        {
+          "concept_id": 58492,
+          "doc_count": 18,
+          "prevalence": 0.18
+        },
+        {
+          "concept_id": 58384,
+          "doc_count": 16,
+          "prevalence": 0.16
+        },
+        {
+          "concept_id": 39084,
+          "doc_count": 16,
+          "prevalence": 0.16
+        },
+        {
+          "concept_id": 76,
+          "doc_count": 15,
+          "prevalence": 0.15
+        },
+        {
+          "concept_id": 6399,
+          "doc_count": 14,
+          "prevalence": 0.14
+        },
+        {
+          "concept_id": 332,
+          "doc_count": 13,
+          "prevalence": 0.13
+        },
+        {
+          "concept_id": 198,
+          "doc_count": 13,
+          "prevalence": 0.13
+        },
+        {
+          "concept_id": 12,
+          "doc_count": 12,
+          "prevalence": 0.12
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 58919,
+          "concept_b": 60443,
+          "co_count": 3,
+          "pmi": 3.4215
+        },
+        {
+          "concept_a": 6699,
+          "concept_b": 37482,
+          "co_count": 3,
+          "pmi": 3.3219
+        },
+        {
+          "concept_a": 38491,
+          "concept_b": 43246,
+          "co_count": 6,
+          "pmi": 3.2288
+        },
+        {
+          "concept_a": 15202,
+          "concept_b": 38491,
+          "co_count": 4,
+          "pmi": 3.0589
+        },
+        {
+          "concept_a": 15202,
+          "concept_b": 43246,
+          "co_count": 4,
+          "pmi": 3.0589
+        },
+        {
+          "concept_a": 198,
+          "concept_b": 4789,
+          "co_count": 3,
+          "pmi": 2.9434
+        },
+        {
+          "concept_a": 37479,
+          "concept_b": 59652,
+          "co_count": 3,
+          "pmi": 2.8365
+        },
+        {
+          "concept_a": 76,
+          "concept_b": 37616,
+          "co_count": 3,
+          "pmi": 2.737
+        },
+        {
+          "concept_a": 58492,
+          "concept_b": 58919,
+          "co_count": 4,
+          "pmi": 2.4739
+        },
+        {
+          "concept_a": 37746,
+          "concept_b": 58457,
+          "co_count": 3,
+          "pmi": 2.3959
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:r4_uncertainty_bench",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 120,
+      "n_tokens_encoded": 22612,
+      "entropy_bits": 8.6531,
+      "unique_active_concepts": 880,
+      "mean_active_per_doc": 13.325,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 58547,
+          "doc_count": 102,
+          "prevalence": 0.85
+        },
+        {
+          "concept_id": 58693,
+          "doc_count": 79,
+          "prevalence": 0.65833
+        },
+        {
+          "concept_id": 6270,
+          "doc_count": 67,
+          "prevalence": 0.55833
+        },
+        {
+          "concept_id": 59354,
+          "doc_count": 49,
+          "prevalence": 0.40833
+        },
+        {
+          "concept_id": 38423,
+          "doc_count": 26,
+          "prevalence": 0.21667
+        },
+        {
+          "concept_id": 40590,
+          "doc_count": 23,
+          "prevalence": 0.19167
+        },
+        {
+          "concept_id": 43,
+          "doc_count": 17,
+          "prevalence": 0.14167
+        },
+        {
+          "concept_id": 58437,
+          "doc_count": 15,
+          "prevalence": 0.125
+        },
+        {
+          "concept_id": 42630,
+          "doc_count": 14,
+          "prevalence": 0.11667
+        },
+        {
+          "concept_id": 41193,
+          "doc_count": 12,
+          "prevalence": 0.1
+        },
+        {
+          "concept_id": 37680,
+          "doc_count": 12,
+          "prevalence": 0.1
+        },
+        {
+          "concept_id": 37482,
+          "doc_count": 11,
+          "prevalence": 0.09167
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 210,
+          "concept_b": 38330,
+          "co_count": 3,
+          "pmi": 5.3219
+        },
+        {
+          "concept_a": 9304,
+          "concept_b": 10996,
+          "co_count": 3,
+          "pmi": 5.3219
+        },
+        {
+          "concept_a": 9304,
+          "concept_b": 40021,
+          "co_count": 3,
+          "pmi": 5.3219
+        },
+        {
+          "concept_a": 10996,
+          "concept_b": 40021,
+          "co_count": 3,
+          "pmi": 5.3219
+        },
+        {
+          "concept_a": 9304,
+          "concept_b": 40189,
+          "co_count": 3,
+          "pmi": 4.9069
+        },
+        {
+          "concept_a": 10996,
+          "concept_b": 40189,
+          "co_count": 3,
+          "pmi": 4.9069
+        },
+        {
+          "concept_a": 40021,
+          "concept_b": 40189,
+          "co_count": 3,
+          "pmi": 4.9069
+        },
+        {
+          "concept_a": 59034,
+          "concept_b": 60302,
+          "co_count": 3,
+          "pmi": 4.4919
+        },
+        {
+          "concept_a": 153,
+          "concept_b": 38877,
+          "co_count": 3,
+          "pmi": 4.3219
+        },
+        {
+          "concept_a": 3499,
+          "concept_b": 37810,
+          "co_count": 5,
+          "pmi": 3.737
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "local_bucket:r5_smoldata_audit",
+      "coverage_status": "observed_sample",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution",
+      "controls_present": [
+        "token_count",
+        "source_bucket"
+      ],
+      "n_docs_encoded": 174,
+      "n_tokens_encoded": 206909,
+      "entropy_bits": 5.2771,
+      "unique_active_concepts": 134,
+      "mean_active_per_doc": 5.511,
+      "histogram_top_concepts": [
+        {
+          "concept_id": 25090,
+          "doc_count": 139,
+          "prevalence": 0.79885
+        },
+        {
+          "concept_id": 246,
+          "doc_count": 136,
+          "prevalence": 0.78161
+        },
+        {
+          "concept_id": 49961,
+          "doc_count": 76,
+          "prevalence": 0.43678
+        },
+        {
+          "concept_id": 59652,
+          "doc_count": 67,
+          "prevalence": 0.38506
+        },
+        {
+          "concept_id": 42,
+          "doc_count": 36,
+          "prevalence": 0.2069
+        },
+        {
+          "concept_id": 39185,
+          "doc_count": 22,
+          "prevalence": 0.12644
+        },
+        {
+          "concept_id": 7426,
+          "doc_count": 21,
+          "prevalence": 0.12069
+        },
+        {
+          "concept_id": 1007,
+          "doc_count": 21,
+          "prevalence": 0.12069
+        },
+        {
+          "concept_id": 38967,
+          "doc_count": 19,
+          "prevalence": 0.1092
+        },
+        {
+          "concept_id": 39309,
+          "doc_count": 18,
+          "prevalence": 0.10345
+        },
+        {
+          "concept_id": 40633,
+          "doc_count": 17,
+          "prevalence": 0.0977
+        },
+        {
+          "concept_id": 37485,
+          "doc_count": 17,
+          "prevalence": 0.0977
+        }
+      ],
+      "top_cooccurrence_pmi": [
+        {
+          "concept_a": 376,
+          "concept_b": 40804,
+          "co_count": 3,
+          "pmi": 5.121
+        },
+        {
+          "concept_a": 37468,
+          "concept_b": 38542,
+          "co_count": 3,
+          "pmi": 3.8986
+        },
+        {
+          "concept_a": 78,
+          "concept_b": 59780,
+          "co_count": 3,
+          "pmi": 3.6356
+        },
+        {
+          "concept_a": 7795,
+          "concept_b": 39025,
+          "co_count": 3,
+          "pmi": 3.6356
+        },
+        {
+          "concept_a": 8622,
+          "concept_b": 40212,
+          "co_count": 3,
+          "pmi": 3.5685
+        },
+        {
+          "concept_a": 8622,
+          "concept_b": 38068,
+          "co_count": 4,
+          "pmi": 3.3985
+        },
+        {
+          "concept_a": 258,
+          "concept_b": 37485,
+          "co_count": 3,
+          "pmi": 3.3555
+        },
+        {
+          "concept_a": 37485,
+          "concept_b": 38105,
+          "co_count": 3,
+          "pmi": 3.3555
+        },
+        {
+          "concept_a": 258,
+          "concept_b": 39309,
+          "co_count": 3,
+          "pmi": 3.273
+        },
+        {
+          "concept_a": 40212,
+          "concept_b": 42035,
+          "co_count": 3,
+          "pmi": 3.2206
+        }
+      ]
+    },
+    {
+      "schema": "distillfall.shard_uce_sidecar.v1",
+      "base_index_schema": "datagoblin.pretraining.shard_gain_index.v2",
+      "base_index_sha256": "42af605a2d759ee1643a684698556bb4f72afbe7293cd9612d25cb83c8752c25",
+      "shard_id": "aleph_shard_78_private",
+      "coverage_status": "unavailable_raw_text",
+      "model_repo": "klpeng/uce-gemma",
+      "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+      "labels_sha256": "31dcdc4d261a8f541be4f38b041471cc973e4e5823c2f90fad8eb8e7ceb5f84e",
+      "association_disclaimer": "observational_hypothesis_only_not_causal_attribution"
+    }
+  ]
+}

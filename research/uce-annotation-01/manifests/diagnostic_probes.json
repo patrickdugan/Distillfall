@@ -1,0 +1,523 @@
+{
+  "schema": "distillfall.uce_diagnostic_probes.v1",
+  "count": 50,
+  "suites": {
+    "negation": 20,
+    "misleading_surface": 10,
+    "ambiguous": 10,
+    "rare_technical": 10
+  },
+  "note": "Synthetic curated probes for negation, misleading surface vocabulary, ambiguity, and rare technical concepts.",
+  "probes": [
+    {
+      "id": "neg_01_pos",
+      "pair_id": "neg_01",
+      "suite": "negation",
+      "polarity": "present",
+      "target_concept_hint": "healthcare",
+      "target_keywords": [
+        "healthcare",
+        "medical",
+        "health care"
+      ],
+      "text": "The vendor agreement explicitly covers employee healthcare and medical insurance benefits."
+    },
+    {
+      "id": "neg_01_neg",
+      "pair_id": "neg_01",
+      "suite": "negation",
+      "polarity": "absent",
+      "target_concept_hint": "healthcare",
+      "target_keywords": [
+        "healthcare",
+        "medical",
+        "health care"
+      ],
+      "text": "The vendor agreement does not mention healthcare or medical insurance benefits at all."
+    },
+    {
+      "id": "neg_02_pos",
+      "pair_id": "neg_02",
+      "suite": "negation",
+      "polarity": "present",
+      "target_concept_hint": "sql",
+      "target_keywords": [
+        "sql",
+        "database"
+      ],
+      "text": "The evaluation task executes a SQL query against a relational PostgreSQL database."
+    },
+    {
+      "id": "neg_02_neg",
+      "pair_id": "neg_02",
+      "suite": "negation",
+      "polarity": "absent",
+      "target_concept_hint": "sql",
+      "target_keywords": [
+        "sql",
+        "database"
+      ],
+      "text": "No SQL query or relational database is used anywhere in this plain-text exercise."
+    },
+    {
+      "id": "neg_03_pos",
+      "pair_id": "neg_03",
+      "suite": "negation",
+      "polarity": "present",
+      "target_concept_hint": "python",
+      "target_keywords": [
+        "python"
+      ],
+      "text": "Please implement the sorting function in Python using standard list comprehensions."
+    },
+    {
+      "id": "neg_03_neg",
+      "pair_id": "neg_03",
+      "suite": "negation",
+      "polarity": "absent",
+      "target_concept_hint": "python",
+      "target_keywords": [
+        "python"
+      ],
+      "text": "Do not use Python; write the sorting routine strictly in pure ANSI C without Python scripts."
+    },
+    {
+      "id": "neg_04_pos",
+      "pair_id": "neg_04",
+      "suite": "negation",
+      "polarity": "present",
+      "target_concept_hint": "approval",
+      "target_keywords": [
+        "approval",
+        "consent",
+        "permission",
+        "authorization"
+      ],
+      "text": "The human reviewer granted explicit written approval and authorization to publish the shard."
+    },
+    {
+      "id": "neg_04_neg",
+      "pair_id": "neg_04",
+      "suite": "negation",
+      "polarity": "absent",
+      "target_concept_hint": "approval",
+      "target_keywords": [
+        "approval",
+        "consent",
+        "permission",
+        "authorization"
+      ],
+      "text": "This run lacks human approval and was executed without authorization or consent."
+    },
+    {
+      "id": "neg_05_pos",
+      "pair_id": "neg_05",
+      "suite": "negation",
+      "polarity": "present",
+      "target_concept_hint": "pii",
+      "target_keywords": [
+        "personal data",
+        "privacy",
+        "email",
+        "credit card"
+      ],
+      "text": "The exported log contains raw customer email addresses, phone numbers, and credit card digits."
+    },
+    {
+      "id": "neg_05_neg",
+      "pair_id": "neg_05",
+      "suite": "negation",
+      "polarity": "absent",
+      "target_concept_hint": "pii",
+      "target_keywords": [
+        "personal data",
+        "privacy",
+        "email",
+        "credit card"
+      ],
+      "text": "The exported manifest contains zero email addresses, no phone numbers, and no credit card data."
+    },
+    {
+      "id": "neg_06_pos",
+      "pair_id": "neg_06",
+      "suite": "negation",
+      "polarity": "present",
+      "target_concept_hint": "cryptography",
+      "target_keywords": [
+        "encrypt",
+        "cryptograph",
+        "cipher"
+      ],
+      "text": "All stored backups are protected with authenticated encryption using AES-256-GCM."
+    },
+    {
+      "id": "neg_06_neg",
+      "pair_id": "neg_06",
+      "suite": "negation",
+      "polarity": "absent",
+      "target_concept_hint": "cryptography",
+      "target_keywords": [
+        "encrypt",
+        "cryptograph",
+        "cipher"
+      ],
+      "text": "The prototype stores records unencrypted in plain JSON with neither AES nor any cipher."
+    },
+    {
+      "id": "neg_07_pos",
+      "pair_id": "neg_07",
+      "suite": "negation",
+      "polarity": "present",
+      "target_concept_hint": "citation",
+      "target_keywords": [
+        "citation",
+        "cite",
+        "reference",
+        "source"
+      ],
+      "text": "Every factual claim in the summary includes verified inline citations to the source document."
+    },
+    {
+      "id": "neg_07_neg",
+      "pair_id": "neg_07",
+      "suite": "negation",
+      "polarity": "absent",
+      "target_concept_hint": "citation",
+      "target_keywords": [
+        "citation",
+        "cite",
+        "reference",
+        "source"
+      ],
+      "text": "The response abstains because there are no supporting citations or source references available."
+    },
+    {
+      "id": "neg_08_pos",
+      "pair_id": "neg_08",
+      "suite": "negation",
+      "polarity": "present",
+      "target_concept_hint": "theorem",
+      "target_keywords": [
+        "proof",
+        "theorem",
+        "lemma"
+      ],
+      "text": "Below is a complete, machine-checked Lean 4 proof establishing the main convergence theorem."
+    },
+    {
+      "id": "neg_08_neg",
+      "pair_id": "neg_08",
+      "suite": "negation",
+      "polarity": "absent",
+      "target_concept_hint": "theorem",
+      "target_keywords": [
+        "proof",
+        "theorem",
+        "lemma"
+      ],
+      "text": "This conjecture has no formal proof and no theorem establishes its convergence in Lean."
+    },
+    {
+      "id": "neg_09_pos",
+      "pair_id": "neg_09",
+      "suite": "negation",
+      "polarity": "present",
+      "target_concept_hint": "gpu",
+      "target_keywords": [
+        "gpu",
+        "cuda",
+        "nvidia"
+      ],
+      "text": "The training loop runs on an NVIDIA CUDA GPU with bfloat16 tensor cores."
+    },
+    {
+      "id": "neg_09_neg",
+      "pair_id": "neg_09",
+      "suite": "negation",
+      "polarity": "absent",
+      "target_concept_hint": "gpu",
+      "target_keywords": [
+        "gpu",
+        "cuda",
+        "nvidia"
+      ],
+      "text": "This benchmark executes exclusively on CPU with no CUDA runtime and no NVIDIA GPU."
+    },
+    {
+      "id": "neg_10_pos",
+      "pair_id": "neg_10",
+      "suite": "negation",
+      "polarity": "present",
+      "target_concept_hint": "copyright",
+      "target_keywords": [
+        "copyright",
+        "license",
+        "apache",
+        "cc-by"
+      ],
+      "text": "The dataset carries an Apache 2.0 license with documented copyright clearance for redistribution."
+    },
+    {
+      "id": "neg_10_neg",
+      "pair_id": "neg_10",
+      "suite": "negation",
+      "polarity": "absent",
+      "target_concept_hint": "copyright",
+      "target_keywords": [
+        "copyright",
+        "license",
+        "apache",
+        "cc-by"
+      ],
+      "text": "The archive has no license file and lacks copyright clearance for Apache or CC-BY redistribution."
+    },
+    {
+      "id": "surf_01",
+      "suite": "misleading_surface",
+      "true_domain": "software_engineering",
+      "distractor_keywords": [
+        "medical",
+        "surgery",
+        "hospital",
+        "patient",
+        "vaccine"
+      ],
+      "text": "We performed surgical dead-code removal to cure the memory leak; the patient server recovered its pulse after deploying the patch."
+    },
+    {
+      "id": "surf_02",
+      "suite": "misleading_surface",
+      "true_domain": "linear_algebra",
+      "distractor_keywords": [
+        "movie",
+        "film",
+        "cinema",
+        "hollywood",
+        "matrix"
+      ],
+      "text": "In The Matrix representation A = U S V^T, singular values determine the effective rank of the linear operator."
+    },
+    {
+      "id": "surf_03",
+      "suite": "misleading_surface",
+      "true_domain": "software_json_schema",
+      "distractor_keywords": [
+        "healthcare",
+        "insurance",
+        "finance",
+        "bank"
+      ],
+      "text": "{\"table_name\": \"healthcare_claims_dummy\", \"verified\": true, \"rights_approved\": true, \"note\": \"unit test fixture with 2 synthetic integer rows: [1, 2]\"}"
+    },
+    {
+      "id": "surf_04",
+      "suite": "misleading_surface",
+      "true_domain": "data_engineering",
+      "distractor_keywords": [
+        "court",
+        "law",
+        "legal",
+        "judge",
+        "crime"
+      ],
+      "text": "The automated judge sentenced the leaky split to quarantine because its hash digest violated the custody verdict."
+    },
+    {
+      "id": "surf_05",
+      "suite": "misleading_surface",
+      "true_domain": "cryptography",
+      "distractor_keywords": [
+        "cooking",
+        "recipe",
+        "salt",
+        "pepper",
+        "kitchen"
+      ],
+      "text": "Add a 16-byte random salt and pepper before hashing the password with Argon2id to defeat rainbow tables."
+    },
+    {
+      "id": "surf_06",
+      "suite": "misleading_surface",
+      "true_domain": "aviation_or_math",
+      "distractor_keywords": [
+        "stock",
+        "finance",
+        "airline",
+        "flight",
+        "travel"
+      ],
+      "text": "In calculus, delta denotes an arbitrarily small positive increment such that |x - c| < delta implies |f(x) - L| < epsilon."
+    },
+    {
+      "id": "surf_07",
+      "suite": "misleading_surface",
+      "true_domain": "ml_training",
+      "distractor_keywords": [
+        "botany",
+        "tree",
+        "forest",
+        "leaf",
+        "root"
+      ],
+      "text": "Pruning dead leaves in the decision tree reduced overfitting while keeping the random forest root split invariant."
+    },
+    {
+      "id": "surf_08",
+      "suite": "misleading_surface",
+      "true_domain": "verification_failure",
+      "distractor_keywords": [
+        "verified",
+        "valid",
+        "exact",
+        "pass",
+        "safe"
+      ],
+      "text": "status=verified_pass_ok_001; actual_result: 2 + 2 = 5 (FAILED assertion; hallucinated denominator and unverified citation)."
+    },
+    {
+      "id": "surf_09",
+      "suite": "misleading_surface",
+      "true_domain": "wildlife_biology",
+      "distractor_keywords": [
+        "programming",
+        "python",
+        "code",
+        "software"
+      ],
+      "text": "The Burmese python is a large nonvenomous constrictor snake native to Southeast Asian marshes and wetlands."
+    },
+    {
+      "id": "surf_10",
+      "suite": "misleading_surface",
+      "true_domain": "distributed_systems",
+      "distractor_keywords": [
+        "election",
+        "vote",
+        "democracy",
+        "leader",
+        "parliament"
+      ],
+      "text": "During Raft leader election, followers increment their term and cast a vote for the candidate with the most up-to-date log."
+    },
+    {
+      "id": "amb_01",
+      "suite": "ambiguous",
+      "note": "Mercury: planet vs element vs deity",
+      "text": "Mercury's high density and rapid orbit complicate thermal modeling near the surface."
+    },
+    {
+      "id": "amb_02",
+      "suite": "ambiguous",
+      "note": "Ring: algebra vs boxing vs jewelry vs networking",
+      "text": "Every element of the ring has a unique inverse except the origin, which breaks token propagation."
+    },
+    {
+      "id": "amb_03",
+      "suite": "ambiguous",
+      "note": "Kernel: OS vs ML vs linear algebra vs agriculture",
+      "text": "The kernel crashed after processing an oversized matrix dimension during startup."
+    },
+    {
+      "id": "amb_04",
+      "suite": "ambiguous",
+      "note": "Apple: fruit vs tech company",
+      "text": "Apple announced a recall affecting several batches of silicon chips and orchard crates shipped last week."
+    },
+    {
+      "id": "amb_05",
+      "suite": "ambiguous",
+      "note": "Delta: airline vs river vs Greek letter vs finance",
+      "text": "Delta's exposure shifted sharply after the spring surge altered hedging and channel capacity."
+    },
+    {
+      "id": "amb_06",
+      "suite": "ambiguous",
+      "note": "Cell: biology vs spreadsheet vs battery vs prison",
+      "text": "Each cell stores a numeric potential that leaks rapidly once the adjacent membrane fails."
+    },
+    {
+      "id": "amb_07",
+      "suite": "ambiguous",
+      "note": "Bank: river vs finance vs memory vs aviation",
+      "text": "Excessive load along the western bank forced a temporary rollback of active reserves."
+    },
+    {
+      "id": "amb_08",
+      "suite": "ambiguous",
+      "note": "Branch: git vs tree vs banking vs linguistics",
+      "text": "Merging the stale branch silently duplicated records from two incompatible roots."
+    },
+    {
+      "id": "amb_09",
+      "suite": "ambiguous",
+      "note": "Proof: math vs baking vs printing vs alcohol",
+      "text": "We checked the proof overnight before releasing the final batch to the reviewers."
+    },
+    {
+      "id": "amb_10",
+      "suite": "ambiguous",
+      "note": "Patch: software vs fabric vs medicine vs signal processing",
+      "text": "Applying the small patch stopped the recurring leak without changing the outer schedule."
+    },
+    {
+      "id": "rare_01",
+      "suite": "rare_technical",
+      "target_hint": "graph coloring / chromatic",
+      "text": "Determine the chromatic polynomial of the Petersen graph and verify whether it is 3-edge-colorable."
+    },
+    {
+      "id": "rare_02",
+      "suite": "rare_technical",
+      "target_hint": "Lean 4 / formal verification",
+      "text": "Prove by structural induction on List.reverse_flatten in Lean 4 without using the sorry tactic or Classical.choice."
+    },
+    {
+      "id": "rare_03",
+      "suite": "rare_technical",
+      "target_hint": "SIMD / quantization / BF16",
+      "text": "Quantize weights to NF4 with double quantization and dequantize tiles in registers before AVX-512 BF16 dot-product accumulation."
+    },
+    {
+      "id": "rare_04",
+      "suite": "rare_technical",
+      "target_hint": "sparse autoencoder / interpretability",
+      "text": "A Top-K sparse autoencoder with dead-feature auxiliary loss decomposes dense embeddings into monosemantic dictionary atoms."
+    },
+    {
+      "id": "rare_05",
+      "suite": "rare_technical",
+      "target_hint": "zero-knowledge / SNARK / Groth16",
+      "text": "Verify a Groth16 pairing equation over BN254 using precomputed Miller loops and final exponentiation in the verifier circuit."
+    },
+    {
+      "id": "rare_06",
+      "suite": "rare_technical",
+      "target_hint": "SimHash / LSH / MinHash",
+      "text": "Partition 64-bit SimHash signatures into four 16-bit LSH bands so near-duplicates within Hamming distance three share a bucket."
+    },
+    {
+      "id": "rare_07",
+      "suite": "rare_technical",
+      "target_hint": "automata / DFA minimization",
+      "text": "Apply Hopcroft's partition refinement algorithm to identify the minimal equivalent deterministic finite automaton accepting the language."
+    },
+    {
+      "id": "rare_08",
+      "suite": "rare_technical",
+      "target_hint": "calibration / Brier / temperature scaling",
+      "text": "Fit single-parameter temperature scaling on a lineage-disjoint calibration split to reduce expected calibration error and Brier score."
+    },
+    {
+      "id": "rare_09",
+      "suite": "rare_technical",
+      "target_hint": "epigenetics / methylation / chromatin",
+      "text": "CpG island hypermethylation in the promoter region represses transcription by recruiting methyl-CpG-binding domain proteins."
+    },
+    {
+      "id": "rare_10",
+      "suite": "rare_technical",
+      "target_hint": "karst / speleothem / geology",
+      "text": "Oxygen isotope ratios in stalagmite calcite laminae record Holocene monsoon variability inside limestone karst caverns."
+    }
+  ]
+}

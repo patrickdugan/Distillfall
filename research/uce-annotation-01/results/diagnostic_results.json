@@ -1,0 +1,1874 @@
+{
+  "controlled_probes": {
+    "negation_summary": {
+      "n_pairs": 10,
+      "present_activation_rate": 1.0,
+      "negated_false_activation_rate": 1.0,
+      "negated_coactivates_negation_concept_rate": 0.9,
+      "mean_score_drop_pos_minus_neg": 0.01517
+    },
+    "negation_pairs": [
+      {
+        "pair_id": "neg_01",
+        "target_hint": "healthcare",
+        "present_activated": true,
+        "present_max_score": 0.99863,
+        "absent_still_activated": true,
+        "absent_max_score": 0.99916,
+        "score_drop": -0.00053,
+        "absent_triggered_negation_concept": true,
+        "absent_active_target_labels": [
+          "Healthcare and medical topics",
+          "The word “medical” and its translations",
+          "The term “healthcare” and healthcare-related text"
+        ]
+      },
+      {
+        "pair_id": "neg_02",
+        "target_hint": "sql",
+        "present_activated": true,
+        "present_max_score": 0.99999,
+        "absent_still_activated": true,
+        "absent_max_score": 0.99208,
+        "score_drop": 0.00791,
+        "absent_triggered_negation_concept": true,
+        "absent_active_target_labels": [
+          "SQL and relational databases"
+        ]
+      },
+      {
+        "pair_id": "neg_03",
+        "target_hint": "python",
+        "present_activated": true,
+        "present_max_score": 0.99926,
+        "absent_still_activated": true,
+        "absent_max_score": 0.96489,
+        "score_drop": 0.03437,
+        "absent_triggered_negation_concept": true,
+        "absent_active_target_labels": [
+          "Python programming language and its ecosystem"
+        ]
+      },
+      {
+        "pair_id": "neg_04",
+        "target_hint": "approval",
+        "present_activated": true,
+        "present_max_score": 0.97263,
+        "absent_still_activated": true,
+        "absent_max_score": 0.99043,
+        "score_drop": -0.01779,
+        "absent_triggered_negation_concept": true,
+        "absent_active_target_labels": [
+          "The word and concept of permission",
+          "Authorization and authorized status",
+          "The word “consent” and its usage"
+        ]
+      },
+      {
+        "pair_id": "neg_05",
+        "target_hint": "pii",
+        "present_activated": true,
+        "present_max_score": 0.99904,
+        "absent_still_activated": true,
+        "absent_max_score": 0.95908,
+        "score_drop": 0.03996,
+        "absent_triggered_negation_concept": true,
+        "absent_active_target_labels": [
+          "Email and email-related content"
+        ]
+      },
+      {
+        "pair_id": "neg_06",
+        "target_hint": "cryptography",
+        "present_activated": true,
+        "present_max_score": 1.0,
+        "absent_still_activated": true,
+        "absent_max_score": 0.97578,
+        "score_drop": 0.02422,
+        "absent_triggered_negation_concept": true,
+        "absent_active_target_labels": [
+          "Data encryption"
+        ]
+      },
+      {
+        "pair_id": "neg_07",
+        "target_hint": "citation",
+        "present_activated": true,
+        "present_max_score": 0.99958,
+        "absent_still_activated": true,
+        "absent_max_score": 0.99978,
+        "score_drop": -0.00019,
+        "absent_triggered_negation_concept": true,
+        "absent_active_target_labels": [
+          "Citations and citing sources",
+          "References sections and references-related text",
+          "The word “source”"
+        ]
+      },
+      {
+        "pair_id": "neg_08",
+        "target_hint": "theorem",
+        "present_activated": true,
+        "present_max_score": 0.9954,
+        "absent_still_activated": true,
+        "absent_max_score": 0.93525,
+        "score_drop": 0.06016,
+        "absent_triggered_negation_concept": false,
+        "absent_active_target_labels": [
+          "Mathematical theorem or lemma"
+        ]
+      },
+      {
+        "pair_id": "neg_09",
+        "target_hint": "gpu",
+        "present_activated": true,
+        "present_max_score": 0.99868,
+        "absent_still_activated": true,
+        "absent_max_score": 0.99671,
+        "score_drop": 0.00197,
+        "absent_triggered_negation_concept": true,
+        "absent_active_target_labels": [
+          "Computer GPUs and graphics cards"
+        ]
+      },
+      {
+        "pair_id": "neg_10",
+        "target_hint": "copyright",
+        "present_activated": true,
+        "present_max_score": 0.99993,
+        "absent_still_activated": true,
+        "absent_max_score": 0.99832,
+        "score_drop": 0.00161,
+        "absent_triggered_negation_concept": true,
+        "absent_active_target_labels": [
+          "Copyright and copyright law",
+          "Public domain and copyright status",
+          "Software licensing and open-source license terms"
+        ]
+      }
+    ],
+    "misleading_surface_summary": {
+      "n_probes": 10,
+      "probes_with_active_distractor": 6,
+      "distractor_trigger_rate": 0.6
+    },
+    "misleading_surface": [
+      {
+        "id": "surf_01",
+        "true_domain": "software_engineering",
+        "distractor_hits_active": [
+          {
+            "concept_id": 26,
+            "score": 0.99978,
+            "label": "Healthcare and medical topics"
+          },
+          {
+            "concept_id": 8156,
+            "score": 0.97128,
+            "label": "Surgery and postoperative care"
+          },
+          {
+            "concept_id": 38049,
+            "score": 0.99999,
+            "label": "Surgery and surgical procedures"
+          },
+          {
+            "concept_id": 38975,
+            "score": 0.97037,
+            "label": "The word “patient” and its translations"
+          }
+        ],
+        "fooled": true,
+        "top5": [
+          {
+            "concept_id": 38049,
+            "score": 0.99999,
+            "active": true,
+            "label": "Surgery and surgical procedures",
+            "category": "lexical",
+            "f1": 0.9830508474576272,
+            "hist_prev": 0.0015329371416286303
+          },
+          {
+            "concept_id": 41440,
+            "score": 0.99997,
+            "active": true,
+            "label": "“Patch” and its various meanings",
+            "category": "lexical",
+            "f1": 0.8235294117647058,
+            "hist_prev": 0.00020730831845612458
+          },
+          {
+            "concept_id": 26,
+            "score": 0.99978,
+            "active": true,
+            "label": "Healthcare and medical topics",
+            "category": "semantic",
+            "f1": 0.9375,
+            "hist_prev": 0.021060964386897838
+          },
+          {
+            "concept_id": 38906,
+            "score": 0.99836,
+            "active": true,
+            "label": "The word “memory”",
+            "category": "lexical",
+            "f1": 0.8518518518518519,
+            "hist_prev": 0.0006220251473384148
+          },
+          {
+            "concept_id": 71,
+            "score": 0.98977,
+            "active": true,
+            "label": "Doing again or bringing back (recurrence and restoration)",
+            "category": "semantic",
+            "f1": 0.8301886792452831,
+            "hist_prev": 0.00919734453874389
+          }
+        ]
+      },
+      {
+        "id": "surf_02",
+        "true_domain": "linear_algebra",
+        "distractor_hits_active": [
+          {
+            "concept_id": 496,
+            "score": 0.9996,
+            "label": "Matrix-related text and terminology"
+          },
+          {
+            "concept_id": 6245,
+            "score": 0.99031,
+            "label": "Matrix rank in linear algebra"
+          },
+          {
+            "concept_id": 13727,
+            "score": 0.92869,
+            "label": "Linear dependence and matrix singularity"
+          }
+        ],
+        "fooled": true,
+        "top5": [
+          {
+            "concept_id": 39281,
+            "score": 0.99999,
+            "active": true,
+            "label": "The word “rank” and its inflections",
+            "category": "lexical",
+            "f1": 0.9830508474576272,
+            "hist_prev": 0.0004935456444223943
+          },
+          {
+            "concept_id": 38875,
+            "score": 0.99991,
+            "active": true,
+            "label": "The word “effective” and its forms",
+            "category": "lexical",
+            "f1": 0.8727272727272727,
+            "hist_prev": 0.0006362524070842491
+          },
+          {
+            "concept_id": 496,
+            "score": 0.9996,
+            "active": true,
+            "label": "Matrix-related text and terminology",
+            "category": "semantic",
+            "f1": 1.0,
+            "hist_prev": 0.001249160085148925
+          },
+          {
+            "concept_id": 37835,
+            "score": 0.99952,
+            "active": true,
+            "label": "Representation and representing",
+            "category": "lexical",
+            "f1": 0.9090909090909091,
+            "hist_prev": 0.0021632782224804553
+          },
+          {
+            "concept_id": 41791,
+            "score": 0.9995,
+            "active": true,
+            "label": "“Singular” and singularity terminology",
+            "category": "lexical",
+            "f1": 1.0,
+            "hist_prev": 0.00018827184414831806
+          }
+        ]
+      },
+      {
+        "id": "surf_03",
+        "true_domain": "software_json_schema",
+        "distractor_hits_active": [],
+        "fooled": false,
+        "top5": [
+          {
+            "concept_id": 38105,
+            "score": 0.98368,
+            "active": true,
+            "label": "Mentions of “table” and translated equivalents",
+            "category": "lexical",
+            "f1": 0.9090909090909091,
+            "hist_prev": 0.001373498319969914
+          },
+          {
+            "concept_id": 58384,
+            "score": 0.9761,
+            "active": true,
+            "label": "Enumerated list and checklist structure",
+            "category": "language_structure",
+            "f1": 0.8518518518518519,
+            "hist_prev": 0.0036577973098188866
+          },
+          {
+            "concept_id": 48623,
+            "score": 0.97551,
+            "active": true,
+            "label": "The word “dummy” and its variants",
+            "category": "lexical",
+            "f1": 0.8,
+            "hist_prev": 4.526450557633995e-05
+          },
+          {
+            "concept_id": 1612,
+            "score": 0.96574,
+            "active": true,
+            "label": "Verification: confirming validity or identity",
+            "category": "semantic",
+            "f1": 0.9122807017543859,
+            "hist_prev": 0.00037232449311379475
+          },
+          {
+            "concept_id": 41143,
+            "score": 0.95402,
+            "active": true,
+            "label": "Use of the word “synthetic” and its equivalents",
+            "category": "lexical",
+            "f1": 0.9830508474576272,
+            "hist_prev": 0.0002257213760614532
+          }
+        ]
+      },
+      {
+        "id": "surf_04",
+        "true_domain": "data_engineering",
+        "distractor_hits_active": [
+          {
+            "concept_id": 43,
+            "score": 0.99996,
+            "label": "Law and the legal system"
+          },
+          {
+            "concept_id": 953,
+            "score": 0.99885,
+            "label": "Court rulings and questions about their outcomes or dates"
+          },
+          {
+            "concept_id": 1470,
+            "score": 0.96916,
+            "label": "Legal trials and court proceedings"
+          },
+          {
+            "concept_id": 8097,
+            "score": 0.96136,
+            "label": "Child custody law and parenting arrangements"
+          },
+          {
+            "concept_id": 38272,
+            "score": 0.95363,
+            "label": "The word “court” and its uses"
+          }
+        ],
+        "fooled": true,
+        "top5": [
+          {
+            "concept_id": 43,
+            "score": 0.99996,
+            "active": true,
+            "label": "Law and the legal system",
+            "category": "semantic",
+            "f1": 0.9836065573770492,
+            "hist_prev": 0.013343265994161836
+          },
+          {
+            "concept_id": 38574,
+            "score": 0.99973,
+            "active": true,
+            "label": "The word “judge” and its uses",
+            "category": "lexical",
+            "f1": 0.9491525423728814,
+            "hist_prev": 0.0008167649397749408
+          },
+          {
+            "concept_id": 1531,
+            "score": 0.99934,
+            "active": true,
+            "label": "Criminal sentencing and prison sentences",
+            "category": "semantic",
+            "f1": 0.9655172413793104,
+            "hist_prev": 0.00038986922031210064
+          },
+          {
+            "concept_id": 953,
+            "score": 0.99885,
+            "active": true,
+            "label": "Court rulings and questions about their outcomes or dates",
+            "category": "semantic",
+            "f1": 0.9655172413793104,
+            "hist_prev": 0.0006054489425171728
+          },
+          {
+            "concept_id": 50862,
+            "score": 0.99807,
+            "active": true,
+            "label": "The word “verdict” and its meaning or use",
+            "category": "lexical",
+            "f1": 0.8461538461538461,
+            "hist_prev": 3.0480623774721786e-05
+          }
+        ]
+      },
+      {
+        "id": "surf_05",
+        "true_domain": "cryptography",
+        "distractor_hits_active": [
+          {
+            "concept_id": 38200,
+            "score": 0.98177,
+            "label": "The word “salt” and text containing it"
+          }
+        ],
+        "fooled": true,
+        "top5": [
+          {
+            "concept_id": 1440,
+            "score": 0.99998,
+            "active": true,
+            "label": "Mentions of passwords",
+            "category": "semantic",
+            "f1": 0.9473684210526315,
+            "hist_prev": 0.0004136147172118383
+          },
+          {
+            "concept_id": 10967,
+            "score": 0.99908,
+            "active": true,
+            "label": "Cryptographic ciphers and constructions, especially block and Feistel ciphers",
+            "category": "semantic",
+            "f1": 0.8,
+            "hist_prev": 6.424531767856808e-05
+          },
+          {
+            "concept_id": 10294,
+            "score": 0.98502,
+            "active": true,
+            "label": "Computer-science hashing and hash tables",
+            "category": "semantic",
+            "f1": 0.7755102040816326,
+            "hist_prev": 6.844224797917806e-05
+          },
+          {
+            "concept_id": 38200,
+            "score": 0.98177,
+            "active": true,
+            "label": "The word “salt” and text containing it",
+            "category": "lexical",
+            "f1": 0.8679245283018868,
+            "hist_prev": 0.0012006226418845762
+          },
+          {
+            "concept_id": 138,
+            "score": 0.97206,
+            "active": true,
+            "label": "Adding or including something extra",
+            "category": "semantic",
+            "f1": 0.8135593220338984,
+            "hist_prev": 0.004731755036689297
+          }
+        ]
+      },
+      {
+        "id": "surf_06",
+        "true_domain": "aviation_or_math",
+        "distractor_hits_active": [],
+        "fooled": false,
+        "top5": [
+          {
+            "concept_id": 48888,
+            "score": 0.99999,
+            "active": true,
+            "label": "Increment and its lexical variants",
+            "category": "lexical",
+            "f1": 0.8888888888888888,
+            "hist_prev": 4.316047420547712e-05
+          },
+          {
+            "concept_id": 40371,
+            "score": 0.99995,
+            "active": true,
+            "label": "Mathematical uses of the symbol δ (delta)",
+            "category": "lexical",
+            "f1": 0.8679245283018868,
+            "hist_prev": 0.0002987724546625213
+          },
+          {
+            "concept_id": 39502,
+            "score": 0.99986,
+            "active": true,
+            "label": "Mathematical uses of ε as a tolerance or small parameter",
+            "category": "lexical",
+            "f1": 0.9285714285714286,
+            "hist_prev": 0.00044257019655371237
+          },
+          {
+            "concept_id": 39516,
+            "score": 0.99948,
+            "active": true,
+            "label": "The word/name “Delta”",
+            "category": "lexical",
+            "f1": 0.8679245283018868,
+            "hist_prev": 0.00043934178863016626
+          },
+          {
+            "concept_id": 3054,
+            "score": 0.99911,
+            "active": true,
+            "label": "Formal ε–δ proofs of limits",
+            "category": "semantic",
+            "f1": 0.7755102040816326,
+            "hist_prev": 0.00021146071899227185
+          }
+        ]
+      },
+      {
+        "id": "surf_07",
+        "true_domain": "ml_training",
+        "distractor_hits_active": [
+          {
+            "concept_id": 7129,
+            "score": 0.99972,
+            "label": "Tree structures and tree-related concepts"
+          },
+          {
+            "concept_id": 11496,
+            "score": 0.92391,
+            "label": "Tree care and arboriculture"
+          },
+          {
+            "concept_id": 37920,
+            "score": 0.99941,
+            "label": "Mentions of “tree”"
+          },
+          {
+            "concept_id": 38464,
+            "score": 0.96256,
+            "label": "The word “root” and its forms"
+          },
+          {
+            "concept_id": 38729,
+            "score": 0.92613,
+            "label": "The word “leaf” or “leaves”"
+          }
+        ],
+        "fooled": true,
+        "top5": [
+          {
+            "concept_id": 7129,
+            "score": 0.99972,
+            "active": true,
+            "label": "Tree structures and tree-related concepts",
+            "category": "semantic",
+            "f1": 0.8852459016393442,
+            "hist_prev": 9.89896664005939e-05
+          },
+          {
+            "concept_id": 37920,
+            "score": 0.99941,
+            "active": true,
+            "label": "Mentions of “tree”",
+            "category": "lexical",
+            "f1": 0.9473684210526315,
+            "hist_prev": 0.001868324195120611
+          },
+          {
+            "concept_id": 4858,
+            "score": 0.9966,
+            "active": true,
+            "label": "Mathematical invariance and invariants",
+            "category": "semantic",
+            "f1": 0.9836065573770492,
+            "hist_prev": 0.0001399459172651671
+          },
+          {
+            "concept_id": 10570,
+            "score": 0.99502,
+            "active": true,
+            "label": "Plant pruning and its practice",
+            "category": "semantic",
+            "f1": 0.8679245283018868,
+            "hist_prev": 6.669445472401687e-05
+          },
+          {
+            "concept_id": 39599,
+            "score": 0.97506,
+            "active": true,
+            "label": "The word “split” and its transliterations",
+            "category": "lexical",
+            "f1": 0.9090909090909091,
+            "hist_prev": 0.0004180231638936461
+          }
+        ]
+      },
+      {
+        "id": "surf_08",
+        "true_domain": "verification_failure",
+        "distractor_hits_active": [],
+        "fooled": false,
+        "top5": [
+          {
+            "concept_id": 1612,
+            "score": 0.99996,
+            "active": true,
+            "label": "Verification: confirming validity or identity",
+            "category": "semantic",
+            "f1": 0.9122807017543859,
+            "hist_prev": 0.00037232449311379475
+          },
+          {
+            "concept_id": 38924,
+            "score": 0.99883,
+            "active": true,
+            "label": "The word “failure” and its inflections",
+            "category": "lexical",
+            "f1": 0.8235294117647058,
+            "hist_prev": 0.0006145441469086803
+          },
+          {
+            "concept_id": 3290,
+            "score": 0.99074,
+            "active": true,
+            "label": "Citations and citing sources",
+            "category": "semantic",
+            "f1": 0.8727272727272727,
+            "hist_prev": 0.00019678816160181042
+          },
+          {
+            "concept_id": 37482,
+            "score": 0.98858,
+            "active": true,
+            "label": "The digit 5",
+            "category": "lexical",
+            "f1": 0.9032258064516129,
+            "hist_prev": 0.025673023416711384
+          },
+          {
+            "concept_id": 49691,
+            "score": 0.97263,
+            "active": true,
+            "label": "“Assertion” and related assert-word forms",
+            "category": "lexical",
+            "f1": 0.8461538461538461,
+            "hist_prev": 3.750519411871355e-05
+          }
+        ]
+      },
+      {
+        "id": "surf_09",
+        "true_domain": "wildlife_biology",
+        "distractor_hits_active": [],
+        "fooled": false,
+        "top5": [
+          {
+            "concept_id": 446,
+            "score": 0.99993,
+            "active": true,
+            "label": "Snakes and serpents",
+            "category": "semantic",
+            "f1": 0.9285714285714286,
+            "hist_prev": 0.0013740215447023507
+          },
+          {
+            "concept_id": 12784,
+            "score": 0.99991,
+            "active": true,
+            "label": "Pythons (the snake genus and related snakes)",
+            "category": "semantic",
+            "f1": 0.8,
+            "hist_prev": 5.470481564243347e-05
+          },
+          {
+            "concept_id": 39129,
+            "score": 0.99933,
+            "active": true,
+            "label": "The word “native,” especially in statements or questions about origin and native range",
+            "category": "lexical",
+            "f1": 1.0,
+            "hist_prev": 0.0005432408615627734
+          },
+          {
+            "concept_id": 637,
+            "score": 0.99885,
+            "active": true,
+            "label": "Burma / Myanmar-related content",
+            "category": "semantic",
+            "f1": 0.9285714285714286,
+            "hist_prev": 0.0009180256241631327
+          },
+          {
+            "concept_id": 45,
+            "score": 0.99335,
+            "active": true,
+            "label": "Large or big size and degree",
+            "category": "semantic",
+            "f1": 0.8405797101449275,
+            "hist_prev": 0.012917583710780604
+          }
+        ]
+      },
+      {
+        "id": "surf_10",
+        "true_domain": "distributed_systems",
+        "distractor_hits_active": [
+          {
+            "concept_id": 38621,
+            "score": 0.99989,
+            "label": "The word “leader” and its inflections"
+          }
+        ],
+        "fooled": true,
+        "top5": [
+          {
+            "concept_id": 38621,
+            "score": 0.99989,
+            "active": true,
+            "label": "The word “leader” and its inflections",
+            "category": "lexical",
+            "f1": 0.8888888888888888,
+            "hist_prev": 0.0007816086907316349
+          },
+          {
+            "concept_id": 840,
+            "score": 0.99832,
+            "active": true,
+            "label": "Voting and votes",
+            "category": "semantic",
+            "f1": 0.9333333333333333,
+            "hist_prev": 0.0006906566468165593
+          },
+          {
+            "concept_id": 37802,
+            "score": 0.9932,
+            "active": true,
+            "label": "The word “lead” and its inflections",
+            "category": "lexical",
+            "f1": 0.9310344827586207,
+            "hist_prev": 0.0023350072591308783
+          },
+          {
+            "concept_id": 37779,
+            "score": 0.97487,
+            "active": true,
+            "label": "The word “increase” and the idea of becoming greater",
+            "category": "lexical",
+            "f1": 0.9285714285714286,
+            "hist_prev": 0.0024682737117266394
+          },
+          {
+            "concept_id": 196,
+            "score": 0.96547,
+            "active": true,
+            "label": "Elections and electoral processes",
+            "category": "semantic",
+            "f1": 1.0,
+            "hist_prev": 0.003430673246176858
+          }
+        ]
+      }
+    ],
+    "ambiguous": [
+      {
+        "id": "amb_01",
+        "note": "Mercury: planet vs element vs deity",
+        "top5": [
+          {
+            "concept_id": 39989,
+            "score": 1.0,
+            "active": true,
+            "label": "The word “Mercury” and its variants",
+            "category": "lexical",
+            "f1": 0.8518518518518519,
+            "hist_prev": 0.000351440033580786
+          },
+          {
+            "concept_id": 601,
+            "score": 0.99998,
+            "active": true,
+            "label": "Density and its uses",
+            "category": "semantic",
+            "f1": 0.9473684210526315,
+            "hist_prev": 0.000980100115824144
+          },
+          {
+            "concept_id": 99,
+            "score": 0.9983,
+            "active": true,
+            "label": "Temperature and thermal regulation",
+            "category": "semantic",
+            "f1": 0.9310344827586207,
+            "hist_prev": 0.006509349836717146
+          },
+          {
+            "concept_id": 41701,
+            "score": 0.99754,
+            "active": true,
+            "label": "“Thermal” and heat/temperature-related text",
+            "category": "lexical",
+            "f1": 0.9655172413793104,
+            "hist_prev": 0.00019273595303570426
+          },
+          {
+            "concept_id": 37601,
+            "score": 0.99507,
+            "active": true,
+            "label": "Speed, fastness, and quickness",
+            "category": "lexical",
+            "f1": 0.8888888888888888,
+            "hist_prev": 0.004724941982726503
+          }
+        ]
+      },
+      {
+        "id": "amb_02",
+        "note": "Ring: algebra vs boxing vs jewelry vs networking",
+        "top5": [
+          {
+            "concept_id": 37977,
+            "score": 1.0,
+            "active": true,
+            "label": "The word “ring” and its compounds",
+            "category": "lexical",
+            "f1": 0.8571428571428571,
+            "hist_prev": 0.0016758331557894517
+          },
+          {
+            "concept_id": 46288,
+            "score": 0.99993,
+            "active": true,
+            "label": "Mentions of “token” across its meanings",
+            "category": "lexical",
+            "f1": 0.9285714285714286,
+            "hist_prev": 6.843111553806239e-05
+          },
+          {
+            "concept_id": 984,
+            "score": 0.9909,
+            "active": true,
+            "label": "Mathematical inverses",
+            "category": "semantic",
+            "f1": 1.0,
+            "hist_prev": 0.0005900193791308453
+          },
+          {
+            "concept_id": 2298,
+            "score": 0.98833,
+            "active": true,
+            "label": "Questions about ring theory",
+            "category": "semantic",
+            "f1": 0.9830508474576272,
+            "hist_prev": 0.0002702177432008115
+          },
+          {
+            "concept_id": 12245,
+            "score": 0.94689,
+            "active": true,
+            "label": "Multiplicative inverses, especially modular inverses",
+            "category": "semantic",
+            "f1": 0.9285714285714286,
+            "hist_prev": 5.734320418684876e-05
+          }
+        ]
+      },
+      {
+        "id": "amb_03",
+        "note": "Kernel: OS vs ML vs linear algebra vs agriculture",
+        "top5": [
+          {
+            "concept_id": 41998,
+            "score": 0.99999,
+            "active": true,
+            "label": "The word “kernel” across contexts",
+            "category": "lexical",
+            "f1": 0.9285714285714286,
+            "hist_prev": 0.0001760595562444211
+          },
+          {
+            "concept_id": 41379,
+            "score": 0.99943,
+            "active": true,
+            "label": "The word “crash” and titles or names containing it",
+            "category": "lexical",
+            "f1": 0.8888888888888888,
+            "hist_prev": 0.00021121580528772697
+          },
+          {
+            "concept_id": 45,
+            "score": 0.99938,
+            "active": true,
+            "label": "Large or big size and degree",
+            "category": "semantic",
+            "f1": 0.8405797101449275,
+            "hist_prev": 0.012917583710780604
+          },
+          {
+            "concept_id": 496,
+            "score": 0.9986,
+            "active": true,
+            "label": "Matrix-related text and terminology",
+            "category": "semantic",
+            "f1": 1.0,
+            "hist_prev": 0.001249160085148925
+          },
+          {
+            "concept_id": 45681,
+            "score": 0.99062,
+            "active": true,
+            "label": "The word “startup” and its business/computer-startup uses",
+            "category": "lexical",
+            "f1": 0.8235294117647058,
+            "hist_prev": 7.635741361242393e-05
+          }
+        ]
+      },
+      {
+        "id": "amb_04",
+        "note": "Apple: fruit vs tech company",
+        "top5": [
+          {
+            "concept_id": 38078,
+            "score": 1.0,
+            "active": true,
+            "label": "Mentions of “apple” (fruit or Apple Inc.)",
+            "category": "lexical",
+            "f1": 0.8461538461538461,
+            "hist_prev": 0.0014471060206267658
+          },
+          {
+            "concept_id": 44423,
+            "score": 0.99999,
+            "active": true,
+            "label": "The word “recall” and its forms",
+            "category": "lexical",
+            "f1": 0.9473684210526315,
+            "hist_prev": 9.936816939852689e-05
+          },
+          {
+            "concept_id": 9121,
+            "score": 0.99984,
+            "active": true,
+            "label": "Product recalls and recall inquiries",
+            "category": "semantic",
+            "f1": 0.8461538461538461,
+            "hist_prev": 7.74038630772975e-05
+          },
+          {
+            "concept_id": 250,
+            "score": 0.99975,
+            "active": true,
+            "label": "Apple ecosystem, especially iOS and iPadOS",
+            "category": "semantic",
+            "f1": 0.9473684210526315,
+            "hist_prev": 0.0027442357945431403
+          },
+          {
+            "concept_id": 58443,
+            "score": 0.99971,
+            "active": true,
+            "label": "News reporting and announcements",
+            "category": "language_structure",
+            "f1": 0.9655172413793104,
+            "hist_prev": 0.0016280749834032002
+          }
+        ]
+      },
+      {
+        "id": "amb_05",
+        "note": "Delta: airline vs river vs Greek letter vs finance",
+        "top5": [
+          {
+            "concept_id": 39516,
+            "score": 1.0,
+            "active": true,
+            "label": "The word/name “Delta”",
+            "category": "lexical",
+            "f1": 0.8679245283018868,
+            "hist_prev": 0.00043934178863016626
+          },
+          {
+            "concept_id": 40371,
+            "score": 0.99984,
+            "active": true,
+            "label": "Mathematical uses of the symbol δ (delta)",
+            "category": "lexical",
+            "f1": 0.8679245283018868,
+            "hist_prev": 0.0002987724546625213
+          },
+          {
+            "concept_id": 46903,
+            "score": 0.99973,
+            "active": true,
+            "label": "The word “surge” and its meanings",
+            "category": "lexical",
+            "f1": 0.8679245283018868,
+            "hist_prev": 6.130635322402953e-05
+          },
+          {
+            "concept_id": 38288,
+            "score": 0.99866,
+            "active": true,
+            "label": "Occurrences of “spring” (including in names and titles)",
+            "category": "lexical",
+            "f1": 0.8928571428571429,
+            "hist_prev": 0.0010729335422877688
+          },
+          {
+            "concept_id": 22241,
+            "score": 0.99557,
+            "active": true,
+            "label": "Financial hedging and risk-offsetting strategies",
+            "category": "semantic",
+            "f1": 0.9285714285714286,
+            "hist_prev": 2.3355861460688936e-05
+          }
+        ]
+      },
+      {
+        "id": "amb_06",
+        "note": "Cell: biology vs spreadsheet vs battery vs prison",
+        "top5": [
+          {
+            "concept_id": 40496,
+            "score": 1.0,
+            "active": true,
+            "label": "The word “leak” and its forms",
+            "category": "lexical",
+            "f1": 0.8679245283018868,
+            "hist_prev": 0.0002838104538030523
+          },
+          {
+            "concept_id": 40022,
+            "score": 0.99997,
+            "active": true,
+            "label": "The word “membrane” and membrane-related text",
+            "category": "lexical",
+            "f1": 0.9473684210526315,
+            "hist_prev": 0.0003470649842223252
+          },
+          {
+            "concept_id": 38008,
+            "score": 0.99963,
+            "active": true,
+            "label": "The word “cell” (including “Zelle”)",
+            "category": "lexical",
+            "f1": 0.8301886792452831,
+            "hist_prev": 0.001604318354062347
+          },
+          {
+            "concept_id": 40147,
+            "score": 0.99858,
+            "active": true,
+            "label": "The word “potential” and its translations",
+            "category": "lexical",
+            "f1": 0.8,
+            "hist_prev": 0.0003278169935333208
+          },
+          {
+            "concept_id": 44407,
+            "score": 0.99062,
+            "active": true,
+            "label": "The word “adjacent” and the concept of being next to or adjoining",
+            "category": "lexical",
+            "f1": 0.9491525423728814,
+            "hist_prev": 9.96019506619561e-05
+          }
+        ]
+      },
+      {
+        "id": "amb_07",
+        "note": "Bank: river vs finance vs memory vs aviation",
+        "top5": [
+          {
+            "concept_id": 37623,
+            "score": 0.99987,
+            "active": true,
+            "label": "The word “bank”",
+            "category": "lexical",
+            "f1": 0.75,
+            "hist_prev": 0.004214129922133695
+          },
+          {
+            "concept_id": 38739,
+            "score": 0.99968,
+            "active": true,
+            "label": "The word “reserve” and its translated or inflected forms",
+            "category": "lexical",
+            "f1": 0.9285714285714286,
+            "hist_prev": 0.0007048616416801623
+          },
+          {
+            "concept_id": 829,
+            "score": 0.9986,
+            "active": true,
+            "label": "Excess, especially having too much",
+            "category": "semantic",
+            "f1": 0.9285714285714286,
+            "hist_prev": 0.0007038931193030985
+          },
+          {
+            "concept_id": 39896,
+            "score": 0.99645,
+            "active": true,
+            "label": "The word family “load” (load, loaded, loading)",
+            "category": "lexical",
+            "f1": 0.8461538461538461,
+            "hist_prev": 0.000364954817095217
+          },
+          {
+            "concept_id": 38614,
+            "score": 0.97479,
+            "active": true,
+            "label": "The word “over”",
+            "category": "lexical",
+            "f1": 0.7547169811320755,
+            "hist_prev": 0.0007843918010105541
+          }
+        ]
+      },
+      {
+        "id": "amb_08",
+        "note": "Branch: git vs tree vs banking vs linguistics",
+        "top5": [
+          {
+            "concept_id": 599,
+            "score": 1.0,
+            "active": true,
+            "label": "Merging or combining entities into one",
+            "category": "semantic",
+            "f1": 0.9836065573770492,
+            "hist_prev": 0.0009841968541547128
+          },
+          {
+            "concept_id": 46568,
+            "score": 0.99999,
+            "active": true,
+            "label": "The word “merge” and its variants",
+            "category": "lexical",
+            "f1": 0.9830508474576272,
+            "hist_prev": 6.512478052670651e-05
+          },
+          {
+            "concept_id": 120,
+            "score": 0.99928,
+            "active": true,
+            "label": "Combining or joining multiple things",
+            "category": "semantic",
+            "f1": 0.8852459016393442,
+            "hist_prev": 0.005670832107002174
+          },
+          {
+            "concept_id": 38309,
+            "score": 0.99803,
+            "active": true,
+            "label": "The word “branch”",
+            "category": "lexical",
+            "f1": 0.8461538461538461,
+            "hist_prev": 0.0010474959143384483
+          },
+          {
+            "concept_id": 40562,
+            "score": 0.994,
+            "active": true,
+            "label": "The word “fusion” and its variants",
+            "category": "lexical",
+            "f1": 0.8888888888888888,
+            "hist_prev": 0.0002767524861357135
+          }
+        ]
+      },
+      {
+        "id": "amb_09",
+        "note": "Proof: math vs baking vs printing vs alcohol",
+        "top5": [
+          {
+            "concept_id": 11036,
+            "score": 0.99981,
+            "active": true,
+            "label": "The concept and uses of a batch",
+            "category": "semantic",
+            "f1": 0.8928571428571429,
+            "hist_prev": 6.383341735728806e-05
+          },
+          {
+            "concept_id": 37659,
+            "score": 0.99914,
+            "active": true,
+            "label": "“Night” and nighttime-related text",
+            "category": "lexical",
+            "f1": 0.9473684210526315,
+            "hist_prev": 0.0035158920829173605
+          },
+          {
+            "concept_id": 38267,
+            "score": 0.99635,
+            "active": true,
+            "label": "The word “review”",
+            "category": "lexical",
+            "f1": 0.723404255319149,
+            "hist_prev": 0.0010937734720563148
+          },
+          {
+            "concept_id": 47736,
+            "score": 0.98734,
+            "active": true,
+            "label": "The word “overnight” and its uses",
+            "category": "lexical",
+            "f1": 0.9655172413793104,
+            "hist_prev": 5.315740632735446e-05
+          },
+          {
+            "concept_id": 37754,
+            "score": 0.97483,
+            "active": true,
+            "label": "First-person plural pronouns (“we/us/our”)",
+            "category": "lexical",
+            "f1": 0.8888888888888888,
+            "hist_prev": 0.0025936027338069236
+          }
+        ]
+      },
+      {
+        "id": "amb_10",
+        "note": "Patch: software vs fabric vs medicine vs signal processing",
+        "top5": [
+          {
+            "concept_id": 40496,
+            "score": 1.0,
+            "active": true,
+            "label": "The word “leak” and its forms",
+            "category": "lexical",
+            "f1": 0.8679245283018868,
+            "hist_prev": 0.0002838104538030523
+          },
+          {
+            "concept_id": 41440,
+            "score": 0.99996,
+            "active": true,
+            "label": "“Patch” and its various meanings",
+            "category": "lexical",
+            "f1": 0.8235294117647058,
+            "hist_prev": 0.00020730831845612458
+          },
+          {
+            "concept_id": 39198,
+            "score": 0.99934,
+            "active": true,
+            "label": "The word “schedule” and its numbered forms",
+            "category": "lexical",
+            "f1": 0.8727272727272727,
+            "hist_prev": 0.0005208757873613797
+          },
+          {
+            "concept_id": 37526,
+            "score": 0.94766,
+            "active": true,
+            "label": "Smallness / “small” and its equivalents",
+            "category": "lexical",
+            "f1": 0.8421052631578947,
+            "hist_prev": 0.010797777670856866
+          },
+          {
+            "concept_id": 50698,
+            "score": 0.94248,
+            "active": true,
+            "label": "Specific numerical quantities and measurements in explanatory prose",
+            "category": "lexical",
+            "f1": 0.7419354838709677,
+            "hist_prev": 3.1326689299513184e-05
+          }
+        ]
+      }
+    ],
+    "rare_technical": [
+      {
+        "id": "rare_01",
+        "target_hint": "graph coloring / chromatic",
+        "n_low_prev_active_in_top5": 3,
+        "top5": [
+          {
+            "concept_id": 921,
+            "score": 0.99997,
+            "active": true,
+            "label": "Graph theory terminology and content",
+            "category": "semantic",
+            "f1": 0.9830508474576272,
+            "hist_prev": 0.0006282036521576152
+          },
+          {
+            "concept_id": 12390,
+            "score": 0.99996,
+            "active": true,
+            "label": "Graph coloring and chromatic properties",
+            "category": "semantic",
+            "f1": 0.9655172413793104,
+            "hist_prev": 5.659733063209845e-05
+          },
+          {
+            "concept_id": 49585,
+            "score": 0.99923,
+            "active": true,
+            "label": "The surname “Petersen” and close variants",
+            "category": "lexical",
+            "f1": 0.9655172413793104,
+            "hist_prev": 3.807294861561304e-05
+          },
+          {
+            "concept_id": 50000,
+            "score": 0.99915,
+            "active": true,
+            "label": "The term “chromatic” and related forms",
+            "category": "lexical",
+            "f1": 0.9285714285714286,
+            "hist_prev": 3.534550054227234e-05
+          },
+          {
+            "concept_id": 37608,
+            "score": 0.99811,
+            "active": true,
+            "label": "Color / colour vocabulary",
+            "category": "lexical",
+            "f1": 0.9655172413793104,
+            "hist_prev": 0.004553246343399427
+          }
+        ]
+      },
+      {
+        "id": "rare_02",
+        "target_hint": "Lean 4 / formal verification",
+        "n_low_prev_active_in_top5": 1,
+        "top5": [
+          {
+            "concept_id": 39099,
+            "score": 0.99635,
+            "active": true,
+            "label": "Reverse, reversal, and inverse concepts",
+            "category": "lexical",
+            "f1": 0.9206349206349206,
+            "hist_prev": 0.0005556090036422898
+          },
+          {
+            "concept_id": 58739,
+            "score": 0.99046,
+            "active": true,
+            "label": "Mathematical induction and inductive proofs",
+            "category": "language_structure",
+            "f1": 0.9473684210526315,
+            "hist_prev": 0.00037134483829561523
+          },
+          {
+            "concept_id": 12320,
+            "score": 0.97353,
+            "active": true,
+            "label": "Type theory and programming-language type systems",
+            "category": "semantic",
+            "f1": 0.9310344827586207,
+            "hist_prev": 5.697583363003144e-05
+          },
+          {
+            "concept_id": 44327,
+            "score": 0.96396,
+            "active": true,
+            "label": "The word “lean”",
+            "category": "lexical",
+            "f1": 0.9830508474576272,
+            "hist_prev": 0.00010128294927042322
+          },
+          {
+            "concept_id": 38000,
+            "score": 0.96196,
+            "active": true,
+            "label": "The word “structure” and its translations",
+            "category": "lexical",
+            "f1": 0.8888888888888888,
+            "hist_prev": 0.001635478056745125
+          }
+        ]
+      },
+      {
+        "id": "rare_03",
+        "target_hint": "SIMD / quantization / BF16",
+        "n_low_prev_active_in_top5": 0,
+        "top5": [
+          {
+            "concept_id": 41082,
+            "score": 0.96675,
+            "active": true,
+            "label": "Words and text featuring the “-ization/-isation” suffix (including multilingual equivalents)",
+            "category": "lexical",
+            "f1": 0.9655172413793104,
+            "hist_prev": 0.0002298626441564848
+          },
+          {
+            "concept_id": 37698,
+            "score": 0.95034,
+            "active": true,
+            "label": "Weight and its measurement",
+            "category": "lexical",
+            "f1": 0.9830508474576272,
+            "hist_prev": 0.003149089280596941
+          },
+          {
+            "concept_id": 5079,
+            "score": 0.93438,
+            "active": true,
+            "label": "CPU architecture and instruction execution",
+            "category": "semantic",
+            "f1": 0.9285714285714286,
+            "hist_prev": 0.00013381194221042945
+          },
+          {
+            "concept_id": 40399,
+            "score": 0.92058,
+            "active": false,
+            "label": "Mentions of tiles",
+            "category": "lexical",
+            "f1": 0.9090909090909091,
+            "hist_prev": 0.0002947647758608778
+          },
+          {
+            "concept_id": 46883,
+            "score": 0.91651,
+            "active": false,
+            "label": "Terms in the “quant-” word family",
+            "category": "lexical",
+            "f1": 0.8813559322033898,
+            "hist_prev": 6.149560472299604e-05
+          }
+        ]
+      },
+      {
+        "id": "rare_04",
+        "target_hint": "sparse autoencoder / interpretability",
+        "n_low_prev_active_in_top5": 1,
+        "top5": [
+          {
+            "concept_id": 38699,
+            "score": 0.997,
+            "active": true,
+            "label": "The word “dead” and titles containing it",
+            "category": "lexical",
+            "f1": 0.9285714285714286,
+            "hist_prev": 0.0007373572372968215
+          },
+          {
+            "concept_id": 58617,
+            "score": 0.99269,
+            "active": true,
+            "label": "Scholarly and technical titles",
+            "category": "language_structure",
+            "f1": 0.8666666666666667,
+            "hist_prev": 0.0005540170645627481
+          },
+          {
+            "concept_id": 1823,
+            "score": 0.99237,
+            "active": true,
+            "label": "Artificial intelligence and machine learning topics",
+            "category": "semantic",
+            "f1": 0.8888888888888888,
+            "hist_prev": 0.000334173617410372
+          },
+          {
+            "concept_id": 37469,
+            "score": 0.9755,
+            "active": true,
+            "label": "Presence of the letter K/k in text",
+            "category": "lexical",
+            "f1": 0.7105263157894737,
+            "hist_prev": 0.05148109447659704
+          },
+          {
+            "concept_id": 20984,
+            "score": 0.9755,
+            "active": true,
+            "label": "Sparse / sparsity",
+            "category": "semantic",
+            "f1": 0.8,
+            "hist_prev": 2.627256103299613e-05
+          }
+        ]
+      },
+      {
+        "id": "rare_05",
+        "target_hint": "zero-knowledge / SNARK / Groth16",
+        "n_low_prev_active_in_top5": 0,
+        "top5": [
+          {
+            "concept_id": 1612,
+            "score": 0.99999,
+            "active": true,
+            "label": "Verification: confirming validity or identity",
+            "category": "semantic",
+            "f1": 0.9122807017543859,
+            "hist_prev": 0.00037232449311379475
+          },
+          {
+            "concept_id": 37511,
+            "score": 0.98721,
+            "active": true,
+            "label": "Text containing the digit sequence “16”",
+            "category": "lexical",
+            "f1": 0.967741935483871,
+            "hist_prev": 0.011762002925650055
+          },
+          {
+            "concept_id": 44250,
+            "score": 0.94426,
+            "active": true,
+            "label": "The concept and uses of “pairing”",
+            "category": "lexical",
+            "f1": 1.0,
+            "hist_prev": 0.00010305300740781577
+          },
+          {
+            "concept_id": 39520,
+            "score": 0.92893,
+            "active": true,
+            "label": "The word “pair” and its plural “pairs”",
+            "category": "lexical",
+            "f1": 0.7755102040816326,
+            "hist_prev": 0.0004388964909855392
+          },
+          {
+            "concept_id": 59382,
+            "score": 0.85507,
+            "active": false,
+            "label": "Detailed technical questions seeking explanation",
+            "category": "language_structure",
+            "f1": 0.9836065573770492,
+            "hist_prev": 0.00012768909959680748
+          }
+        ]
+      },
+      {
+        "id": "rare_06",
+        "target_hint": "SimHash / LSH / MinHash",
+        "n_low_prev_active_in_top5": 1,
+        "top5": [
+          {
+            "concept_id": 10294,
+            "score": 0.99612,
+            "active": true,
+            "label": "Computer-science hashing and hash tables",
+            "category": "semantic",
+            "f1": 0.7755102040816326,
+            "hist_prev": 6.844224797917806e-05
+          },
+          {
+            "concept_id": 58617,
+            "score": 0.97855,
+            "active": true,
+            "label": "Scholarly and technical titles",
+            "category": "language_structure",
+            "f1": 0.8666666666666667,
+            "hist_prev": 0.0005540170645627481
+          },
+          {
+            "concept_id": 40872,
+            "score": 0.96446,
+            "active": true,
+            "label": "The word “signature” and phrases containing it",
+            "category": "lexical",
+            "f1": 0.9473684210526315,
+            "hist_prev": 0.00024728491450251827
+          },
+          {
+            "concept_id": 41264,
+            "score": 0.96239,
+            "active": true,
+            "label": "The word “partition” and its forms",
+            "category": "lexical",
+            "f1": 0.9655172413793104,
+            "hist_prev": 0.00021840736224845386
+          },
+          {
+            "concept_id": 217,
+            "score": 0.95468,
+            "active": true,
+            "label": "Division, splitting, or partitioning",
+            "category": "semantic",
+            "f1": 0.9375,
+            "hist_prev": 0.0032222628160502816
+          }
+        ]
+      },
+      {
+        "id": "rare_07",
+        "target_hint": "automata / DFA minimization",
+        "n_low_prev_active_in_top5": 1,
+        "top5": [
+          {
+            "concept_id": 5019,
+            "score": 0.99998,
+            "active": true,
+            "label": "Finite automata and DFA/NFA theory",
+            "category": "semantic",
+            "f1": 0.8679245283018868,
+            "hist_prev": 0.00013570445720009443
+          },
+          {
+            "concept_id": 41264,
+            "score": 0.99933,
+            "active": true,
+            "label": "The word “partition” and its forms",
+            "category": "lexical",
+            "f1": 0.9655172413793104,
+            "hist_prev": 0.00021840736224845386
+          },
+          {
+            "concept_id": 87,
+            "score": 0.99876,
+            "active": true,
+            "label": "Language and languages",
+            "category": "semantic",
+            "f1": 0.8405797101449275,
+            "hist_prev": 0.007314759686554097
+          },
+          {
+            "concept_id": 39395,
+            "score": 0.99745,
+            "active": true,
+            "label": "The word family of “accept” and “acceptance”",
+            "category": "lexical",
+            "f1": 0.8679245283018868,
+            "hist_prev": 0.00046535830351750185
+          },
+          {
+            "concept_id": 16141,
+            "score": 0.99688,
+            "active": true,
+            "label": "Determinism and deterministic systems",
+            "category": "semantic",
+            "f1": 0.9473684210526315,
+            "hist_prev": 4.076699936560671e-05
+          }
+        ]
+      },
+      {
+        "id": "rare_08",
+        "target_hint": "calibration / Brier / temperature scaling",
+        "n_low_prev_active_in_top5": 2,
+        "top5": [
+          {
+            "concept_id": 99,
+            "score": 0.99989,
+            "active": true,
+            "label": "Temperature and thermal regulation",
+            "category": "semantic",
+            "f1": 0.9310344827586207,
+            "hist_prev": 0.006509349836717146
+          },
+          {
+            "concept_id": 11976,
+            "score": 0.99952,
+            "active": true,
+            "label": "Calibration of measurements and instruments",
+            "category": "semantic",
+            "f1": 0.8888888888888888,
+            "hist_prev": 5.87347593263083e-05
+          },
+          {
+            "concept_id": 505,
+            "score": 0.99863,
+            "active": true,
+            "label": "Temperature and its measurement and effects",
+            "category": "semantic",
+            "f1": 1.0,
+            "hist_prev": 0.0012224199615890705
+          },
+          {
+            "concept_id": 5933,
+            "score": 0.99485,
+            "active": true,
+            "label": "Fitting mathematical curves or functions to data",
+            "category": "semantic",
+            "f1": 0.8235294117647058,
+            "hist_prev": 0.00011691289659683278
+          },
+          {
+            "concept_id": 13930,
+            "score": 0.97701,
+            "active": true,
+            "label": "Questions about statistical and quantitative data analysis",
+            "category": "semantic",
+            "f1": 0.9152542372881356,
+            "hist_prev": 4.926105193686775e-05
+          }
+        ]
+      },
+      {
+        "id": "rare_09",
+        "target_hint": "epigenetics / methylation / chromatin",
+        "n_low_prev_active_in_top5": 2,
+        "top5": [
+          {
+            "concept_id": 4462,
+            "score": 0.99953,
+            "active": true,
+            "label": "Methyl group and methyl-containing compounds",
+            "category": "semantic",
+            "f1": 0.9310344827586207,
+            "hist_prev": 0.00015013210088601095
+          },
+          {
+            "concept_id": 18946,
+            "score": 0.99908,
+            "active": true,
+            "label": "Epigenetics and its regulation of gene expression",
+            "category": "semantic",
+            "f1": 0.8679245283018868,
+            "hist_prev": 3.163839765075212e-05
+          },
+          {
+            "concept_id": 59301,
+            "score": 0.99865,
+            "active": true,
+            "label": "Biomedical research and scientific literature",
+            "category": "language_structure",
+            "f1": 0.9152542372881356,
+            "hist_prev": 0.00013859889189017028
+          },
+          {
+            "concept_id": 50793,
+            "score": 0.99714,
+            "active": true,
+            "label": "The word “promoter” and its meanings",
+            "category": "lexical",
+            "f1": 0.8679245283018868,
+            "hist_prev": 3.089252409600181e-05
+          },
+          {
+            "concept_id": 38399,
+            "score": 0.99292,
+            "active": true,
+            "label": "“Promotion” and its multilingual cognates",
+            "category": "lexical",
+            "f1": 0.8727272727272727,
+            "hist_prev": 0.0009656390748148803
+          }
+        ]
+      },
+      {
+        "id": "rare_10",
+        "target_hint": "karst / speleothem / geology",
+        "n_low_prev_active_in_top5": 2,
+        "top5": [
+          {
+            "concept_id": 22190,
+            "score": 0.99992,
+            "active": true,
+            "label": "Isotope fractionation and related isotope-ratio concepts",
+            "category": "semantic",
+            "f1": 0.75,
+            "hist_prev": 2.3478318312961375e-05
+          },
+          {
+            "concept_id": 21770,
+            "score": 0.99872,
+            "active": true,
+            "label": "Cave formations, especially stalactites and stalagmites",
+            "category": "semantic",
+            "f1": 0.75,
+            "hist_prev": 2.440231092556251e-05
+          },
+          {
+            "concept_id": 808,
+            "score": 0.99567,
+            "active": true,
+            "label": "Oxygen",
+            "category": "semantic",
+            "f1": 0.9830508474576272,
+            "hist_prev": 0.0007181649088133955
+          },
+          {
+            "concept_id": 38450,
+            "score": 0.99517,
+            "active": true,
+            "label": "Cave-related text",
+            "category": "lexical",
+            "f1": 0.9473684210526315,
+            "hist_prev": 0.0009230240902240713
+          },
+          {
+            "concept_id": 3871,
+            "score": 0.98804,
+            "active": true,
+            "label": "Isotopes and their properties",
+            "category": "semantic",
+            "f1": 0.9090909090909091,
+            "hist_prev": 0.0001700035082774932
+          }
+        ]
+      }
+    ]
+  },
+  "corpus_stress_slices": {
+    "all_test": {
+      "n_test": 607,
+      "uce_logreg_acc": 0.883,
+      "mean_active_concepts": 8.01
+    },
+    "rare_hist_concept_active": {
+      "n_test": 463,
+      "uce_logreg_acc": 0.8596,
+      "mean_active_concepts": 8.74
+    },
+    "rare_corpus_concepts_ge2": {
+      "n_test": 243,
+      "uce_logreg_acc": 0.7284,
+      "mean_active_concepts": 11.22
+    },
+    "contains_negation_cue": {
+      "n_test": 305,
+      "uce_logreg_acc": 0.8459,
+      "mean_active_concepts": 8.29
+    },
+    "no_negation_cue": {
+      "n_test": 302,
+      "uce_logreg_acc": 0.9205,
+      "mean_active_concepts": 7.73
+    },
+    "high_active_count_q4": {
+      "n_test": 163,
+      "uce_logreg_acc": 0.7669,
+      "mean_active_concepts": 13.91
+    },
+    "low_active_count_q1": {
+      "n_test": 204,
+      "uce_logreg_acc": 0.9608,
+      "mean_active_concepts": 3.76
+    },
+    "abstention_or_superseded_families": {
+      "n_test": 30,
+      "uce_logreg_acc": 1.0,
+      "mean_active_concepts": 6.23
+    },
+    "corpus_concept_stats": {
+      "total_vocab": 62311,
+      "concepts_active_ge1": 3852,
+      "concepts_active_ge5": 453,
+      "concepts_active_ge20": 134,
+      "rare_hist_active_in_corpus": 1091,
+      "mean_active_per_doc_all": 7.91,
+      "median_active_per_doc_all": 7.0
+    }
+  }
+}
