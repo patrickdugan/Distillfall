@@ -190,7 +190,9 @@ def main() -> None:
     ap.add_argument("--num-tasks-procedural", type=int, default=120)
     ap.add_argument("--seed", type=int, default=20261223)
     ap.add_argument("--max-turns", type=int, default=14)
-    ap.add_argument("--max-tokens", type=int, default=2048)
+    ap.add_argument("--max-tokens", type=int, default=4096)
+    ap.add_argument("--reasoning-effort", choices=["low", "medium", "high"], default="medium")
+    ap.add_argument("--strict-json-reminder", action="store_true", help="Append explicit raw-JSON reminder on every turn")
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--eval-temperature", type=float, default=0.0)
     ap.add_argument("--train-temperature", type=float, default=0.5)
@@ -233,7 +235,7 @@ def main() -> None:
 
         def _call(msgs: list[dict[str, str]], temp: float) -> dict[str, Any]:
             clean = scrub_and_screen_messages(msgs, strict_block=True)
-            r = client.chat(clean, max_tokens=args.max_tokens, temperature=temp, reasoning_effort="low")
+            r = client.chat(clean, max_tokens=args.max_tokens, temperature=temp, reasoning_effort=args.reasoning_effort)
             ch = (r.get("choices") or [{}])[0]
             msg = ch.get("message") or {}
             th, vis = _extract_reasoning(msg, str(msg.get("content") or ""))
@@ -306,9 +308,17 @@ def main() -> None:
     def _run_episode(case: dict[str, Any], temp: float, split: str) -> dict[str, Any]:
         ep_t0 = time.time()
         session = CompactificationSession(case)
+        user_init = case["prompt"]
+        if args.strict_json_reminder:
+            user_init += (
+                "\n\nFORMAT RULE: Every reply must be EXACTLY ONE raw JSON object starting with '{' and ending with '}' "
+                '(e.g., {"action":"inspect_spectrum_and_conditioning"}). NO narration prose before or after. '
+                "After inspecting, read and OBEY `cgc02_block0_min_bits`, `pef01_b_min_exact`, `nor_min_basin_bits`, "
+                "`cgc04_exact_quotient_rank`, and `ebc01_capacity_k` verbatim before calling `submit_candidate`."
+            )
         msgs: list[dict[str, str]] = [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": case["prompt"]},
+            {"role": "user", "content": user_init},
         ]
         steps: list[dict[str, Any]] = []
         rejected: list[dict[str, Any]] = []
@@ -354,7 +364,12 @@ def main() -> None:
                 msgs.append({"role": "assistant", "content": assistant_text})
                 if session.done:
                     break
-                msgs.append({"role": "user", "content": f"Tool observation (turn {turn}):\n{_compact_obs(obs, max_chars=2200)}\nEmit next JSON action."})
+                tail = (
+                    'Emit ONLY ONE raw JSON object starting with "{" and ending with "}" (no prose).'
+                    if args.strict_json_reminder
+                    else "Emit next JSON action."
+                )
+                msgs.append({"role": "user", "content": f"Tool observation (turn {turn}):\n{_compact_obs(obs, max_chars=2200)}\n{tail}"})
         except SafetyBlockedError as exc:
             return {
                 "schema": SCHEMA,
