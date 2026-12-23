@@ -36,8 +36,19 @@ Live sample audit of `seed_42` rows `0..4` plus cross-seed check against `seed_4
 
 ## 4. Verification & New Entry Points
 
-- Modules added: `posttrain/aux_registry.py`, `posttrain/aux_eval.py`, `posttrain/openresearcher_audit.py`, `tests/test_aux_components.py`.
-- CLI subcommands added: `python -m posttrain.cli aux-manifest`, `aux-eval-plan`, `audit-openresearcher`.
-- Receipts committed: `runs/posttrain-01/aux_components_manifest.json`, `runs/posttrain-01/aux_eval_plan.json`, `runs/posttrain-01/openresearcher_audit_receipt.json`.
-- Unit tests: **`55/55` OK** (`7.094s`) via `python -m unittest discover -s tests -v`.
-- No bulk downloads, no paid API calls, no merges, no default switches.
+- Modules added: `posttrain/aux_registry.py`, `posttrain/aux_eval.py`, `posttrain/openresearcher_audit.py`, `posttrain/trajectory_compiler.py`, `tests/test_aux_components.py`, `tests/test_trajectory_compiler.py`.
+- CLI subcommands added: `python -m posttrain.cli aux-manifest`, `aux-eval-plan`, `audit-openresearcher`, `compile-trajectories`.
+- Receipts committed: `runs/posttrain-01/aux_components_manifest.json`, `runs/posttrain-01/aux_eval_plan.json`, `runs/posttrain-01/openresearcher_audit_receipt.json`, `runs/posttrain-01/trajectory_compile_receipt.json`.
+- Unit tests: **`61/61` OK** (`14.587s`) via `python -m unittest discover -s tests -v`.
+- No bulk downloads, no paid API calls, no changes to running jobs, no merges, no default switches.
+
+## 5. Trajectory Compiler & 8K Packer (`runs/posttrain-01/trajectory_compile_receipt.json`)
+
+Added `posttrain/trajectory_compiler.py` between the data registry (`aux_registry`, `openresearcher_audit`, `repair_queue`) and the sequence packer/learner:
+- **Common unit IR (`CompiledDecisionUnit`, `distillfall.decision_unit.v1`):** splits heterogeneous episodes into indivisible decision units keeping bounded `preceding_evidence` + `evidence_ids`, `chosen_action`, `outcome` (`positive` | `repair` | `abstention`), `verification_status` (`independently_verified` vs `source_self_reported_success` vs `unverified`), optional `repair` delta, and canonical `root_id`.
+- **Root-locked splits & RLVR/license/eval guards:** `assign_root_split()` + `assert_no_root_split_leakage()` keep all seed/rollout variants of a `root_id` in one split; teacher repairs and published text trajectories remain `is_on_policy_rlvr=False`; `agentinstruct` stays blocked without license review; `nemotron` empty-input stubs and eval benchmarks (`AUX_EVAL_BLOCKED_TASKS`) are dropped.
+- **Anti-repetition & pre-pack coverage gates (`FamilyCoveragePolicy`):** tracks `unique_roots`, `supervised_token_yield`, `positive`/`repair`/`abstention` balance, `max_variants_per_root`, `max_root_repetition`, and joined `downstream_gains` per family, failing coverage checks instead of manufacturing coverage via 30× repetition.
+- **Dry-run receipt on cached OpenResearcher `seed_42` sample (`qid=0..4`, `max_pack_tokens=8192`):**
+  - `qid=0` quarantined (`0` units); `qid=1..4` yielded **`214` candidate decisions → `214` bounded structural units** (`qid=1: 33`, `qid=2: 23`, `qid=3: 81`, `qid=4: 77`).
+  - Strict mode admitted **`0` units** (`not_independently_verified: 214`), refusing to treat source-self-reported `status="success"` as independent verification.
+  - Under `max_root_repetition=2`, `max_variants_per_root=2`, `min_unique_roots=100`: `12` units packed into `6` × `8,192`-token packs (`pack_utilization=0.8195`, `202` skipped by repetition cap), with `deep_research_browser` yield **`0.4843`** (`4,158 / 8,586` toks) vs `deep_research_final` yield **`0.0770`** (`2,440 / 31,692` toks). Both families honestly failed `insufficient_unique_roots:4<100`.

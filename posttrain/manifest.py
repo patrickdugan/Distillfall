@@ -349,6 +349,7 @@ def build_manifest(
         "gpu_status": gpu_status or {"status": "unmeasured"},
         "auxiliary_components": {
             "registry_module": "posttrain.aux_registry",
+            "trajectory_compiler": "posttrain.trajectory_compiler",
             "benchmarks": ["unicomp@82d1a650", "acbench@5f7b4be1", "llmcbench@69331951"],
             "teacher_datasets": [
                 "openresearcher@1edca18c",

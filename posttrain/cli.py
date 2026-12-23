@@ -12,6 +12,7 @@ from .aux_eval import build_aux_eval_suite_plan
 from .aux_registry import export_aux_manifest
 from .evalmath_gate import audit_evalmath_probes
 from .openresearcher_audit import audit_openresearcher_sample_file
+from .trajectory_compiler import compile_openresearcher_sample_receipt
 from .floodgates_aleph import (
     ALEPH_SCHEDULE_R2,
     FloodgatesBPDController,
@@ -217,6 +218,28 @@ def cmd_audit_openresearcher(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_compile_trajectories(args: argparse.Namespace) -> int:
+    out_p = Path(args.out) / "trajectory_compile_receipt.json"
+    rec = compile_openresearcher_sample_receipt(
+        Path(args.sample_json),
+        config_name=args.config_name,
+        max_pack_tokens=int(args.max_pack_tokens),
+        min_unique_roots=int(args.min_unique_roots),
+        max_root_repetition=int(args.max_root_repetition),
+        max_variants_per_root=int(args.max_variants_per_root),
+    )
+    _write_json(out_p, rec)
+    print(json.dumps({
+        "out": str(out_p),
+        "raw_candidate_decisions": rec["raw_candidate_decisions"],
+        "compiled_structural_units": rec["compiled_structural_units"],
+        "strict_independently_verified_units": rec["strict_independently_verified_units"],
+        "structural_pack_count": rec["structural_pack_summary"]["pack_count"],
+        "all_coverage_gates_passed": rec["structural_pack_summary"]["all_coverage_gates_passed"],
+    }))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -264,6 +287,16 @@ def main(argv: list[str] | None = None) -> int:
     p_or.add_argument("--cross-seed-json", default=None)
     p_or.add_argument("--out", default=str(DEFAULT_OUT))
     p_or.set_defaults(fn=cmd_audit_openresearcher)
+
+    p_tc = sub.add_parser("compile-trajectories", help="Compile OpenResearcher sample episodes into scrubbed 8K pack receipt")
+    p_tc.add_argument("--sample-json", required=True)
+    p_tc.add_argument("--config-name", default="seed_42")
+    p_tc.add_argument("--max-pack-tokens", type=int, default=8192)
+    p_tc.add_argument("--min-unique-roots", type=int, default=100)
+    p_tc.add_argument("--max-root-repetition", type=int, default=2)
+    p_tc.add_argument("--max-variants-per-root", type=int, default=2)
+    p_tc.add_argument("--out", default=str(DEFAULT_OUT))
+    p_tc.set_defaults(fn=cmd_compile_trajectories)
 
     args = parser.parse_args(argv)
     return int(args.fn(args))

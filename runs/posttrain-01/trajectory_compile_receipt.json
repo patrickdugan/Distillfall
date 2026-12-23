@@ -1,0 +1,157 @@
+{
+  "schema": "distillfall.trajectory_compile_receipt.v1",
+  "source_dataset": "OpenResearcher/OpenResearcher-Dataset",
+  "config_name": "seed_42",
+  "max_pack_tokens": 8192,
+  "sampled_episodes": 5,
+  "raw_candidate_decisions": 214,
+  "compiled_structural_units": 214,
+  "strict_independently_verified_units": 0,
+  "strict_skipped_counts": {
+    "not_independently_verified": 214
+  },
+  "structural_pack_summary": {
+    "packed_units_after_anti_repetition_cap": 12,
+    "skipped_counts": {
+      "root_repetition_cap_exceeded": 202
+    },
+    "pack_count": 6,
+    "pack_utilization": 0.8195,
+    "all_coverage_gates_passed": false,
+    "family_telemetry": {
+      "deep_research_browser": {
+        "total_units": 8,
+        "unique_roots": 4,
+        "max_variants_per_root": 1,
+        "max_root_repetition": 2,
+        "mean_units_per_root": 2.0,
+        "estimated_total_tokens": 8586,
+        "estimated_supervised_tokens": 4158,
+        "supervised_token_yield": 0.4843,
+        "outcome_counts": {
+          "positive": 8
+        },
+        "outcome_shares": {
+          "positive": 1.0
+        },
+        "verification_statuses": {
+          "source_self_reported_success": 8
+        },
+        "downstream_gains": {
+          "status": "unmeasured"
+        }
+      },
+      "deep_research_final": {
+        "total_units": 4,
+        "unique_roots": 4,
+        "max_variants_per_root": 1,
+        "max_root_repetition": 1,
+        "mean_units_per_root": 1.0,
+        "estimated_total_tokens": 31692,
+        "estimated_supervised_tokens": 2440,
+        "supervised_token_yield": 0.077,
+        "outcome_counts": {
+          "positive": 4
+        },
+        "outcome_shares": {
+          "positive": 1.0
+        },
+        "verification_statuses": {
+          "source_self_reported_success": 4
+        },
+        "downstream_gains": {
+          "status": "unmeasured"
+        }
+      }
+    },
+    "coverage_gates": {
+      "deep_research_browser": {
+        "passed": false,
+        "status": "insufficient_coverage_or_repetition_violation",
+        "reasons": [
+          "insufficient_unique_roots:4<100"
+        ],
+        "policy": {
+          "min_unique_roots": 100,
+          "min_supervised_tokens": 1,
+          "max_root_repetition": 2,
+          "max_variants_per_root": 2,
+          "min_repair_share": 0.0,
+          "min_abstention_share": 0.0,
+          "max_single_outcome_share": 1.0
+        }
+      },
+      "deep_research_final": {
+        "passed": false,
+        "status": "insufficient_coverage_or_repetition_violation",
+        "reasons": [
+          "insufficient_unique_roots:4<100"
+        ],
+        "policy": {
+          "min_unique_roots": 100,
+          "min_supervised_tokens": 1,
+          "max_root_repetition": 2,
+          "max_variants_per_root": 2,
+          "min_repair_share": 0.0,
+          "min_abstention_share": 0.0,
+          "max_single_outcome_share": 1.0
+        }
+      }
+    }
+  },
+  "row_stats": [
+    {
+      "root_id": "openresearcher:qid:0",
+      "variant_id": "seed_42",
+      "audit_disposition": "quarantine",
+      "raw_messages": 332,
+      "raw_json_chars": 426921,
+      "candidate_decisions": 0,
+      "emitted_units": 0,
+      "skipped_reasons": {
+        "row_quarantine": 1
+      }
+    },
+    {
+      "root_id": "openresearcher:qid:1",
+      "variant_id": "seed_42",
+      "audit_disposition": "admit_pending_rights_and_qid_split",
+      "raw_messages": 101,
+      "raw_json_chars": 165642,
+      "candidate_decisions": 33,
+      "emitted_units": 33,
+      "skipped_reasons": {}
+    },
+    {
+      "root_id": "openresearcher:qid:2",
+      "variant_id": "seed_42",
+      "audit_disposition": "admit_pending_rights_and_qid_split",
+      "raw_messages": 71,
+      "raw_json_chars": 102507,
+      "candidate_decisions": 23,
+      "emitted_units": 23,
+      "skipped_reasons": {}
+    },
+    {
+      "root_id": "openresearcher:qid:3",
+      "variant_id": "seed_42",
+      "audit_disposition": "admit_pending_rights_and_qid_split",
+      "raw_messages": 247,
+      "raw_json_chars": 349743,
+      "candidate_decisions": 81,
+      "emitted_units": 81,
+      "skipped_reasons": {}
+    },
+    {
+      "root_id": "openresearcher:qid:4",
+      "variant_id": "seed_42",
+      "audit_disposition": "admit_pending_rights_and_qid_split",
+      "raw_messages": 233,
+      "raw_json_chars": 377487,
+      "candidate_decisions": 77,
+      "emitted_units": 77,
+      "skipped_reasons": {}
+    }
+  ],
+  "scrubbed_note": "No raw episode text, answers, or author paths are stored. OpenResearcher rows are source-self-reported `status=success`, NOT independently verified, so strict admission keeps 0 units until an independent verifier receipt is supplied."
+}
