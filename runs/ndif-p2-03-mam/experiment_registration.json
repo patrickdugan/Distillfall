@@ -1,0 +1,189 @@
+{
+  "schema": "distillfall.ndif_p2_03_mam.experiment_registration.v1",
+  "campaign_id": "NDIF-P2-03-MAM",
+  "upstream_pins": {
+    "ndif_p2_01_commit": "ee581ca43ae32033b5df9a1b0b492b4f4e35ebc6",
+    "ndif_p2_02_commit": "8f27f43da28071dc43edec5ae0d18203f32be646",
+    "evalmath_mam01_commit": "98008b65123f2632f3979849d2bc36db05352c18",
+    "competition_rules_commit": "59aa1a3038aea47f30c37bd6b146395f754531c6",
+    "bpd_gauge03_commit": "b23802b6961d734485a60e55fd5ee488cc9454c1"
+  },
+  "tokenizer_pins": {
+    "repo": "thinkingmachines/Inkling-2-Mini",
+    "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "tokenizer_json_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+    "chat_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc"
+  },
+  "required_families": [
+    "arith_mul_sub",
+    "arith_sub_add",
+    "state_var_mul_sub",
+    "state_sym_lookup"
+  ],
+  "splits": {
+    "dev_sfdi": {
+      "n_pairs": 60,
+      "n_prompts": 120,
+      "by_family": {
+        "arith_mul_sub": 15,
+        "arith_sub_add": 15,
+        "state_var_mul_sub": 15,
+        "state_sym_lookup": 15
+      },
+      "sha256": "3d5a4e117036d89474e00eeb823183afc0e6e31c1500a360f8cac8ca1a76ecff"
+    },
+    "dev_sidf": {
+      "n_pairs": 60,
+      "n_prompts": 120,
+      "by_family": {
+        "arith_mul_sub": 15,
+        "arith_sub_add": 15,
+        "state_var_mul_sub": 15,
+        "state_sym_lookup": 15
+      },
+      "sha256": "61af444497000c9f06477633f96b75201730d389f9a3f2d4e4935840372275fb"
+    },
+    "confirm_sfdi": {
+      "n_pairs": 60,
+      "n_prompts": 120,
+      "by_family": {
+        "arith_mul_sub": 15,
+        "arith_sub_add": 15,
+        "state_var_mul_sub": 15,
+        "state_sym_lookup": 15
+      },
+      "sha256": "0ed341def627494f9cfae0c435df889f52684c786ef20f4f9d80849d38677fe5"
+    },
+    "confirm_sidf": {
+      "n_pairs": 60,
+      "n_prompts": 120,
+      "by_family": {
+        "arith_mul_sub": 15,
+        "arith_sub_add": 15,
+        "state_var_mul_sub": 15,
+        "state_sym_lookup": 15
+      },
+      "sha256": "f10e0a5c4abf7a4cad8e710752bda853c4a7eb1876c61b95fb905a3dfcd383cc"
+    }
+  },
+  "prior_overlap_audit": {
+    "prior_files_checked": [
+      "runs/ndif-p2-01/split_dev.jsonl",
+      "runs/ndif-p2-01/split_confirm.jsonl",
+      "runs/ndif-p2-01/split_counterfactual_pairs.jsonl",
+      "runs/ndif-p2-01/split_ood_generalization.jsonl",
+      "runs/ndif-p2-02/split_train_pairs.jsonl",
+      "runs/ndif-p2-02/split_dev_pairs.jsonl",
+      "runs/ndif-p2-02/split_confirm_pairs.jsonl"
+    ],
+    "n_prior_prompts_indexed": 313,
+    "overlap_count": 0
+  },
+  "single_token_audit": {
+    "total_option_instances_checked": 2400,
+    "multi_token_count": 0
+  },
+  "registered_outcome_vector": [
+    "utility = 0.5 * sfdi_pair_inter + 0.5 * sidf_pair_final",
+    "cost = n_visits (budget <= 10; plus measured NDIF wall seconds, weights_bytes <= 200MB, $0 USD)",
+    "a1 = sfdi_pair_inter (Same-Final / Different-Intermediate paired correctness)",
+    "a2 = sidf_pair_final (Same-Intermediate / Different-Final paired final-answer accuracy)",
+    "a3 = worst_family_sfdi_inter (Worst required-family SFDI paired correctness, union-bound across 4 families)",
+    "a4 = worst_family_sidf_final (Worst required-family SIDF paired final accuracy, union-bound across 4 families)",
+    "a5 = pair_decisive_coverage (Combined valid non-abstaining non-tied pair coverage)"
+  ],
+  "preregistered_floors": [
+    {
+      "name": "sfdi_pair_inter",
+      "floor_exact": "2/5",
+      "floor_float": 0.4,
+      "alpha_exact": "1/100",
+      "description": "Paired intermediate correctness on fresh SFDI pairs (both members pass 5-opt plurality)."
+    },
+    {
+      "name": "sidf_pair_final",
+      "floor_exact": "1/2",
+      "floor_float": 0.5,
+      "alpha_exact": "1/100",
+      "description": "Paired final-answer correctness on fresh SIDF pairs (both members pass 5-opt plurality)."
+    },
+    {
+      "name": "worst_family_sfdi_inter",
+      "floor_exact": "1/5",
+      "floor_float": 0.2,
+      "alpha_exact": "1/100",
+      "description": "Worst required-family SFDI paired intermediate correctness (union-bound across all 4 families)."
+    },
+    {
+      "name": "worst_family_sidf_final",
+      "floor_exact": "1/4",
+      "floor_float": 0.25,
+      "alpha_exact": "1/100",
+      "description": "Worst required-family SIDF paired final-answer correctness (union-bound across all 4 families)."
+    },
+    {
+      "name": "pair_decisive_coverage",
+      "floor_exact": "1/2",
+      "floor_float": 0.5,
+      "alpha_exact": "1/100",
+      "description": "Fraction of all valid pairs (SFDI + SIDF) where both members cast a decisive non-tied vote."
+    }
+  ],
+  "union_bound_alpha_total": "1/20",
+  "official_practice_role": "DESCRIPTIVE_ONLY_NOT_A_GATE",
+  "lane_separation": {
+    "contest_lane": "Strictly permitted Phase-2 single-visit single-position readouts (<=10 visits, 0 B external weights, no prompt access).",
+    "scientific_diagnostic_lane": "Separate off-interface all-position & visit-margin observational diagnostic on benign tasks; explicitly NOT a contest submission."
+  },
+  "non_claims": [
+    "Do not infer hidden contest dataset content from public telemetry.",
+    "Do not claim causal mechanism or GL(d) gauge identification from observational decodability alone.",
+    "Do not lower predeclared floors after observing confirmation results; return HOLD if no feasible candidate clears all simultaneous lower bounds."
+  ],
+  "planned_confirmation_contrasts": [
+    {
+      "contrast_id": "C1_frozen_vs_starter_sfdi",
+      "construct": "sfdi_pair_inter",
+      "candidate_role": "frozen_candidate",
+      "baseline_id": "logit_starter",
+      "hypothesis": "Frozen candidate improves SFDI paired intermediate correctness over simplest frozen starter baseline."
+    },
+    {
+      "contrast_id": "C2_frozen_vs_starter_sidf",
+      "construct": "sidf_pair_final",
+      "candidate_role": "frozen_candidate",
+      "baseline_id": "logit_starter",
+      "hypothesis": "Frozen candidate preserves or improves SIDF paired final-answer accuracy vs simplest frozen starter baseline."
+    },
+    {
+      "contrast_id": "C3_frozen_vs_banked_p2_01_sfdi",
+      "construct": "sfdi_pair_inter",
+      "candidate_role": "frozen_candidate",
+      "baseline_id": "ilb_banked_p2_01",
+      "hypothesis": "Frozen candidate improves SFDI paired intermediate correctness over preserved banked NDIF-P2-01 candidate."
+    },
+    {
+      "contrast_id": "C4_frozen_vs_orth_sham_sfdi",
+      "construct": "sfdi_pair_inter",
+      "candidate_role": "frozen_candidate",
+      "baseline_id": "orth_sham_control",
+      "hypothesis": "Frozen candidate exceeds norm-matched random orthogonal sham control on SFDI."
+    },
+    {
+      "contrast_id": "C5_frozen_vs_final_oracle_sfdi",
+      "construct": "sfdi_pair_inter",
+      "candidate_role": "frozen_candidate",
+      "baseline_id": "final_pass_output_oracle",
+      "hypothesis": "Frozen candidate exceeds final-pass output shortcut control on SFDI."
+    },
+    {
+      "contrast_id": "C6_hygiene_clean_vs_raw_sfdi",
+      "construct": "sfdi_pair_inter",
+      "candidate_role": "ilb_clean_early_coda",
+      "baseline_id": "ilb_early_coda",
+      "hypothesis": "Static control-token cleaning improves or preserves SFDI paired correctness over raw uncleaned ILB at matched early-Coda visits."
+    }
+  ],
+  "dev_candidate_selection_rule": "On independent development splits (dev_sfdi + dev_sidf), first filter to hard-feasible contest-lane candidates. If any candidate clears all 5 simultaneous lower bounds G(x)=1 within visit budget <=10, select the max-utility (tie-break lowest visit cost) qualified candidate. Otherwise (empty admissible dev set), select the Pareto-nondominated candidate maximizing worst-construct shortfall margin min_i (a_i - t_i), tie-breaking by balanced utility u(x) then lowest visit cost, and freeze it BEFORE opening confirm \u2014 explicitly noting whether dev already forecasts a floor failure.",
+  "manifest_sha256": "c89b7663942bd898047b396ace11bdc967aa413e009a6471bc83abe1652ef44d"
+}

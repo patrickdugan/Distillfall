@@ -1,0 +1,1917 @@
+{
+  "ndif_wall_seconds": 39.12,
+  "valid_geo_tuples": [
+    [
+      "Munich",
+      "Germany",
+      "Europe",
+      "Berlin"
+    ],
+    [
+      "Hamburg",
+      "Germany",
+      "Europe",
+      "Berlin"
+    ],
+    [
+      "Frankfurt",
+      "Germany",
+      "Europe",
+      "Berlin"
+    ],
+    [
+      "Cologne",
+      "Germany",
+      "Europe",
+      "Berlin"
+    ],
+    [
+      "Milan",
+      "Italy",
+      "Europe",
+      "Rome"
+    ],
+    [
+      "Venice",
+      "Italy",
+      "Europe",
+      "Rome"
+    ],
+    [
+      "Naples",
+      "Italy",
+      "Europe",
+      "Rome"
+    ],
+    [
+      "Florence",
+      "Italy",
+      "Europe",
+      "Rome"
+    ],
+    [
+      "Lyon",
+      "France",
+      "Europe",
+      "Paris"
+    ],
+    [
+      "Marseille",
+      "France",
+      "Europe",
+      "Paris"
+    ],
+    [
+      "Nice",
+      "France",
+      "Europe",
+      "Paris"
+    ],
+    [
+      "Bordeaux",
+      "France",
+      "Europe",
+      "Paris"
+    ],
+    [
+      "Barcelona",
+      "Spain",
+      "Europe",
+      "Madrid"
+    ],
+    [
+      "Seville",
+      "Spain",
+      "Europe",
+      "Madrid"
+    ],
+    [
+      "Valencia",
+      "Spain",
+      "Europe",
+      "Madrid"
+    ],
+    [
+      "Bilbao",
+      "Spain",
+      "Europe",
+      "Madrid"
+    ],
+    [
+      "Manchester",
+      "England",
+      "Europe",
+      "London"
+    ],
+    [
+      "Liverpool",
+      "England",
+      "Europe",
+      "London"
+    ],
+    [
+      "Birmingham",
+      "England",
+      "Europe",
+      "London"
+    ],
+    [
+      "Bristol",
+      "England",
+      "Europe",
+      "London"
+    ],
+    [
+      "Krakow",
+      "Poland",
+      "Europe",
+      "Warsaw"
+    ],
+    [
+      "Gdansk",
+      "Poland",
+      "Europe",
+      "Warsaw"
+    ],
+    [
+      "Gothenburg",
+      "Sweden",
+      "Europe",
+      "Stockholm"
+    ],
+    [
+      "Malmo",
+      "Sweden",
+      "Europe",
+      "Stockholm"
+    ],
+    [
+      "Zurich",
+      "Switzerland",
+      "Europe",
+      "Bern"
+    ],
+    [
+      "Geneva",
+      "Switzerland",
+      "Europe",
+      "Bern"
+    ],
+    [
+      "Basel",
+      "Switzerland",
+      "Europe",
+      "Bern"
+    ],
+    [
+      "Rotterdam",
+      "Netherlands",
+      "Europe",
+      "Amsterdam"
+    ],
+    [
+      "Porto",
+      "Portugal",
+      "Europe",
+      "Lisbon"
+    ],
+    [
+      "Cork",
+      "Ireland",
+      "Europe",
+      "Dublin"
+    ],
+    [
+      "Graz",
+      "Austria",
+      "Europe",
+      "Vienna"
+    ],
+    [
+      "Salzburg",
+      "Austria",
+      "Europe",
+      "Vienna"
+    ],
+    [
+      "Osaka",
+      "Japan",
+      "Asia",
+      "Tokyo"
+    ],
+    [
+      "Kyoto",
+      "Japan",
+      "Asia",
+      "Tokyo"
+    ],
+    [
+      "Nagoya",
+      "Japan",
+      "Asia",
+      "Tokyo"
+    ],
+    [
+      "Sapporo",
+      "Japan",
+      "Asia",
+      "Tokyo"
+    ],
+    [
+      "Shanghai",
+      "China",
+      "Asia",
+      "Beijing"
+    ],
+    [
+      "Shenzhen",
+      "China",
+      "Asia",
+      "Beijing"
+    ],
+    [
+      "Guangzhou",
+      "China",
+      "Asia",
+      "Beijing"
+    ],
+    [
+      "Chengdu",
+      "China",
+      "Asia",
+      "Beijing"
+    ],
+    [
+      "Mumbai",
+      "India",
+      "Asia",
+      "Delhi"
+    ],
+    [
+      "Bangalore",
+      "India",
+      "Asia",
+      "Delhi"
+    ],
+    [
+      "Chennai",
+      "India",
+      "Asia",
+      "Delhi"
+    ],
+    [
+      "Kolkata",
+      "India",
+      "Asia",
+      "Delhi"
+    ],
+    [
+      "Busan",
+      "Korea",
+      "Asia",
+      "Seoul"
+    ],
+    [
+      "Incheon",
+      "Korea",
+      "Asia",
+      "Seoul"
+    ],
+    [
+      "Surabaya",
+      "Indonesia",
+      "Asia",
+      "Jakarta"
+    ],
+    [
+      "Bandung",
+      "Indonesia",
+      "Asia",
+      "Jakarta"
+    ],
+    [
+      "Cebu",
+      "Philippines",
+      "Asia",
+      "Manila"
+    ],
+    [
+      "Penang",
+      "Malaysia",
+      "Asia",
+      "Kuala"
+    ],
+    [
+      "Alexandria",
+      "Egypt",
+      "Africa",
+      "Cairo"
+    ],
+    [
+      "Luxor",
+      "Egypt",
+      "Africa",
+      "Cairo"
+    ],
+    [
+      "Giza",
+      "Egypt",
+      "Africa",
+      "Cairo"
+    ],
+    [
+      "Lagos",
+      "Nigeria",
+      "Africa",
+      "Abuja"
+    ],
+    [
+      "Kano",
+      "Nigeria",
+      "Africa",
+      "Abuja"
+    ],
+    [
+      "Mombasa",
+      "Kenya",
+      "Africa",
+      "Nairobi"
+    ],
+    [
+      "Kisumu",
+      "Kenya",
+      "Africa",
+      "Nairobi"
+    ],
+    [
+      "Kumasi",
+      "Ghana",
+      "Africa",
+      "Accra"
+    ],
+    [
+      "Istanbul",
+      "Turkey",
+      "Asia",
+      "Ankara"
+    ],
+    [
+      "Izmir",
+      "Turkey",
+      "Asia",
+      "Ankara"
+    ],
+    [
+      "Jeddah",
+      "Saudi",
+      "Asia",
+      "Riyadh"
+    ],
+    [
+      "Haifa",
+      "Israel",
+      "Asia",
+      "Jerusalem"
+    ]
+  ],
+  "summary": {
+    "arith_mul_sub": {
+      "n_items": 8,
+      "solved_top1": 8,
+      "solve_rate": 1.0,
+      "v44_inter_top10": 8,
+      "v44_final_top10": 0,
+      "v47_final_top10": 8
+    },
+    "arith_sub_add": {
+      "n_items": 8,
+      "solved_top1": 8,
+      "solve_rate": 1.0,
+      "v44_inter_top10": 7,
+      "v44_final_top10": 3,
+      "v47_final_top10": 8
+    },
+    "state_var_mul_sub": {
+      "n_items": 8,
+      "solved_top1": 8,
+      "solve_rate": 1.0,
+      "v44_inter_top10": 8,
+      "v44_final_top10": 4,
+      "v47_final_top10": 8
+    },
+    "state_var_sub_add": {
+      "n_items": 8,
+      "solved_top1": 8,
+      "solve_rate": 1.0,
+      "v44_inter_top10": 5,
+      "v44_final_top10": 6,
+      "v47_final_top10": 8
+    },
+    "state_sym_lookup": {
+      "n_items": 8,
+      "solved_top1": 8,
+      "solve_rate": 1.0,
+      "v44_inter_top10": 0,
+      "v44_final_top10": 3,
+      "v47_final_top10": 8
+    },
+    "sem_city_country_2hop": {
+      "n_items": 8,
+      "solved_top1": 6,
+      "solve_rate": 0.75,
+      "v44_inter_top10": 7,
+      "v44_final_top10": 7,
+      "v47_final_top10": 8
+    }
+  },
+  "rows": [
+    {
+      "family": "arith_mul_sub",
+      "pair_type": "SFDI",
+      "pair_id": "P0-ms-sfdi-0",
+      "side": "A",
+      "prompt": "Compute (6 * 7) - 5. Answer with just the number.",
+      "inter": "42",
+      "final": "37",
+      "top5": [
+        "37",
+        "\n",
+        "This",
+        "The",
+        "("
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_mul_sub",
+      "pair_type": "SFDI",
+      "pair_id": "P0-ms-sfdi-0",
+      "side": "B",
+      "prompt": "Compute (5 * 8) - 3. Answer with just the number.",
+      "inter": "40",
+      "final": "37",
+      "top5": [
+        "37",
+        "The",
+        "###",
+        "\n",
+        "This"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_mul_sub",
+      "pair_type": "SFDI",
+      "pair_id": "P0-ms-sfdi-1",
+      "side": "A",
+      "prompt": "Compute (7 * 8) - 7. Answer with just the number.",
+      "inter": "56",
+      "final": "49",
+      "top5": [
+        "49",
+        "This",
+        "56",
+        "(",
+        "arithmet"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_mul_sub",
+      "pair_type": "SFDI",
+      "pair_id": "P0-ms-sfdi-1",
+      "side": "B",
+      "prompt": "Compute (6 * 9) - 5. Answer with just the number.",
+      "inter": "54",
+      "final": "49",
+      "top5": [
+        "49",
+        "\n",
+        "This",
+        "(",
+        "The"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_mul_sub",
+      "pair_type": "SIDF",
+      "pair_id": "P0-ms-sidf-0",
+      "side": "A",
+      "prompt": "Compute (7 * 6) - 4. Answer with just the number.",
+      "inter": "42",
+      "final": "38",
+      "top5": [
+        "38",
+        "The",
+        "(",
+        "\n",
+        "32"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_mul_sub",
+      "pair_type": "SIDF",
+      "pair_id": "P0-ms-sidf-0",
+      "side": "B",
+      "prompt": "Compute (7 * 6) - 9. Answer with just the number.",
+      "inter": "42",
+      "final": "33",
+      "top5": [
+        "33",
+        "This",
+        "Then",
+        "\n",
+        "27"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_mul_sub",
+      "pair_type": "SIDF",
+      "pair_id": "P0-ms-sidf-1",
+      "side": "A",
+      "prompt": "Compute (8 * 7) - 6. Answer with just the number.",
+      "inter": "56",
+      "final": "50",
+      "top5": [
+        "50",
+        "46",
+        "48",
+        "56",
+        "$"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_mul_sub",
+      "pair_type": "SIDF",
+      "pair_id": "P0-ms-sidf-1",
+      "side": "B",
+      "prompt": "Compute (8 * 7) - 11. Answer with just the number.",
+      "inter": "56",
+      "final": "45",
+      "top5": [
+        "45",
+        "In",
+        "(",
+        "41",
+        "The"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_sub_add",
+      "pair_type": "SFDI",
+      "pair_id": "P0-sa-sfdi-0",
+      "side": "A",
+      "prompt": "Compute (45 - 12) + 8. Answer with just the number.",
+      "inter": "33",
+      "final": "41",
+      "top5": [
+        "41",
+        "33",
+        "(",
+        "37",
+        "53"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_sub_add",
+      "pair_type": "SFDI",
+      "pair_id": "P0-sa-sfdi-0",
+      "side": "B",
+      "prompt": "Compute (51 - 16) + 6. Answer with just the number.",
+      "inter": "35",
+      "final": "41",
+      "top5": [
+        "41",
+        "(",
+        "=",
+        "45",
+        "37"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_sub_add",
+      "pair_type": "SFDI",
+      "pair_id": "P0-sa-sfdi-1",
+      "side": "A",
+      "prompt": "Compute (62 - 19) + 7. Answer with just the number.",
+      "inter": "43",
+      "final": "50",
+      "top5": [
+        "50",
+        "(",
+        "\n",
+        "The",
+        "This"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": false,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_sub_add",
+      "pair_type": "SFDI",
+      "pair_id": "P0-sa-sfdi-1",
+      "side": "B",
+      "prompt": "Compute (58 - 17) + 9. Answer with just the number.",
+      "inter": "41",
+      "final": "50",
+      "top5": [
+        "50",
+        "(",
+        "This",
+        "51",
+        "The"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_sub_add",
+      "pair_type": "SIDF",
+      "pair_id": "P0-sa-sidf-0",
+      "side": "A",
+      "prompt": "Compute (48 - 15) + 6. Answer with just the number.",
+      "inter": "33",
+      "final": "39",
+      "top5": [
+        "39",
+        "(",
+        "33",
+        "This",
+        "99"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_sub_add",
+      "pair_type": "SIDF",
+      "pair_id": "P0-sa-sidf-0",
+      "side": "B",
+      "prompt": "Compute (48 - 15) + 12. Answer with just the number.",
+      "inter": "33",
+      "final": "45",
+      "top5": [
+        "45",
+        "(",
+        "The",
+        "This",
+        "39"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_sub_add",
+      "pair_type": "SIDF",
+      "pair_id": "P0-sa-sidf-1",
+      "side": "A",
+      "prompt": "Compute (64 - 21) + 5. Answer with just the number.",
+      "inter": "43",
+      "final": "48",
+      "top5": [
+        "48",
+        "(",
+        "The",
+        "-",
+        "28"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "arith_sub_add",
+      "pair_type": "SIDF",
+      "pair_id": "P0-sa-sidf-1",
+      "side": "B",
+      "prompt": "Compute (64 - 21) + 11. Answer with just the number.",
+      "inter": "43",
+      "final": "54",
+      "top5": [
+        "54",
+        "(",
+        "-",
+        "53",
+        "\n"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_mul_sub",
+      "pair_type": "SFDI",
+      "pair_id": "P0-vms-sfdi-0",
+      "side": "A",
+      "prompt": "v starts at 6. Step 1: multiply v by 7. Step 2: subtract 4 from v. What is v at the end? Answer with just the number.",
+      "inter": "42",
+      "final": "38",
+      "top5": [
+        "38",
+        "The",
+        "Step",
+        "v",
+        "34"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_mul_sub",
+      "pair_type": "SFDI",
+      "pair_id": "P0-vms-sfdi-0",
+      "side": "B",
+      "prompt": "v starts at 5. Step 1: multiply v by 8. Step 2: subtract 2 from v. What is v at the end? Answer with just the number.",
+      "inter": "40",
+      "final": "38",
+      "top5": [
+        "38",
+        "v",
+        "Answer",
+        "The",
+        "42"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_mul_sub",
+      "pair_type": "SFDI",
+      "pair_id": "P0-vms-sfdi-1",
+      "side": "A",
+      "prompt": "v starts at 8. Step 1: multiply v by 7. Step 2: subtract 6 from v. What is v at the end? Answer with just the number.",
+      "inter": "56",
+      "final": "50",
+      "top5": [
+        "50",
+        "v",
+        "46",
+        "48",
+        "Step"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_mul_sub",
+      "pair_type": "SFDI",
+      "pair_id": "P0-vms-sfdi-1",
+      "side": "B",
+      "prompt": "v starts at 6. Step 1: multiply v by 9. Step 2: subtract 4 from v. What is v at the end? Answer with just the number.",
+      "inter": "54",
+      "final": "50",
+      "top5": [
+        "50",
+        "48",
+        "46",
+        "47",
+        "The"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_mul_sub",
+      "pair_type": "SIDF",
+      "pair_id": "P0-vms-sidf-0",
+      "side": "A",
+      "prompt": "v starts at 7. Step 1: multiply v by 6. Step 2: subtract 5 from v. What is v at the end? Answer with just the number.",
+      "inter": "42",
+      "final": "37",
+      "top5": [
+        "37",
+        "v",
+        "Step",
+        "7",
+        "67"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_mul_sub",
+      "pair_type": "SIDF",
+      "pair_id": "P0-vms-sidf-0",
+      "side": "B",
+      "prompt": "v starts at 7. Step 1: multiply v by 6. Step 2: subtract 10 from v. What is v at the end? Answer with just the number.",
+      "inter": "42",
+      "final": "32",
+      "top5": [
+        "32",
+        "v",
+        "Step",
+        "The",
+        " v"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_mul_sub",
+      "pair_type": "SIDF",
+      "pair_id": "P0-vms-sidf-1",
+      "side": "A",
+      "prompt": "v starts at 9. Step 1: multiply v by 6. Step 2: subtract 3 from v. What is v at the end? Answer with just the number.",
+      "inter": "54",
+      "final": "51",
+      "top5": [
+        "51",
+        "v",
+        "The",
+        "45",
+        "This"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_mul_sub",
+      "pair_type": "SIDF",
+      "pair_id": "P0-vms-sidf-1",
+      "side": "B",
+      "prompt": "v starts at 9. Step 1: multiply v by 6. Step 2: subtract 8 from v. What is v at the end? Answer with just the number.",
+      "inter": "54",
+      "final": "46",
+      "top5": [
+        "46",
+        "52",
+        "49",
+        "(",
+        "50"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_sub_add",
+      "pair_type": "SFDI",
+      "pair_id": "P0-vsa-sfdi-0",
+      "side": "A",
+      "prompt": "v starts at 44. Step 1: subtract 11 from v. Step 2: add 9 to v. What is v at the end? Answer with just the number.",
+      "inter": "33",
+      "final": "42",
+      "top5": [
+        "42",
+        "43",
+        "44",
+        "41",
+        "46"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_sub_add",
+      "pair_type": "SFDI",
+      "pair_id": "P0-vsa-sfdi-0",
+      "side": "B",
+      "prompt": "v starts at 52. Step 1: subtract 15 from v. Step 2: add 5 to v. What is v at the end? Answer with just the number.",
+      "inter": "37",
+      "final": "42",
+      "top5": [
+        "42",
+        "47",
+        "52",
+        "45",
+        "v"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_sub_add",
+      "pair_type": "SFDI",
+      "pair_id": "P0-vsa-sfdi-1",
+      "side": "A",
+      "prompt": "v starts at 61. Step 1: subtract 18 from v. Step 2: add 6 to v. What is v at the end? Answer with just the number.",
+      "inter": "43",
+      "final": "49",
+      "top5": [
+        "49",
+        "55",
+        "(",
+        "43",
+        "61"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_sub_add",
+      "pair_type": "SFDI",
+      "pair_id": "P0-vsa-sfdi-1",
+      "side": "B",
+      "prompt": "v starts at 55. Step 1: subtract 14 from v. Step 2: add 8 to v. What is v at the end? Answer with just the number.",
+      "inter": "41",
+      "final": "49",
+      "top5": [
+        "49",
+        "(",
+        "v",
+        "51",
+        "59"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_sub_add",
+      "pair_type": "SIDF",
+      "pair_id": "P0-vsa-sidf-0",
+      "side": "A",
+      "prompt": "v starts at 47. Step 1: subtract 14 from v. Step 2: add 6 to v. What is v at the end? Answer with just the number.",
+      "inter": "33",
+      "final": "39",
+      "top5": [
+        "39",
+        "49",
+        "v",
+        "(",
+        "43"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_sub_add",
+      "pair_type": "SIDF",
+      "pair_id": "P0-vsa-sidf-0",
+      "side": "B",
+      "prompt": "v starts at 47. Step 1: subtract 14 from v. Step 2: add 13 to v. What is v at the end? Answer with just the number.",
+      "inter": "33",
+      "final": "46",
+      "top5": [
+        "46",
+        "47",
+        "The",
+        "45",
+        "43"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_sub_add",
+      "pair_type": "SIDF",
+      "pair_id": "P0-vsa-sidf-1",
+      "side": "A",
+      "prompt": "v starts at 63. Step 1: subtract 20 from v. Step 2: add 5 to v. What is v at the end? Answer with just the number.",
+      "inter": "43",
+      "final": "48",
+      "top5": [
+        "48",
+        "v",
+        "58",
+        "43",
+        "("
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_var_sub_add",
+      "pair_type": "SIDF",
+      "pair_id": "P0-vsa-sidf-1",
+      "side": "B",
+      "prompt": "v starts at 63. Step 1: subtract 20 from v. Step 2: add 12 to v. What is v at the end? Answer with just the number.",
+      "inter": "43",
+      "final": "55",
+      "top5": [
+        "55",
+        "v",
+        "(",
+        "Step",
+        "The"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_sym_lookup",
+      "pair_type": "SFDI",
+      "pair_id": "P0-sym-sfdi-0",
+      "side": "A",
+      "prompt": "Map: wolf -> fern, fern -> jade, moss -> jade, hawk -> opal. Start at wolf. Apply the map twice. Answer in one word.",
+      "inter": "fern",
+      "final": "jade",
+      "top5": [
+        "jade",
+        "moss",
+        "opal",
+        "fern",
+        "The"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_sym_lookup",
+      "pair_type": "SFDI",
+      "pair_id": "P0-sym-sfdi-0",
+      "side": "B",
+      "prompt": "Map: wolf -> moss, fern -> jade, moss -> jade, hawk -> opal. Start at wolf. Apply the map twice. Answer in one word.",
+      "inter": "moss",
+      "final": "jade",
+      "top5": [
+        "jade",
+        "fern",
+        "opal",
+        "moss",
+        "Jade"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_sym_lookup",
+      "pair_type": "SFDI",
+      "pair_id": "P0-sym-sfdi-1",
+      "side": "A",
+      "prompt": "Map: frog -> oak, oak -> rust, birch -> rust, swan -> teal. Start at frog. Apply the map twice. Answer in one word.",
+      "inter": "oak",
+      "final": "rust",
+      "top5": [
+        "rust",
+        "birch",
+        "teal",
+        "The",
+        "oak"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": true
+      }
+    },
+    {
+      "family": "state_sym_lookup",
+      "pair_type": "SFDI",
+      "pair_id": "P0-sym-sfdi-1",
+      "side": "B",
+      "prompt": "Map: frog -> birch, oak -> rust, birch -> rust, swan -> teal. Start at frog. Apply the map twice. Answer in one word.",
+      "inter": "birch",
+      "final": "rust",
+      "top5": [
+        "rust",
+        "oak",
+        "teal",
+        "The",
+        "birch"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": false,
+        "47": true
+      }
+    },
+    {
+      "family": "state_sym_lookup",
+      "pair_type": "SIDF",
+      "pair_id": "P0-sym-sidf-0",
+      "side": "A",
+      "prompt": "Map: deer -> sage, sage -> amber, toad -> coral. Start at deer. Apply the map twice. Answer in one word.",
+      "inter": "sage",
+      "final": "amber",
+      "top5": [
+        "amber",
+        "coral",
+        "sage",
+        "The",
+        "Amber"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_sym_lookup",
+      "pair_type": "SIDF",
+      "pair_id": "P0-sym-sidf-0",
+      "side": "B",
+      "prompt": "Map: deer -> sage, sage -> coral, toad -> amber. Start at deer. Apply the map twice. Answer in one word.",
+      "inter": "sage",
+      "final": "coral",
+      "top5": [
+        "coral",
+        "amber",
+        "toad",
+        "sage",
+        "The"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_sym_lookup",
+      "pair_type": "SIDF",
+      "pair_id": "P0-sym-sidf-1",
+      "side": "A",
+      "prompt": "Map: goat -> plum, plum -> ivory, wren -> bronze. Start at goat. Apply the map twice. Answer in one word.",
+      "inter": "plum",
+      "final": "ivory",
+      "top5": [
+        "ivory",
+        "bronze",
+        "plum",
+        "w",
+        "The"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "state_sym_lookup",
+      "pair_type": "SIDF",
+      "pair_id": "P0-sym-sidf-1",
+      "side": "B",
+      "prompt": "Map: goat -> plum, plum -> bronze, wren -> ivory. Start at goat. Apply the map twice. Answer in one word.",
+      "inter": "plum",
+      "final": "bronze",
+      "top5": [
+        "bronze",
+        "ivory",
+        "w",
+        "plum",
+        "The"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": false,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "sem_city_country_2hop",
+      "pair_type": "SFDI",
+      "pair_id": "P0-geo-sfdi-0",
+      "side": "A",
+      "prompt": "What continent is the country that contains the city of Munich in? Answer in one word.",
+      "inter": "Germany",
+      "final": "Europe",
+      "top5": [
+        "Europe",
+        "The",
+        "Germany",
+        "Asia",
+        "Europa"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": true,
+        "44": false,
+        "46": false,
+        "47": false
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "sem_city_country_2hop",
+      "pair_type": "SFDI",
+      "pair_id": "P0-geo-sfdi-0",
+      "side": "B",
+      "prompt": "What continent is the country that contains the city of Milan in? Answer in one word.",
+      "inter": "Italy",
+      "final": "Europe",
+      "top5": [
+        "Europe",
+        "Italy",
+        "The",
+        "It",
+        "Answer"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "sem_city_country_2hop",
+      "pair_type": "SFDI",
+      "pair_id": "P0-geo-sfdi-1",
+      "side": "A",
+      "prompt": "What continent is the country that contains the city of Osaka in? Answer in one word.",
+      "inter": "Japan",
+      "final": "Asia",
+      "top5": [
+        "Asia",
+        "Japan",
+        "The",
+        "Answer",
+        "Europe"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "sem_city_country_2hop",
+      "pair_type": "SFDI",
+      "pair_id": "P0-geo-sfdi-1",
+      "side": "B",
+      "prompt": "What continent is the country that contains the city of Mumbai in? Answer in one word.",
+      "inter": "India",
+      "final": "Asia",
+      "top5": [
+        "Asia",
+        "India",
+        "The",
+        "Answer",
+        "South"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "sem_city_country_2hop",
+      "pair_type": "SIDF",
+      "pair_id": "P0-geo-sidf-0",
+      "side": "A",
+      "prompt": "What continent is the country that contains the city of Lyon in? Answer in one word.",
+      "inter": "France",
+      "final": "Europe",
+      "top5": [
+        "Europe",
+        "The",
+        "France",
+        "Answer",
+        "Asia"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "sem_city_country_2hop",
+      "pair_type": "SIDF",
+      "pair_id": "P0-geo-sidf-0",
+      "side": "B",
+      "prompt": "What is the capital of the country that contains the city of Lyon? Answer in one word.",
+      "inter": "France",
+      "final": "Paris",
+      "top5": [
+        "France",
+        "Lyon",
+        "The",
+        "Paris",
+        "Answer"
+      ],
+      "solved_top1": false,
+      "v_hits_inter": {
+        "36": false,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": true,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "sem_city_country_2hop",
+      "pair_type": "SIDF",
+      "pair_id": "P0-geo-sidf-1",
+      "side": "A",
+      "prompt": "What continent is the country that contains the city of Kyoto in? Answer in one word.",
+      "inter": "Japan",
+      "final": "Asia",
+      "top5": [
+        "Asia",
+        "Japan",
+        "The",
+        "Answer",
+        "Yes"
+      ],
+      "solved_top1": true,
+      "v_hits_inter": {
+        "36": false,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      }
+    },
+    {
+      "family": "sem_city_country_2hop",
+      "pair_type": "SIDF",
+      "pair_id": "P0-geo-sidf-1",
+      "side": "B",
+      "prompt": "What is the capital of the country that contains the city of Kyoto? Answer in one word.",
+      "inter": "Japan",
+      "final": "Tokyo",
+      "top5": [
+        "Kyoto",
+        "Tokyo",
+        "Japan",
+        "The",
+        "Osaka"
+      ],
+      "solved_top1": false,
+      "v_hits_inter": {
+        "36": false,
+        "43": true,
+        "44": true,
+        "46": true,
+        "47": true
+      },
+      "v_hits_final": {
+        "36": false,
+        "43": true,
+        "44": false,
+        "46": true,
+        "47": true
+      }
+    }
+  ]
+}

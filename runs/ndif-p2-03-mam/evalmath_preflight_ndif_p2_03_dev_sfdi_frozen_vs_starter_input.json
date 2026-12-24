@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ndif_p2_03_dev_sfdi_frozen_vs_starter",
+  "independent_unit": "counterbalanced_pair_root",
+  "alpha": "0.05",
+  "scientific_min_effect": "0.15",
+  "target_effect": "0.30",
+  "measurement_resolution": "1/60",
+  "sham_quantile": "0.95",
+  "sham_confidence": "0.95",
+  "planned_comparisons": 6,
+  "confirm_units_planned": 60,
+  "pilot_from_development_only": true,
+  "heldout_sealed": true,
+  "units_independent": true,
+  "pilot": [
+    {
+      "unit_id": "DV-ms-sfdi-00",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-01",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-02",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-03",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-04",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-05",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-06",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-07",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-08",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-09",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-10",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-11",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-12",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-13",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sfdi-14",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-00",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-01",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-02",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-03",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-04",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-05",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-06",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-07",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-08",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-09",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-10",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-11",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-12",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-13",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sfdi-14",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-00",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-01",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-02",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-03",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-04",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-05",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-06",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-07",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-08",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-09",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-10",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-11",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-12",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-13",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sfdi-14",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-00",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-01",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-02",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-03",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-04",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-05",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-06",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-07",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-08",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-09",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-10",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-11",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-12",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-13",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sfdi-14",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    }
+  ]
+}

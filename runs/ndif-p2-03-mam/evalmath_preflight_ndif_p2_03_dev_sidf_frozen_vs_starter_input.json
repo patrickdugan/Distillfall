@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ndif_p2_03_dev_sidf_frozen_vs_starter",
+  "independent_unit": "counterbalanced_pair_root",
+  "alpha": "0.05",
+  "scientific_min_effect": "0.10",
+  "target_effect": "0.20",
+  "measurement_resolution": "1/60",
+  "sham_quantile": "0.95",
+  "sham_confidence": "0.95",
+  "planned_comparisons": 6,
+  "confirm_units_planned": 60,
+  "pilot_from_development_only": true,
+  "heldout_sealed": true,
+  "units_independent": true,
+  "pilot": [
+    {
+      "unit_id": "DV-ms-sidf-00",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-01",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-02",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-03",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-04",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-05",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-06",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-07",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-08",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-09",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-10",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-11",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-12",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-13",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-ms-sidf-14",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-00",
+      "paired_effect": "0",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-01",
+      "paired_effect": "0",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-02",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-03",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-04",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-05",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-06",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-07",
+      "paired_effect": "0",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-08",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-09",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-10",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-11",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-12",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-13",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sa-sidf-14",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-00",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-01",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-02",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-03",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-04",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-05",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-06",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-07",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-08",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-09",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-10",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-11",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-12",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-13",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-vms-sidf-14",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-00",
+      "paired_effect": "0",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-01",
+      "paired_effect": "-1",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-02",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-03",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-04",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-05",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-06",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-07",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-08",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-09",
+      "paired_effect": "0",
+      "sham_effects": [
+        "-1"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-10",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-11",
+      "paired_effect": "1",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-12",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-13",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "DV-sym-sidf-14",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    }
+  ]
+}
