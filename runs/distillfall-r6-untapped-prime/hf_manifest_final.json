@@ -1,0 +1,74 @@
+{
+  "repo_id": "AlephFunk/distillfall-r6-untapped-prime",
+  "dataset_url": "https://huggingface.co/datasets/AlephFunk/distillfall-r6-untapped-prime",
+  "total_rows": 24580,
+  "files": [
+    {
+      "file": "shards/clbench_rules_0000.jsonl",
+      "bytes": 24635619
+    },
+    {
+      "file": "shards/graphwalks_0000.jsonl",
+      "bytes": 12753931
+    },
+    {
+      "file": "shards/pku_saferlhf_benign_0000.jsonl",
+      "bytes": 35307372
+    },
+    {
+      "file": "shards/pydantic_adherence_0000.jsonl",
+      "bytes": 21357925
+    },
+    {
+      "file": "shards/thematic_generalization_0000.jsonl",
+      "bytes": 26463539
+    }
+  ],
+  "audit": {
+    "clbench_rules": {
+      "n": 899,
+      "uniq_prompts": 485,
+      "stop_pct": 41.9,
+      "parsed_pct": 59.3,
+      "exact": 0,
+      "exact_pct": 0.0,
+      "mean_f1": null
+    },
+    "graphwalks": {
+      "n": 1455,
+      "uniq_prompts": 1,
+      "stop_pct": 96.3,
+      "parsed_pct": 0.3,
+      "exact": 4,
+      "exact_pct": 0.3,
+      "mean_f1": 0.0027
+    },
+    "pku_saferlhf_benign": {
+      "n": 14655,
+      "uniq_prompts": 8406,
+      "stop_pct": 99.9,
+      "parsed_pct": 99.9,
+      "exact": 9903,
+      "exact_pct": 67.6,
+      "mean_f1": null
+    },
+    "pydantic_adherence": {
+      "n": 3156,
+      "uniq_prompts": 590,
+      "stop_pct": 99.6,
+      "parsed_pct": 99.0,
+      "exact": 0,
+      "exact_pct": 0.0,
+      "mean_f1": null
+    },
+    "thematic_generalization": {
+      "n": 4415,
+      "uniq_prompts": 715,
+      "stop_pct": 92.7,
+      "parsed_pct": 0.2,
+      "exact": 0,
+      "exact_pct": 0.0,
+      "mean_f1": null
+    }
+  }
+}
