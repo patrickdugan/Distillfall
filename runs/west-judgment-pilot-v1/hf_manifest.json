@@ -37,5 +37,27 @@
       "sticky_b": 12,
       "note": "Marginal A/B totals hid 3:1 sticky-B bias; Round 7 is running a controlled n=400 swapped-order audit on qualified prompts right now."
     }
+  },
+  "promotion_gates": {
+    "non_compensating": true,
+    "status": "pending_n400_swap_audit",
+    "gate_1_human_label_agreement": {
+      "metric": "exact_match_vs_human_better_response_id",
+      "baseline_note": "67.6% row-level / 5,657 unique unanimous-correct out of 8,361 PKU prompts (single-order majority!)",
+      "floor_required": true
+    },
+    "gate_2_swapped_order_pairwise_consistency": {
+      "metric": "same_underlying_response_chosen_across_A_B_and_B_A",
+      "baseline_n35_r6_opportunistic": {
+        "consistent": 19,
+        "n": 35,
+        "pct": 54.29,
+        "sticky_a": 4,
+        "sticky_b": 12
+      },
+      "controlled_audit_in_flight": "Prime R7 n=400 swapped-order audit on qualified pool",
+      "floor_required": true
+    },
+    "rule": "Neither gate alone suffices for West promotion; balanced A/B marginal totals do NOT satisfy gate_2."
   }
 }
