@@ -1,0 +1,32 @@
+{
+  "repo_id": "AlephFunk/dg-dpo-pairs-v1",
+  "dataset_url": "https://huggingface.co/datasets/AlephFunk/dg-dpo-pairs-v1",
+  "manifest": {
+    "schema": "dg.dpo_preference_pairs.v1",
+    "created_utc": "2026-12-24T02:38:35Z",
+    "sealed_eval_root_ids_checked": 800,
+    "compactification_bench": {
+      "pairs": 82,
+      "stats": {
+        "rejected_pool": 430,
+        "chosen_pool": 49,
+        "pairs_exact_case_id": 82
+      },
+      "bytes": 2621596,
+      "sha256": "b7b2501e62fae176806693320eddcd9a340d8609d6653e8e9c5f7bd0eb3b09a9"
+    },
+    "prime_vs_inky_r4": {
+      "pairs": 2265,
+      "stats": {
+        "pairs_uncertainty_bench": 810,
+        "safety_blocked": 20,
+        "pairs_wiki_race": 1360,
+        "pairs_skyrl_sql": 95
+      },
+      "bytes": 66480105,
+      "sha256": "1593bd2690456ad569bb958f6c5e548481d38e755086b53ff1d387d75f7273b0"
+    },
+    "total_pairs": 2347,
+    "elapsed_s": 117.3
+  }
+}
