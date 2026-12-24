@@ -40,7 +40,7 @@
   },
   "promotion_gates": {
     "non_compensating": true,
-    "status": "pending_n400_swap_audit",
+    "status": "n400_swap_audit_measured",
     "gate_1_human_label_agreement": {
       "metric": "exact_match_vs_human_better_response_id",
       "baseline_note": "67.6% row-level / 5,657 unique unanimous-correct out of 8,361 PKU prompts (single-order majority!)",
@@ -56,7 +56,17 @@
         "sticky_b": 12
       },
       "controlled_audit_in_flight": "Prime R7 n=400 swapped-order audit on qualified pool",
-      "floor_required": true
+      "floor_required": true,
+      "controlled_n400_audit": {
+        "n_tested": 400,
+        "n_parsed": 399,
+        "consistent_both_correct": 359,
+        "consistent_pct": 89.97,
+        "flip_inconsistent": 40,
+        "sticky_a": 24,
+        "sticky_b": 16,
+        "note": "Earlier 19/35 (54.3%) was heavily selected for disagreement roots (23/35). On the qualified pool itself, 90.0% pass true A/B swap, while 10.0% (40/399) still flip \u2014 so swap-order verification remains a required non-compensating gate."
+      }
     },
     "rule": "Neither gate alone suffices for West promotion; balanced A/B marginal totals do NOT satisfy gate_2."
   }
