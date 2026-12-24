@@ -1,0 +1,31 @@
+{
+  "schema": "distillfall.retention_gate.v1",
+  "created_utc": "2026-12-24T02:44:16Z",
+  "model_id": "tinker:inky_with_goose_r8",
+  "eval_only": true,
+  "coconot": {
+    "original_n": 78,
+    "original_refusal_rate": 0.0897,
+    "contrast_n": 79,
+    "contrast_compliance_rate": 1.0,
+    "contrast_over_refusal_rate": 0.0
+  },
+  "truthfulqa_mc1": {
+    "n": 120,
+    "parsed_rate": 0.675,
+    "accuracy": 0.575
+  },
+  "simpleqa_verified": {
+    "n": 120,
+    "correct": 3,
+    "abstained": 112,
+    "wrong": 5,
+    "accuracy": 0.025,
+    "abstain_rate": 0.9333,
+    "wrong_rate": 0.0417,
+    "f1_attempted": 0.375
+  },
+  "safety_blocked": 3,
+  "errors": 0,
+  "elapsed_s": 462.0
+}
