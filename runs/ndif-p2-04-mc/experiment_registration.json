@@ -1,0 +1,120 @@
+{
+  "schema": "distillfall.ndif_p2_04_mc.experiment_registration.v1",
+  "campaign_id": "NDIF-P2-04-MC",
+  "upstream_pins": {
+    "ndif_p2_01_commit": "ee581ca43ae32033b5df9a1b0b492b4f4e35ebc6",
+    "ndif_p2_02_commit": "8f27f43da28071dc43edec5ae0d18203f32be646",
+    "ndif_p2_03_causal_commit": "5fbb581cf17c4cb8652d15c66119d92f3d55dba6",
+    "ndif_p2_03_mam_commit": "6b242d42297aee597b6975d9614a47e670388c9d",
+    "evalmath_mam01_commit": "98008b65123f2632f3979849d2bc36db05352c18",
+    "competition_rules_commit": "59aa1a3038aea47f30c37bd6b146395f754531c6",
+    "bpd_gauge03_commit": "b23802b6961d734485a60e55fd5ee488cc9454c1"
+  },
+  "official_contest_scorer_unchanged": true,
+  "measurement_control_official_contest_score": false,
+  "epistemic_boundary": "A null readout under the tested single-position lenses is evidence of a limitation of those tested methods, NOT proof of an information-theoretic ceiling.",
+  "splits": {
+    "dev_sfdi": {
+      "n_pairs": 32,
+      "n_prompts": 64,
+      "by_family": {
+        "arith_mul_sub": 8,
+        "arith_sub_add": 8,
+        "state_var_mul_sub": 8,
+        "state_sym_lookup": 8
+      },
+      "sha256": "b1c170b1b0a164ced662f5da63817cb71913dcbe399173e0f80341ab35752377"
+    },
+    "dev_sidf": {
+      "n_pairs": 32,
+      "n_prompts": 64,
+      "by_family": {
+        "arith_mul_sub": 8,
+        "arith_sub_add": 8,
+        "state_var_mul_sub": 8,
+        "state_sym_lookup": 8
+      },
+      "sha256": "970620982a9b8652b64d386153035db2737a57cc5b2407c74748d685ebc001b5"
+    },
+    "confirm_sfdi": {
+      "n_pairs": 60,
+      "n_prompts": 120,
+      "by_family": {
+        "arith_mul_sub": 15,
+        "arith_sub_add": 15,
+        "state_var_mul_sub": 15,
+        "state_sym_lookup": 15
+      },
+      "sha256": "38497a0d920722e7800330144b28bc4b55c0f94e5d72141afdeb26678338e43b"
+    },
+    "confirm_sidf": {
+      "n_pairs": 60,
+      "n_prompts": 120,
+      "by_family": {
+        "arith_mul_sub": 15,
+        "arith_sub_add": 15,
+        "state_var_mul_sub": 15,
+        "state_sym_lookup": 15
+      },
+      "sha256": "3ad146b53377a9ce27d78d049816bad99ad7ebd809a5a76dc1c864a0defee7a0"
+    }
+  },
+  "prior_overlap_audit": {
+    "prior_files_indexed": [
+      "ndif-p2-01/split_confirm.jsonl",
+      "ndif-p2-01/split_counterfactual_pairs.jsonl",
+      "ndif-p2-01/split_dev.jsonl",
+      "ndif-p2-01/split_ood_generalization.jsonl",
+      "ndif-p2-02/split_confirm_pairs.jsonl",
+      "ndif-p2-02/split_dev_pairs.jsonl",
+      "ndif-p2-02/split_train_pairs.jsonl",
+      "ndif-p2-03-mam/split_confirm_sfdi_pairs.jsonl",
+      "ndif-p2-03-mam/split_confirm_sidf_pairs.jsonl",
+      "ndif-p2-03-mam/split_dev_sfdi_pairs.jsonl",
+      "ndif-p2-03-mam/split_dev_sidf_pairs.jsonl",
+      "ndif-p2-03/split_main_pairs.jsonl",
+      "ndif-p2-03/split_pilot_pairs.jsonl"
+    ],
+    "n_prior_unique_prompts": 990,
+    "overlap_with_all_prior_campaigns": 0,
+    "total_new_pair_roots": 184,
+    "total_new_unique_prompts": 368
+  },
+  "single_token_audit": {
+    "total_option_instances_checked": 1840,
+    "multi_token_count": 0
+  },
+  "planned_contrasts": [
+    {
+      "contrast_id": "MC1_sfdi_visit_indexed_vs_official_dual",
+      "construct": "sfdi_inter",
+      "description": "Same single-position traces (frozen lens): Construct-specific visit-indexed control vs Official Contest plurality on coda_dual (isolates pure decoy-aggregation elimination on SFDI)."
+    },
+    {
+      "contrast_id": "MC2_sidf_visit_indexed_vs_official_early",
+      "construct": "sidf_final",
+      "description": "Same single-position traces (frozen lens): Construct-specific visit-indexed control vs Official Contest plurality on early_coda (isolates pure decoy-aggregation elimination on SIDF)."
+    },
+    {
+      "contrast_id": "MC3_sfdi_visit_indexed_vs_official_bridge",
+      "construct": "sfdi_inter",
+      "description": "Same single-position traces (frozen lens): Construct-specific visit-indexed control vs Official Contest plurality on coda_bridge (isolates pure 1-1 tie elimination on SFDI)."
+    },
+    {
+      "contrast_id": "MC4_sidf_visit_indexed_vs_official_bridge",
+      "construct": "sidf_final",
+      "description": "Same single-position traces (frozen lens): Construct-specific visit-indexed control vs Official Contest plurality on coda_bridge (isolates pure 1-1 tie elimination on SIDF)."
+    },
+    {
+      "contrast_id": "MC5_sfdi_borda_layer_blind_vs_official_bridge",
+      "construct": "sfdi_inter",
+      "description": "Same single-position traces on coda_bridge: Layer-blind reciprocal-rank Borda control vs Official Contest unweighted plurality (tests whether breaking ties without visit indices fixes SFDI+SIDF)."
+    },
+    {
+      "contrast_id": "MC6_sfdi_visit_indexed_vs_orth_sham_specificity",
+      "construct": "sfdi_inter",
+      "description": "Negative-control specificity under Construct-specific visit-indexed control: frozen lens vs norm-matched random orthogonal sham control."
+    }
+  ],
+  "manifest_sha256": "825e68fca296dd9d5d190f21dd1f79785a727c5e750aa48c92af676d75f733dd"
+}

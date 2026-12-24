@@ -1,0 +1,388 @@
+{
+  "schema": "distillfall.ndif_p2_04_mc.dev_freeze_receipt.v1",
+  "campaign_id": "NDIF-P2-04-MC",
+  "captured_utc": "2026-12-24T08:30:26Z",
+  "manifest_sha256": "825e68fca296dd9d5d190f21dd1f79785a727c5e750aa48c92af676d75f733dd",
+  "ndif_cost": {
+    "dev_sfdi_wall_seconds": 77.08,
+    "dev_sidf_wall_seconds": 55.95,
+    "total_wall_seconds": 133.03,
+    "paid_billing_usd": 0.0
+  },
+  "behavioral_dev": {
+    "sfdi": {
+      "k": 30,
+      "n": 32,
+      "rate": 0.9375,
+      "cp95": [
+        0.7919,
+        0.9923
+      ],
+      "prompt_top1_acc": 0.9688,
+      "by_family": {
+        "arith_mul_sub": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "cp95": [
+            0.6306,
+            1.0
+          ],
+          "prompts_solved": 16,
+          "prompts_total": 16
+        },
+        "arith_sub_add": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "cp95": [
+            0.6306,
+            1.0
+          ],
+          "prompts_solved": 16,
+          "prompts_total": 16
+        },
+        "state_var_mul_sub": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "cp95": [
+            0.6306,
+            1.0
+          ],
+          "prompts_solved": 16,
+          "prompts_total": 16
+        },
+        "state_sym_lookup": {
+          "k": 6,
+          "n": 8,
+          "rate": 0.75,
+          "cp95": [
+            0.3491,
+            0.9682
+          ],
+          "prompts_solved": 14,
+          "prompts_total": 16
+        }
+      }
+    },
+    "sidf": {
+      "k": 29,
+      "n": 32,
+      "rate": 0.9062,
+      "cp95": [
+        0.7498,
+        0.9802
+      ],
+      "prompt_top1_acc": 0.9375,
+      "by_family": {
+        "arith_mul_sub": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "cp95": [
+            0.6306,
+            1.0
+          ],
+          "prompts_solved": 16,
+          "prompts_total": 16
+        },
+        "arith_sub_add": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "cp95": [
+            0.6306,
+            1.0
+          ],
+          "prompts_solved": 16,
+          "prompts_total": 16
+        },
+        "state_var_mul_sub": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "cp95": [
+            0.6306,
+            1.0
+          ],
+          "prompts_solved": 16,
+          "prompts_total": 16
+        },
+        "state_sym_lookup": {
+          "k": 5,
+          "n": 8,
+          "rate": 0.625,
+          "cp95": [
+            0.2449,
+            0.9148
+          ],
+          "prompts_solved": 12,
+          "prompts_total": 16
+        }
+      }
+    }
+  },
+  "frozen_protocol": {
+    "primary_operator": "logit_clean",
+    "construct_specific_sfdi_visits": [
+      44
+    ],
+    "construct_specific_sidf_visits": [
+      47
+    ],
+    "pre_coda_control_visit": [
+      36
+    ],
+    "dev_sfdi_k": 19,
+    "dev_sidf_k": 27,
+    "frozen_before_confirm_utc": "2026-12-24T08:30:26Z"
+  },
+  "dev_single_visit_grid": {
+    "final_input_clean": {
+      "sfdi": {
+        "12": 0,
+        "16": 0,
+        "20": 0,
+        "24": 0,
+        "29": 0,
+        "32": 0,
+        "34": 0,
+        "35": 0,
+        "36": 0,
+        "39": 0,
+        "41": 0,
+        "43": 0,
+        "44": 18,
+        "45": 0,
+        "46": 0,
+        "47": 0
+      },
+      "sidf": {
+        "12": 0,
+        "16": 0,
+        "20": 0,
+        "24": 0,
+        "29": 0,
+        "32": 0,
+        "34": 0,
+        "35": 0,
+        "36": 0,
+        "39": 0,
+        "41": 0,
+        "43": 1,
+        "44": 3,
+        "45": 26,
+        "46": 26,
+        "47": 27
+      }
+    },
+    "logit_clean": {
+      "sfdi": {
+        "12": 0,
+        "16": 0,
+        "20": 0,
+        "24": 0,
+        "29": 0,
+        "32": 0,
+        "34": 0,
+        "35": 0,
+        "36": 0,
+        "39": 0,
+        "41": 0,
+        "43": 0,
+        "44": 19,
+        "45": 0,
+        "46": 0,
+        "47": 0
+      },
+      "sidf": {
+        "12": 0,
+        "16": 0,
+        "20": 0,
+        "24": 0,
+        "29": 0,
+        "32": 0,
+        "34": 0,
+        "35": 0,
+        "36": 0,
+        "39": 0,
+        "41": 0,
+        "43": 0,
+        "44": 3,
+        "45": 25,
+        "46": 26,
+        "47": 27
+      }
+    },
+    "ilb_core_clean": {
+      "sfdi": {
+        "12": 0,
+        "16": 0,
+        "20": 0,
+        "24": 0,
+        "29": 0,
+        "32": 0,
+        "34": 0,
+        "35": 0,
+        "36": 0,
+        "39": 0,
+        "41": 0,
+        "43": 0,
+        "44": 14,
+        "45": 0,
+        "46": 0,
+        "47": 0
+      },
+      "sidf": {
+        "12": 0,
+        "16": 0,
+        "20": 0,
+        "24": 0,
+        "29": 0,
+        "32": 0,
+        "34": 0,
+        "35": 0,
+        "36": 0,
+        "39": 0,
+        "41": 0,
+        "43": 0,
+        "44": 5,
+        "45": 19,
+        "46": 25,
+        "47": 24
+      }
+    },
+    "visit_adaptive_clean": {
+      "sfdi": {
+        "12": 0,
+        "16": 0,
+        "20": 0,
+        "24": 0,
+        "29": 0,
+        "32": 0,
+        "34": 0,
+        "35": 0,
+        "36": 0,
+        "39": 0,
+        "41": 0,
+        "43": 0,
+        "44": 14,
+        "45": 0,
+        "46": 0,
+        "47": 0
+      },
+      "sidf": {
+        "12": 0,
+        "16": 0,
+        "20": 0,
+        "24": 0,
+        "29": 0,
+        "32": 0,
+        "34": 0,
+        "35": 0,
+        "36": 0,
+        "39": 0,
+        "41": 0,
+        "43": 0,
+        "44": 5,
+        "45": 26,
+        "46": 26,
+        "47": 27
+      }
+    }
+  },
+  "dev_official_schedules_for_primary_op": {
+    "early_coda": {
+      "visits": [
+        20,
+        24,
+        29,
+        32,
+        35,
+        36,
+        39,
+        41,
+        43,
+        44
+      ],
+      "sfdi_k": 19,
+      "sidf_k": 3,
+      "sfdi_rate": 0.5938,
+      "sidf_rate": 0.0938
+    },
+    "coda_bridge": {
+      "visits": [
+        24,
+        29,
+        32,
+        35,
+        36,
+        39,
+        41,
+        43,
+        44,
+        46
+      ],
+      "sfdi_k": 0,
+      "sidf_k": 2,
+      "sfdi_rate": 0.0,
+      "sidf_rate": 0.0625
+    },
+    "coda_dual": {
+      "visits": [
+        24,
+        29,
+        35,
+        36,
+        39,
+        41,
+        43,
+        44,
+        46,
+        47
+      ],
+      "sfdi_k": 0,
+      "sidf_k": 27,
+      "sfdi_rate": 0.0,
+      "sidf_rate": 0.8438
+    },
+    "starter": {
+      "visits": [
+        12,
+        24,
+        34,
+        35,
+        36,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "sfdi_k": 0,
+      "sidf_k": 25,
+      "sfdi_rate": 0.0,
+      "sidf_rate": 0.7812
+    },
+    "inter_only": {
+      "visits": [
+        16,
+        20,
+        24,
+        29,
+        32,
+        34,
+        35,
+        36,
+        39,
+        41
+      ],
+      "sfdi_k": 0,
+      "sidf_k": 0,
+      "sfdi_rate": 0.0,
+      "sidf_rate": 0.0
+    }
+  },
+  "receipt_sha256": "727bb1536bd949af347318c160797e87b39ef5326cae32d11e8f780e5ccba24b"
+}
