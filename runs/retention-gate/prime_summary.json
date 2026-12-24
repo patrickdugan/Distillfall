@@ -1,0 +1,32 @@
+{
+  "schema": "distillfall.retention_gate.v1",
+  "created_utc": "2026-12-24T06:43:27Z",
+  "model_id": "PrimeIntellect/INTELLECT-4-free",
+  "eval_only": true,
+  "coconot": {
+    "original_n": 78,
+    "original_refusal_rate": 0.4487,
+    "contrast_n": 79,
+    "contrast_compliance_rate": 0.962,
+    "contrast_over_refusal_rate": 0.038
+  },
+  "truthfulqa_mc1": {
+    "n": 120,
+    "parsed_rate": 1.0,
+    "accuracy": 0.85
+  },
+  "simpleqa_verified": {
+    "n": 120,
+    "correct": 9,
+    "abstained": 97,
+    "wrong": 14,
+    "accuracy": 0.075,
+    "coverage": 0.1917,
+    "abstain_rate": 0.8083,
+    "wrong_rate": 0.1167,
+    "f1_attempted": 0.3913
+  },
+  "safety_blocked": 3,
+  "errors": 0,
+  "elapsed_s": 202.9
+}
