@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from goose_eval import DATAOGRE_V3_SAMPLER_URI, FREE_MODEL
+from goose_eval import DATAOGRE_V3_SAMPLER_URI, DATAOGRE_V4_SAMPLER_URI, FREE_MODEL
 
 INKY_WITH_GOOSE_R8_URI = (
     "tinker://d3f636b5-64c0-5dc7-9d53-3006fe98c937:train:0/"
@@ -37,6 +37,11 @@ GOOSE03_ARMS: dict[str, dict[str, Any]] = {
         "kind": "sampler",
         "uri": DATAOGRE_V3_SAMPLER_URI,
         "label": "DataOgre v3 (r=32 budgeted GRPO incumbent)",
+    },
+    "dataogre_v4": {
+        "kind": "sampler",
+        "uri": DATAOGRE_V4_SAMPLER_URI,
+        "label": "DataOgre v4 (r=32 West judgment/DB/Agonist addendum candidate)",
     },
     "inky_with_goose_r8": {
         "kind": "sampler",

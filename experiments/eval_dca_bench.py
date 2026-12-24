@@ -173,6 +173,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--provider", choices=["prime", "inky"], default="prime")
     ap.add_argument("--inky-arm", default="inky_with_goose_r8")
+    ap.add_argument("--reasoning-effort", type=float, default=None, help="Explicit Tinker Inkling reasoning_effort (e.g. 0.0 or 0.2)")
+    ap.add_argument("--out-tag", default="", help="Optional filename suffix (prevents overwriting across arms/efforts)")
     ap.add_argument("--limit", type=int, default=221)
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--max-tokens", type=int, default=2048)
@@ -182,7 +184,9 @@ def main() -> None:
     t0 = time.time()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     tasks = _load_dca_tasks(args.out_dir / "dca_task_meta.json")[: args.limit]
-    print(f"[dca-bench] provider={args.provider} n={len(tasks)} conc={args.concurrency}", flush=True)
+    print(f"[dca-bench] provider={args.provider} arm={args.inky_arm if args.provider=='inky' else 'prime'} effort={args.reasoning_effort} n={len(tasks)} conc={args.concurrency}", flush=True)
+    post_bill_fn = None
+    bill_pre = None
 
     if args.provider == "prime":
         client = PrimeInferenceClient(
@@ -211,20 +215,26 @@ def main() -> None:
         inky_tok = AutoTokenizer.from_pretrained(str(DEFAULT_INKY_TOK))
         stop_ids = [int(inky_tok.eos_token_id)] if inky_tok.eos_token_id is not None else []
         _load_tinker_key(DEFAULT_INKY_KEY)
-        bill_pre = _snapshot_billing(tinker, ThrottleTracker())
+        tracker = ThrottleTracker()
+        bill_pre = _snapshot_billing(tinker, tracker)
         verify_zero_cost(bill_pre)
         sc = tinker.ServiceClient()
         arm_uri = GOOSE03_ARMS[args.inky_arm]["uri"]
-        scli = sc.create_sampling_client(base_model=FREE_MODEL) if args.inky_arm == "frozen_inky" else sc.create_sampling_client(model_path=arm_uri)
+        scli_fut = sc.create_sampling_client(base_model=FREE_MODEL) if args.inky_arm == "frozen_inky" else sc.create_sampling_client(model_path=arm_uri)
+        scli = scli_fut.result(timeout=180) if hasattr(scli_fut, "result") else scli_fut
         q = CachedTinkerInferenceQueue(cache_db=args.out_dir / "dca_inky_cache.sqlite", max_in_flight=args.concurrency)
         sfn = q.make_sample_fn(arm_name=args.inky_arm, model_uri=arm_uri, sampling_client=scli, types_mod=t_types)
         model_label = f"tinker:{args.inky_arm}"
         client = None
+        post_bill_fn = lambda: _snapshot_billing(tinker, tracker)  # noqa: E731
 
         def _call(msgs: list[dict[str, str]]) -> tuple[str, str]:
             clean = scrub_and_screen_messages(msgs, strict_block=True)
             norm = normalize_openai_messages_for_inkling(clean)
-            pstr = inky_tok.apply_chat_template(norm, tokenize=False, add_generation_prompt=True)
+            tpl_kwargs: dict[str, Any] = {"tokenize": False, "add_generation_prompt": True}
+            if args.reasoning_effort is not None:
+                tpl_kwargs["reasoning_effort"] = float(args.reasoning_effort)
+            pstr = inky_tok.apply_chat_template(norm, **tpl_kwargs)
             pids = inky_tok.encode(pstr, add_special_tokens=False)
             oids, sr = sfn(pids, args.max_tokens, 0.0, stop_ids)
             parsed = parse_inkling_output(inky_tok.decode(oids, skip_special_tokens=False), set(), mode="native")
@@ -260,10 +270,12 @@ def main() -> None:
     summary = {
         "id": f"DCA-BENCH-{args.provider.upper()}-EVAL",
         "model_id": model_label,
+        "reasoning_effort": args.reasoning_effort,
         "n_total": len(tasks),
         "n_scored": len(ok),
         "n_safety_blocked": sum(1 for r in results if r["status"] == "safety_blocked"),
         "n_errors": sum(1 for r in results if r["status"] == "error"),
+        "n_truncated_length": sum(1 for r in ok if r.get("finish_reason") == "length"),
         "json_valid": f"{sum(r['score']['json_valid'] for r in ok)}/{len(ok)}",
         "primary_category_exact": f"{sum(r['score']['primary_category_exact'] for r in ok)}/{len(ok)} ({sum(r['score']['primary_category_exact'] for r in ok)/max(1,len(ok)):.4f})",
         "tag_exact": f"{sum(r['score']['tag_exact'] for r in ok)}/{len(ok)} ({sum(r['score']['tag_exact'] for r in ok)/max(1,len(ok)):.4f})",
@@ -279,10 +291,20 @@ def main() -> None:
         },
         "elapsed_s": round(time.time() - t0, 1),
     }
+    if post_bill_fn is not None:
+        bill_post = post_bill_fn()
+        verify_zero_cost(bill_post)
+        summary["billing_pre"] = bill_pre
+        summary["billing_post"] = bill_post
+        summary["queue_stats"] = q.summary()
+        q.close()
     if client is not None:
         summary["client_stats"] = client.stats()
         client.close()
-    out_fp = args.out_dir / f"dca_bench_{args.provider}.json"
+    if not ok:
+        raise RuntimeError(f"Fail-closed: 0 scored responses for {model_label} (errors={summary['n_errors']})")
+    tag_suffix = f"_{args.out_tag}" if args.out_tag else ""
+    out_fp = args.out_dir / f"dca_bench_{args.provider}{tag_suffix}.json"
     out_fp.write_text(json.dumps({"summary": summary, "rows": results}, indent=2), encoding="utf-8")
     print("\n=== DCA-BENCH EVAL RESULT ===")
     print(json.dumps(summary, indent=2), flush=True)
