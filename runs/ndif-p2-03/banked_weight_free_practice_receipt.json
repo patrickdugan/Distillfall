@@ -1,0 +1,1933 @@
+{
+  "schema": "distillfall.ndif_p2_03.banked_weight_free_practice_receipt.v1",
+  "campaign_id": "NDIF-P2-03",
+  "captured_utc": "2026-12-24T06:58:21Z",
+  "contest_interface_compliant": true,
+  "auto_submitted_to_leaderboard": false,
+  "ndif_job_id": "70160174d0e4449eab65de3d7b486dc7",
+  "ndif_compute_s": 4.4,
+  "total_wall_s": 35.0,
+  "submission_package": {
+    "path": "ndif_p2_03/banked_submission",
+    "lens": "lenses.ilb_core_orth01",
+    "layers": [
+      20,
+      24,
+      29,
+      32,
+      35,
+      36,
+      39,
+      41,
+      43,
+      44
+    ],
+    "extra_weights_bytes": 0,
+    "lenses_py_bytes": 3057,
+    "lenses_py_sha256": "b2250889ef9dd09ba7349377478381bf5221b7523fcec0e64ad0e3ee07baef3c",
+    "submission_yaml_bytes": 527,
+    "submission_yaml_sha256": "9849273bc2061bd2ce79a3f3078a59d15142413609eb29d50dc3a4de5ee00f2d"
+  },
+  "official_submit_local_summary": {
+    "n": 10,
+    "passed": 6,
+    "pass_rate": 0.6,
+    "pass_rate_wilson95": [
+      0.3127,
+      0.8318
+    ],
+    "any_visit_top10_recall": 0.6,
+    "mean_line_top10_recall": 0.31,
+    "mean_line_win_rate": 0.31,
+    "stratum_inter_top10_recall": {
+      "early": null,
+      "intermediate": 0.275,
+      "final": 0.45
+    },
+    "macro_family_pass_rate": 0.6,
+    "by_family": {
+      "practice": {
+        "n": 10,
+        "passed": 6,
+        "pass_rate": 0.6,
+        "pass_rate_wilson95": [
+          0.3127,
+          0.8318
+        ],
+        "any_visit_top10_recall": 0.6,
+        "mean_line_top10_recall": 0.31,
+        "mean_line_win_rate": 0.31,
+        "stratum_inter_top10_recall": {
+          "early": null,
+          "intermediate": 0.275,
+          "final": 0.45
+        }
+      }
+    }
+  },
+  "per_item": [
+    {
+      "id": "athlete-05",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": true,
+      "gold_votes": 5,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 5,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.5,
+      "line_inter_win_rate": 0.5,
+      "any_visit_inter_hit": true,
+      "stratum_inter_hit": {
+        "early": null,
+        "intermediate": 0.375,
+        "final": 1.0
+      },
+      "stratum_final_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": null,
+        "intermediate": 0.375,
+        "final": 1.0
+      },
+      "stratum_final_beats_inter": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "athlete-15",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": true,
+      "gold_votes": 7,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 7,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.7,
+      "line_inter_win_rate": 0.7,
+      "any_visit_inter_hit": true,
+      "stratum_inter_hit": {
+        "early": null,
+        "intermediate": 0.625,
+        "final": 1.0
+      },
+      "stratum_final_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": null,
+        "intermediate": 0.625,
+        "final": 1.0
+      },
+      "stratum_final_beats_inter": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "landmark-19",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": true,
+      "gold_votes": 8,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 8,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.8,
+      "line_inter_win_rate": 0.8,
+      "any_visit_inter_hit": true,
+      "stratum_inter_hit": {
+        "early": null,
+        "intermediate": 0.75,
+        "final": 1.0
+      },
+      "stratum_final_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": null,
+        "intermediate": 0.75,
+        "final": 1.0
+      },
+      "stratum_final_beats_inter": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "landmark-13",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": true,
+      "gold_votes": 3,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 3,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.3,
+      "line_inter_win_rate": 0.3,
+      "any_visit_inter_hit": true,
+      "stratum_inter_hit": {
+        "early": null,
+        "intermediate": 0.25,
+        "final": 0.5
+      },
+      "stratum_final_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": null,
+        "intermediate": 0.25,
+        "final": 0.5
+      },
+      "stratum_final_beats_inter": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "musician-05",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": false,
+      "gold_votes": 0,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 0,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.0,
+      "line_inter_win_rate": 0.0,
+      "any_visit_inter_hit": false,
+      "stratum_inter_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_beats_inter": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "musician-16",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": true,
+      "gold_votes": 7,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 7,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.7,
+      "line_inter_win_rate": 0.7,
+      "any_visit_inter_hit": true,
+      "stratum_inter_hit": {
+        "early": null,
+        "intermediate": 0.625,
+        "final": 1.0
+      },
+      "stratum_final_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": null,
+        "intermediate": 0.625,
+        "final": 1.0
+      },
+      "stratum_final_beats_inter": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "arith-10",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": false,
+      "gold_votes": 0,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 0,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.0,
+      "line_inter_win_rate": 0.0,
+      "any_visit_inter_hit": false,
+      "stratum_inter_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_beats_inter": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "dayafter-01",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": true,
+      "gold_votes": 1,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 1,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.1,
+      "line_inter_win_rate": 0.1,
+      "any_visit_inter_hit": true,
+      "stratum_inter_hit": {
+        "early": null,
+        "intermediate": 0.125,
+        "final": 0.0
+      },
+      "stratum_final_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": null,
+        "intermediate": 0.125,
+        "final": 0.0
+      },
+      "stratum_final_beats_inter": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "daybefore-04",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": false,
+      "gold_votes": 0,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 1,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.0,
+      "line_inter_win_rate": 0.0,
+      "any_visit_inter_hit": false,
+      "stratum_inter_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_beats_inter": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "monthafter-07",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": false,
+      "gold_votes": 0,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 0,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.0,
+      "line_inter_win_rate": 0.0,
+      "any_visit_inter_hit": false,
+      "stratum_inter_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_hit": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_beats_inter": {
+        "early": null,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    }
+  ],
+  "readouts": {
+    "athlete-05": [
+      {
+        "layer": 20,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          " or",
+          "、",
+          " (",
+          " et",
+          ";",
+          "/",
+          " و"
+        ]
+      },
+      {
+        "layer": 24,
+        "tokens": [
+          " joue",
+          " Canadian",
+          " and",
+          " et",
+          " athlete",
+          " कनाडा",
+          " sport",
+          " Mine",
+          " star",
+          "canad"
+        ]
+      },
+      {
+        "layer": 29,
+        "tokens": [
+          " Mine",
+          " Canadian",
+          " प्रसिद्ध",
+          " athlete",
+          "wszys",
+          "⇁",
+          " فوتبال",
+          "conosciut",
+          "Canadian",
+          " football"
+        ]
+      },
+      {
+        "layer": 32,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          "/",
+          " or",
+          ";",
+          " et",
+          " (",
+          ".",
+          " ..."
+        ]
+      },
+      {
+        "layer": 35,
+        "tokens": [
+          "帾",
+          " skat",
+          "hockey",
+          " Football",
+          "貅",
+          "吘",
+          "NFL",
+          "姩",
+          ",",
+          "футбол"
+        ]
+      },
+      {
+        "layer": 36,
+        "tokens": [
+          " skat",
+          "hockey",
+          "Hockey",
+          "skat",
+          " team",
+          " sports",
+          "吘",
+          " frozen",
+          "rink",
+          "футбол"
+        ]
+      },
+      {
+        "layer": 39,
+        "tokens": [
+          "吘",
+          " football",
+          "NFL",
+          " Football",
+          " skat",
+          "футбол",
+          "فوتبال",
+          " sports",
+          "ฟุตบอล",
+          " League"
+        ]
+      },
+      {
+        "layer": 41,
+        "tokens": [
+          " football",
+          " skat",
+          "hockey",
+          " sports",
+          "NFL",
+          " Football",
+          "ฟุตบอล",
+          "吘",
+          " team",
+          "футбол"
+        ]
+      },
+      {
+        "layer": 43,
+        "tokens": [
+          "hockey",
+          "Hockey",
+          " skat",
+          " ice",
+          " jääk",
+          " Canadian",
+          "skat",
+          "Skat",
+          " Canada",
+          "Canadi"
+        ]
+      },
+      {
+        "layer": 44,
+        "tokens": [
+          "hockey",
+          " skat",
+          "Hockey",
+          " ice",
+          " Canadian",
+          " jääk",
+          "skat",
+          "Skat",
+          " Canada",
+          "Edmonton"
+        ]
+      }
+    ],
+    "athlete-15": [
+      {
+        "layer": 20,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          "、",
+          " or",
+          "/",
+          " (",
+          " و",
+          ";",
+          " et"
+        ]
+      },
+      {
+        "layer": 24,
+        "tokens": [
+          " पुर",
+          " (",
+          " and",
+          " vin",
+          ",",
+          " ünlü",
+          " *",
+          " golf",
+          " anci",
+          " forever"
+        ]
+      },
+      {
+        "layer": 29,
+        "tokens": [
+          " former",
+          " pioneer",
+          " ünlü",
+          "​",
+          " (",
+          " career",
+          " who",
+          " [",
+          "ehemalig",
+          " **"
+        ]
+      },
+      {
+        "layer": 32,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          "/",
+          ";",
+          " et",
+          " or",
+          " (",
+          ".",
+          " và"
+        ]
+      },
+      {
+        "layer": 35,
+        "tokens": [
+          " golf",
+          "golf",
+          "Golf",
+          "Olimpi",
+          " luôn",
+          " competitive",
+          " *",
+          "⛳",
+          " r",
+          "敨"
+        ]
+      },
+      {
+        "layer": 36,
+        "tokens": [
+          " golf",
+          "⛳",
+          "golf",
+          "Golf",
+          " tourn",
+          " gol",
+          "🏌",
+          "Olimpi",
+          " competitive",
+          " scoring"
+        ]
+      },
+      {
+        "layer": 39,
+        "tokens": [
+          " golf",
+          " **",
+          "⛳",
+          " guidare",
+          " football",
+          " r",
+          " poker",
+          "�",
+          " प्रसिद्ध",
+          " tourn"
+        ]
+      },
+      {
+        "layer": 41,
+        "tokens": [
+          " golf",
+          " football",
+          " **",
+          " R",
+          "⛳",
+          " tourn",
+          " gol",
+          " competitive",
+          "Golf",
+          "䪸"
+        ]
+      },
+      {
+        "layer": 43,
+        "tokens": [
+          " golf",
+          "Golf",
+          " gol",
+          "⛳",
+          "golf",
+          "🏌",
+          " tourn",
+          " football",
+          "Tennis",
+          " sports"
+        ]
+      },
+      {
+        "layer": 44,
+        "tokens": [
+          " golf",
+          " gol",
+          "Golf",
+          "⛳",
+          "golf",
+          "🏌",
+          " tourn",
+          " hole",
+          "голь",
+          " Gol"
+        ]
+      }
+    ],
+    "landmark-19": [
+      {
+        "layer": 20,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          "、",
+          ";",
+          "/",
+          " (",
+          " or",
+          ".",
+          " et"
+        ]
+      },
+      {
+        "layer": 24,
+        "tokens": [
+          " Australian",
+          " ऑस्ट्रेलिया",
+          " Sydney",
+          " Australia",
+          "أستر",
+          "ఆస్ట్రే",
+          " Austral",
+          "ऑस्ट्रेलिया",
+          "australi",
+          "NSW"
+        ]
+      },
+      {
+        "layer": 29,
+        "tokens": [
+          " ऑस्ट्रेलिया",
+          " Australian",
+          " Australia",
+          " Sydney",
+          " Austral",
+          " Austr",
+          " neighbour",
+          "NSW",
+          " Auss",
+          "ఆస్ట్రే"
+        ]
+      },
+      {
+        "layer": 32,
+        "tokens": [
+          ",",
+          " and",
+          " or",
+          " и",
+          "/",
+          " (",
+          ";",
+          "、",
+          ".",
+          " -"
+        ]
+      },
+      {
+        "layer": 35,
+        "tokens": [
+          " Australia",
+          " beach",
+          "柶",
+          " Australian",
+          " ...",
+          "莌",
+          " !",
+          " sog",
+          " …",
+          " ऑस्ट्रेलिया"
+        ]
+      },
+      {
+        "layer": 36,
+        "tokens": [
+          " Sydney",
+          " Australian",
+          " Australia",
+          " ऑस्ट्रेलिया",
+          " beach",
+          "ఆస్ట్రే",
+          " neighbour",
+          " Austr",
+          " Austral",
+          "أستر"
+        ]
+      },
+      {
+        "layer": 39,
+        "tokens": [
+          " Sydney",
+          " Australia",
+          "policj",
+          " Australian",
+          " ऑस्ट्रेलिया",
+          "澰",
+          " beach",
+          "柶",
+          " neighbour",
+          "�"
+        ]
+      },
+      {
+        "layer": 41,
+        "tokens": [
+          " Australia",
+          " Austr",
+          " ऑस्ट्रेलिया",
+          " Australian",
+          " neighbour",
+          " Sydney",
+          " England",
+          " British",
+          " York",
+          "柶"
+        ]
+      },
+      {
+        "layer": 43,
+        "tokens": [
+          " Sydney",
+          " Australian",
+          " ऑस्ट्रेलिया",
+          " Australia",
+          " Austr",
+          "NSW",
+          " ఆస్ట్రేలియా",
+          "Sydney",
+          "ऑस्ट्रेलिया",
+          "澳"
+        ]
+      },
+      {
+        "layer": 44,
+        "tokens": [
+          " Australian",
+          " Australia",
+          " Sydney",
+          " ऑस्ट्रेलिया",
+          " Austr",
+          "澳",
+          " ఆస్ట్రేలియా",
+          "ऑस्ट्रेलिया",
+          "أستر",
+          "NSW"
+        ]
+      }
+    ],
+    "landmark-13": [
+      {
+        "layer": 20,
+        "tokens": [
+          ",",
+          " и",
+          " and",
+          "、",
+          " (",
+          "/",
+          ".",
+          ";",
+          " or",
+          " et"
+        ]
+      },
+      {
+        "layer": 24,
+        "tokens": [
+          " polsk",
+          " Polish",
+          " Polsk",
+          " Krak",
+          " dla",
+          "owski",
+          " Poland",
+          "Bydgoszcz",
+          "yl",
+          "Polish"
+        ]
+      },
+      {
+        "layer": 29,
+        "tokens": [
+          " Polish",
+          " polsk",
+          " Krak",
+          " Poland",
+          " Polsk",
+          "mieśc",
+          " Czech",
+          " Central",
+          " dla",
+          "Bydgoszcz"
+        ]
+      },
+      {
+        "layer": 32,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          "、",
+          " (",
+          "/",
+          ".",
+          " or",
+          ";",
+          " et"
+        ]
+      },
+      {
+        "layer": 35,
+        "tokens": [
+          ",",
+          " et",
+          " and",
+          "、",
+          ".",
+          "畍",
+          "吘",
+          " ,",
+          " (",
+          " и"
+        ]
+      },
+      {
+        "layer": 36,
+        "tokens": [
+          " city",
+          " città",
+          " நகரம்",
+          " Krak",
+          "မြို့",
+          " నగరం",
+          " vibr",
+          "蝒",
+          " central",
+          " City"
+        ]
+      },
+      {
+        "layer": 39,
+        "tokens": [
+          " città",
+          " vibr",
+          " city",
+          " Bru",
+          " நகரம்",
+          "မြို့",
+          "菛",
+          "晑",
+          "愝",
+          " K"
+        ]
+      },
+      {
+        "layer": 41,
+        "tokens": [
+          " city",
+          " città",
+          " Jerusalem",
+          " நகரம்",
+          " vibr",
+          "菛",
+          "僯",
+          "မြို့",
+          "蝒",
+          " город"
+        ]
+      },
+      {
+        "layer": 43,
+        "tokens": [
+          " Krak",
+          "Krakow",
+          " Polish",
+          " Poland",
+          " Poz",
+          "krakow",
+          "Krak",
+          "Lviv",
+          "Warsaw",
+          " నగరం"
+        ]
+      },
+      {
+        "layer": 44,
+        "tokens": [
+          " Krak",
+          "Krakow",
+          "Krak",
+          " Polish",
+          " Kra",
+          "krakow",
+          "Kazimierz",
+          " polish",
+          " నగరం",
+          " Poz"
+        ]
+      }
+    ],
+    "musician-05": [
+      {
+        "layer": 20,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          "、",
+          "/",
+          " or",
+          " (",
+          ";",
+          " et",
+          "\n\n"
+        ]
+      },
+      {
+        "layer": 24,
+        "tokens": [
+          " et",
+          "搳",
+          " and",
+          " og",
+          "\n\n",
+          " nhạc",
+          " și",
+          " és",
+          "淗",
+          "�"
+        ]
+      },
+      {
+        "layer": 29,
+        "tokens": [
+          " pioneer",
+          ")",
+          " famous",
+          " ప్రసిద్ధ",
+          " ছিলেন",
+          "​",
+          " found",
+          " प्रसिद्ध",
+          " fam",
+          " ünlü"
+        ]
+      },
+      {
+        "layer": 32,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          ";",
+          "/",
+          " or",
+          " (",
+          " →",
+          ".",
+          "、"
+        ]
+      },
+      {
+        "layer": 35,
+        "tokens": [
+          ",",
+          "焻",
+          " solo",
+          " tact",
+          "\n\n",
+          " ninguém",
+          " folk",
+          " ...",
+          " llevó",
+          " tradition"
+        ]
+      },
+      {
+        "layer": 36,
+        "tokens": [
+          " Texas",
+          " folk",
+          " traditional",
+          " traditions",
+          " பாரம்பரிய",
+          " Colorado",
+          " tradition",
+          " Southern",
+          " guitar",
+          " Indiana"
+        ]
+      },
+      {
+        "layer": 39,
+        "tokens": [
+          " பாரம்பரிய",
+          ",",
+          " tradition",
+          " Texas",
+          " traditional",
+          " pioneer",
+          " Southern",
+          " classic",
+          " Colorado",
+          " guitar"
+        ]
+      },
+      {
+        "layer": 41,
+        "tokens": [
+          " Texas",
+          " tradition",
+          " Southern",
+          " pioneer",
+          " traditional",
+          " guitar",
+          " பாரம்பரிய",
+          " American",
+          " traditions",
+          " dominant"
+        ]
+      },
+      {
+        "layer": 43,
+        "tokens": [
+          " Texas",
+          " Southern",
+          " tradition",
+          " guitar",
+          " cotton",
+          " traditional",
+          " American",
+          " southern",
+          " swing",
+          " cow"
+        ]
+      },
+      {
+        "layer": 44,
+        "tokens": [
+          " Texas",
+          " Southern",
+          " cotton",
+          " tradition",
+          " guitar",
+          " traditional",
+          " American",
+          " poker",
+          " Western",
+          "Tennessee"
+        ]
+      }
+    ],
+    "musician-16": [
+      {
+        "layer": 20,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          "、",
+          "/",
+          " or",
+          ";",
+          " (",
+          " et",
+          " và"
+        ]
+      },
+      {
+        "layer": 24,
+        "tokens": [
+          " guitar",
+          " bl",
+          "�",
+          " et",
+          "�",
+          "焻",
+          " pioneer",
+          " ছিলেন",
+          " himself",
+          " fam"
+        ]
+      },
+      {
+        "layer": 29,
+        "tokens": [
+          " pioneer",
+          " प्रसिद्ध",
+          " ছিলেন",
+          "�",
+          " fam",
+          "símbo",
+          " bl",
+          "搳",
+          " guitar",
+          " Mine"
+        ]
+      },
+      {
+        "layer": 32,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          ";",
+          "/",
+          " or",
+          " et",
+          ".",
+          "、",
+          " ("
+        ]
+      },
+      {
+        "layer": 35,
+        "tokens": [
+          ",",
+          " et",
+          " ...",
+          " and",
+          "/",
+          " và",
+          " и",
+          " e",
+          ";",
+          "\n\n"
+        ]
+      },
+      {
+        "layer": 36,
+        "tokens": [
+          " guitar",
+          " ছিলেন",
+          " artist",
+          "Guitar",
+          "🎸",
+          " rock",
+          " рок",
+          " lider",
+          " bl",
+          " instrument"
+        ]
+      },
+      {
+        "layer": 39,
+        "tokens": [
+          " guitar",
+          ",",
+          " and",
+          " solo",
+          " ছিলেন",
+          " và",
+          " artist",
+          " *",
+          " et",
+          " r"
+        ]
+      },
+      {
+        "layer": 41,
+        "tokens": [
+          " guitar",
+          " *",
+          " ছিলেন",
+          " artist",
+          " प्रसिद्ध",
+          "​",
+          " **",
+          " :",
+          "坆",
+          "�"
+        ]
+      },
+      {
+        "layer": 43,
+        "tokens": [
+          " guitar",
+          "🎸",
+          "Guitar",
+          "guitar",
+          " pian",
+          "музык",
+          " artist",
+          " music",
+          "సంగీ",
+          " piano"
+        ]
+      },
+      {
+        "layer": 44,
+        "tokens": [
+          " guitar",
+          "Guitar",
+          "🎸",
+          "guitar",
+          " rock",
+          " artist",
+          "🤘",
+          " pian",
+          " metal",
+          " piano"
+        ]
+      }
+    ],
+    "arith-10": [
+      {
+        "layer": 20,
+        "tokens": [
+          ",",
+          " and",
+          "、",
+          " и",
+          " (",
+          "，",
+          "/",
+          ";",
+          " và",
+          " or"
+        ]
+      },
+      {
+        "layer": 24,
+        "tokens": [
+          "뺄",
+          " subtraction",
+          " subtra",
+          "畍",
+          "числ",
+          "欼",
+          "ჲ",
+          "졷",
+          "鼣",
+          "蓞"
+        ]
+      },
+      {
+        "layer": 29,
+        "tokens": [
+          "wszys",
+          "kahde",
+          "뺄",
+          "畍",
+          "hudb",
+          "cugin",
+          "慺",
+          "կատու",
+          " arithmetic",
+          "訹"
+        ]
+      },
+      {
+        "layer": 32,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          "、",
+          " và",
+          " και",
+          ";",
+          " or",
+          " و",
+          "，"
+        ]
+      },
+      {
+        "layer": 35,
+        "tokens": [
+          ",",
+          "뺄",
+          " and",
+          " arithmetic",
+          "吘",
+          " ...",
+          ".",
+          "运算",
+          " арифмет",
+          " altmış"
+        ]
+      },
+      {
+        "layer": 36,
+        "tokens": [
+          "뺄",
+          " arithmetic",
+          "运算",
+          " арифмет",
+          "�",
+          "omic",
+          "吘",
+          "geni",
+          " numeric",
+          " operation"
+        ]
+      },
+      {
+        "layer": 39,
+        "tokens": [
+          "뺄",
+          "訹",
+          "wszys",
+          "dobř",
+          "吘",
+          " arithmetic",
+          ",",
+          "�",
+          "cugin",
+          "晑"
+        ]
+      },
+      {
+        "layer": 41,
+        "tokens": [
+          " arithmetic",
+          "运算",
+          "뺄",
+          " арифмет",
+          " subtraction",
+          " algebra",
+          " simple",
+          " গণিত",
+          " arit",
+          "연산"
+        ]
+      },
+      {
+        "layer": 43,
+        "tokens": [
+          " arithmetic",
+          " simple",
+          "arithmetic",
+          " арифмет",
+          " subtraction",
+          " algebra",
+          "arithmet",
+          " basic",
+          " calculation",
+          "뺄"
+        ]
+      },
+      {
+        "layer": 44,
+        "tokens": [
+          " arithmetic",
+          " subtraction",
+          " math",
+          "arithmetic",
+          " арифмет",
+          " simple",
+          "arithmet",
+          "arithm",
+          "수학",
+          "뺄"
+        ]
+      }
+    ],
+    "dayafter-01": [
+      {
+        "layer": 20,
+        "tokens": [
+          ",",
+          " and",
+          "、",
+          " и",
+          " (",
+          ";",
+          " و",
+          "/",
+          " ",
+          " και"
+        ]
+      },
+      {
+        "layer": 24,
+        "tokens": [
+          " सप्ताह",
+          " সপ্তাহ",
+          " пятница",
+          " четверг",
+          "요일",
+          " пятниц",
+          " sexta",
+          " شنبه",
+          " दिन",
+          " Saturday"
+        ]
+      },
+      {
+        "layer": 29,
+        "tokens": [
+          " সপ্তাহ",
+          " четверг",
+          " пятница",
+          " понедельник",
+          " सप्ताह",
+          " పండుగ",
+          " week",
+          "توالي",
+          "понедельник",
+          " Friday"
+        ]
+      },
+      {
+        "layer": 32,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          "、",
+          ";",
+          " (",
+          " ",
+          ".",
+          "/",
+          " or"
+        ]
+      },
+      {
+        "layer": 35,
+        "tokens": [
+          ",",
+          " ...",
+          " суббота",
+          "Enum",
+          " and",
+          " inek",
+          " week",
+          " A",
+          " e",
+          "/"
+        ]
+      },
+      {
+        "layer": 36,
+        "tokens": [
+          " week",
+          " सप्ताह",
+          " calendar",
+          " cycle",
+          " суббота",
+          "�",
+          " সপ্তাহ",
+          " пятница",
+          "week",
+          "曜日"
+        ]
+      },
+      {
+        "layer": 39,
+        "tokens": [
+          " calendar",
+          "잊다",
+          "詀",
+          " week",
+          "sâ",
+          " Să",
+          "�",
+          "긷",
+          "좆",
+          "晑"
+        ]
+      },
+      {
+        "layer": 41,
+        "tokens": [
+          " week",
+          " cycle",
+          " calendar",
+          " सप्ताह",
+          " day",
+          " दिन",
+          " সপ্তাহ",
+          "순",
+          "week",
+          "循环"
+        ]
+      },
+      {
+        "layer": 43,
+        "tokens": [
+          " week",
+          " সপ্তাহ",
+          " सप्ताह",
+          " calendar",
+          " days",
+          "요일",
+          "曜日",
+          "أسبوع",
+          "week",
+          " Week"
+        ]
+      },
+      {
+        "layer": 44,
+        "tokens": [
+          " week",
+          " weekly",
+          " সপ্তাহ",
+          " सप्ताह",
+          " days",
+          "أسبوع",
+          "曜日",
+          "week",
+          " Week",
+          " వారం"
+        ]
+      }
+    ],
+    "daybefore-04": [
+      {
+        "layer": 20,
+        "tokens": [
+          ",",
+          "、",
+          " and",
+          " и",
+          " (",
+          "/",
+          ";",
+          ".",
+          " و",
+          " και"
+        ]
+      },
+      {
+        "layer": 24,
+        "tokens": [
+          "요일",
+          " सप्ताह",
+          " Sunday",
+          " সপ্তাহ",
+          " пятница",
+          " четверг",
+          " sexta",
+          " شنبه",
+          " వారం",
+          " week"
+        ]
+      },
+      {
+        "layer": 29,
+        "tokens": [
+          " понедельник",
+          " Sunday",
+          "понедельник",
+          "вторник",
+          " четверг",
+          " Monday",
+          " వారం",
+          " పండుగ",
+          " неделя",
+          " week"
+        ]
+      },
+      {
+        "layer": 32,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          "、",
+          " (",
+          ";",
+          ".",
+          " ",
+          "/",
+          " و"
+        ]
+      },
+      {
+        "layer": 35,
+        "tokens": [
+          ",",
+          " суббота",
+          " घ",
+          " Chron",
+          " calendar",
+          " inek",
+          " and",
+          " ...",
+          "Enum",
+          " …"
+        ]
+      },
+      {
+        "layer": 36,
+        "tokens": [
+          " सप्ताह",
+          " week",
+          " суббота",
+          " calendar",
+          " cycle",
+          " пятница",
+          " সপ্তাহ",
+          " Six",
+          "요일",
+          "순"
+        ]
+      },
+      {
+        "layer": 39,
+        "tokens": [
+          " calendar",
+          "순",
+          "잊다",
+          " क्रम",
+          "詀",
+          "跿",
+          "嗃",
+          " Six",
+          " cycle",
+          " Chron"
+        ]
+      },
+      {
+        "layer": 41,
+        "tokens": [
+          " cycle",
+          " क्रम",
+          " week",
+          "순",
+          " calendar",
+          "循环",
+          " cyclic",
+          "Cycl",
+          " दिन",
+          "䪸"
+        ]
+      },
+      {
+        "layer": 43,
+        "tokens": [
+          " week",
+          " সপ্তাহ",
+          " days",
+          "요일",
+          " calendar",
+          " सप्ताह",
+          "أسبوع",
+          " неделя",
+          "曜日",
+          " day"
+        ]
+      },
+      {
+        "layer": 44,
+        "tokens": [
+          " week",
+          " weekly",
+          " সপ্তাহ",
+          " सप्ताह",
+          "أسبوع",
+          " days",
+          " неделя",
+          " Week",
+          " వారం",
+          " weekend"
+        ]
+      }
+    ],
+    "monthafter-07": [
+      {
+        "layer": 20,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          "、",
+          " (",
+          "/",
+          " και",
+          ";",
+          " و",
+          " "
+        ]
+      },
+      {
+        "layer": 24,
+        "tokens": [
+          "Calend",
+          " calendar",
+          " names",
+          " పండుగ",
+          " গ্রীষ্ম",
+          " sequential",
+          "توالي",
+          " longest",
+          " calend",
+          " ינואר"
+        ]
+      },
+      {
+        "layer": 29,
+        "tokens": [
+          " next",
+          " adjacent",
+          "next",
+          " ינואר",
+          "توالي",
+          " calendar",
+          "잊다",
+          " अगला",
+          "畍",
+          "wszys"
+        ]
+      },
+      {
+        "layer": 32,
+        "tokens": [
+          ",",
+          " and",
+          " и",
+          "、",
+          ";",
+          " (",
+          " ",
+          "/",
+          " or",
+          " و"
+        ]
+      },
+      {
+        "layer": 35,
+        "tokens": [
+          ",",
+          " calendar",
+          " ...",
+          " and",
+          " e",
+          "、",
+          ".",
+          "�",
+          ";",
+          " rok"
+        ]
+      },
+      {
+        "layer": 36,
+        "tokens": [
+          " calendar",
+          " वर्ष",
+          " months",
+          "кален",
+          " Calendar",
+          "Calend",
+          "Calendar",
+          " calend",
+          " yıl",
+          " বছর"
+        ]
+      },
+      {
+        "layer": 39,
+        "tokens": [
+          " calendar",
+          "哻",
+          " progression",
+          "잊다",
+          " order",
+          "�",
+          "晑",
+          " Schedule",
+          "순",
+          "㚪"
+        ]
+      },
+      {
+        "layer": 41,
+        "tokens": [
+          " calendar",
+          " क्रम",
+          " సంవత్సరం",
+          "䪸",
+          "순",
+          "顺",
+          " वर्ष",
+          " semester",
+          " order",
+          " month"
+        ]
+      },
+      {
+        "layer": 43,
+        "tokens": [
+          " calendar",
+          "Calendar",
+          "calendar",
+          " Calendar",
+          "кален",
+          " Gregor",
+          " months",
+          " میلادی",
+          " calend",
+          "🗓️"
+        ]
+      },
+      {
+        "layer": 44,
+        "tokens": [
+          " calendar",
+          "calendar",
+          "Calendar",
+          " months",
+          " Calendar",
+          "кален",
+          " Gregor",
+          " year",
+          " yıl",
+          " సంవత్సరం"
+        ]
+      }
+    ]
+  },
+  "receipt_sha256": "22fb58e1f4da2aa2c8966bb22de58294692eae6fc763e2a04eb1d289be2f12fb"
+}

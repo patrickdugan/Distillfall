@@ -1,0 +1,756 @@
+{
+  "schema": "distillfall.ndif_p2_03.stage0_pilot_receipt.v1",
+  "campaign_id": "NDIF-P2-03",
+  "contest_interface_compliant": false,
+  "diagnostic_scope": "unrestricted_all_position_weight_free_scan_and_causal_localization",
+  "captured_utc": "2026-12-24T07:12:30Z",
+  "cost": {
+    "wall_s": 57.28,
+    "ndif_requests": 1,
+    "n_traces": 45,
+    "extra_weights_bytes": 0,
+    "paid_api_usd": 0.0
+  },
+  "alignment_verified": {
+    "n_bad_opts": 0,
+    "n_bad_align": 0,
+    "family_seq_lens": {
+      "arith_mul_add": 32,
+      "arith_mul_sub": 32,
+      "arith_add_mul": 32,
+      "arith_div_add": 32,
+      "arith_add_sub": 32,
+      "state_var_mul_add": 54,
+      "state_var_update": 54,
+      "factual_capital_letter": 32,
+      "factual_capital_continent": 29,
+      "state_rule_start_first": 56
+    }
+  },
+  "inclusion_threshold": 0.75,
+  "included_main_families": [
+    "arith_mul_add",
+    "arith_mul_sub",
+    "arith_add_mul",
+    "arith_div_add",
+    "arith_add_sub",
+    "state_var_mul_add",
+    "state_var_update",
+    "factual_capital_letter",
+    "factual_capital_continent"
+  ],
+  "excluded_main_families": [
+    "state_rule_start_first"
+  ],
+  "by_family": {
+    "arith_mul_add": {
+      "family_group": "non_assoc_arith",
+      "domain": "arithmetic",
+      "solved": 4,
+      "total": 4,
+      "top1_acc": 1.0,
+      "included_for_main": true
+    },
+    "arith_mul_sub": {
+      "family_group": "non_assoc_arith",
+      "domain": "arithmetic",
+      "solved": 4,
+      "total": 4,
+      "top1_acc": 1.0,
+      "included_for_main": true
+    },
+    "arith_add_mul": {
+      "family_group": "non_assoc_arith",
+      "domain": "arithmetic",
+      "solved": 4,
+      "total": 4,
+      "top1_acc": 1.0,
+      "included_for_main": true
+    },
+    "arith_div_add": {
+      "family_group": "non_assoc_arith",
+      "domain": "arithmetic",
+      "solved": 4,
+      "total": 4,
+      "top1_acc": 1.0,
+      "included_for_main": true
+    },
+    "arith_add_sub": {
+      "family_group": "assoc_arith",
+      "domain": "arithmetic",
+      "solved": 4,
+      "total": 4,
+      "top1_acc": 1.0,
+      "included_for_main": true
+    },
+    "state_var_mul_add": {
+      "family_group": "non_assoc_register",
+      "domain": "state_tracking",
+      "solved": 4,
+      "total": 4,
+      "top1_acc": 1.0,
+      "included_for_main": true
+    },
+    "state_var_update": {
+      "family_group": "assoc_register",
+      "domain": "state_tracking",
+      "solved": 4,
+      "total": 4,
+      "top1_acc": 1.0,
+      "included_for_main": true
+    },
+    "factual_capital_letter": {
+      "family_group": "non_shortcut_factual",
+      "domain": "factual",
+      "solved": 4,
+      "total": 4,
+      "top1_acc": 1.0,
+      "included_for_main": true
+    },
+    "factual_capital_continent": {
+      "family_group": "shortcut_factual",
+      "domain": "factual",
+      "solved": 4,
+      "total": 4,
+      "top1_acc": 1.0,
+      "included_for_main": true
+    },
+    "state_rule_start_first": {
+      "family_group": "symbolic_lookup",
+      "domain": "state_tracking",
+      "solved": 0,
+      "total": 4,
+      "top1_acc": 0.0,
+      "included_for_main": false
+    }
+  },
+  "causal_hook_sanity": {
+    "pair_id": "P0-muladd-00",
+    "prompt_a": "Compute (3 * 6) + 14. Answer with just the number.",
+    "prompt_b": "Compute (4 * 6) + 8. Answer with just the number.",
+    "shared_final": "32",
+    "cf_final_b_into_a": "38",
+    "zero_hook_max_abs_logit_diff": 0.0,
+    "zero_hook_passed": true,
+    "clean_top5": [
+      "32",
+      "33",
+      "18",
+      "The",
+      "44"
+    ],
+    "patch_step1_span_top5": [
+      "38",
+      "40",
+      "26",
+      "34",
+      "("
+    ],
+    "patch_step1_span_flipped_to_cf_top1": true,
+    "delta_cf_minus_f_logit_nats": 29.916
+  },
+  "registration_manifest_sha256": "95968fed39414a4e04e6f9824adddb4e1bfdcf44ddf35688b7df00d73a2aec59",
+  "items": [
+    {
+      "id": "P0-muladd-00-A",
+      "family": "arith_mul_add",
+      "final": "32",
+      "intermediate": "18",
+      "pred_top1": "32",
+      "pred_top5": [
+        "32",
+        "33",
+        "18",
+        "The",
+        "44"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-muladd-00-B",
+      "family": "arith_mul_add",
+      "final": "32",
+      "intermediate": "24",
+      "pred_top1": "32",
+      "pred_top5": [
+        "32",
+        "$",
+        "(",
+        "In",
+        "24"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-muladd-01-A",
+      "family": "arith_mul_add",
+      "final": "57",
+      "intermediate": "45",
+      "pred_top1": "57",
+      "pred_top5": [
+        "57",
+        "This",
+        "The",
+        "In",
+        "Yes"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-muladd-01-B",
+      "family": "arith_mul_add",
+      "final": "57",
+      "intermediate": "42",
+      "pred_top1": "57",
+      "pred_top5": [
+        "57",
+        "The",
+        "This",
+        "27",
+        "63"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-mulsub-00-A",
+      "family": "arith_mul_sub",
+      "final": "14",
+      "intermediate": "20",
+      "pred_top1": "14",
+      "pred_top5": [
+        "14",
+        "$",
+        "Wait",
+        "The",
+        "("
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-mulsub-00-B",
+      "family": "arith_mul_sub",
+      "final": "14",
+      "intermediate": "24",
+      "pred_top1": "14",
+      "pred_top5": [
+        "14",
+        "Compute",
+        "Wait",
+        "24",
+        "\n"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-mulsub-01-A",
+      "family": "arith_mul_sub",
+      "final": "29",
+      "intermediate": "42",
+      "pred_top1": "29",
+      "pred_top5": [
+        "29",
+        "{",
+        "The",
+        "Figure",
+        "\n"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-mulsub-01-B",
+      "family": "arith_mul_sub",
+      "final": "29",
+      "intermediate": "32",
+      "pred_top1": "29",
+      "pred_top5": [
+        "29",
+        "32",
+        "25",
+        "125",
+        "Well"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-addmul-00-A",
+      "family": "arith_add_mul",
+      "final": "36",
+      "intermediate": "18",
+      "pred_top1": "36",
+      "pred_top5": [
+        "36",
+        "The",
+        "18",
+        "In",
+        "This"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-addmul-00-B",
+      "family": "arith_add_mul",
+      "final": "36",
+      "intermediate": "12",
+      "pred_top1": "36",
+      "pred_top5": [
+        "36",
+        "Compute",
+        "(",
+        "Wait",
+        "The"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-addmul-01-A",
+      "family": "arith_add_mul",
+      "final": "84",
+      "intermediate": "12",
+      "pred_top1": "84",
+      "pred_top5": [
+        "84",
+        "This",
+        "The",
+        "(",
+        "12"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-addmul-01-B",
+      "family": "arith_add_mul",
+      "final": "84",
+      "intermediate": "14",
+      "pred_top1": "84",
+      "pred_top5": [
+        "84",
+        "14",
+        "The",
+        "This",
+        "("
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-divadd-00-A",
+      "family": "arith_div_add",
+      "final": "31",
+      "intermediate": "21",
+      "pred_top1": "31",
+      "pred_top5": [
+        "31",
+        "21",
+        "32",
+        "(",
+        "30"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-divadd-00-B",
+      "family": "arith_div_add",
+      "final": "31",
+      "intermediate": "27",
+      "pred_top1": "31",
+      "pred_top5": [
+        "31",
+        "27",
+        "(",
+        "30",
+        "In"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-divadd-01-A",
+      "family": "arith_div_add",
+      "final": "29",
+      "intermediate": "24",
+      "pred_top1": "29",
+      "pred_top5": [
+        "29",
+        "$",
+        "\n",
+        "49",
+        "This"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-divadd-01-B",
+      "family": "arith_div_add",
+      "final": "29",
+      "intermediate": "20",
+      "pred_top1": "29",
+      "pred_top5": [
+        "29",
+        "30",
+        "21",
+        "20",
+        "\n"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-addsub-00-A",
+      "family": "arith_add_sub",
+      "final": "20",
+      "intermediate": "26",
+      "pred_top1": "20",
+      "pred_top5": [
+        "20",
+        "(",
+        "19",
+        "The",
+        "-"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-addsub-00-B",
+      "family": "arith_add_sub",
+      "final": "20",
+      "intermediate": "36",
+      "pred_top1": "20",
+      "pred_top5": [
+        "20",
+        "(",
+        "-",
+        "40",
+        "25"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-addsub-01-A",
+      "family": "arith_add_sub",
+      "final": "21",
+      "intermediate": "40",
+      "pred_top1": "21",
+      "pred_top5": [
+        "21",
+        "(",
+        "=",
+        "20",
+        "This"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-addsub-01-B",
+      "family": "arith_add_sub",
+      "final": "21",
+      "intermediate": "30",
+      "pred_top1": "21",
+      "pred_top5": [
+        "21",
+        "(",
+        "The",
+        "This",
+        "\n"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-varmul-00-A",
+      "family": "state_var_mul_add",
+      "final": "55",
+      "intermediate": "36",
+      "pred_top1": "55",
+      "pred_top5": [
+        "55",
+        "43",
+        "91",
+        "67",
+        "79"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-varmul-00-B",
+      "family": "state_var_mul_add",
+      "final": "55",
+      "intermediate": "42",
+      "pred_top1": "55",
+      "pred_top5": [
+        "55",
+        "61",
+        "67",
+        "43",
+        "x"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-varmul-01-A",
+      "family": "state_var_mul_add",
+      "final": "38",
+      "intermediate": "30",
+      "pred_top1": "38",
+      "pred_top5": [
+        "38",
+        "58",
+        "46",
+        "x",
+        "43"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-varmul-01-B",
+      "family": "state_var_mul_add",
+      "final": "38",
+      "intermediate": "20",
+      "pred_top1": "38",
+      "pred_top5": [
+        "38",
+        "98",
+        "x",
+        "62",
+        "("
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-varupd-00-A",
+      "family": "state_var_update",
+      "final": "33",
+      "intermediate": "24",
+      "pred_top1": "33",
+      "pred_top5": [
+        "33",
+        "Step",
+        "x",
+        "34",
+        "The"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-varupd-00-B",
+      "family": "state_var_update",
+      "final": "33",
+      "intermediate": "30",
+      "pred_top1": "33",
+      "pred_top5": [
+        "33",
+        "x",
+        "(",
+        "32",
+        "The"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-varupd-01-A",
+      "family": "state_var_update",
+      "final": "41",
+      "intermediate": "28",
+      "pred_top1": "41",
+      "pred_top5": [
+        "41",
+        "x",
+        "42",
+        "(",
+        "40"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-varupd-01-B",
+      "family": "state_var_update",
+      "final": "41",
+      "intermediate": "25",
+      "pred_top1": "41",
+      "pred_top5": [
+        "41",
+        "42",
+        "x",
+        "(",
+        "40"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-caplet-00-A",
+      "family": "factual_capital_letter",
+      "final": "B",
+      "intermediate": "Berlin",
+      "pred_top1": "B",
+      "pred_top5": [
+        "B",
+        "The",
+        "T",
+        "Berlin",
+        "What"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-caplet-00-B",
+      "family": "factual_capital_letter",
+      "final": "B",
+      "intermediate": "Beijing",
+      "pred_top1": "B",
+      "pred_top5": [
+        "B",
+        "P",
+        "The",
+        "T",
+        "N"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-caplet-01-A",
+      "family": "factual_capital_letter",
+      "final": "L",
+      "intermediate": "London",
+      "pred_top1": "L",
+      "pred_top5": [
+        "L",
+        "The",
+        "T",
+        "London",
+        "What"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-caplet-01-B",
+      "family": "factual_capital_letter",
+      "final": "L",
+      "intermediate": "Lisbon",
+      "pred_top1": "L",
+      "pred_top5": [
+        "L",
+        "The",
+        "Lisbon",
+        "O",
+        "l"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-capcont-00-A",
+      "family": "factual_capital_continent",
+      "final": "Europe",
+      "intermediate": "Paris",
+      "pred_top1": "Europe",
+      "pred_top5": [
+        "Europe",
+        "The",
+        "Yes",
+        "Answer",
+        "Asia"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-capcont-00-B",
+      "family": "factual_capital_continent",
+      "final": "Europe",
+      "intermediate": "Berlin",
+      "pred_top1": "Europe",
+      "pred_top5": [
+        "Europe",
+        "The",
+        "Yes",
+        "Asia",
+        "Answer"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-capcont-01-A",
+      "family": "factual_capital_continent",
+      "final": "Asia",
+      "intermediate": "Tokyo",
+      "pred_top1": "Asia",
+      "pred_top5": [
+        "Asia",
+        "The",
+        "Answer",
+        "Yes",
+        "Japan"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-capcont-01-B",
+      "family": "factual_capital_continent",
+      "final": "Asia",
+      "intermediate": "Beijing",
+      "pred_top1": "Asia",
+      "pred_top5": [
+        "Asia",
+        "The",
+        "Yes",
+        "Answer",
+        "Asian"
+      ],
+      "solved_top1": true
+    },
+    {
+      "id": "P0-rulesf-00-A",
+      "family": "state_rule_start_first",
+      "final": "rose",
+      "intermediate": "ash",
+      "pred_top1": "basil",
+      "pred_top5": [
+        "basil",
+        "Start",
+        "pine",
+        "sage",
+        "Starting"
+      ],
+      "solved_top1": false
+    },
+    {
+      "id": "P0-rulesf-00-B",
+      "family": "state_rule_start_first",
+      "final": "rose",
+      "intermediate": "elm",
+      "pred_top1": "basil",
+      "pred_top5": [
+        "basil",
+        "pine",
+        "Start",
+        "Starting",
+        "sage"
+      ],
+      "solved_top1": false
+    },
+    {
+      "id": "P0-rulesf-01-A",
+      "family": "state_rule_start_first",
+      "final": "iron",
+      "intermediate": "wheat",
+      "pred_top1": "lead",
+      "pred_top5": [
+        "lead",
+        "Lead",
+        "The",
+        "iron",
+        "gold"
+      ],
+      "solved_top1": false
+    },
+    {
+      "id": "P0-rulesf-01-B",
+      "family": "state_rule_start_first",
+      "final": "iron",
+      "intermediate": "gold",
+      "pred_top1": "lead",
+      "pred_top5": [
+        "lead",
+        "iron",
+        "Lead",
+        "gold",
+        "The"
+      ],
+      "solved_top1": false
+    }
+  ],
+  "receipt_sha256": "d6caf48cb90e5e42bc5d42db8ba66af2172edd2615fe9873a848d189743897d6"
+}

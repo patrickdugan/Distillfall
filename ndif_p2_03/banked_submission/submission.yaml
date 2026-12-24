@@ -1,0 +1,9 @@
+# NDIF-P2-03 banked weight-free single-visit candidate (0 B external weights, strictly Phase 2 compliant).
+# Preserves ndif_p2_01/submission/ untouched as the historical NDIF-P2-01 reference.
+# Do NOT auto-submit to the leaderboard without explicit human approval.
+
+lens: lenses.ilb_core_orth01
+
+# inter_coda_balanced 10-visit budget: 8 intermediate Pass-1/2 visits (20..41) + early Coda (43, 44),
+# avoiding Visit 45..47 final-answer decoy domination identified in NDIF-P2-02.
+layers: [20, 24, 29, 32, 35, 36, 39, 41, 43, 44]

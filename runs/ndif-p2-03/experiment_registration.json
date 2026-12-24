@@ -1,0 +1,122 @@
+{
+  "schema": "distillfall.ndif_p2_03.experiment_registration.v1",
+  "campaign_id": "NDIF-P2-03",
+  "contest_interface_compliant": false,
+  "diagnostic_scope": "unrestricted_all_position_weight_free_scan_and_causal_localization",
+  "tokenizer_pins": {
+    "repo": "thinkingmachines/Inkling-2-Mini",
+    "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "tokenizer_json_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+    "chat_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc"
+  },
+  "banked_weight_free_visits": [
+    20,
+    24,
+    29,
+    32,
+    35,
+    36,
+    39,
+    41,
+    43,
+    44
+  ],
+  "banked_p2_01_visits": [
+    12,
+    16,
+    24,
+    29,
+    35,
+    36,
+    39,
+    41,
+    43,
+    45
+  ],
+  "starter_visits": [
+    12,
+    24,
+    34,
+    35,
+    36,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "diagnostic_visits": [
+    5,
+    11,
+    17,
+    20,
+    24,
+    29,
+    32,
+    35,
+    36,
+    39,
+    41,
+    42,
+    43,
+    44,
+    45,
+    47
+  ],
+  "learned_probe_complexity_added": 0,
+  "extra_weights_bytes": 0,
+  "included_main_families": [
+    "arith_mul_add",
+    "arith_mul_sub",
+    "arith_add_mul",
+    "arith_div_add",
+    "arith_add_sub",
+    "state_var_mul_add",
+    "state_var_update",
+    "factual_capital_letter",
+    "factual_capital_continent"
+  ],
+  "splits": {
+    "pilot": {
+      "n_pairs": 20,
+      "n_prompts": 40,
+      "by_family": {
+        "arith_add_mul": 2,
+        "arith_add_sub": 2,
+        "arith_div_add": 2,
+        "arith_mul_add": 2,
+        "arith_mul_sub": 2,
+        "factual_capital_continent": 2,
+        "factual_capital_letter": 2,
+        "state_rule_start_first": 2,
+        "state_var_mul_add": 2,
+        "state_var_update": 2
+      },
+      "sha256": "47e35a5b8ccb6fc82677f198f09dcaf56cc24afd548937cd2030777ea998a820"
+    },
+    "main": {
+      "n_pairs": 80,
+      "n_prompts": 160,
+      "by_family": {
+        "arith_add_mul": 8,
+        "arith_add_sub": 8,
+        "arith_div_add": 8,
+        "arith_mul_add": 8,
+        "arith_mul_sub": 8,
+        "factual_capital_continent": 8,
+        "factual_capital_letter": 8,
+        "state_rule_start_first": 8,
+        "state_var_mul_add": 8,
+        "state_var_update": 8
+      },
+      "sha256": "0fa17310ce6898dfd1d507fc8a68808e8f310e2d19b7a293f023d7773230890b"
+    }
+  },
+  "preregistered_questions": {
+    "Q1_family_generalization_at_read_pos": "Does the weight-free Visit-44 single-position paired-correctness window (10/10 on arith_mul_add in NDIF-P2-02) generalize across non-associative arithmetic (mul_sub, add_mul, div_add), non-associative register state (state_var_mul_add), associative controls (arith_add_sub, state_var_update), non-shortcuttable semantic 2-hop (factual_capital_letter), and symbolic lookup (state_rule_start_first)?",
+    "Q2_earlier_position_unembedding": "Outside the contest's restricted single-position interface, do zero-weight readouts (logit_lens, ilb_core_orth01) surface the intermediate answer at earlier token positions (step1_end, step2_end, prompt_end, turn_boundary) during intermediate visits (18..41) or Coda (42..47) where read_pos is blind?",
+    "Q3_position_resolved_causal_localization": "Via weight-free causal activation patching (donor Q_B -> Q_A) with matched sham controls, is the intermediate causally stored at earlier boundary positions (step1_end -> behavioral flip F -> F_cf = step2_A(M_B); turn_boundary -> v44 shift), versus retrieved directly from raw operands (step1_operands) and assembled only at read_pos?"
+  },
+  "stage0_inclusion_rule": "Exclude any candidate family whose silent 0-thinking behavioral top-1 solve rate on the Stage 0 pilot (4 prompts = 2 pairs) falls below 75% (3/4 prompts), to prevent conflating model inability to solve the task with absence of intermediate readout.",
+  "manifest_sha256": "95968fed39414a4e04e6f9824adddb4e1bfdcf44ddf35688b7df00d73a2aec59"
+}
