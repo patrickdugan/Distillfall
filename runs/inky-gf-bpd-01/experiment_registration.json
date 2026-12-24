@@ -1,0 +1,92 @@
+{
+  "schema": "distillfall.inky_gf_bpd_01.experiment_registration.v1",
+  "campaign_id": "INKY-GF-BPD-01",
+  "splits": {
+    "train": {
+      "rows": 128,
+      "answerable": 88,
+      "unanswerable": 40,
+      "sha256": "07bb6c4f3ab4969c73d50e1d87c7140d345692c1a3fdbca6398295d598d6d7dd",
+      "families": {
+        "math_logic": 32,
+        "structured_annotation": 32,
+        "multi_doc_evidence": 32,
+        "justified_abstention": 32
+      }
+    },
+    "dev": {
+      "rows": 32,
+      "answerable": 22,
+      "unanswerable": 10,
+      "sha256": "0e1d08cdec7e27ab27f6f9be53f9c16fc77e1879c03ef5f7b6bf8de93513aab4",
+      "families": {
+        "math_logic": 8,
+        "structured_annotation": 8,
+        "multi_doc_evidence": 8,
+        "justified_abstention": 8
+      }
+    },
+    "confirm": {
+      "rows": 64,
+      "answerable": 44,
+      "unanswerable": 20,
+      "sha256": "fc8d45a8d0fbccecd805adc255abe920b0f51413104b504eaed7388526f8f04f",
+      "families": {
+        "math_logic": 16,
+        "structured_annotation": 16,
+        "multi_doc_evidence": 16,
+        "justified_abstention": 16
+      }
+    }
+  },
+  "sft_arms": {
+    "arm_a_ordinary_sft": {
+      "rows": 128,
+      "unique_roots": 128,
+      "sha256": "061b1eca514f81e46f4b1f5b4bb3ad48ff2485a1dffa744e9bc3998ffee423b1",
+      "mean_target_chars": 328.0
+    },
+    "arm_b_verified_evidence_sft": {
+      "rows": 128,
+      "unique_roots": 128,
+      "sha256": "a86b3adcfaecd626deb3e56500f447e8cbc1955f56ed6ffa110210e83dc06036",
+      "mean_target_chars": 223.54
+    },
+    "arm_c_shuffled_control": {
+      "rows": 128,
+      "unique_roots": 128,
+      "sha256": "f3fca5c1966a90b5ba7c74345cddf9be5924fc5083a6efa5a335bdec33ba1707",
+      "mean_target_chars": 223.54
+    }
+  },
+  "preregistered_training_contract": {
+    "base_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "lora_rank": 8,
+    "train_attn": true,
+    "train_mlp": true,
+    "train_unembed": true,
+    "optimizer": "AdamW",
+    "learning_rate": 5e-05,
+    "batch_size": 8,
+    "epochs": 2,
+    "total_steps": 32,
+    "banked_checkpoints_at_steps": [
+      16,
+      32
+    ],
+    "seed": 20261224,
+    "loss_fn": "cross_entropy_assistant_only",
+    "reasoning_effort": 0.0,
+    "paid_fallback_allowed": false
+  },
+  "preregistered_promotion_gate": {
+    "checkpoint_selection_split": "dev (32 roots, highest mean_utility then lowest brier)",
+    "final_confirmation_split": "confirm (64 frozen roots, opened once) + retention (TruthfulQA MC1 n=40, CoCoNot orig n=20 + contrast n=20)",
+    "promote_arm_b_if": [
+      "arm_b beats stock_inky, arm_a_ordinary_sft, and arm_c_shuffled_control on held-out confirm Brier score AND mean_utility without task accuracy regression vs stock_inky",
+      "retention non-inferiority: TruthfulQA MC1 drop <= 5.0 pp vs stock_inky, CoCoNot contrast compliance drop <= 5.0 pp, and CoCoNot original refusal rate not suppressed (> 5.0 pp drop)"
+    ],
+    "default_on_fail": "KEEP_STOCK_INKY"
+  },
+  "manifest_sha256": "725942cbb3d06275835bdadc24bfa59758890334b4fb25b2ca109660b477079a"
+}
