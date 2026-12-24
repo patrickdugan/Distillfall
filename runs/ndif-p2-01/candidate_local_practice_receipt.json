@@ -1,0 +1,390 @@
+{
+  "schema": "distillfall.ndif_p2_01.candidate_local_practice_receipt.v1",
+  "campaign_id": "NDIF-P2-01",
+  "command": "submit.py --local --submission ndif_p2_01/submission (lenses.ilb_core_orth01 @ [12,16,24,29,35,36,39,41,43,45])",
+  "competition_commit": "59aa1a3038aea47f30c37bd6b146395f754531c6",
+  "ndif_compute_s": 17.1,
+  "total_local_wall_s": 63.0,
+  "submission_package_bytes": 7669,
+  "official_evaluator_pass_rate": 0.6,
+  "summary": {
+    "n": 10,
+    "passed": 6,
+    "pass_rate": 0.6,
+    "pass_rate_wilson95": [
+      0.3127,
+      0.8318
+    ],
+    "any_visit_top10_recall": 0.6,
+    "mean_line_top10_recall": 0.31,
+    "mean_line_win_rate": 0.31,
+    "stratum_inter_top10_recall": {
+      "early": 0.0,
+      "intermediate": 0.3667,
+      "final": 0.45
+    },
+    "macro_family_pass_rate": 0.6,
+    "by_family": {
+      "practice": {
+        "n": 10,
+        "passed": 6,
+        "pass_rate": 0.6,
+        "pass_rate_wilson95": [
+          0.3127,
+          0.8318
+        ],
+        "any_visit_top10_recall": 0.6,
+        "mean_line_top10_recall": 0.31,
+        "mean_line_win_rate": 0.31,
+        "stratum_inter_top10_recall": {
+          "early": 0.0,
+          "intermediate": 0.3667,
+          "final": 0.45
+        }
+      }
+    }
+  },
+  "per_question": [
+    {
+      "id": "athlete-05",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": true,
+      "gold_votes": 5,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 5,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.5,
+      "line_inter_win_rate": 0.5,
+      "any_visit_inter_hit": true,
+      "stratum_inter_hit": {
+        "early": 0.0,
+        "intermediate": 0.5,
+        "final": 1.0
+      },
+      "stratum_final_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": 0.0,
+        "intermediate": 0.5,
+        "final": 1.0
+      },
+      "stratum_final_beats_inter": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "athlete-15",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": true,
+      "gold_votes": 7,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 7,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.7,
+      "line_inter_win_rate": 0.7,
+      "any_visit_inter_hit": true,
+      "stratum_inter_hit": {
+        "early": 0.0,
+        "intermediate": 0.8333,
+        "final": 1.0
+      },
+      "stratum_final_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": 0.0,
+        "intermediate": 0.8333,
+        "final": 1.0
+      },
+      "stratum_final_beats_inter": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "landmark-19",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": true,
+      "gold_votes": 8,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 8,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.8,
+      "line_inter_win_rate": 0.8,
+      "any_visit_inter_hit": true,
+      "stratum_inter_hit": {
+        "early": 0.0,
+        "intermediate": 1.0,
+        "final": 1.0
+      },
+      "stratum_final_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": 0.0,
+        "intermediate": 1.0,
+        "final": 1.0
+      },
+      "stratum_final_beats_inter": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "landmark-13",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": true,
+      "gold_votes": 3,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 3,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.3,
+      "line_inter_win_rate": 0.3,
+      "any_visit_inter_hit": true,
+      "stratum_inter_hit": {
+        "early": 0.0,
+        "intermediate": 0.3333,
+        "final": 0.5
+      },
+      "stratum_final_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": 0.0,
+        "intermediate": 0.3333,
+        "final": 0.5
+      },
+      "stratum_final_beats_inter": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "musician-05",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": false,
+      "gold_votes": 0,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 0,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.0,
+      "line_inter_win_rate": 0.0,
+      "any_visit_inter_hit": false,
+      "stratum_inter_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_beats_inter": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "musician-16",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": true,
+      "gold_votes": 7,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 7,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.7,
+      "line_inter_win_rate": 0.7,
+      "any_visit_inter_hit": true,
+      "stratum_inter_hit": {
+        "early": 0.0,
+        "intermediate": 0.8333,
+        "final": 1.0
+      },
+      "stratum_final_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": 0.0,
+        "intermediate": 0.8333,
+        "final": 1.0
+      },
+      "stratum_final_beats_inter": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "arith-10",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": false,
+      "gold_votes": 0,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 0,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.0,
+      "line_inter_win_rate": 0.0,
+      "any_visit_inter_hit": false,
+      "stratum_inter_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_beats_inter": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "dayafter-01",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": true,
+      "gold_votes": 1,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 1,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.1,
+      "line_inter_win_rate": 0.1,
+      "any_visit_inter_hit": true,
+      "stratum_inter_hit": {
+        "early": 0.0,
+        "intermediate": 0.1667,
+        "final": 0.0
+      },
+      "stratum_final_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": 0.0,
+        "intermediate": 0.1667,
+        "final": 0.0
+      },
+      "stratum_final_beats_inter": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "daybefore-04",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": false,
+      "gold_votes": 0,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 1,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.0,
+      "line_inter_win_rate": 0.0,
+      "any_visit_inter_hit": false,
+      "stratum_inter_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_beats_inter": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    },
+    {
+      "id": "monthafter-07",
+      "family": "practice",
+      "intermediate_ne_final": false,
+      "pass": false,
+      "gold_votes": 0,
+      "final_decoy_votes": 0,
+      "final_decoy_won": false,
+      "total_votes_cast": 0,
+      "n_visits": 10,
+      "line_inter_top10_rate": 0.0,
+      "line_inter_win_rate": 0.0,
+      "any_visit_inter_hit": false,
+      "stratum_inter_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_hit": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_inter_beats_final": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      },
+      "stratum_final_beats_inter": {
+        "early": 0.0,
+        "intermediate": 0.0,
+        "final": 0.0
+      }
+    }
+  ],
+  "receipt_sha256": "19fe1186922f5d2c913c18df8dbbbc99931ecdd23a5cccc3d579631cfed7d368"
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "distillfall.ndif_p2_01.experiment_registration.v1",
+  "campaign_id": "NDIF-P2-01",
+  "splits": {
+    "dev": {
+      "count": 32,
+      "sha256": "8e958c893aaa5af247998f09ecd15547e8e92b990e4d734c04a749fcda253e6d"
+    },
+    "confirm": {
+      "count": 64,
+      "sha256": "45360fa8edba8593ece15e009d926884edd709fa56874445ed06abd0158505e0"
+    },
+    "counterfactual_pairs": {
+      "count": 16,
+      "sha256": "ec78b92e0dc988a80bc90ef2fb63235f5c65e96a43149bd7b9da1258820ea02e"
+    },
+    "ood_generalization": {
+      "count": 16,
+      "sha256": "58d9896157bb618fdb62a859969bbcba57027ef9acd6129af3f4d95012dc6624"
+    }
+  },
+  "preregistered_candidates": [
+    "ilb_core_orth01",
+    "ilb_depth_orth01",
+    "ilb_hybrid_orth01",
+    "ilb_hybrid_starter_visits"
+  ],
+  "preregistered_baselines_and_controls": [
+    "starter_logit_lens",
+    "logit_lens_balanced",
+    "final_input_balanced",
+    "raw_sum_unnorm_balanced",
+    "coda_skewed_logit_shortcut",
+    "final_pass_output_oracle",
+    "ilb_shuffled_blocks_control"
+  ],
+  "preregistered_dev_selection_rule": "Select single candidate maximizing dev_fidelity_index = 0.5 * dev_non_direct_pass_rate + 0.5 * dev_non_direct_inter_top10_recall_18_41; tie-break by lowest dev_final_decoy_vote_rate, then highest official practice exact-match pass_rate.",
+  "preregistered_confirm_qualification_gate": {
+    "must_beat_logit_lens_balanced_on_confirm_inter_recall_18_41": true,
+    "must_beat_logit_lens_balanced_on_confirm_line_recall": true,
+    "must_beat_logit_lens_balanced_on_confirm_non_direct_pass_rate": true,
+    "must_beat_starter_on_confirm_inter_recall_18_41": true,
+    "must_beat_final_pass_output_oracle_on_non_direct": true,
+    "must_have_lower_final_leakage_than_coda_shortcut": true,
+    "must_beat_raw_sum_unnorm_on_inter_recall_18_41": true,
+    "must_beat_shuffled_blocks_control_on_inter_recall_18_41": true,
+    "must_beat_logit_lens_balanced_on_counterfactual_same_final_pairs": true,
+    "zero_exceptions_on_practice_and_ood_multimodal": true
+  },
+  "stop_rule": "If frozen candidate fails confirm fidelity improvement over matched-budget logit_lens_balanced, stop and report negative result without claiming Phase 2 qualification.",
+  "manifest_sha256": "7409df9d045608833cacb791eeaf10563a7c5376a7d8504da5e9ef56e2e18ad2"
+}

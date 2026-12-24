@@ -1,0 +1,8 @@
+# NDIF-P2-01 frozen submission-ready candidate (zero external weights, strictly single-visit).
+# Do NOT auto-submit without explicit human review of docs/NDIF_P2_01_REPORT.md.
+
+lens: lenses.ilb_core_orth01
+
+# Visit-resolved 10-visit budget across Early Pass-0 (12, 16), Intermediate Pass-1/2
+# (24, 29, 35, 36, 39, 41), and Coda (43, 45), avoiding Visit 47 chat-format collapse.
+layers: [12, 16, 24, 29, 35, 36, 39, 41, 43, 45]
