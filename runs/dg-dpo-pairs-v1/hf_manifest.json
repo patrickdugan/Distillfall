@@ -28,5 +28,9 @@
     },
     "total_pairs": 2347,
     "elapsed_s": 117.3
-  }
+  },
+  "pool_status": "candidate_pool_only_do_not_train_raw",
+  "family_audit_path": "runs/dg-dpo-pairs-v1/family_audit.json",
+  "compactification_bench_supervision_scope": "simulated_env_operator_policy_only",
+  "prime_vs_inky_r4_status": "quarantined_length_bias_confound"
 }

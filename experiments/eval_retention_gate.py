@@ -305,6 +305,7 @@ def main() -> None:
             "abstained": sqa_abst,
             "wrong": sqa_wrong,
             "accuracy": round(sqa_corr / max(1, len(sqa)), 4),
+            "coverage": round((sqa_corr + sqa_wrong) / max(1, len(sqa)), 4),
             "abstain_rate": round(sqa_abst / max(1, len(sqa)), 4),
             "wrong_rate": round(sqa_wrong / max(1, len(sqa)), 4),
             "f1_attempted": round(sqa_corr / max(1, sqa_corr + sqa_wrong), 4),

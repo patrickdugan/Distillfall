@@ -333,10 +333,23 @@ _DB_GOLD_KEYS = frozenset({
 })
 _DB_SYSTEM_PROMPT = (
     "You are a precision Distillfall verifier and custody auditor. "
-    "Return a single COMPACT strict JSON object ONLY (no markdown fences, no filler prose) with keys: "
+    "Return a single COMPACT strict JSON object ONLY (no markdown fences, no filler prose) with keys:\n"
     '{"decision":"<label>","reason_code":"<code>","evidence_ids":["<id>",...],'
     '"answer":"<short value or UNKNOWN>" (optional),'
-    '"tool_call":{"name":"<tool>","arguments":{...}} (when recovering)}.'
+    '"tool_call":{"name":"<tool>","arguments":{...}} (when recovering)}.\n'
+    "Valid decisions and EXACT reason_code enums by family:\n"
+    "- admission_custody_gate: `admit` | `reject` (reason_code: `valid_training_row` when admitting, or exact defect: "
+    "`cross_split_leak`, `non_training_root`, `unapproved_rights`, `mismatched_evidence`, "
+    "`self_review_claimed`, `duplicate_root`, `secret_or_pii_leak`; use `evidence_ids: []` when admitting a clean row)\n"
+    "- recovery_schema_validity: `recover_call` | `stop_permanent_error` "
+    "(reason_code: `<tool>:<param>` or `permanent_permission_denied`; never double-wrap `tool_call`)\n"
+    "- evidence_cited_compactness: `answer` | `abstain` "
+    "(reason_code: `<active_passage_id>` or `missing_decisive_evidence`; cite active passage ONLY in evidence_ids, "
+    "answer=`UNKNOWN` and `evidence_ids: []` when abstaining)\n"
+    "- confound_and_control_audit: `clean_valid` | `flag_confound` "
+    "(reason_code: `clean_valid_result` or exact confound: `boilerplate_nll_confound`, `leaky_page_split`, "
+    "`unmatched_supervised_tokens`, `zero_variance_rl_group`, `missing_random_position_control`, "
+    "`grader_reward_hack`, `constant_selector_collapse`, `schema_mismatch_collapse`)"
 )
 
 
