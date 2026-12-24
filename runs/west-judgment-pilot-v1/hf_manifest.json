@@ -7,9 +7,9 @@
       "pku_qualified_sft": 5657,
       "pku_swap_verified_already": 9,
       "thematic_unique_exact_sft": 504,
-      "graphwalks_unique_exact_sft": 1
+      "graphwalks_unique_exact_sft": 258
     },
-    "total_sft_unique_prompts": 6162,
+    "total_sft_unique_prompts": 6419,
     "non_imitated_exports": {
       "uncertainty_disagreements": {
         "role": "uncertainty_examples_do_not_imitate",
