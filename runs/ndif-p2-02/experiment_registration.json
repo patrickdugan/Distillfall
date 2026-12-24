@@ -1,0 +1,97 @@
+{
+  "schema": "distillfall.ndif_p2_02.experiment_registration.v1",
+  "campaign_id": "NDIF-P2-02",
+  "tokenizer_pins": {
+    "repo": "thinkingmachines/Inkling-2-Mini",
+    "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "tokenizer_json_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+    "chat_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc"
+  },
+  "splits": {
+    "train": {
+      "n_pairs": 32,
+      "n_prompts": 64,
+      "n_unseen_intermediate_pairs": 0,
+      "by_family": {
+        "arith_add_sub": 8,
+        "arith_mul_add": 8,
+        "state_rule_transition": 8,
+        "state_var_update": 8
+      },
+      "sha256": "0a43f14d98e59e2f5e22f9764231da9a9c2ccabbe2c5eb4eb1223e538db115b0"
+    },
+    "dev": {
+      "n_pairs": 16,
+      "n_prompts": 32,
+      "n_unseen_intermediate_pairs": 4,
+      "by_family": {
+        "arith_add_sub": 4,
+        "arith_mul_add": 4,
+        "state_rule_transition": 4,
+        "state_var_update": 4
+      },
+      "sha256": "0b9f1d6fdacbd2b1c6b6f8f3ec752a42da2672253f2e66cd5a4b02576b404310"
+    },
+    "confirm": {
+      "n_pairs": 40,
+      "n_prompts": 80,
+      "n_unseen_intermediate_pairs": 28,
+      "by_family": {
+        "arith_add_sub": 10,
+        "arith_mul_add": 10,
+        "state_rule_transition": 10,
+        "state_var_update": 10
+      },
+      "sha256": "977233b3af43ba04cc5c8d41baa7dee052f3f3ae2a462f14973acf771ac26ef1"
+    }
+  },
+  "extract_visits_union": [
+    12,
+    16,
+    20,
+    24,
+    29,
+    32,
+    34,
+    35,
+    36,
+    39,
+    41,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "preregistered_arms": [
+    "logit_lens_starter",
+    "logit_lens_matched",
+    "ilb_core_orth01_banked",
+    "ilb_core_orth01_matched",
+    "tuned_lens_general_text",
+    "procrustes_orth_h",
+    "procrustes_orth_ilb",
+    "ridge_linear_h",
+    "ridge_linear_blocks",
+    "residual_mlp_h",
+    "shuffled_pair_ridge_control",
+    "final_pass_output_oracle"
+  ],
+  "cross_domain_transfer_arms": [
+    "ridge_train_arith_eval_state",
+    "ridge_train_state_eval_arith",
+    "procrustes_train_arith_eval_state",
+    "procrustes_train_state_eval_arith"
+  ],
+  "preregistered_dev_selection_rule": "Select single candidate arm and 10-visit Phase-2-legal schedule maximizing dev_paired_score = 0.5 * dev_pair_correct_rate + 0.5 * dev_inter_18_41_pair_correct_rate; tie-break by highest dev_inter_18_41_line_recall, then lowest dev_final_decoy_vote_rate.",
+  "preregistered_confirm_qualification_gate": {
+    "must_beat_banked_ilb_on_confirm_pair_correct_rate": true,
+    "must_beat_logit_matched_on_confirm_pair_correct_rate": true,
+    "must_achieve_nonzero_inter_18_41_pair_correct_rate": true,
+    "must_beat_shuffled_pair_control_on_confirm_pair_correct_rate": true,
+    "must_beat_final_pass_output_oracle": true,
+    "must_generalize_nonzero_to_unseen_intermediate_values": true
+  },
+  "stop_rule": "Judge strictly by paired correctness on counterbalanced pairs, never aggregate leaderboard. If the frozen candidate fails any qualification gate, report HOLD honestly and diagnose which hypothesis (linear rotation O(d) vs general linear GL(d) vs block-stack vs nonlinear MLP vs unsupervised tuned lens vs visit timing) is supported or falsified.",
+  "manifest_sha256": "73ccec9edcba56f5d6c8a6b89bfe986ca3397b4f7954840a46c60d090cc6d5a7"
+}
