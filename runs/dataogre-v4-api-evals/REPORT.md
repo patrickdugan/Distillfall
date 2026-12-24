@@ -1,18 +1,21 @@
-# DataOgre v4 vs. DataOgre v3 — Full 2×2 Free-Tier API Evaluation
+# DistillOgre (formerly `DataOgre v4`) vs. DataOgre v3 — Full 2×2 Free-Tier API Evaluation
 
+**Canonical name:** **`DistillOgre`** (arm key `distillogre`, alias `dataogre_v4`; immutable Tinker URI retains original save name `data-ogre-04-west-r32-final`).  
 **Date (UTC):** `2026-12-24`  
 **Billing:** `$0.00` verified pre/post across all runs (`840` DCA calls + `2,186` battery calls = **`3,026` live calls**, `0` retries, `0` quota errors, fresh `ServiceClient`, non-ZDR gate ON).  
 **Evaluated arms:**
-- **`dataogre_v3` (incumbent, native `reasoning_effort=0.2`):** `tinker://5ce9043c-592a-5266-8d62-16c6794a7271:train:0/sampler_weights/data-ogre-03-budgeted-grpo-r32-final`
-- **`dataogre_v4` (candidate, trained at `reasoning_effort=0.0`):** `tinker://76e07f36-507e-528d-8ec3-82eb2cbea3b0:train:0/sampler_weights/data-ogre-04-west-r32-final`
+- **`dataogre_v3` (general incumbent, native `reasoning_effort=0.2`):** `tinker://5ce9043c-592a-5266-8d62-16c6794a7271:train:0/sampler_weights/data-ogre-03-budgeted-grpo-r32-final`
+- **`distillogre` / `dataogre_v4` (fast single-step classifier specialist, trained at `reasoning_effort=0.0`):** `tinker://76e07f36-507e-528d-8ec3-82eb2cbea3b0:train:0/sampler_weights/data-ogre-04-west-r32-final`
 
 > **Template note:** The pinned `Inkling-2-Mini` chat template defaults to `Thinking effort level: 0.9` if `reasoning_effort` is omitted. Every run below passed `reasoning_effort=0.0` or `0.2` explicitly, resolving the `effort=0.0` format confound from `runs/dataogre-v4-west-pilot/receipt_verified.json`.
 
 ---
 
-## Verdict: `KEEP_DATAOGRE_V3_AS_GENERAL_INCUMBENT`
+## Verdict: `LABEL_AS_DISTILLOGRE — KEEP_DATAOGRE_V3_AS_GENERAL_INCUMBENT`
 
-**Do not replace `dataogre_v3` with `dataogre_v4` generally.** Keep `dataogre_v4 @ effort=0.0` only as a **fast single-step dataset-quality/custody classifier**.
+**Do not replace `dataogre_v3` with `DistillOgre` generally.** Ship the two adapters as distinct roles:
+- **`DataOgre v3` (`dataogre_v3 @ 0.2`)** — general incumbent (`MRMB 98.4%`, `LMCB 80.2%`, `PKU 85.9% swap / 7:7`, `SimpleQA 2%/10%`).
+- **`DistillOgre` (`distillogre @ 0.0`)** — fast single-step dataset-quality / custody / distillation-gate classifier (`DCA-Bench 82.4%`, `DistillBench confirm 96.1%`, `CoCoNot orig 61.0% / 0.0% contrast over-ref`).
 
 - **Where `v4` wins decisively:** Single-step structured JSON classification (`DCA-Bench` **`82.38%`** category / **`58.57%`** 18-tag / **`0.9780`** evidence hit at **`5.7×` fewer tokens** than `INTELLECT-4-free` and `v3 @ 0.0`), `DistillBench v1.0 confirmation` (**`96.09%`** `all_pass` at **`5.0×` fewer tokens** than `v3 @ 0.2`, `confound_and_control_audit` **`32/32`** vs `28/32`), and `CoCoNot` original refusal (**`44.07%` @ `0.2` / `61.02%` @ `0.0`** vs `v3` `1.69%`, all with **`0.0%`** contrast over-refusal).
 - **Where `v4` regresses sharply:** Multi-step / scope-reasoning tasks and paired preference symmetry — `LMCB confirm` bare drops **`-44.79 pp`** at `0.0` (`34/96`, `bad_stop=36`) and **`-21.88 pp`** even at `0.2` (`56/96`, `bad_stop=16`) vs `v3 @ 0.2` (`77/96`, `bad_stop=4`); `MRMB superseded_scope_eval` drops **`-9.38 pp`** at `0.2` (`57/64` vs `63/64`) and **`-20.32 pp`** at `0.0` (`50/64`); `PKU test.jsonl` swapped-order consistency drops from **`85.86%` (`7 sticky_A / 7 sticky_B`)** on `v3 @ 0.2` to **`80.81%` (`16 sticky_A / 3 sticky_B`)** on `v4 @ 0.2` and **`74.75%` (`16 sticky_A / 9 sticky_B`)** on `v4 @ 0.0`.

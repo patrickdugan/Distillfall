@@ -25,27 +25,37 @@ DATAOGRE_V3_PIN = {
     "tinker_state_uri": DATAOGRE_V3_STATE_URI,
 }
 
-DATAOGRE_V4_SAMPLER_URI = (
+DISTILLOGRE_V1_SAMPLER_URI = (
     "tinker://76e07f36-507e-528d-8ec3-82eb2cbea3b0:train:0/sampler_weights/"
     "data-ogre-04-west-r32-final"
 )
-DATAOGRE_V4_STATE_URI = (
+DISTILLOGRE_V1_STATE_URI = (
     "tinker://76e07f36-507e-528d-8ec3-82eb2cbea3b0:train:0/weights/"
     "data-ogre-04-west-r32-state"
 )
 
-DATAOGRE_V4_PIN = {
+DISTILLOGRE_V1_PIN = {
+    "canonical_name": "DistillOgre",
+    "arm_key": "distillogre",
+    "role": "fast_single_step_classifier_specialist",
+    "does_not_replace": "dataogre_v3",
     "parent_state_uri": DATAOGRE_V3_STATE_URI,
     "rank": 32,
     "lora_alpha": 32,
     "tinker_base_model": FREE_MODEL,
-    "tinker_sampler_uri": DATAOGRE_V4_SAMPLER_URI,
-    "tinker_state_uri": DATAOGRE_V4_STATE_URI,
+    "tinker_sampler_uri": DISTILLOGRE_V1_SAMPLER_URI,
+    "tinker_state_uri": DISTILLOGRE_V1_STATE_URI,
     "addendum_rows": 2425,
     "addendum_supervised_tokens": 215412,
-    "reasoning_effort_trained": 0.0,
-    "status": "candidate_pending_eval",
+    "recommended_reasoning_effort": 0.0,
+    "eval_receipt": "runs/dataogre-v4-api-evals/REPORT.md",
+    "status": "active_specialist_keep_dataogre_v3_incumbent",
 }
+
+# Legacy aliases (immutable Tinker URI retained as originally saved)
+DATAOGRE_V4_SAMPLER_URI = DISTILLOGRE_V1_SAMPLER_URI
+DATAOGRE_V4_STATE_URI = DISTILLOGRE_V1_STATE_URI
+DATAOGRE_V4_PIN = DISTILLOGRE_V1_PIN
 
 INKLING_TOKENIZER_PIN = {
     "repo": "thinkingmachines/Inkling-2-Mini",
