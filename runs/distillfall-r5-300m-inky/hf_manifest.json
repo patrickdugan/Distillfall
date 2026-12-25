@@ -1,0 +1,357 @@
+{
+  "schema": "distillfall.hf_dataset_snapshot.v1",
+  "created_utc": "2026-12-25T23:51:00Z",
+  "total_rows": 136563,
+  "total_tokens": 298040563,
+  "dropped_safety": 854,
+  "files": [
+    {
+      "file": "shards/constellation_hard_proc_0000.jsonl",
+      "rows": 3725,
+      "bytes": 34007844,
+      "sha256": "6bf6bc43941628ed465076b09be9a7c3306501ff019e849e4d3ef969ec777a3c"
+    },
+    {
+      "file": "shards/constellation_hard_proc_0001.jsonl",
+      "rows": 5699,
+      "bytes": 52380713,
+      "sha256": "950fd2665db88fb2b2418548f206ffb486ec7f97af120ab4fef4c30aecb336d5"
+    },
+    {
+      "file": "shards/constellation_hard_proc_0002.jsonl",
+      "rows": 346,
+      "bytes": 3313034,
+      "sha256": "3c9d205b17fbdef2da7e938152898ae2d554b635fb9c7d71390ff3f5a110620f"
+    },
+    {
+      "file": "shards/constellation_hard_proc_0003.jsonl",
+      "rows": 263,
+      "bytes": 2389745,
+      "sha256": "8962c98981fee4dafe1aaee9324465f4e20201c5f7bd30c83342726fe86230bd"
+    },
+    {
+      "file": "shards/constellation_hard_proc_0004.jsonl",
+      "rows": 1146,
+      "bytes": 10493764,
+      "sha256": "711fdfbcfe561bc5396ee12f495048d631e35ecb32dee54aa7ae729c183a8690"
+    },
+    {
+      "file": "shards/constellation_hard_proc_0005.jsonl",
+      "rows": 3278,
+      "bytes": 29977492,
+      "sha256": "a4b456195ed1875a4c7bbdfbd48ec52465bf93138cf9605abf90e601e7c5540a"
+    },
+    {
+      "file": "shards/constellation_hard_proc_0006.jsonl",
+      "rows": 896,
+      "bytes": 8273459,
+      "sha256": "4bfb5cb7e963abd47838aff3ec56939efe04073050633972ef3666dd418a9c74"
+    },
+    {
+      "file": "shards/constellation_hard_proc_0007.jsonl",
+      "rows": 215,
+      "bytes": 1964575,
+      "sha256": "d490e82c65e0fde26895f7391abc4a250833bce89a593a210bd7091a25d5398e"
+    },
+    {
+      "file": "shards/deshuffle_papers_3p_0000.jsonl",
+      "rows": 2015,
+      "bytes": 52224187,
+      "sha256": "c5a75220b570ade97f0f249f5f8d9565a65afbca53f557f526389681924c2518"
+    },
+    {
+      "file": "shards/deshuffle_papers_3p_0001.jsonl",
+      "rows": 835,
+      "bytes": 21544059,
+      "sha256": "7209fa075b05aa2c867892c1a4a13d91d700a9f7dd455dbb7ab16bc0c6402788"
+    },
+    {
+      "file": "shards/deshuffle_papers_3p_0002.jsonl",
+      "rows": 2052,
+      "bytes": 52120366,
+      "sha256": "0a5319ece3e9c9673be675ff550b7aa96d14140473766456c8d9a03c1ea797a5"
+    },
+    {
+      "file": "shards/deshuffle_papers_3p_0003.jsonl",
+      "rows": 2022,
+      "bytes": 52164799,
+      "sha256": "a9ce95f70e22e62e661c3d371efa14c66ff99bbe1dd6c54d9817170f2ce232d8"
+    },
+    {
+      "file": "shards/deshuffle_papers_3p_0004.jsonl",
+      "rows": 563,
+      "bytes": 14258757,
+      "sha256": "449f2edc1bbbf49d01d10b857e72947f77145deb45fde2f293c9a7d7173d3bed"
+    },
+    {
+      "file": "shards/deshuffle_papers_3p_0005.jsonl",
+      "rows": 204,
+      "bytes": 5392551,
+      "sha256": "e7e83f03bc49c74296d86a3f420a6793cec4d14728d297b7c13cfbf93cde00ff"
+    },
+    {
+      "file": "shards/deshuffle_papers_3p_0006.jsonl",
+      "rows": 885,
+      "bytes": 22551502,
+      "sha256": "a3f39d06624bb9f4c9a94e65b3378b9ac336db15bbe496c51b245d0abf2190c9"
+    },
+    {
+      "file": "shards/deshuffle_papers_3p_0007.jsonl",
+      "rows": 2050,
+      "bytes": 52185187,
+      "sha256": "cf4f893c23fe926bfb882a3a552dc011446b63decb11ec33e177061bb8dd09e3"
+    },
+    {
+      "file": "shards/deshuffle_papers_3p_0008.jsonl",
+      "rows": 473,
+      "bytes": 11936703,
+      "sha256": "dce6d429f03f8d213423ed5d707d78a6547f088610ff91c5022d32eb07617090"
+    },
+    {
+      "file": "shards/deshuffle_papers_3p_0009.jsonl",
+      "rows": 684,
+      "bytes": 17711535,
+      "sha256": "6e464bf45315eac6100602c84f40b886c2f5a06b8c480cd1da7506168cf3d1dc"
+    },
+    {
+      "file": "shards/deshuffle_papers_3p_0010.jsonl",
+      "rows": 161,
+      "bytes": 3958284,
+      "sha256": "14bec0b91adc54dd3d00eb3273a28541027e7f6f8466bee008aa50f089b6b078"
+    },
+    {
+      "file": "shards/hotpotqa_multihop_w2_0000.jsonl",
+      "rows": 7962,
+      "bytes": 50387619,
+      "sha256": "4503fa1fdbd6e255b688e9e19de6ee45ae502c1da88cf35988365fb9b1b9e4de"
+    },
+    {
+      "file": "shards/hotpotqa_multihop_w2_0001.jsonl",
+      "rows": 8278,
+      "bytes": 52160987,
+      "sha256": "8c13ef8fe64a8748d6f7f3c5d5c4cc6ab24549056449f467aa8fefff1eb46083"
+    },
+    {
+      "file": "shards/hotpotqa_multihop_w2_0002.jsonl",
+      "rows": 4752,
+      "bytes": 30165269,
+      "sha256": "359b63653afd0a7df2d3f2ff5b7de0e54689940f6c9d193d24cc3b6df6764b2c"
+    },
+    {
+      "file": "shards/hotpotqa_multihop_w2_0003.jsonl",
+      "rows": 575,
+      "bytes": 3689539,
+      "sha256": "3305011a594a95bd5000c2b32c3d1b76c7e3b9a9dc04988c4db17e2c7488a459"
+    },
+    {
+      "file": "shards/hotpotqa_multihop_w2_0004.jsonl",
+      "rows": 2465,
+      "bytes": 15759348,
+      "sha256": "03dec58220ddb7d6506ccf41592903b5e732ec3015f87ace1026eb442eec3788"
+    },
+    {
+      "file": "shards/hotpotqa_multihop_w2_0005.jsonl",
+      "rows": 7057,
+      "bytes": 44709453,
+      "sha256": "473f65f23dbdc5a77ba91529b260688e7793c02904b512f450d8d5e5f16c1cf4"
+    },
+    {
+      "file": "shards/hotpotqa_multihop_w2_0006.jsonl",
+      "rows": 9,
+      "bytes": 48580,
+      "sha256": "305e7479d9348307ff7387a68c66eafd20c1e8d91d3e82e420e7f83fc9209b6e"
+    },
+    {
+      "file": "shards/hotpotqa_multihop_w2_0007.jsonl",
+      "rows": 1846,
+      "bytes": 12390745,
+      "sha256": "2d2b8bf46dc42d65de4e6dbb9e635eb87e384fae827ffe68b42022b60528bdef"
+    },
+    {
+      "file": "shards/hotpotqa_multihop_w2_0008.jsonl",
+      "rows": 472,
+      "bytes": 2867734,
+      "sha256": "36c468a560b2635b652a456e7cf47e601cdc4e9c9c635485bd695e66b340ab62"
+    },
+    {
+      "file": "shards/smoldata_csv_judgment_0000.jsonl",
+      "rows": 2353,
+      "bytes": 51477920,
+      "sha256": "96efb1d7b40004b4930014b61d4e023e7e2052c2e2931a8982d226e3d068ad96"
+    },
+    {
+      "file": "shards/smoldata_csv_judgment_0001.jsonl",
+      "rows": 191,
+      "bytes": 4211331,
+      "sha256": "30a7373a63827273e8e499bca3172c0ee6b1e8924f0b61000985909bffd0faaa"
+    },
+    {
+      "file": "shards/smoldata_csv_judgment_0002.jsonl",
+      "rows": 2366,
+      "bytes": 51513941,
+      "sha256": "0dd0f8bfc2b0fc583129f737a5c283e1e69d1dbb8e84bd588d333a0206a71b45"
+    },
+    {
+      "file": "shards/smoldata_csv_judgment_0003.jsonl",
+      "rows": 1803,
+      "bytes": 38761129,
+      "sha256": "8161d32e83090b9f7d0cdc6cdd24a43fdc3ecd234e614df722c4ac297958f24c"
+    },
+    {
+      "file": "shards/smoldata_csv_judgment_0004.jsonl",
+      "rows": 184,
+      "bytes": 3907442,
+      "sha256": "1e0fee28242e6d7a93ce5e278a39b5cbef5bd1f6e745da1e0d6b9a31ccc2b8f9"
+    },
+    {
+      "file": "shards/smoldata_csv_judgment_0005.jsonl",
+      "rows": 786,
+      "bytes": 16918091,
+      "sha256": "746f1ec48fc996ccfab38d2fe2bf246e2d5216695b057a331e902a14e1790234"
+    },
+    {
+      "file": "shards/smoldata_csv_judgment_0006.jsonl",
+      "rows": 2257,
+      "bytes": 48872777,
+      "sha256": "8f3645ba4ba2ec5723894f15093871f1f79c48b57d8fc302b814d4cca6003a12"
+    },
+    {
+      "file": "shards/smoldata_csv_judgment_0007.jsonl",
+      "rows": 8,
+      "bytes": 161682,
+      "sha256": "2513c9f9d3169d2115591b6027f39d2cac703aa6ee2e698e6c0b26cbe75a706b"
+    },
+    {
+      "file": "shards/smoldata_csv_judgment_0008.jsonl",
+      "rows": 606,
+      "bytes": 13358374,
+      "sha256": "c5604fe870902927a97a9036e3b95c22bcff0b215e6e28adc690979a6fff8e22"
+    },
+    {
+      "file": "shards/smoldata_csv_judgment_0009.jsonl",
+      "rows": 151,
+      "bytes": 3237712,
+      "sha256": "d51a7a0e4836f87143d6dd66fc43d74e44cab849f5ddd78149f8673c5d74b300"
+    },
+    {
+      "file": "shards/ultrafeedback_diverse_0000.jsonl",
+      "rows": 5073,
+      "bytes": 51946549,
+      "sha256": "17cf5ce251977380042dc6c419faba2af1d0ab977265cb55fac7637c30f4a7f2"
+    },
+    {
+      "file": "shards/ultrafeedback_diverse_0001.jsonl",
+      "rows": 89,
+      "bytes": 964815,
+      "sha256": "015e9601690d0084810442f80211c8bb83ab6edaedfdb81a3727cc94099a3b8f"
+    },
+    {
+      "file": "shards/ultrafeedback_diverse_0002.jsonl",
+      "rows": 5163,
+      "bytes": 52154284,
+      "sha256": "2489aaea95a1194d22579fd85768f0513ada3b45737d600590f015efdf200dd4"
+    },
+    {
+      "file": "shards/ultrafeedback_diverse_0003.jsonl",
+      "rows": 3301,
+      "bytes": 33846934,
+      "sha256": "b8e8fd6f764e00eb4803daaf8f08f1b7642668a661edc63f9ca22796ef4d76d0"
+    },
+    {
+      "file": "shards/ultrafeedback_diverse_0004.jsonl",
+      "rows": 369,
+      "bytes": 3861459,
+      "sha256": "ebd9f79b5271ba53482298aa1d071371ff2068dbb9e8325450282e792ace5615"
+    },
+    {
+      "file": "shards/ultrafeedback_diverse_0005.jsonl",
+      "rows": 1571,
+      "bytes": 16220968,
+      "sha256": "9d33b454c501b654d6957a1abea3cfdec84f3f2a8ed9ba61db4fa98e851445d1"
+    },
+    {
+      "file": "shards/ultrafeedback_diverse_0006.jsonl",
+      "rows": 4544,
+      "bytes": 46455894,
+      "sha256": "b39b79351027fa6c465463a6a262da99ad2726ca64dc56c234294b741b1463e5"
+    },
+    {
+      "file": "shards/ultrafeedback_diverse_0007.jsonl",
+      "rows": 5,
+      "bytes": 32681,
+      "sha256": "31633c6481a3d198dca6e2e3f2d00065afd1d600345b1eceada6c7e7831fea30"
+    },
+    {
+      "file": "shards/ultrafeedback_diverse_0008.jsonl",
+      "rows": 1249,
+      "bytes": 12488709,
+      "sha256": "ddf59632fce6a23512cdd19889aba35921fcab8a2d572de37c4cb5b5d0f26dc5"
+    },
+    {
+      "file": "shards/ultrafeedback_diverse_0009.jsonl",
+      "rows": 314,
+      "bytes": 3043879,
+      "sha256": "6e1595e3d054e670dfb31ba805a565b64ec0f99edd998ead751228c4629c4cb6"
+    },
+    {
+      "file": "shards/uncertainty_cosmos_hellaswag_0000.jsonl",
+      "rows": 9864,
+      "bytes": 52134402,
+      "sha256": "688140c774b2b823356183a0d4036466172f1a4d9a9811dd29936c79b5c463dd"
+    },
+    {
+      "file": "shards/uncertainty_cosmos_hellaswag_0001.jsonl",
+      "rows": 500,
+      "bytes": 2771677,
+      "sha256": "62277d676712bc46c81cb61f61b29d366de187302dcbc744bb579c8d832bf267"
+    },
+    {
+      "file": "shards/uncertainty_cosmos_hellaswag_0002.jsonl",
+      "rows": 9773,
+      "bytes": 52108207,
+      "sha256": "43d70d55e0c611eebb67165f8b94420fa411603467502b60bf511582e095d575"
+    },
+    {
+      "file": "shards/uncertainty_cosmos_hellaswag_0003.jsonl",
+      "rows": 7050,
+      "bytes": 37603443,
+      "sha256": "775951ce5f0b7b025d32d1fff160022b1d66cdd0183f4c9e32d535f5451eb168"
+    },
+    {
+      "file": "shards/uncertainty_cosmos_hellaswag_0004.jsonl",
+      "rows": 709,
+      "bytes": 3980646,
+      "sha256": "fd19e9026a60407241fc23c61dba00609be057fbd8b00777156efe2e3adc8de3"
+    },
+    {
+      "file": "shards/uncertainty_cosmos_hellaswag_0005.jsonl",
+      "rows": 3156,
+      "bytes": 16939346,
+      "sha256": "5213946fd5eac32969d146c59cd4c157c445364feb59f2e395062bb17de1d4f3"
+    },
+    {
+      "file": "shards/uncertainty_cosmos_hellaswag_0006.jsonl",
+      "rows": 9177,
+      "bytes": 48799291,
+      "sha256": "1ae1baf5b6fdd15786ed9ce2a91e1f933cd1d6b438e2575fc3073db614d8df2d"
+    },
+    {
+      "file": "shards/uncertainty_cosmos_hellaswag_0007.jsonl",
+      "rows": 3,
+      "bytes": 41239,
+      "sha256": "d31aa41ecf3f7839f469f4ad1de5d437328c729a034eadfba53295d31634b9f0"
+    },
+    {
+      "file": "shards/uncertainty_cosmos_hellaswag_0008.jsonl",
+      "rows": 2437,
+      "bytes": 13115509,
+      "sha256": "6565777ee36ddfe451902bfb82cb1c34eb5b5cb4861b7ff871019ca9a145c745"
+    },
+    {
+      "file": "shards/uncertainty_cosmos_hellaswag_0009.jsonl",
+      "rows": 583,
+      "bytes": 3203356,
+      "sha256": "2f04305b18c60777c60523ddfeaa0fe49c28f2599056cb8f7b27e0d3e67031ae"
+    }
+  ]
+}
