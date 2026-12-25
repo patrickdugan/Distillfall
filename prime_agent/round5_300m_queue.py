@@ -364,7 +364,7 @@ def main() -> None:
         wsum = writer.summary()
         dt = max(0.1, time.time() - t0)
         tot = wsum["total_tokens"]
-        tps = tot / dt
+        tps = max(0, tot - start_tokens) / dt
         rem = max(0, tgt_total - tot)
         p = {
             "schema": R5_SCHEMA, "status": status, "updated_utc": _utc_now(),
@@ -374,8 +374,31 @@ def main() -> None:
             "session_completed": completed, "session_blocked_safety": blocked, "session_errors": errors,
             "live_total_tok_per_s": round(tps, 2), "lane_tokens": dict(lane_tok), "corpus": wsum,
         }
-        prog_path.write_text(json.dumps(p, indent=2), encoding="utf-8")
+        tmp_path = prog_path.with_suffix(".json.tmp")
+        tmp_path.write_text(json.dumps(p, indent=2), encoding="utf-8")
+        os.replace(tmp_path, prog_path)
         return p
+
+    def _sync_hf(tot_tok: int, tag: str) -> None:
+        nonlocal last_hf_tok
+        if not args.hf_repo_id:
+            return
+        try:
+            upload_snapshot_to_hf(
+                out_dir / "shards",
+                out_dir / "hf_snap",
+                repo_id=args.hf_repo_id,
+                private=True,
+                dry_run=False,
+            )
+            last_hf_tok = tot_tok
+            print(f"[r5] synced HF {args.hf_repo_id} ({tag}) @ {last_hf_tok:,}", flush=True)
+        except Exception as exc:
+            print(f"[r5] HF warn ({tag}): {str(exc)[:140]}", flush=True)
+
+    start_tokens = int(writer.summary().get("total_tokens") or 0)
+    # Trigger periodic HF push immediately once first batch completes so newer shards since last snapshot push promptly.
+    last_hf_tok = 0
 
     try:
         with ThreadPoolExecutor(max_workers=args.concurrency) as ex:
@@ -409,17 +432,14 @@ def main() -> None:
                     if completed % 250 == 0:
                         verify_zero_cost(_snapshot_billing(tinker, tracker))
                     if args.hf_repo_id and (p["corpus"]["total_tokens"] - last_hf_tok) >= args.hf_sync_every_tokens:
-                        try:
-                            upload_snapshot_to_hf(out_dir / "shards", out_dir / "hf_snap", repo_id=args.hf_repo_id, private=True, dry_run=False)
-                            last_hf_tok = p["corpus"]["total_tokens"]
-                            print(f"[r5] synced HF {args.hf_repo_id} @ {last_hf_tok:,}", flush=True)
-                        except Exception as exc:
-                            print(f"[r5] HF warn: {str(exc)[:140]}", flush=True)
+                        _sync_hf(p["corpus"]["total_tokens"], "periodic")
     except KeyboardInterrupt:
         stop_reason = "interrupted"
     finally:
         snap = _dump(stop_reason or "stopped")
         writer.close()
+        if args.hf_repo_id and snap["corpus"]["total_tokens"] > last_hf_tok:
+            _sync_hf(snap["corpus"]["total_tokens"], f"final:{stop_reason or 'stopped'}")
         print(json.dumps(snap, indent=2), flush=True)
 
 
