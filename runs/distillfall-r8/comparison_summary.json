@@ -1,0 +1,105 @@
+{
+  "schema": "distillfall.r8_independent_adjudication.v1.comparison_summary",
+  "created_utc": "2026-12-25T16:00:45Z",
+  "source_commits": {
+    "r6_qualified_data": "patrickdugan/Distillfall@0342f3e",
+    "annotogre_banked_roles": "patrickdugan/Distillfall@29f08c37af66be65f579513f45d4a508dc2586c6"
+  },
+  "majority_agreement_treated_as_ground_truth": false,
+  "total_unique_roots": 103,
+  "int4_exact_total": 6,
+  "annotogre_exact_total": 37,
+  "models_agree_total": 19,
+  "models_disagree_total": 49,
+  "both_wrong_majority_trap_total": 11,
+  "majority_wrong_rate_given_agreement": 0.5789,
+  "cleared_count": 4,
+  "uncertain_count": 99,
+  "by_family": {
+    "pku_swapped_pair": {
+      "n_roots": 22,
+      "int4_exact": 4,
+      "annotogre_exact": 11,
+      "models_agree": 7,
+      "models_disagree": 2,
+      "both_wrong_majority_trap": 3,
+      "cleared_count": 4,
+      "uncertain_count": 18,
+      "reason_counts": {
+        "independently_verified_exact_and_consistent": 4,
+        "int4_vs_annotogre_disagreement": 2,
+        "majority_agreement_trap_both_wrong_vs_deterministic": 3,
+        "swapped_order_inconsistency": 13
+      },
+      "stratum_breakdown": {
+        "r6_disagreement:independently_verified_exact_and_consistent": 4,
+        "r6_disagreement:majority_agreement_trap_both_wrong_vs_deterministic": 1,
+        "r6_disagreement:swapped_order_inconsistency": 5,
+        "r6_unanimous_wrong:int4_vs_annotogre_disagreement": 2,
+        "r6_unanimous_wrong:majority_agreement_trap_both_wrong_vs_deterministic": 2,
+        "r6_unanimous_wrong:swapped_order_inconsistency": 8
+      },
+      "int4_swap_consistent": 16,
+      "int4_swap_cons_exact": 16,
+      "ao_swap_cons_exact": 15,
+      "ao_sticky_A_B_AB_orient": {
+        "pred_A": 25,
+        "pred_B": 19
+      },
+      "int4_sticky_A_B_AB_orient": {
+        "pred_A": 20,
+        "pred_B": 24
+      }
+    },
+    "thematic_generalization": {
+      "n_roots": 60,
+      "int4_exact": 0,
+      "annotogre_exact": 23,
+      "models_agree": 12,
+      "models_disagree": 41,
+      "both_wrong_majority_trap": 8,
+      "cleared_count": 0,
+      "uncertain_count": 60,
+      "reason_counts": {
+        "ambiguous_score_tie_detected": 27,
+        "int4_vs_annotogre_disagreement": 18,
+        "majority_agreement_trap_both_wrong_vs_deterministic": 8,
+        "unparsed_model_output": 7
+      },
+      "stratum_breakdown": {
+        "ambiguous_score_tie:ambiguous_score_tie_detected": 27,
+        "ambiguous_score_tie:majority_agreement_trap_both_wrong_vs_deterministic": 6,
+        "wrong_or_unparsed:int4_vs_annotogre_disagreement": 18,
+        "wrong_or_unparsed:majority_agreement_trap_both_wrong_vs_deterministic": 2,
+        "wrong_or_unparsed:unparsed_model_output": 7
+      }
+    },
+    "graphwalks": {
+      "n_roots": 21,
+      "int4_exact": 2,
+      "annotogre_exact": 3,
+      "models_agree": 0,
+      "models_disagree": 6,
+      "both_wrong_majority_trap": 0,
+      "cleared_count": 0,
+      "uncertain_count": 21,
+      "reason_counts": {
+        "int4_vs_annotogre_disagreement": 6,
+        "unparsed_model_output": 15
+      },
+      "stratum_breakdown": {
+        "unanimous_exact_ctrl:int4_vs_annotogre_disagreement": 1,
+        "unanimous_exact_ctrl:unparsed_model_output": 1,
+        "wrong_or_partial:int4_vs_annotogre_disagreement": 5,
+        "wrong_or_partial:unparsed_model_output": 14
+      }
+    }
+  },
+  "artifact_sha256": {
+    "cleared_annotations.jsonl": "9835ce322753e18da79b4df4afb27e2f0a567408c365e9208d14131035f184c5",
+    "uncertain_and_disagreement.jsonl": "4eb8dfb5f40026f2e891ecd2314912f80810e534e145f0b82fd1c7459508f410",
+    "both_wrong_majority_trap.jsonl": "341bedd37f0f7472eaed56c4267e61c3f647bf9ee3f6e1c99a3b7d7e376c7b1a"
+  },
+  "panel_sha256": "389874355a387ad71c9aa219f8fbec22494cc67284c91eae010a7a0b700483c9",
+  "summary_sha256": "a18d1803f0b156f0c212d8627e17d08c813090fd5aa2f14ca3b64833e420db79"
+}
