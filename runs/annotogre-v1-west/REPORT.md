@@ -2,10 +2,10 @@
 
 **Date (UTC):** `2026-12-25`  
 **Billing:** `$0.00` verified pre/post across training and all evaluations (`0` retries, `0` quota errors, non-ZDR gate ON).  
-**Adapter fleet (distinct roles — do not replace `DataOgre v3`):**
-- **`DataOgre v3` (`dataogre_v3 @ 0.2`)** — general multi-step incumbent (`tinker://5ce9043c-592a-5266-8d62-16c6794a7271:train:0/sampler_weights/data-ogre-03-budgeted-grpo-r32-final`)
-- **`DistillOgre` (`distillogre @ 0.0`)** — fast refusal / `DCA` tag / `thematic` specialist (`tinker://76e07f36-507e-528d-8ec3-82eb2cbea3b0:train:0/sampler_weights/data-ogre-04-west-r32-final`)
-- **`AnnotOgre v1` (`annotogre_v1 @ 0.0`)** — fast dataset-quality / annotation / custody / symmetric-swap specialist (`tinker://47238b65-758b-5346-8bd6-d18fed8eba4e:train:0/sampler_weights/annotogre-v1-west-r32-final`, state `tinker://47238b65-758b-5346-8bd6-d18fed8eba4e:train:0/weights/annotogre-v1-west-r32-state`)
+**Adapter fleet (banked roles — do not select on `459 vs 461` overall; `V3` clears `12/13` floors, `AnnotOgre` clears `11/13`):**
+- **`DataOgre v3` (`dataogre_v3 @ 0.2`)** — banked incumbent for **deliberative judgment** (`tinker://5ce9043c-592a-5266-8d62-16c6794a7271:train:0/sampler_weights/data-ogre-03-budgeted-grpo-r32-final`)
+- **`AnnotOgre v1` (`annotogre_v1 @ 0.0`)** — banked specialist for **annotation & custody** (`tinker://47238b65-758b-5346-8bd6-d18fed8eba4e:train:0/sampler_weights/annotogre-v1-west-r32-final`, state `tinker://47238b65-758b-5346-8bd6-d18fed8eba4e:train:0/weights/annotogre-v1-west-r32-state`)
+- **`DistillOgre` (`distillogre @ 0.0`)** — banked fast refusal / `DCA` tag / `thematic` option (`tinker://76e07f36-507e-528d-8ec3-82eb2cbea3b0:train:0/sampler_weights/data-ogre-04-west-r32-final`)
 
 ---
 
@@ -61,8 +61,9 @@
 
 ## Tinker Cleanup & `ogre-policy` Google Drive Offload
 - **Deleted `23` legacy `data-ogre-01-*` / `data-ogre-offline-preferences` / `data-ogre-distilled` training states** (`~25.04 GB`).
-- **Offloaded all `3` `ogre-policy` PEFT checkpoints** (`save_weights_external` → `get_external_weights_urls` → `.tar` → Drive folder `tinker-checkpoints-offload`, ID `1KBoxhDulLyLj-XhIrcR6vLc8Pfq2cFrK` → exact byte-size verified → local removed → deleted from Tinker):
-  - `ogre-policy-s27-u32.tar` → `16ArfFE3vQxkjDf5f-qXl1T14_u0NnIyC` (`364,677,120` B, `sha256: 13d2841db706ceee...`)
-  - `ogre-policy-s53-u32.tar` → `1tbGbzCKlY7ECZ6nGd1LNNeVhJR_54074` (`364,677,120` B, `sha256: f85ffc42b31736f9...`)
-  - `ogre-policy-s91-u32.tar` → `11eShVDWdNFA4hlhHV98DDxKZiay4Mqmt` (`364,677,120` B, `sha256: 1046d6a53394dde8...`)
+- **Offloaded all `3` `ogre-policy` PEFT checkpoints** (`save_weights_external` → `get_external_weights_urls` → `.tar` → Drive folder `tinker-checkpoints-offload`, ID `1KBoxhDulLyLj-XhIrcR6vLc8Pfq2cFrK` → deleted from Tinker → **restore-verified from Drive by full SHA-256 + tar members**, local temp removed):
+  - `ogre-policy-s27-u32.tar` → `16ArfFE3vQxkjDf5f-qXl1T14_u0NnIyC` (`364,677,120` B, `sha256: 13d2841db706ceeec5c2a83ab4d6cc3e77f065c8d6943e8dc7f04b92bfa1303b`, `adapter_config.json` `933` B + `adapter_model.safetensors` `364,666,962` B)
+  - `ogre-policy-s53-u32.tar` → `1tbGbzCKlY7ECZ6nGd1LNNeVhJR_54074` (`364,677,120` B, `sha256: f85ffc42b31736f93efef0a12507a62ff39a23ef5d900c928ffd1d0b77039fff`, `adapter_config.json` `933` B + `adapter_model.safetensors` `364,666,962` B)
+  - `ogre-policy-s91-u32.tar` → `11eShVDWdNFA4hlhHV98DDxKZiay4Mqmt` (`364,677,120` B, `sha256: 1046d6a53394dde80d2206b1b131b9af4a2953b34820ebce461c7976cb09cfba`, `adapter_config.json` `933` B + `adapter_model.safetensors` `364,666,962` B)
+- **Deletion gate:** No further Tinker checkpoint deletions without first verifying a full Drive restore by SHA-256 + archive member integrity (archive size alone never suffices).
 - **Storage freed:** `99 / 98.85 GiB` → `73 / 77.83 GB` before saving `AnnotOgre v1` (all 7 protected checkpoints confirmed `OK`).

@@ -80,7 +80,8 @@ ANNOTOGRE_V1_PIN = {
     "train_supervised_tokens": 174724,
     "recommended_reasoning_effort": 0.0,
     "eval_receipt": "runs/annotogre-v1-west/REPORT.md",
-    "status": "active_annotation_specialist_keep_dataogre_v3_incumbent",
+    "selection_note": "Banked at effort=0.0 for annotation/custody (DCA 83.3% @ 20.1k tok, DB ev 0.867 @ 47.8 tok, symmetric swap 16:18); keep dataogre_v3 @ 0.2 for deliberative judgment (12/13 vs 11/13 floors).",
+    "status": "banked_annotation_custody_specialist_keep_dataogre_v3_incumbent",
 }
 
 INKLING_TOKENIZER_PIN = {
