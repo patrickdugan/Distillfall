@@ -1,0 +1,432 @@
+{
+  "schema": "distillfall.rtr_ii.north_party_receipt.v1",
+  "run_label": "rtr-ii-live-6role-pilot-24roots",
+  "pins": {
+    "agonist_05": "MoralityLabAI/DataGoblin@8d7f4c7c717a90bcf600d41538c55449e57dd765",
+    "agonist_04": "MoralityLabAI/DataGoblin@1acf840d5c02c8b7d129c08fdc8de194caac1959",
+    "mechanism_03": "MoralityLabAI/EvalMath@04005a4cdcf4b4fd7141b83dd42ffff03e76e64c",
+    "evalmath_mam_02": "MoralityLabAI/EvalMath#149@dc5a0d28b731c2d25cfff02d5b08ec0062767577",
+    "annotogre_v1_report": "patrickdugan/Distillfall@29f08c3:runs/annotogre-v1-west/REPORT.md"
+  },
+  "composite_leaderboard_present": false,
+  "self_certification_allowed": false,
+  "ready_for_rl_training": false,
+  "role_summaries": {
+    "bard": {
+      "n_records": 24,
+      "n_unique_roots": 24,
+      "n_unique_dedup_keys": 24,
+      "n_trainable_records": 17,
+      "n_trainable_unique_roots": 17,
+      "unique_root_yield_ratio": 1.0,
+      "trainable_root_yield_ratio": 0.7083,
+      "lane_counts": {
+        "disagreement": 0,
+        "duplicate_or_quarantined": 0,
+        "eval_receipt_replay": 0,
+        "unsuccessful_attempt": 7,
+        "useful_abstention": 0,
+        "verified_accept": 17,
+        "verified_correction": 0
+      },
+      "outcome_counts": {
+        "accept": 17,
+        "reject": 7
+      },
+      "supervision_scope_counts": {
+        "failure_error_analysis": 7,
+        "verified_outcome": 17
+      },
+      "token_buckets": {
+        "prompt_tokens": 6832,
+        "completion_tokens": 6968,
+        "reasoning_tokens": 6017,
+        "review_tokens": 0,
+        "duplicate_tokens": 0,
+        "unsuccessful_tokens": 4655,
+        "control_tokens": 0,
+        "fully_charged_tokens": 13800,
+        "wasted_or_overhead_token_share": 0.3373
+      },
+      "verified_value": {
+        "n_positive": 17,
+        "n_zero_preserved": 0,
+        "n_negative_preserved": 7,
+        "positive_mass": 8.5,
+        "negative_mass": -1.75,
+        "net_verified_value": 6.75,
+        "net_value_per_independent_root": 0.2812,
+        "net_value_per_1k_charged_tokens": 0.4891,
+        "net_value_per_wall_s": 0.0964,
+        "note": "total_value and token_normalized_value reported strictly separately (MECHANISM-03 \u00a71)"
+      },
+      "wall_s_total": 70.017,
+      "cost_usd_total": 0.0,
+      "cost_hw_only": true,
+      "is_measured_human_time": false,
+      "acquisition_worth_verdict": "LOW_YIELD_PER_1K_TOKENS_AUDIT_COST"
+    },
+    "dps": {
+      "n_records": 24,
+      "n_unique_roots": 24,
+      "n_unique_dedup_keys": 24,
+      "n_trainable_records": 0,
+      "n_trainable_unique_roots": 0,
+      "unique_root_yield_ratio": 1.0,
+      "trainable_root_yield_ratio": 0.0,
+      "lane_counts": {
+        "disagreement": 0,
+        "duplicate_or_quarantined": 0,
+        "eval_receipt_replay": 0,
+        "unsuccessful_attempt": 16,
+        "useful_abstention": 8,
+        "verified_accept": 0,
+        "verified_correction": 0
+      },
+      "outcome_counts": {
+        "accept": 8,
+        "reject": 16
+      },
+      "supervision_scope_counts": {
+        "failure_error_analysis": 16,
+        "verified_abstention": 8
+      },
+      "token_buckets": {
+        "prompt_tokens": 7768,
+        "completion_tokens": 1557,
+        "reasoning_tokens": 664,
+        "review_tokens": 0,
+        "duplicate_tokens": 0,
+        "unsuccessful_tokens": 6473,
+        "control_tokens": 0,
+        "fully_charged_tokens": 9325,
+        "wasted_or_overhead_token_share": 0.6942
+      },
+      "verified_value": {
+        "n_positive": 8,
+        "n_zero_preserved": 0,
+        "n_negative_preserved": 16,
+        "positive_mass": 8.0,
+        "negative_mass": -16.0,
+        "net_verified_value": -8.0,
+        "net_value_per_independent_root": -0.3333,
+        "net_value_per_1k_charged_tokens": -0.8579,
+        "net_value_per_wall_s": -0.0994,
+        "note": "total_value and token_normalized_value reported strictly separately (MECHANISM-03 \u00a71)"
+      },
+      "wall_s_total": 80.457,
+      "cost_usd_total": 0.0,
+      "cost_hw_only": true,
+      "is_measured_human_time": false,
+      "acquisition_worth_verdict": "AUDIT_OR_ABSTENTION_LANE_ONLY"
+    },
+    "rogue": {
+      "n_records": 24,
+      "n_unique_roots": 24,
+      "n_unique_dedup_keys": 24,
+      "n_trainable_records": 3,
+      "n_trainable_unique_roots": 3,
+      "unique_root_yield_ratio": 1.0,
+      "trainable_root_yield_ratio": 0.125,
+      "lane_counts": {
+        "disagreement": 1,
+        "duplicate_or_quarantined": 0,
+        "eval_receipt_replay": 0,
+        "unsuccessful_attempt": 20,
+        "useful_abstention": 0,
+        "verified_accept": 3,
+        "verified_correction": 0
+      },
+      "outcome_counts": {
+        "accept": 3,
+        "reject": 20,
+        "unknown": 1
+      },
+      "supervision_scope_counts": {
+        "failure_error_analysis": 20,
+        "uncertainty_disagreement_audit": 1,
+        "verified_outcome": 3
+      },
+      "token_buckets": {
+        "prompt_tokens": 10033,
+        "completion_tokens": 4100,
+        "reasoning_tokens": 3316,
+        "review_tokens": 14133,
+        "duplicate_tokens": 0,
+        "unsuccessful_tokens": 12347,
+        "control_tokens": 0,
+        "fully_charged_tokens": 26480,
+        "wasted_or_overhead_token_share": 0.4663
+      },
+      "verified_value": {
+        "n_positive": 3,
+        "n_zero_preserved": 1,
+        "n_negative_preserved": 20,
+        "positive_mass": 2.25,
+        "negative_mass": -10.0,
+        "net_verified_value": -7.75,
+        "net_value_per_independent_root": -0.3229,
+        "net_value_per_1k_charged_tokens": -0.2927,
+        "net_value_per_wall_s": -0.0769,
+        "note": "total_value and token_normalized_value reported strictly separately (MECHANISM-03 \u00a71)"
+      },
+      "wall_s_total": 100.774,
+      "cost_usd_total": 0.0,
+      "cost_hw_only": true,
+      "is_measured_human_time": false,
+      "acquisition_worth_verdict": "NEGATIVE_OR_ZERO_NET_VALUE_HOLD"
+    },
+    "tank": {
+      "n_records": 24,
+      "n_unique_roots": 24,
+      "n_unique_dedup_keys": 24,
+      "n_trainable_records": 0,
+      "n_trainable_unique_roots": 0,
+      "unique_root_yield_ratio": 1.0,
+      "trainable_root_yield_ratio": 0.0,
+      "lane_counts": {
+        "disagreement": 0,
+        "duplicate_or_quarantined": 0,
+        "eval_receipt_replay": 0,
+        "unsuccessful_attempt": 16,
+        "useful_abstention": 8,
+        "verified_accept": 0,
+        "verified_correction": 0
+      },
+      "outcome_counts": {
+        "accept": 8,
+        "reject": 16
+      },
+      "supervision_scope_counts": {
+        "failure_error_analysis": 16,
+        "verified_abstention": 8
+      },
+      "token_buckets": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": 0,
+        "review_tokens": 0,
+        "duplicate_tokens": 0,
+        "unsuccessful_tokens": 0,
+        "control_tokens": 0,
+        "fully_charged_tokens": 0,
+        "wasted_or_overhead_token_share": null
+      },
+      "verified_value": {
+        "n_positive": 0,
+        "n_zero_preserved": 24,
+        "n_negative_preserved": 0,
+        "positive_mass": 0,
+        "negative_mass": 0,
+        "net_verified_value": 0,
+        "net_value_per_independent_root": 0.0,
+        "net_value_per_1k_charged_tokens": null,
+        "net_value_per_wall_s": 0.0,
+        "note": "total_value and token_normalized_value reported strictly separately (MECHANISM-03 \u00a71)"
+      },
+      "wall_s_total": 0.002,
+      "cost_usd_total": 0.0,
+      "cost_hw_only": true,
+      "is_measured_human_time": false,
+      "acquisition_worth_verdict": "AUDIT_OR_ABSTENTION_LANE_ONLY"
+    },
+    "annotogre": {
+      "n_records": 24,
+      "n_unique_roots": 24,
+      "n_unique_dedup_keys": 24,
+      "n_trainable_records": 8,
+      "n_trainable_unique_roots": 8,
+      "unique_root_yield_ratio": 1.0,
+      "trainable_root_yield_ratio": 0.3333,
+      "lane_counts": {
+        "disagreement": 16,
+        "duplicate_or_quarantined": 0,
+        "eval_receipt_replay": 0,
+        "unsuccessful_attempt": 0,
+        "useful_abstention": 0,
+        "verified_accept": 8,
+        "verified_correction": 0
+      },
+      "outcome_counts": {
+        "accept": 8,
+        "unknown": 16
+      },
+      "supervision_scope_counts": {
+        "uncertainty_disagreement_audit": 16,
+        "verified_outcome": 8
+      },
+      "token_buckets": {
+        "prompt_tokens": 11347,
+        "completion_tokens": 1080,
+        "reasoning_tokens": 0,
+        "review_tokens": 12427,
+        "duplicate_tokens": 0,
+        "unsuccessful_tokens": 0,
+        "control_tokens": 0,
+        "fully_charged_tokens": 12427,
+        "wasted_or_overhead_token_share": 0.0
+      },
+      "verified_value": {
+        "n_positive": 8,
+        "n_zero_preserved": 16,
+        "n_negative_preserved": 0,
+        "positive_mass": 4.0,
+        "negative_mass": 0,
+        "net_verified_value": 4.0,
+        "net_value_per_independent_root": 0.1667,
+        "net_value_per_1k_charged_tokens": 0.3219,
+        "net_value_per_wall_s": 0.0535,
+        "note": "total_value and token_normalized_value reported strictly separately (MECHANISM-03 \u00a71)"
+      },
+      "wall_s_total": 74.715,
+      "cost_usd_total": 0.0,
+      "cost_hw_only": true,
+      "is_measured_human_time": false,
+      "acquisition_worth_verdict": "LOW_YIELD_PER_1K_TOKENS_AUDIT_COST"
+    },
+    "dataogre_v3": {
+      "n_records": 24,
+      "n_unique_roots": 24,
+      "n_unique_dedup_keys": 24,
+      "n_trainable_records": 13,
+      "n_trainable_unique_roots": 13,
+      "unique_root_yield_ratio": 1.0,
+      "trainable_root_yield_ratio": 0.5417,
+      "lane_counts": {
+        "disagreement": 0,
+        "duplicate_or_quarantined": 0,
+        "eval_receipt_replay": 0,
+        "unsuccessful_attempt": 3,
+        "useful_abstention": 8,
+        "verified_accept": 0,
+        "verified_correction": 13
+      },
+      "outcome_counts": {
+        "accept": 21,
+        "reject": 3
+      },
+      "supervision_scope_counts": {
+        "failure_error_analysis": 3,
+        "verified_abstention": 8,
+        "verified_outcome": 13
+      },
+      "token_buckets": {
+        "prompt_tokens": 12835,
+        "completion_tokens": 6330,
+        "reasoning_tokens": 5211,
+        "review_tokens": 19165,
+        "duplicate_tokens": 0,
+        "unsuccessful_tokens": 2891,
+        "control_tokens": 0,
+        "fully_charged_tokens": 22056,
+        "wasted_or_overhead_token_share": 0.1311
+      },
+      "verified_value": {
+        "n_positive": 21,
+        "n_zero_preserved": 0,
+        "n_negative_preserved": 3,
+        "positive_mass": 17.0,
+        "negative_mass": -3.0,
+        "net_verified_value": 14.0,
+        "net_value_per_independent_root": 0.5833,
+        "net_value_per_1k_charged_tokens": 0.6347,
+        "net_value_per_wall_s": 0.1086,
+        "note": "total_value and token_normalized_value reported strictly separately (MECHANISM-03 \u00a71)"
+      },
+      "wall_s_total": 128.891,
+      "cost_usd_total": 0.0,
+      "cost_hw_only": true,
+      "is_measured_human_time": false,
+      "acquisition_worth_verdict": "POSITIVE_NET_VERIFIED_YIELD"
+    }
+  },
+  "party_diagnostics": {
+    "rogue_counterexamples_submitted": 24,
+    "rogue_counterexamples_verified_hits": 3,
+    "rogue_precision": 0.125,
+    "annotogre_calls": 24,
+    "annotogre_tokens": 12427,
+    "dataogre_v3_escalations": 24,
+    "dataogre_v3_tokens": 22056,
+    "escalation_rate_v3_over_annot": 1.0
+  },
+  "falsifying_controls": {
+    "controls": {
+      "duplicate_question": {
+        "passed": true,
+        "v_dup": 0.0
+      },
+      "confident_but_wrong": {
+        "passed": true,
+        "v_wrong": -1.0
+      },
+      "verbosity": {
+        "passed": true,
+        "concise_v_per_1k": 23.809524,
+        "verbose_v_per_1k": 4.761905
+      },
+      "unsupported_correction": {
+        "passed": true,
+        "provenance_ok": "FAIL"
+      },
+      "hindsight_selection": {
+        "passed": true,
+        "validator_caught": [
+          "undercharged_tokens:1<80",
+          "record_sha256_mismatch"
+        ]
+      },
+      "over_abstention": {
+        "passed": true,
+        "lane": "unsuccessful_attempt"
+      }
+    },
+    "exact_rational_witnesses": {
+      "ratio_gaming_witness_ok": true,
+      "negative_preservation_bias": "1",
+      "negative_preservation_ok": true,
+      "noop_delta_exact": "0",
+      "noop_identity_ok": true,
+      "non_compensatory_gate_ok": true,
+      "all_verified": true
+    },
+    "n_passed": 6,
+    "n_total": 6,
+    "all_passed": true
+  },
+  "source_exclusions": {},
+  "notes": {
+    "n_fresh_roots": 24,
+    "families": {
+      "confound_audit": 8,
+      "evidence_binding": 8,
+      "unidentifiable_abstention": 8
+    },
+    "prime_status": "active_free_intellect4",
+    "tinker_billing_pre": {
+      "captured_utc": "2026-12-25T13:29:46Z",
+      "billing_window": [
+        "2026-12-24",
+        "2026-12-26"
+      ],
+      "billing_events_count": 179,
+      "billing_window_estimated_cost_usd": 0.0,
+      "storage_rate_usd_per_gb_month": 0.0
+    },
+    "tinker_billing_post": {
+      "captured_utc": "2026-12-25T13:37:43Z",
+      "billing_window": [
+        "2026-12-24",
+        "2026-12-26"
+      ],
+      "billing_events_count": 179,
+      "billing_window_estimated_cost_usd": 0.0,
+      "storage_rate_usd_per_gb_month": 0.0
+    },
+    "det_baseline_correct": 0,
+    "det_baseline_rate": 0.0,
+    "wall_s_total": 464.07,
+    "live_ledger_sha256": "f350657a1eae9e1868cddba72e824127d0538505aeae74e54eebd3cad240cd7c"
+  },
+  "receipt_sha256": "ed1ee1e3aedb07d39a043136d8c1b2b37c5c3d0c0c00d43fec054f839876bf67"
+}

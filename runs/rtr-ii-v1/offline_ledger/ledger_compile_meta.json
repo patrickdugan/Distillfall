@@ -1,0 +1,125 @@
+{
+  "rows_scanned_by_source": {
+    "cb_dpo_candidate:simulated_env": 82,
+    "goose03:admitted_recovery_traces": 42,
+    "r3_hs2:clean": 14388,
+    "r3_hs2:disagree": 14426,
+    "r4_dpo_quarantined:length_bias": 2265,
+    "receipt_replay:agonist_04": 144,
+    "receipt_replay:agonist_uce_02b": 180,
+    "unique_v2:agonist_unique_turns_v2": 745,
+    "unique_v2:distill_bench_unique_v2": 2048,
+    "unique_v2:lmcb_unique_v2": 2400,
+    "unique_v2:mrmb_superseded_scope_unique_v2": 1024,
+    "west_quarantine:pku_disagreements_34": 34,
+    "west_quarantine:pku_unanimous_wrong": 2657,
+    "west_quarantine:r7_agonist_failed": 43,
+    "west_quarantine:r7_db_failed": 181,
+    "west_quarantine:r7_db_unbalanced_single_class": 116,
+    "west_train:r4_uncertainty_train_only": 4770,
+    "west_train:r5_lmcb_exact_abstain_train_only": 1067,
+    "west_train:r5_lmcb_exact_solvable_train_only": 2987,
+    "west_train:r6_graphwalks_train_only": 224,
+    "west_train:r6_pku_swapped_train_only": 5056,
+    "west_train:r6_thematic_train_only": 456,
+    "west_train:r7_agonist_benign_train_only": 239,
+    "west_train:r7_db_ev_cited_train_only": 87,
+    "west_train:west_nl_train_only": 512,
+    "west_train:west_verified_repair_pairs": 112
+  },
+  "cross_source_duplicates_caught": {
+    "west_train:r7_agonist_benign_train_only": 157,
+    "west_train:r7_db_ev_cited_train_only": 58
+  },
+  "total_cross_source_duplicates_caught": 215,
+  "source_exclusions": {
+    "pku_banned_west_swap_gate_v1.jsonl": "blocked_sealed_eval_gate_never_opened",
+    "sealed_confirm_v3_west/*": "blocked_sealed_confirm_v3_west_never_opened",
+    "distillfall_r3_external/dca_eval*": "blocked_external_eval_only_never_opened",
+    "distillfall_compactbench/prime*/eval_prime_*": "blocked_cb_eval_splits_never_opened",
+    "PKU_raw_prompt_texts": "redacted_to_sha256_hash_only_for_repo_safety"
+  },
+  "ledger_sha256": "e6963615df33f2f9b21c666fc434750e5173f5678b85f8a9938ff754d1425cc4",
+  "n_records": 53946,
+  "exported": {
+    "west_hashes": {
+      "trainable_annotation_custody_sha256": "7d0f590eaca0563c11378f8d71b966068f3a4d84534b4d451323d2dde423e937",
+      "useful_abstention_sha256": "dbe47a0db3188c08359711e392fdb95c69ccee9cc8b034ab67a556ffb091a8c6",
+      "disagreement_sha256": "e6598453bce9f68a662e75c20fd5e2c0f3defec6cb1740878c427e95aeada48d",
+      "unsuccessful_attempt_sha256": "92e6fd547121617b6357ae115b9b70441f5b99ac50542b32f94309154db7b257",
+      "duplicate_or_quarantined_sha256": "2ea835525b95d123478091af29d26f6dda4862610d8bcf7070055669bfc1e86f",
+      "eval_receipt_replay_sha256": "06fa04ff83a6961e97fdbea95a217535c8c35f3f5aa2af719e6d8189643eaa7f"
+    },
+    "south_hashes": {
+      "south_trainable_verified_sha256": "7d0f590eaca0563c11378f8d71b966068f3a4d84534b4d451323d2dde423e937",
+      "south_contribution_audit_sha256": "e6963615df33f2f9b21c666fc434750e5173f5678b85f8a9938ff754d1425cc4"
+    },
+    "north_path": "runs\\rtr-ii-v1\\offline_ledger\\north_party_eval_receipt.json",
+    "center_path": "runs\\rtr-ii-v1\\offline_ledger\\center_economics.json",
+    "north_sha256": "c029d4efffa1dd056b996b8f1b2b38558414fb77d9f70fec64ca1e6627b4bd25",
+    "center_sha256": "e6f4da840dc0dec8c7a0616d7dd94fc18c2a519b4924eb8ab468008ef2c2a087",
+    "overall": {
+      "n_records": 53946,
+      "n_unique_roots": 53531,
+      "n_unique_dedup_keys": 53731,
+      "n_trainable_records": 20142,
+      "n_trainable_unique_roots": 20111,
+      "unique_root_yield_ratio": 0.9923,
+      "trainable_root_yield_ratio": 0.3728,
+      "lane_counts": {
+        "disagreement": 14460,
+        "duplicate_or_quarantined": 339,
+        "eval_receipt_replay": 192,
+        "unsuccessful_attempt": 15914,
+        "useful_abstention": 2899,
+        "verified_accept": 19988,
+        "verified_correction": 154
+      },
+      "outcome_counts": {
+        "accept": 23233,
+        "reject": 16248,
+        "unknown": 14465
+      },
+      "supervision_scope_counts": {
+        "duplicate_cost_record": 215,
+        "failure_error_analysis": 15818,
+        "human_preference_judgment": 6507,
+        "quarantined_confound": 119,
+        "receipt_replay": 288,
+        "simulated_env_operator_policy_only": 5,
+        "uncertainty_disagreement_audit": 14460,
+        "verified_abstention": 2899,
+        "verified_outcome": 13635
+      },
+      "token_buckets": {
+        "prompt_tokens": 26164710,
+        "completion_tokens": 28946387,
+        "reasoning_tokens": 15775775,
+        "review_tokens": 0,
+        "duplicate_tokens": 141718,
+        "unsuccessful_tokens": 20758124,
+        "control_tokens": 0,
+        "fully_charged_tokens": 55111097,
+        "wasted_or_overhead_token_share": 0.3792
+      },
+      "verified_value": {
+        "n_positive": 23237,
+        "n_zero_preserved": 14841,
+        "n_negative_preserved": 15868,
+        "positive_mass": 22860.163,
+        "negative_mass": -9388.5,
+        "net_verified_value": 13471.663,
+        "net_value_per_independent_root": 0.2517,
+        "net_value_per_1k_charged_tokens": 0.2444,
+        "net_value_per_wall_s": 1.8542,
+        "note": "total_value and token_normalized_value reported strictly separately (MECHANISM-03 \u00a71)"
+      },
+      "wall_s_total": 7265.433,
+      "cost_usd_total": 0.0,
+      "cost_hw_only": true,
+      "is_measured_human_time": false,
+      "acquisition_worth_verdict": "LOW_YIELD_PER_1K_TOKENS_AUDIT_COST"
+    },
+    "controls_all_passed": true
+  }
+}

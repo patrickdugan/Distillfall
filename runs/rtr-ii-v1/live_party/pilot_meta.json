@@ -1,0 +1,109 @@
+{
+  "n_fresh_roots": 24,
+  "families": {
+    "confound_audit": 8,
+    "evidence_binding": 8,
+    "unidentifiable_abstention": 8
+  },
+  "prime_status": "active_free_intellect4",
+  "tinker_billing_pre": {
+    "captured_utc": "2026-12-25T13:29:46Z",
+    "billing_window": [
+      "2026-12-24",
+      "2026-12-26"
+    ],
+    "billing_events_count": 179,
+    "billing_window_estimated_cost_usd": 0.0,
+    "storage_rate_usd_per_gb_month": 0.0
+  },
+  "tinker_billing_post": {
+    "captured_utc": "2026-12-25T13:37:43Z",
+    "billing_window": [
+      "2026-12-24",
+      "2026-12-26"
+    ],
+    "billing_events_count": 179,
+    "billing_window_estimated_cost_usd": 0.0,
+    "storage_rate_usd_per_gb_month": 0.0
+  },
+  "det_baseline_correct": 0,
+  "det_baseline_rate": 0.0,
+  "wall_s_total": 464.07,
+  "live_ledger_sha256": "f350657a1eae9e1868cddba72e824127d0538505aeae74e54eebd3cad240cd7c",
+  "exported": {
+    "west_hashes": {
+      "trainable_annotation_custody_sha256": "2d217c135ea408db387bfda0a109326fbdb76eda6f0cb02f2c0e780985d4c1a5",
+      "useful_abstention_sha256": "941b5a206a9850b1124eba5285c43ef1334f1f5816b566f917ead4231837e060",
+      "disagreement_sha256": "bcb7dbec4212ab5db14c984afe3e170c696f1afeea8146a82e24f89db6fa9166",
+      "unsuccessful_attempt_sha256": "92fffed5ceb4d6f6fcfef9f874c3ee25538fdb17ed74ad8031fad19a077a7824",
+      "duplicate_or_quarantined_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "eval_receipt_replay_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "south_hashes": {
+      "south_trainable_verified_sha256": "2d217c135ea408db387bfda0a109326fbdb76eda6f0cb02f2c0e780985d4c1a5",
+      "south_contribution_audit_sha256": "f350657a1eae9e1868cddba72e824127d0538505aeae74e54eebd3cad240cd7c"
+    },
+    "north_path": "runs\\rtr-ii-v1\\live_party\\north_party_eval_receipt.json",
+    "center_path": "runs\\rtr-ii-v1\\live_party\\center_economics.json",
+    "north_sha256": "ed1ee1e3aedb07d39a043136d8c1b2b37c5c3d0c0c00d43fec054f839876bf67",
+    "center_sha256": "30f8637a8b47e5a63bf585602f99b81a307ac49d33a1a78da2cc0a536082fa5f",
+    "overall": {
+      "n_records": 144,
+      "n_unique_roots": 24,
+      "n_unique_dedup_keys": 144,
+      "n_trainable_records": 41,
+      "n_trainable_unique_roots": 23,
+      "unique_root_yield_ratio": 0.1667,
+      "trainable_root_yield_ratio": 0.1597,
+      "lane_counts": {
+        "disagreement": 17,
+        "duplicate_or_quarantined": 0,
+        "eval_receipt_replay": 0,
+        "unsuccessful_attempt": 62,
+        "useful_abstention": 24,
+        "verified_accept": 28,
+        "verified_correction": 13
+      },
+      "outcome_counts": {
+        "accept": 65,
+        "reject": 62,
+        "unknown": 17
+      },
+      "supervision_scope_counts": {
+        "failure_error_analysis": 62,
+        "uncertainty_disagreement_audit": 17,
+        "verified_abstention": 24,
+        "verified_outcome": 41
+      },
+      "token_buckets": {
+        "prompt_tokens": 48815,
+        "completion_tokens": 20035,
+        "reasoning_tokens": 15208,
+        "review_tokens": 45725,
+        "duplicate_tokens": 0,
+        "unsuccessful_tokens": 26366,
+        "control_tokens": 0,
+        "fully_charged_tokens": 84088,
+        "wasted_or_overhead_token_share": 0.3136
+      },
+      "verified_value": {
+        "n_positive": 57,
+        "n_zero_preserved": 41,
+        "n_negative_preserved": 46,
+        "positive_mass": 39.75,
+        "negative_mass": -30.75,
+        "net_verified_value": 9.0,
+        "net_value_per_independent_root": 0.375,
+        "net_value_per_1k_charged_tokens": 0.107,
+        "net_value_per_wall_s": 0.0198,
+        "note": "total_value and token_normalized_value reported strictly separately (MECHANISM-03 \u00a71)"
+      },
+      "wall_s_total": 454.856,
+      "cost_usd_total": 0.0,
+      "cost_hw_only": true,
+      "is_measured_human_time": false,
+      "acquisition_worth_verdict": "LOW_YIELD_PER_1K_TOKENS_AUDIT_COST"
+    },
+    "controls_all_passed": true
+  }
+}

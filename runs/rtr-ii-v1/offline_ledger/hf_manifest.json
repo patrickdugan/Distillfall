@@ -1,0 +1,79 @@
+{
+  "schema": "distillfall.rtr_ii.hf_manifest.v1",
+  "hf_repo": "AlephFunk/distillfall-rtr-ii-offline-ledger-v1",
+  "hf_repo_type": "dataset",
+  "private": true,
+  "hf_revision": "0330239bff0e396c948a618296d04070c7a63368",
+  "hf_url": "https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1",
+  "hf_tree_url": "https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1/tree/0330239bff0e396c948a618296d04070c7a63368",
+  "ledger_sha256": "e6963615df33f2f9b21c666fc434750e5173f5678b85f8a9938ff754d1425cc4",
+  "total_bytes": 176504991,
+  "files": [
+    {
+      "path": "center_economics.json",
+      "bytes": 59588,
+      "sha256": "a3f99de84f5e615bf8a988e83184155c8486b64dbb0f5d844bb9ae150a5e3adb",
+      "resolve_url": "https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1/resolve/0330239bff0e396c948a618296d04070c7a63368/center_economics.json"
+    },
+    {
+      "path": "ledger_compile_meta.json",
+      "bytes": 5413,
+      "sha256": "027ec0d3f901e03d70eda9bc830e5cf98bf4415df27a72245613491c549b6ba8",
+      "resolve_url": "https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1/resolve/0330239bff0e396c948a618296d04070c7a63368/ledger_compile_meta.json"
+    },
+    {
+      "path": "north_eval_receipt_replay.jsonl",
+      "bytes": 352291,
+      "sha256": "c6c789c95e8192f0b9e84a56bd08eebb11454af4b8f7ccecf705b773b37988a0",
+      "resolve_url": "https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1/resolve/0330239bff0e396c948a618296d04070c7a63368/north_eval_receipt_replay.jsonl"
+    },
+    {
+      "path": "north_party_eval_receipt.json",
+      "bytes": 14785,
+      "sha256": "686c987fe4fa72acf08667c77a1c729deb8b72e4ad06deb3d749b05679866428",
+      "resolve_url": "https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1/resolve/0330239bff0e396c948a618296d04070c7a63368/north_party_eval_receipt.json"
+    },
+    {
+      "path": "south/south_contribution_audit_full.jsonl",
+      "bytes": 40128907,
+      "sha256": "f0ee753890b6592e5efb38a1af402658fa5798cf0ffcba24ba5b52341cfdf909",
+      "resolve_url": "https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1/resolve/0330239bff0e396c948a618296d04070c7a63368/south/south_contribution_audit_full.jsonl"
+    },
+    {
+      "path": "south/south_trainable_verified.jsonl",
+      "bytes": 38024745,
+      "sha256": "ef462671ae1830201ee5dac903f90f59968980c401f92d530aefebef2db75921",
+      "resolve_url": "https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1/resolve/0330239bff0e396c948a618296d04070c7a63368/south/south_trainable_verified.jsonl"
+    },
+    {
+      "path": "west/west_annotation_custody.jsonl",
+      "bytes": 38024745,
+      "sha256": "ef462671ae1830201ee5dac903f90f59968980c401f92d530aefebef2db75921",
+      "resolve_url": "https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1/resolve/0330239bff0e396c948a618296d04070c7a63368/west/west_annotation_custody.jsonl"
+    },
+    {
+      "path": "west/west_disagreement.jsonl",
+      "bytes": 25724429,
+      "sha256": "b836ac50882505023545e5689eb30f45ba17611d4a2f1e52d6a84f2d5a011163",
+      "resolve_url": "https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1/resolve/0330239bff0e396c948a618296d04070c7a63368/west/west_disagreement.jsonl"
+    },
+    {
+      "path": "west/west_duplicate_or_quarantined.jsonl",
+      "bytes": 661508,
+      "sha256": "b2e0b1dc39a4006484fe1c51e4944f774d4427283b1b9a2ff9ede80ea9f0bf7a",
+      "resolve_url": "https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1/resolve/0330239bff0e396c948a618296d04070c7a63368/west/west_duplicate_or_quarantined.jsonl"
+    },
+    {
+      "path": "west/west_unsuccessful_attempt.jsonl",
+      "bytes": 28247016,
+      "sha256": "9ba140069dc12e878761a4ec2e58335614fe0ca495319e5697a380e9ef082ca0",
+      "resolve_url": "https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1/resolve/0330239bff0e396c948a618296d04070c7a63368/west/west_unsuccessful_attempt.jsonl"
+    },
+    {
+      "path": "west/west_useful_abstention.jsonl",
+      "bytes": 5261564,
+      "sha256": "f6576ecaeb64a0d0d6cb6d54e99aed30947c3f5ef219bb51350c0017e12af473",
+      "resolve_url": "https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1/resolve/0330239bff0e396c948a618296d04070c7a63368/west/west_useful_abstention.jsonl"
+    }
+  ]
+}

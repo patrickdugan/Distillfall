@@ -1,0 +1,23 @@
+{
+  "schema": "distillfall.rtr_ii.hash64_redaction_audit.v1",
+  "note": "Read-only post-hoc confound audit of the sealed live_party_ledger.jsonl (original receipt NOT mutated). The non-ZDR sanitizer masked outbound 64-hex document digests to '<HASH64>'; Tank strictly refused to rubber-stamp '<HASH64>' as valid provenance.",
+  "original_live_ledger_sha256": "f350657a1eae9e1868cddba72e824127d0538505aeae74e54eebd3cad240cd7c",
+  "results": {
+    "dps_intellect4_free_low": {
+      "raw_tank_accept": "8/24",
+      "hash64_placeholder_echoed": 16,
+      "semantic_exact_excluding_hash64_field": "24/24",
+      "remaining_failures": {}
+    },
+    "dataogre_v3_effort_0_2": {
+      "raw_tank_accept": "21/24",
+      "hash64_placeholder_echoed": 2,
+      "semantic_exact_excluding_hash64_field": "23/24",
+      "remaining_failures": {
+        "wrong_decision_evidence_or_answer_or_json_parse": 1
+      }
+    }
+  },
+  "annotogre_ontology_note": "On evidence_binding roots, AnnotOgre v1 labeled accepted active-doc citations as 'clean' (candidate-level custody), while the pilot's expected_custody rule checked whether any superseded doc existed in the workspace ('stale_risk'). Both party.py (doc_tag=sha256[:12] outbound, candidate-level stale_used custody) are fixed for future runs.",
+  "headroom_implication": "On these 24 fresh benign synthetic roots, INTELLECT-4-free @ low reached 24/24 semantic exact; do NOT train specialist adapters on this easy synthetic family. Escalate future live party batches to harder multi-step/adversarial train-only roots where DPS leaves >=10 pp unresolved headroom."
+}

@@ -1,0 +1,6 @@
+# >100 MB full JSONL ledger exports are published to private Hugging Face:
+# https://huggingface.co/datasets/AlephFunk/distillfall-rtr-ii-offline-ledger-v1
+# (see hf_manifest.json for exact SHA-256 checksums and canonical resolve URIs)
+west/*.jsonl
+south/*.jsonl
+north_eval_receipt_replay.jsonl
