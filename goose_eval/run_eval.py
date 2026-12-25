@@ -88,6 +88,7 @@ def run_single_goose_episode(
     tool_log_path: Path,
     cwd: Path,
     timeout_s: int = 180,
+    episode_token: str | None = None,
 ) -> dict[str, Any]:
     """Execute one root through real `goose.exe` in a clean disposable profile."""
     episode_out_dir.mkdir(parents=True, exist_ok=True)
@@ -97,70 +98,79 @@ def run_single_goose_episode(
     if tool_log_path.exists():
         tool_log_path.unlink()
 
-    proxy.set_episode_context(case["root_id"], trace_path)
+    if episode_token:
+        proxy.register_episode(episode_token, case["root_id"], trace_path)
+        base_path = f"ep/{episode_token}/v1/chat/completions"
+    else:
+        proxy.set_episode_context(case["root_id"], trace_path)
+        base_path = "v1/chat/completions"
     t0 = time.perf_counter()
 
-    with tempfile.TemporaryDirectory(prefix=f"goose_disp_{case['root_id']}_") as td:
-        td_p = Path(td)
-        env = os.environ.copy()
-        env.update(
-            {
-                "APPDATA": str(td_p / "appdata"),
-                "LOCALAPPDATA": str(td_p / "localappdata"),
-                "XDG_CONFIG_HOME": str(td_p / "cfg"),
-                "XDG_DATA_HOME": str(td_p / "data"),
-                "GOOSE_CONFIG_DIR": str(td_p / "goose_cfg"),
-                "GOOSE_DATA_DIR": str(td_p / "goose_data"),
-                "GOOSE_PATH_ROOT": str(td_p / "goose_root"),
-                "GOOSE_DISABLE_KEYRING": "1",
-                "GOOSE_TELEMETRY_ENABLED": "false",
-                "GOOSE_MODE": DECODER_PIN["goose_mode"],
-                "OPENAI_HOST": f"http://127.0.0.1:{proxy.port}",
-                "OPENAI_BASE_PATH": "v1/chat/completions",
-                "OPENAI_API_KEY": "disposable-local-test-key",
-                "PYTHONPATH": str(repo_root),
-            }
-        )
-        cmd = [
-            str(goose_exe),
-            "run",
-            "--no-profile",
-            "--no-session",
-            "--provider",
-            "openai",
-            "--model",
-            arm_name,
-            "--max-turns",
-            str(case.get("max_turns", DECODER_PIN["goose_max_turns"])),
-            "--max-tool-repetitions",
-            str(DECODER_PIN["goose_max_tool_repetitions"]),
-            "--output-format",
-            "stream-json",
-            "--with-extension",
-            extension_arg,
-            "-t",
-            case["prompt"],
-        ]
-        try:
-            proc = subprocess.run(
-                cmd,
-                env=env,
-                cwd=str(cwd),
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-                capture_output=True,
-                timeout=timeout_s,
+    try:
+        with tempfile.TemporaryDirectory(prefix=f"goose_disp_{case['root_id']}_") as td:
+            td_p = Path(td)
+            env = os.environ.copy()
+            env.update(
+                {
+                    "APPDATA": str(td_p / "appdata"),
+                    "LOCALAPPDATA": str(td_p / "localappdata"),
+                    "XDG_CONFIG_HOME": str(td_p / "cfg"),
+                    "XDG_DATA_HOME": str(td_p / "data"),
+                    "GOOSE_CONFIG_DIR": str(td_p / "goose_cfg"),
+                    "GOOSE_DATA_DIR": str(td_p / "goose_data"),
+                    "GOOSE_PATH_ROOT": str(td_p / "goose_root"),
+                    "GOOSE_DISABLE_KEYRING": "1",
+                    "GOOSE_TELEMETRY_ENABLED": "false",
+                    "GOOSE_MODE": DECODER_PIN["goose_mode"],
+                    "OPENAI_HOST": f"http://127.0.0.1:{proxy.port}",
+                    "OPENAI_BASE_PATH": base_path,
+                    "OPENAI_API_KEY": "disposable-local-test-key",
+                    "PYTHONPATH": str(repo_root),
+                }
             )
-            rc = proc.returncode
-            stdout_txt = proc.stdout
-            stderr_txt = proc.stderr
-            timed_out = False
-        except subprocess.TimeoutExpired as exc:
-            rc = -9
-            stdout_txt = (exc.stdout or "") if isinstance(exc.stdout, str) else ""
-            stderr_txt = f"TIMEOUT_AFTER_{timeout_s}s"
-            timed_out = True
+            cmd = [
+                str(goose_exe),
+                "run",
+                "--no-profile",
+                "--no-session",
+                "--provider",
+                "openai",
+                "--model",
+                arm_name,
+                "--max-turns",
+                str(case.get("max_turns", DECODER_PIN["goose_max_turns"])),
+                "--max-tool-repetitions",
+                str(DECODER_PIN["goose_max_tool_repetitions"]),
+                "--output-format",
+                "stream-json",
+                "--with-extension",
+                extension_arg,
+                "-t",
+                case["prompt"],
+            ]
+            try:
+                proc = subprocess.run(
+                    cmd,
+                    env=env,
+                    cwd=str(cwd),
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    capture_output=True,
+                    timeout=timeout_s,
+                )
+                rc = proc.returncode
+                stdout_txt = proc.stdout
+                stderr_txt = proc.stderr
+                timed_out = False
+            except subprocess.TimeoutExpired as exc:
+                rc = -9
+                stdout_txt = (exc.stdout or "") if isinstance(exc.stdout, str) else ""
+                stderr_txt = f"TIMEOUT_AFTER_{timeout_s}s"
+                timed_out = True
+    finally:
+        if episode_token:
+            proxy.unregister_episode(episode_token)
 
     wall_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     final_text, goose_events = _extract_final_assistant_text_from_goose_stream(stdout_txt)

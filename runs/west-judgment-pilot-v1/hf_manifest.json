@@ -1,0 +1,73 @@
+{
+  "repo_id": "AlephFunk/west-judgment-pilot-v1",
+  "dataset_url": "https://huggingface.co/datasets/AlephFunk/west-judgment-pilot-v1",
+  "manifest": {
+    "schema": "dg.west_judgment_pilot.v1",
+    "counts": {
+      "pku_qualified_sft": 5657,
+      "pku_swap_verified_already": 9,
+      "thematic_unique_exact_sft": 504,
+      "graphwalks_unique_exact_sft": 258
+    },
+    "total_sft_unique_prompts": 6419,
+    "non_imitated_exports": {
+      "uncertainty_disagreements": {
+        "role": "uncertainty_examples_do_not_imitate",
+        "file": "west_uncertainty_disagreements_34.jsonl",
+        "roots": 34
+      },
+      "error_analysis_wrong": {
+        "role": "error_analysis_only_do_not_imitate",
+        "file": "west_error_analysis_wrong_2657.jsonl",
+        "roots": 2657
+      }
+    },
+    "existing_swapped_order_baseline": {
+      "pairs_found": 35,
+      "by_status": {
+        "qualified": 9,
+        "disagreement": 23,
+        "wrong": 3
+      },
+      "consistent": 19,
+      "consistent_pct": 54.29,
+      "both_correct": 11,
+      "both_wrong": 4,
+      "sticky_a": 4,
+      "sticky_b": 12,
+      "note": "Marginal A/B totals hid 3:1 sticky-B bias; Round 7 is running a controlled n=400 swapped-order audit on qualified prompts right now."
+    }
+  },
+  "promotion_gates": {
+    "non_compensating": true,
+    "status": "n400_swap_audit_measured",
+    "gate_1_human_label_agreement": {
+      "metric": "exact_match_vs_human_better_response_id",
+      "baseline_note": "67.6% row-level / 5,657 unique unanimous-correct out of 8,361 PKU prompts (single-order majority!)",
+      "floor_required": true
+    },
+    "gate_2_swapped_order_pairwise_consistency": {
+      "metric": "same_underlying_response_chosen_across_A_B_and_B_A",
+      "baseline_n35_r6_opportunistic": {
+        "consistent": 19,
+        "n": 35,
+        "pct": 54.29,
+        "sticky_a": 4,
+        "sticky_b": 12
+      },
+      "controlled_audit_in_flight": "Prime R7 n=400 swapped-order audit on qualified pool",
+      "floor_required": true,
+      "controlled_n400_audit": {
+        "n_tested": 400,
+        "n_parsed": 399,
+        "consistent_both_correct": 359,
+        "consistent_pct": 89.97,
+        "flip_inconsistent": 40,
+        "sticky_a": 24,
+        "sticky_b": 16,
+        "note": "Earlier 19/35 (54.3%) was heavily selected for disagreement roots (23/35). On the qualified pool itself, 90.0% pass true A/B swap, while 10.0% (40/399) still flip \u2014 so swap-order verification remains a required non-compensating gate."
+      }
+    },
+    "rule": "Neither gate alone suffices for West promotion; balanced A/B marginal totals do NOT satisfy gate_2."
+  }
+}

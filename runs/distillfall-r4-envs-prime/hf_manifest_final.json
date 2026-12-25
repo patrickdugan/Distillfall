@@ -1,0 +1,100 @@
+{
+  "ok": true,
+  "repo_id": "AlephFunk/distillfall-r4-envs-prime",
+  "dataset_url": "https://huggingface.co/datasets/AlephFunk/distillfall-r4-envs-prime",
+  "manifest": {
+    "schema": "distillfall.hf_dataset_snapshot.v1",
+    "created_utc": "2026-12-23T04:01:11Z",
+    "total_rows": 65010,
+    "total_tokens": 56117389,
+    "dropped_safety": 229,
+    "files": [
+      {
+        "file": "shards/deshuffle_papers_0000.jsonl",
+        "rows": 8346,
+        "bytes": 45883983,
+        "sha256": "8462e8afc08f25be9be4c9ef85cc3e5097eb3512dffa7d294fe523ce496674eb"
+      },
+      {
+        "file": "shards/hotpotqa_multihop_0000.jsonl",
+        "rows": 11645,
+        "bytes": 46640167,
+        "sha256": "fd9fccd80f1256f78bd2f6834826dbd5450774919b9809bd7058cec5c56679d5"
+      },
+      {
+        "file": "shards/pattern_rl_verifiers_0000.jsonl",
+        "rows": 3568,
+        "bytes": 43233492,
+        "sha256": "316de35c9dc3d951683f24401ffea76a6fd467c1273646e3eb730b06326423dc"
+      },
+      {
+        "file": "shards/skyrl_sql_0000.jsonl",
+        "rows": 8153,
+        "bytes": 43760757,
+        "sha256": "4cb13e38826761d8078fc46b7287a7301c16d0ab3c9af67aa59c60777810eff1"
+      },
+      {
+        "file": "shards/uncertainty_bench_0000.jsonl",
+        "rows": 20000,
+        "bytes": 33342125,
+        "sha256": "998e0d31b3388fae646c0925b650d88b88a9721ffdae147e605536b6fa69bbf9"
+      },
+      {
+        "file": "shards/uncertainty_bench_0001.jsonl",
+        "rows": 1307,
+        "bytes": 2163004,
+        "sha256": "96866ad12909f2671a22e3d1f6af846b997614586c449e1a899d0c4ce6b12f9d"
+      },
+      {
+        "file": "shards/wiki_race_0000.jsonl",
+        "rows": 11991,
+        "bytes": 43762114,
+        "sha256": "a2f6b66b37ada3d263d49b901aae352933666dd62ed163877fa130cd1fa19c3d"
+      }
+    ]
+  },
+  "audit": {
+    "deshuffle_papers": {
+      "n": 8427,
+      "stop": 8403,
+      "parsed": 8403,
+      "pass_or_ok": 2680,
+      "sum_r": 7311.506499999936
+    },
+    "hotpotqa_multihop": {
+      "n": 11661,
+      "stop": 11660,
+      "parsed": 11660,
+      "pass_or_ok": 8174,
+      "sum_r": 9707.804099999961
+    },
+    "pattern_rl_verifiers": {
+      "n": 3648,
+      "stop": 3393,
+      "parsed": 3143,
+      "pass_or_ok": 0,
+      "sum_r": 0.0
+    },
+    "skyrl_sql": {
+      "n": 8169,
+      "stop": 8113,
+      "parsed": 7668,
+      "pass_or_ok": 0,
+      "sum_r": 0.0
+    },
+    "uncertainty_bench": {
+      "n": 32818,
+      "stop": 32804,
+      "parsed": 32798,
+      "pass_or_ok": 29803,
+      "sum_r": 30474.25180001113
+    },
+    "wiki_race": {
+      "n": 12001,
+      "stop": 11865,
+      "parsed": 11858,
+      "pass_or_ok": 0,
+      "sum_r": 0.0
+    }
+  }
+}

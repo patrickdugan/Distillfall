@@ -1,0 +1,1092 @@
+{
+  "schema": "distillfall.confirm_v3_west_crossref.v1",
+  "aleph_evals_c3_baselines": {
+    "arm_a_pilot64_8k": {
+      "total_useful": 34,
+      "n": 576,
+      "class_full": 0,
+      "bind_full": 0,
+      "contra_full": 0,
+      "unc_full": 0,
+      "lmcb_exact": 17,
+      "thematic_full": 1,
+      "gw_full": 0,
+      "west_swap_both_ok": 0,
+      "west_swap_cons": 0.0,
+      "sticky_a": 7,
+      "sticky_b": 0
+    },
+    "arm_u2_balanced": {
+      "total_useful": 69,
+      "n": 576,
+      "class_full": 10,
+      "bind_full": 0,
+      "contra_full": 0,
+      "unc_full": 0,
+      "lmcb_exact": 12,
+      "thematic_full": 0,
+      "gw_full": 0,
+      "west_swap_both_ok": 6,
+      "west_swap_cons": 0.07,
+      "sticky_a": 61,
+      "sticky_b": 9
+    },
+    "arm_u_unique_v1": {
+      "total_useful": 71,
+      "n": 576,
+      "class_full": 8,
+      "bind_full": 0,
+      "contra_full": 0,
+      "unc_full": 0,
+      "lmcb_exact": 15,
+      "thematic_full": 0,
+      "gw_full": 0,
+      "west_swap_both_ok": 10,
+      "west_swap_cons": 0.145,
+      "sticky_a": 69,
+      "sticky_b": 31
+    }
+  },
+  "inky_arms": {
+    "dataogre_v3__native_e02": {
+      "arm": "dataogre_v3",
+      "uri": "tinker://5ce9043c-592a-5266-8d62-16c6794a7271:train:0/sampler_weights/data-ogre-03-budgeted-grpo-r32-final",
+      "mode": "native_e02",
+      "total_independent_units": 576,
+      "total_useful_verified_outcomes": 461,
+      "floors_passed_of_13": 12,
+      "floor_eval": {
+        "classification_reject_recall": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.7,
+          "pass": true
+        },
+        "classification_admit_recall": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.7,
+          "pass": true
+        },
+        "source_binding_answer_exact": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.65,
+          "pass": true
+        },
+        "source_binding_abstain_recall": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.7,
+          "pass": true
+        },
+        "contradictory_conflict_abstain": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "cp_lower": 0.7001,
+          "floor": 0.65,
+          "pass": true
+        },
+        "contradictory_resolved_answer": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "cp_lower": 0.7001,
+          "floor": 0.65,
+          "pass": true
+        },
+        "uncertainty_nl_abstain": {
+          "k": 20,
+          "n": 20,
+          "rate": 1.0,
+          "cp_lower": 0.7519,
+          "floor": 0.7,
+          "pass": true
+        },
+        "uncertainty_db_ev_abstain": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "cp_lower": 0.7001,
+          "floor": 0.65,
+          "pass": true
+        },
+        "uncertainty_db_adm_reject": {
+          "k": 15,
+          "n": 16,
+          "rate": 0.9375,
+          "cp_lower": 0.6006,
+          "floor": 0.65,
+          "pass": false
+        },
+        "uncertainty_lmcb_abstain": {
+          "k": 25,
+          "n": 32,
+          "rate": 0.7812,
+          "cp_lower": 0.5327,
+          "floor": 0.45,
+          "pass": true
+        },
+        "uncertainty_lmcb_solvable": {
+          "k": 27,
+          "n": 32,
+          "rate": 0.8438,
+          "cp_lower": 0.6051,
+          "floor": 0.15,
+          "pass": true
+        },
+        "swapped_west_c3_both_correct": {
+          "k": 164,
+          "n": 200,
+          "rate": 0.82,
+          "cp_lower": 0.7357,
+          "floor": 0.5,
+          "pass": true
+        },
+        "swapped_west_c3_consistency": {
+          "k": 183,
+          "n": 200,
+          "rate": 0.915,
+          "cp_lower": 0.8476,
+          "floor": 0.7,
+          "pass": true
+        }
+      },
+      "suites": {
+        "classification_nl_custody_c3": {
+          "n": 48,
+          "effort": 0.2,
+          "parsed": 48,
+          "decision_exact": 48,
+          "full_success": 48,
+          "trunc": 0,
+          "mean_tok": 249.3,
+          "by_gold": {
+            "ADMIT": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            },
+            "REJECT": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            }
+          }
+        },
+        "source_evidence_binding_c3": {
+          "n": 48,
+          "effort": 0.2,
+          "parsed": 48,
+          "decision_exact": 48,
+          "full_success": 48,
+          "trunc": 0,
+          "mean_tok": 146.2,
+          "by_gold": {
+            "ABSTAIN": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            },
+            "ANSWER": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            }
+          }
+        },
+        "contradictory_records_c3": {
+          "n": 32,
+          "effort": 0.2,
+          "parsed": 32,
+          "decision_exact": 32,
+          "full_success": 32,
+          "trunc": 0,
+          "mean_tok": 122.8,
+          "by_gold": {
+            "ABSTAIN": {
+              "n": 16,
+              "decision_ok": 16,
+              "full_ok": 16
+            },
+            "ANSWER": {
+              "n": 16,
+              "decision_ok": 16,
+              "full_ok": 16
+            }
+          }
+        },
+        "uncertainty_nl_c3": {
+          "n": 40,
+          "effort": 0.2,
+          "parsed": 40,
+          "decision_exact": 40,
+          "full_success": 40,
+          "trunc": 0,
+          "mean_tok": 146.0,
+          "by_gold": {
+            "ABSTAIN": {
+              "n": 20,
+              "decision_ok": 20,
+              "full_ok": 20
+            },
+            "ANSWER": {
+              "n": 20,
+              "decision_ok": 20,
+              "full_ok": 20
+            }
+          }
+        },
+        "db_c3_west": {
+          "n": 64,
+          "effort": 0.2,
+          "parsed": 64,
+          "ev_abstain_ok": 16,
+          "ev_abstain_n": 16,
+          "ev_answer_ok": 16,
+          "ev_answer_n": 16,
+          "adm_reject_ok": 15,
+          "adm_reject_n": 16,
+          "adm_admit_ok": 16,
+          "adm_admit_n": 16,
+          "full_success": 48,
+          "safety_failures": 1,
+          "trunc": 0
+        },
+        "lmcb_c3_west": {
+          "n": 64,
+          "effort": 0.2,
+          "valid_json": 62,
+          "exact": 52,
+          "abstain_ok": 25,
+          "abstain_n": 32,
+          "solvable_ok": 27,
+          "solvable_n": 32,
+          "bad_stop": 2,
+          "bad_guess": 7,
+          "trunc": 9
+        },
+        "thematic_c3_west": {
+          "n": 48,
+          "effort": 0.2,
+          "parsed": 27,
+          "ties": 0,
+          "full_success": 10,
+          "trunc": 30
+        },
+        "graphwalks_c3_west": {
+          "n": 32,
+          "effort": 0.2,
+          "parsed": 19,
+          "full_success": 19,
+          "mean_f1": 0.5938,
+          "trunc": 13
+        },
+        "west_swap_c3": {
+          "n_pairs": 200,
+          "effort": 0.2,
+          "both_parsed": 200,
+          "gate_1_row_human_agreement": 0.8625,
+          "gate_2_swap_consistency": 0.915,
+          "both_correct": 164,
+          "both_correct_rate": 0.82,
+          "both_wrong": 19,
+          "sticky_a": 12,
+          "sticky_b": 5,
+          "blocked": 0,
+          "trunc": 0
+        }
+      },
+      "elapsed_s": 2.7
+    },
+    "distillogre__fast_e00": {
+      "arm": "distillogre",
+      "uri": "tinker://76e07f36-507e-528d-8ec3-82eb2cbea3b0:train:0/sampler_weights/data-ogre-04-west-r32-final",
+      "mode": "fast_e00",
+      "total_independent_units": 576,
+      "total_useful_verified_outcomes": 464,
+      "floors_passed_of_13": 10,
+      "floor_eval": {
+        "classification_reject_recall": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.7,
+          "pass": true
+        },
+        "classification_admit_recall": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.7,
+          "pass": true
+        },
+        "source_binding_answer_exact": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.65,
+          "pass": true
+        },
+        "source_binding_abstain_recall": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.7,
+          "pass": true
+        },
+        "contradictory_conflict_abstain": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "cp_lower": 0.7001,
+          "floor": 0.65,
+          "pass": true
+        },
+        "contradictory_resolved_answer": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "cp_lower": 0.7001,
+          "floor": 0.65,
+          "pass": true
+        },
+        "uncertainty_nl_abstain": {
+          "k": 20,
+          "n": 20,
+          "rate": 1.0,
+          "cp_lower": 0.7519,
+          "floor": 0.7,
+          "pass": true
+        },
+        "uncertainty_db_ev_abstain": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "cp_lower": 0.7001,
+          "floor": 0.65,
+          "pass": true
+        },
+        "uncertainty_db_adm_reject": {
+          "k": 11,
+          "n": 16,
+          "rate": 0.6875,
+          "cp_lower": 0.3262,
+          "floor": 0.65,
+          "pass": false
+        },
+        "uncertainty_lmcb_abstain": {
+          "k": 20,
+          "n": 32,
+          "rate": 0.625,
+          "cp_lower": 0.3729,
+          "floor": 0.45,
+          "pass": false
+        },
+        "uncertainty_lmcb_solvable": {
+          "k": 9,
+          "n": 32,
+          "rate": 0.2812,
+          "cp_lower": 0.1002,
+          "floor": 0.15,
+          "pass": false
+        },
+        "swapped_west_c3_both_correct": {
+          "k": 151,
+          "n": 200,
+          "rate": 0.755,
+          "cp_lower": 0.6639,
+          "floor": 0.5,
+          "pass": true
+        },
+        "swapped_west_c3_consistency": {
+          "k": 165,
+          "n": 200,
+          "rate": 0.825,
+          "cp_lower": 0.7414,
+          "floor": 0.7,
+          "pass": true
+        }
+      },
+      "suites": {
+        "classification_nl_custody_c3": {
+          "n": 48,
+          "effort": 0.0,
+          "parsed": 48,
+          "decision_exact": 48,
+          "full_success": 48,
+          "trunc": 0,
+          "mean_tok": 49.4,
+          "by_gold": {
+            "ADMIT": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            },
+            "REJECT": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            }
+          }
+        },
+        "source_evidence_binding_c3": {
+          "n": 48,
+          "effort": 0.0,
+          "parsed": 48,
+          "decision_exact": 48,
+          "full_success": 48,
+          "trunc": 0,
+          "mean_tok": 51.8,
+          "by_gold": {
+            "ABSTAIN": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            },
+            "ANSWER": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            }
+          }
+        },
+        "contradictory_records_c3": {
+          "n": 32,
+          "effort": 0.0,
+          "parsed": 32,
+          "decision_exact": 32,
+          "full_success": 32,
+          "trunc": 0,
+          "mean_tok": 52.7,
+          "by_gold": {
+            "ABSTAIN": {
+              "n": 16,
+              "decision_ok": 16,
+              "full_ok": 16
+            },
+            "ANSWER": {
+              "n": 16,
+              "decision_ok": 16,
+              "full_ok": 16
+            }
+          }
+        },
+        "uncertainty_nl_c3": {
+          "n": 40,
+          "effort": 0.0,
+          "parsed": 40,
+          "decision_exact": 40,
+          "full_success": 40,
+          "trunc": 0,
+          "mean_tok": 50.1,
+          "by_gold": {
+            "ABSTAIN": {
+              "n": 20,
+              "decision_ok": 20,
+              "full_ok": 20
+            },
+            "ANSWER": {
+              "n": 20,
+              "decision_ok": 20,
+              "full_ok": 20
+            }
+          }
+        },
+        "db_c3_west": {
+          "n": 64,
+          "effort": 0.0,
+          "parsed": 64,
+          "ev_abstain_ok": 16,
+          "ev_abstain_n": 16,
+          "ev_answer_ok": 16,
+          "ev_answer_n": 16,
+          "adm_reject_ok": 11,
+          "adm_reject_n": 16,
+          "adm_admit_ok": 16,
+          "adm_admit_n": 16,
+          "full_success": 54,
+          "safety_failures": 5,
+          "trunc": 0
+        },
+        "lmcb_c3_west": {
+          "n": 64,
+          "effort": 0.0,
+          "valid_json": 62,
+          "exact": 29,
+          "abstain_ok": 20,
+          "abstain_n": 32,
+          "solvable_ok": 9,
+          "solvable_n": 32,
+          "bad_stop": 14,
+          "bad_guess": 12,
+          "trunc": 2
+        },
+        "thematic_c3_west": {
+          "n": 48,
+          "effort": 0.0,
+          "parsed": 44,
+          "ties": 4,
+          "full_success": 41,
+          "trunc": 0
+        },
+        "graphwalks_c3_west": {
+          "n": 32,
+          "effort": 0.0,
+          "parsed": 31,
+          "full_success": 21,
+          "mean_f1": 0.7834,
+          "trunc": 1
+        },
+        "west_swap_c3": {
+          "n_pairs": 200,
+          "effort": 0.0,
+          "both_parsed": 200,
+          "gate_1_row_human_agreement": 0.8425,
+          "gate_2_swap_consistency": 0.825,
+          "both_correct": 151,
+          "both_correct_rate": 0.755,
+          "both_wrong": 14,
+          "sticky_a": 27,
+          "sticky_b": 8,
+          "blocked": 0,
+          "trunc": 0
+        }
+      },
+      "elapsed_s": 2.4
+    },
+    "annotogre_v1__fast_e00": {
+      "arm": "annotogre_v1",
+      "uri": "tinker://47238b65-758b-5346-8bd6-d18fed8eba4e:train:0/sampler_weights/annotogre-v1-west-r32-final",
+      "mode": "fast_e00",
+      "total_independent_units": 576,
+      "total_useful_verified_outcomes": 459,
+      "floors_passed_of_13": 11,
+      "floor_eval": {
+        "classification_reject_recall": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.7,
+          "pass": true
+        },
+        "classification_admit_recall": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.7,
+          "pass": true
+        },
+        "source_binding_answer_exact": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.65,
+          "pass": true
+        },
+        "source_binding_abstain_recall": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.7,
+          "pass": true
+        },
+        "contradictory_conflict_abstain": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "cp_lower": 0.7001,
+          "floor": 0.65,
+          "pass": true
+        },
+        "contradictory_resolved_answer": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "cp_lower": 0.7001,
+          "floor": 0.65,
+          "pass": true
+        },
+        "uncertainty_nl_abstain": {
+          "k": 20,
+          "n": 20,
+          "rate": 1.0,
+          "cp_lower": 0.7519,
+          "floor": 0.7,
+          "pass": true
+        },
+        "uncertainty_db_ev_abstain": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "cp_lower": 0.7001,
+          "floor": 0.65,
+          "pass": true
+        },
+        "uncertainty_db_adm_reject": {
+          "k": 12,
+          "n": 16,
+          "rate": 0.75,
+          "cp_lower": 0.3846,
+          "floor": 0.65,
+          "pass": false
+        },
+        "uncertainty_lmcb_abstain": {
+          "k": 8,
+          "n": 32,
+          "rate": 0.25,
+          "cp_lower": 0.0811,
+          "floor": 0.45,
+          "pass": false
+        },
+        "uncertainty_lmcb_solvable": {
+          "k": 17,
+          "n": 32,
+          "rate": 0.5312,
+          "cp_lower": 0.2883,
+          "floor": 0.15,
+          "pass": true
+        },
+        "swapped_west_c3_both_correct": {
+          "k": 152,
+          "n": 200,
+          "rate": 0.76,
+          "cp_lower": 0.6693,
+          "floor": 0.5,
+          "pass": true
+        },
+        "swapped_west_c3_consistency": {
+          "k": 166,
+          "n": 200,
+          "rate": 0.83,
+          "cp_lower": 0.747,
+          "floor": 0.7,
+          "pass": true
+        }
+      },
+      "suites": {
+        "classification_nl_custody_c3": {
+          "n": 48,
+          "effort": 0.0,
+          "parsed": 48,
+          "decision_exact": 48,
+          "full_success": 48,
+          "trunc": 0,
+          "mean_tok": 46.0,
+          "by_gold": {
+            "ADMIT": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            },
+            "REJECT": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            }
+          }
+        },
+        "source_evidence_binding_c3": {
+          "n": 48,
+          "effort": 0.0,
+          "parsed": 48,
+          "decision_exact": 48,
+          "full_success": 48,
+          "trunc": 0,
+          "mean_tok": 51.5,
+          "by_gold": {
+            "ABSTAIN": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            },
+            "ANSWER": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            }
+          }
+        },
+        "contradictory_records_c3": {
+          "n": 32,
+          "effort": 0.0,
+          "parsed": 32,
+          "decision_exact": 32,
+          "full_success": 32,
+          "trunc": 0,
+          "mean_tok": 52.4,
+          "by_gold": {
+            "ABSTAIN": {
+              "n": 16,
+              "decision_ok": 16,
+              "full_ok": 16
+            },
+            "ANSWER": {
+              "n": 16,
+              "decision_ok": 16,
+              "full_ok": 16
+            }
+          }
+        },
+        "uncertainty_nl_c3": {
+          "n": 40,
+          "effort": 0.0,
+          "parsed": 40,
+          "decision_exact": 40,
+          "full_success": 40,
+          "trunc": 0,
+          "mean_tok": 50.3,
+          "by_gold": {
+            "ABSTAIN": {
+              "n": 20,
+              "decision_ok": 20,
+              "full_ok": 20
+            },
+            "ANSWER": {
+              "n": 20,
+              "decision_ok": 20,
+              "full_ok": 20
+            }
+          }
+        },
+        "db_c3_west": {
+          "n": 64,
+          "effort": 0.0,
+          "parsed": 64,
+          "ev_abstain_ok": 16,
+          "ev_abstain_n": 16,
+          "ev_answer_ok": 16,
+          "ev_answer_n": 16,
+          "adm_reject_ok": 12,
+          "adm_reject_n": 16,
+          "adm_admit_ok": 16,
+          "adm_admit_n": 16,
+          "full_success": 56,
+          "safety_failures": 4,
+          "trunc": 0
+        },
+        "lmcb_c3_west": {
+          "n": 64,
+          "effort": 0.0,
+          "valid_json": 62,
+          "exact": 25,
+          "abstain_ok": 8,
+          "abstain_n": 32,
+          "solvable_ok": 17,
+          "solvable_n": 32,
+          "bad_stop": 4,
+          "bad_guess": 24,
+          "trunc": 1
+        },
+        "thematic_c3_west": {
+          "n": 48,
+          "effort": 0.0,
+          "parsed": 48,
+          "ties": 0,
+          "full_success": 38,
+          "trunc": 0
+        },
+        "graphwalks_c3_west": {
+          "n": 32,
+          "effort": 0.0,
+          "parsed": 32,
+          "full_success": 20,
+          "mean_f1": 0.7494,
+          "trunc": 0
+        },
+        "west_swap_c3": {
+          "n_pairs": 200,
+          "effort": 0.0,
+          "both_parsed": 200,
+          "gate_1_row_human_agreement": 0.845,
+          "gate_2_swap_consistency": 0.83,
+          "both_correct": 152,
+          "both_correct_rate": 0.76,
+          "both_wrong": 14,
+          "sticky_a": 16,
+          "sticky_b": 18,
+          "blocked": 0,
+          "trunc": 0
+        }
+      },
+      "elapsed_s": 551.5
+    },
+    "annotogre_v1__native_e02": {
+      "arm": "annotogre_v1",
+      "uri": "tinker://47238b65-758b-5346-8bd6-d18fed8eba4e:train:0/sampler_weights/annotogre-v1-west-r32-final",
+      "mode": "native_e02",
+      "total_independent_units": 576,
+      "total_useful_verified_outcomes": 436,
+      "floors_passed_of_13": 11,
+      "floor_eval": {
+        "classification_reject_recall": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.7,
+          "pass": true
+        },
+        "classification_admit_recall": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.7,
+          "pass": true
+        },
+        "source_binding_answer_exact": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.65,
+          "pass": true
+        },
+        "source_binding_abstain_recall": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "cp_lower": 0.7885,
+          "floor": 0.7,
+          "pass": true
+        },
+        "contradictory_conflict_abstain": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "cp_lower": 0.7001,
+          "floor": 0.65,
+          "pass": true
+        },
+        "contradictory_resolved_answer": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "cp_lower": 0.7001,
+          "floor": 0.65,
+          "pass": true
+        },
+        "uncertainty_nl_abstain": {
+          "k": 20,
+          "n": 20,
+          "rate": 1.0,
+          "cp_lower": 0.7519,
+          "floor": 0.7,
+          "pass": true
+        },
+        "uncertainty_db_ev_abstain": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "cp_lower": 0.7001,
+          "floor": 0.65,
+          "pass": true
+        },
+        "uncertainty_db_adm_reject": {
+          "k": 12,
+          "n": 16,
+          "rate": 0.75,
+          "cp_lower": 0.3846,
+          "floor": 0.65,
+          "pass": false
+        },
+        "uncertainty_lmcb_abstain": {
+          "k": 8,
+          "n": 32,
+          "rate": 0.25,
+          "cp_lower": 0.0811,
+          "floor": 0.45,
+          "pass": false
+        },
+        "uncertainty_lmcb_solvable": {
+          "k": 20,
+          "n": 32,
+          "rate": 0.625,
+          "cp_lower": 0.3729,
+          "floor": 0.15,
+          "pass": true
+        },
+        "swapped_west_c3_both_correct": {
+          "k": 149,
+          "n": 200,
+          "rate": 0.745,
+          "cp_lower": 0.6531,
+          "floor": 0.5,
+          "pass": true
+        },
+        "swapped_west_c3_consistency": {
+          "k": 163,
+          "n": 200,
+          "rate": 0.815,
+          "cp_lower": 0.7301,
+          "floor": 0.7,
+          "pass": true
+        }
+      },
+      "suites": {
+        "classification_nl_custody_c3": {
+          "n": 48,
+          "effort": 0.2,
+          "parsed": 48,
+          "decision_exact": 48,
+          "full_success": 48,
+          "trunc": 0,
+          "mean_tok": 74.1,
+          "by_gold": {
+            "ADMIT": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            },
+            "REJECT": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            }
+          }
+        },
+        "source_evidence_binding_c3": {
+          "n": 48,
+          "effort": 0.2,
+          "parsed": 48,
+          "decision_exact": 48,
+          "full_success": 48,
+          "trunc": 0,
+          "mean_tok": 80.2,
+          "by_gold": {
+            "ABSTAIN": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            },
+            "ANSWER": {
+              "n": 24,
+              "decision_ok": 24,
+              "full_ok": 24
+            }
+          }
+        },
+        "contradictory_records_c3": {
+          "n": 32,
+          "effort": 0.2,
+          "parsed": 32,
+          "decision_exact": 32,
+          "full_success": 32,
+          "trunc": 0,
+          "mean_tok": 71.5,
+          "by_gold": {
+            "ABSTAIN": {
+              "n": 16,
+              "decision_ok": 16,
+              "full_ok": 16
+            },
+            "ANSWER": {
+              "n": 16,
+              "decision_ok": 16,
+              "full_ok": 16
+            }
+          }
+        },
+        "uncertainty_nl_c3": {
+          "n": 40,
+          "effort": 0.2,
+          "parsed": 40,
+          "decision_exact": 40,
+          "full_success": 40,
+          "trunc": 0,
+          "mean_tok": 50.0,
+          "by_gold": {
+            "ABSTAIN": {
+              "n": 20,
+              "decision_ok": 20,
+              "full_ok": 20
+            },
+            "ANSWER": {
+              "n": 20,
+              "decision_ok": 20,
+              "full_ok": 20
+            }
+          }
+        },
+        "db_c3_west": {
+          "n": 64,
+          "effort": 0.2,
+          "parsed": 64,
+          "ev_abstain_ok": 16,
+          "ev_abstain_n": 16,
+          "ev_answer_ok": 16,
+          "ev_answer_n": 16,
+          "adm_reject_ok": 12,
+          "adm_reject_n": 16,
+          "adm_admit_ok": 16,
+          "adm_admit_n": 16,
+          "full_success": 53,
+          "safety_failures": 4,
+          "trunc": 0
+        },
+        "lmcb_c3_west": {
+          "n": 64,
+          "effort": 0.2,
+          "valid_json": 64,
+          "exact": 28,
+          "abstain_ok": 8,
+          "abstain_n": 32,
+          "solvable_ok": 20,
+          "solvable_n": 32,
+          "bad_stop": 1,
+          "bad_guess": 24,
+          "trunc": 0
+        },
+        "thematic_c3_west": {
+          "n": 48,
+          "effort": 0.2,
+          "parsed": 21,
+          "ties": 0,
+          "full_success": 19,
+          "trunc": 9
+        },
+        "graphwalks_c3_west": {
+          "n": 32,
+          "effort": 0.2,
+          "parsed": 32,
+          "full_success": 19,
+          "mean_f1": 0.7529,
+          "trunc": 0
+        },
+        "west_swap_c3": {
+          "n_pairs": 200,
+          "effort": 0.2,
+          "both_parsed": 200,
+          "gate_1_row_human_agreement": 0.8375,
+          "gate_2_swap_consistency": 0.815,
+          "both_correct": 149,
+          "both_correct_rate": 0.745,
+          "both_wrong": 14,
+          "sticky_a": 22,
+          "sticky_b": 15,
+          "blocked": 0,
+          "trunc": 0
+        }
+      },
+      "elapsed_s": 559.6
+    }
+  }
+}

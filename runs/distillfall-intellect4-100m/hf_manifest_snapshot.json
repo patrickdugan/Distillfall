@@ -1,0 +1,15 @@
+{
+  "schema": "distillfall.hf_dataset_manifest.v1",
+  "snapshot_utc": "2026-12-21T14:51:25Z",
+  "status": "in_progress_snapshot",
+  "hf_repo_id": "AlephFunk/distillfall-intellect4-100m",
+  "hf_dataset_url": "https://huggingface.co/datasets/AlephFunk/distillfall-intellect4-100m",
+  "private": true,
+  "model_id": "PrimeIntellect/INTELLECT-4-free",
+  "total_rows": 21602,
+  "total_tokens": 83382493,
+  "dropped_safety": 1270,
+  "files_count": 14,
+  "total_bytes": 220511393,
+  "note": "Initial scrubbed live snapshot while Round 1 continues to 100M tokens; final sync follows Round 1 completion."
+}

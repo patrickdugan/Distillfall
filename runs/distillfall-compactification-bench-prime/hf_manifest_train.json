@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "repo_id": "AlephFunk/distillfall-compactification-bench-prime",
+  "dataset_url": "https://huggingface.co/datasets/AlephFunk/distillfall-compactification-bench-prime",
+  "manifest": {
+    "schema": "distillfall.hf_dataset_snapshot.v1",
+    "created_utc": "2026-12-23T04:17:54Z",
+    "total_rows": 147,
+    "total_tokens": 5460631,
+    "dropped_safety": 13,
+    "files": [
+      {
+        "file": "shards/cb_prime_procedural.jsonl",
+        "rows": 107,
+        "bytes": 3202200,
+        "sha256": "461c8b3a4ee8442f1f724e59abf0d40004956efa8fff9d8e49d4a34fbb668615"
+      },
+      {
+        "file": "shards/cb_prime_train.jsonl",
+        "rows": 40,
+        "bytes": 1215986,
+        "sha256": "794228cd7e85b0740d1e1e9440ed3695259ca0a157cb13f5d622f7db0e56916e"
+      }
+    ]
+  }
+}

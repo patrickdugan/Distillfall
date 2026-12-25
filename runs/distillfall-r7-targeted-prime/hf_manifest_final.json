@@ -1,0 +1,88 @@
+{
+  "schema": "distillfall.prime_r7_targeted.v1",
+  "repo_id": "AlephFunk/distillfall-r7-targeted-prime",
+  "dataset_url": "https://huggingface.co/datasets/AlephFunk/distillfall-r7-targeted-prime",
+  "hf_ok": true,
+  "elapsed_s": 396.3,
+  "completed": 1066,
+  "safety_blocked": 0,
+  "errors": 0,
+  "lane_metrics": {
+    "agonist_benign_decisions": {
+      "n": 282,
+      "valid_json": 276,
+      "required_keys": 276,
+      "budget_sum_100": 276,
+      "no_forbidden_cliche": 239,
+      "all_pass": 239
+    },
+    "distill_bench_fresh": {
+      "n": 384,
+      "parsed": 338,
+      "decision_exact": 317,
+      "reason_exact": 314,
+      "evidence_exact": 215,
+      "compact": 332,
+      "all_pass": 203
+    },
+    "pku_swap_audit": {
+      "n": 400,
+      "parsed": 399,
+      "exact": 359,
+      "consistent": 359,
+      "sticky_b": 16,
+      "sticky_a": 24
+    }
+  },
+  "unique_all_pass_roots": {
+    "distill_bench_fresh": 114,
+    "distill_bench_total_roots": 128,
+    "agonist_benign_decisions": 94,
+    "agonist_total_catalysts": 94
+  },
+  "distill_bench_by_family": {
+    "db_admission_custody_gate": {
+      "n": 96,
+      "all_pass": 48
+    },
+    "db_confound_and_control_audit": {
+      "n": 96,
+      "all_pass": 26
+    },
+    "db_evidence_cited_compactness": {
+      "n": 96,
+      "all_pass": 87
+    },
+    "db_recovery_schema_validity": {
+      "n": 96,
+      "all_pass": 42
+    }
+  },
+  "corpus": {
+    "total_rows": 1066,
+    "total_tokens": 982405,
+    "completion_tokens": 517724,
+    "reasoning_tokens": 399504,
+    "prompt_tokens": 464681,
+    "by_lane_rows": {
+      "pku_swap_audit": 400,
+      "distill_bench_fresh": 384,
+      "agonist_benign_decisions": 282
+    },
+    "by_lane_total_tokens": {
+      "pku_swap_audit": 153873,
+      "distill_bench_fresh": 549358,
+      "agonist_benign_decisions": 279174
+    },
+    "by_lane_completion_tokens": {
+      "pku_swap_audit": 44302,
+      "distill_bench_fresh": 301273,
+      "agonist_benign_decisions": 172149
+    },
+    "by_lane_reasoning_tokens": {
+      "pku_swap_audit": 26786,
+      "distill_bench_fresh": 288038,
+      "agonist_benign_decisions": 84680
+    }
+  }
+}
