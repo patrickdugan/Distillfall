@@ -57,6 +57,32 @@ DATAOGRE_V4_SAMPLER_URI = DISTILLOGRE_V1_SAMPLER_URI
 DATAOGRE_V4_STATE_URI = DISTILLOGRE_V1_STATE_URI
 DATAOGRE_V4_PIN = DISTILLOGRE_V1_PIN
 
+ANNOTOGRE_V1_SAMPLER_URI = (
+    "tinker://47238b65-758b-5346-8bd6-d18fed8eba4e:train:0/sampler_weights/"
+    "annotogre-v1-west-r32-final"
+)
+ANNOTOGRE_V1_STATE_URI = (
+    "tinker://47238b65-758b-5346-8bd6-d18fed8eba4e:train:0/weights/"
+    "annotogre-v1-west-r32-state"
+)
+
+ANNOTOGRE_V1_PIN = {
+    "canonical_name": "AnnotOgre v1",
+    "arm_key": "annotogre_v1",
+    "role": "dataannotation_west_02_specialist",
+    "parent_state_uri": DATAOGRE_V3_STATE_URI,
+    "rank": 32,
+    "lora_alpha": 32,
+    "tinker_base_model": FREE_MODEL,
+    "tinker_sampler_uri": ANNOTOGRE_V1_SAMPLER_URI,
+    "tinker_state_uri": ANNOTOGRE_V1_STATE_URI,
+    "train_rows": 3755,
+    "train_supervised_tokens": 174724,
+    "recommended_reasoning_effort": 0.0,
+    "eval_receipt": "runs/annotogre-v1-west/REPORT.md",
+    "status": "active_annotation_specialist_keep_dataogre_v3_incumbent",
+}
+
 INKLING_TOKENIZER_PIN = {
     "repo": "thinkingmachines/Inkling-2-Mini",
     "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",

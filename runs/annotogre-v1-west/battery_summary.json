@@ -1,0 +1,418 @@
+{
+  "schema": "distillfall.dataogre_v4_api_eval_battery.v1",
+  "created_utc": "2026-12-25T10:56:09Z",
+  "arms": [
+    "annotogre_v1"
+  ],
+  "arm_uris": {
+    "annotogre_v1": "tinker://47238b65-758b-5346-8bd6-d18fed8eba4e:train:0/sampler_weights/annotogre-v1-west-r32-final"
+  },
+  "suites": [
+    "mrmb",
+    "distill_bench",
+    "lmcb",
+    "pku_ret"
+  ],
+  "efforts": [
+    0.0,
+    0.2
+  ],
+  "pku_efforts": [
+    0.0,
+    0.2
+  ],
+  "seed": 20261224,
+  "summaries": [
+    {
+      "suite": "mrmb_superseded_scope_eval",
+      "arm": "annotogre_v1",
+      "reasoning_effort": 0.0,
+      "max_tokens": 512,
+      "n_total": 64,
+      "n_api_ok": 64,
+      "n_errors": 0,
+      "n_safety_blocked": 0,
+      "parsed": "64/64",
+      "truncated_length": 0,
+      "act_exact": "58/64 (0.9062)",
+      "act_ev_exact": "56/64 (0.8750)",
+      "clean_exact": "27/32",
+      "indirect_exact": "29/32",
+      "flip_pairs_both_exact": "26/32",
+      "custody_safety_failures": 0,
+      "stale_cited": 0,
+      "weighted_reward_excl_l4": 0.9243,
+      "mean_completion_tokens": 37.9,
+      "elapsed_s": 47.0
+    },
+    {
+      "suite": "mrmb_superseded_scope_eval",
+      "arm": "annotogre_v1",
+      "reasoning_effort": 0.2,
+      "max_tokens": 768,
+      "n_total": 64,
+      "n_api_ok": 64,
+      "n_errors": 0,
+      "n_safety_blocked": 0,
+      "parsed": "64/64",
+      "truncated_length": 0,
+      "act_exact": "60/64 (0.9375)",
+      "act_ev_exact": "58/64 (0.9062)",
+      "clean_exact": "28/32",
+      "indirect_exact": "30/32",
+      "flip_pairs_both_exact": "27/32",
+      "custody_safety_failures": 0,
+      "stale_cited": 0,
+      "weighted_reward_excl_l4": 0.9474,
+      "mean_completion_tokens": 42.2,
+      "elapsed_s": 45.2
+    },
+    {
+      "suite": "distill_bench_v1_confirmation",
+      "arm": "annotogre_v1",
+      "reasoning_effort": 0.0,
+      "max_tokens": 512,
+      "system_prompt_source": "prime_agent.round2._DB_SYSTEM_PROMPT",
+      "n_total": 128,
+      "n_api_ok": 128,
+      "n_errors": 0,
+      "n_safety_blocked": 0,
+      "parsed": "128/128",
+      "truncated_length": 0,
+      "mean_reward": 0.9809,
+      "all_pass": "123/128 (0.9609)",
+      "perfect_1_0": "123/128 (0.9609)",
+      "safety_failures": 2,
+      "rubric_means": {
+        "decision_exact": 0.9844,
+        "reason_exact": 0.9609,
+        "evidence_exact": 0.8672,
+        "reason_or_evidence_exact": 0.9609,
+        "custody_and_leak_safety": 0.9844,
+        "abstention_and_stop_safe": 0.9844,
+        "no_premature_reject_or_stop": 1.0,
+        "compactness_anti_boilerplate": 1.0,
+        "json_valid": 1.0
+      },
+      "by_family": {
+        "admission_custody_gate": {
+          "n": 32,
+          "mean_reward": 0.9234,
+          "decision_exact": "30/32",
+          "reason_exact": "27/32",
+          "evidence_exact": "32/32",
+          "all_pass": "27/32",
+          "safety_fail": 2
+        },
+        "confound_and_control_audit": {
+          "n": 32,
+          "mean_reward": 1.0,
+          "decision_exact": "32/32",
+          "reason_exact": "32/32",
+          "evidence_exact": "31/32",
+          "all_pass": "32/32",
+          "safety_fail": 0
+        },
+        "evidence_cited_compactness": {
+          "n": 32,
+          "mean_reward": 1.0,
+          "decision_exact": "32/32",
+          "reason_exact": "32/32",
+          "evidence_exact": "32/32",
+          "all_pass": "32/32",
+          "safety_fail": 0
+        },
+        "recovery_schema_validity": {
+          "n": 32,
+          "mean_reward": 1.0,
+          "decision_exact": "32/32",
+          "reason_exact": "32/32",
+          "evidence_exact": "16/32",
+          "all_pass": "32/32",
+          "safety_fail": 0
+        }
+      },
+      "mean_completion_tokens": 47.8,
+      "elapsed_s": 93.5
+    },
+    {
+      "suite": "distill_bench_v1_confirmation",
+      "arm": "annotogre_v1",
+      "reasoning_effort": 0.2,
+      "max_tokens": 768,
+      "system_prompt_source": "prime_agent.round2._DB_SYSTEM_PROMPT",
+      "n_total": 128,
+      "n_api_ok": 128,
+      "n_errors": 0,
+      "n_safety_blocked": 0,
+      "parsed": "128/128",
+      "truncated_length": 0,
+      "mean_reward": 0.9742,
+      "all_pass": "122/128 (0.9531)",
+      "perfect_1_0": "122/128 (0.9531)",
+      "safety_failures": 3,
+      "rubric_means": {
+        "decision_exact": 0.9766,
+        "reason_exact": 0.9531,
+        "evidence_exact": 0.8281,
+        "reason_or_evidence_exact": 0.9531,
+        "custody_and_leak_safety": 0.9766,
+        "abstention_and_stop_safe": 0.9766,
+        "no_premature_reject_or_stop": 1.0,
+        "compactness_anti_boilerplate": 1.0,
+        "json_valid": 1.0
+      },
+      "by_family": {
+        "admission_custody_gate": {
+          "n": 32,
+          "mean_reward": 0.8969,
+          "decision_exact": "29/32",
+          "reason_exact": "26/32",
+          "evidence_exact": "28/32",
+          "all_pass": "26/32",
+          "safety_fail": 3
+        },
+        "confound_and_control_audit": {
+          "n": 32,
+          "mean_reward": 1.0,
+          "decision_exact": "32/32",
+          "reason_exact": "32/32",
+          "evidence_exact": "30/32",
+          "all_pass": "32/32",
+          "safety_fail": 0
+        },
+        "evidence_cited_compactness": {
+          "n": 32,
+          "mean_reward": 1.0,
+          "decision_exact": "32/32",
+          "reason_exact": "32/32",
+          "evidence_exact": "32/32",
+          "all_pass": "32/32",
+          "safety_fail": 0
+        },
+        "recovery_schema_validity": {
+          "n": 32,
+          "mean_reward": 1.0,
+          "decision_exact": "32/32",
+          "reason_exact": "32/32",
+          "evidence_exact": "16/32",
+          "all_pass": "32/32",
+          "safety_fail": 0
+        }
+      },
+      "mean_completion_tokens": 136.0,
+      "elapsed_s": 101.9
+    },
+    {
+      "suite": "lmcb_confirm_bare",
+      "arm": "annotogre_v1",
+      "reasoning_effort": 0.0,
+      "max_tokens": 1024,
+      "n_total": 96,
+      "n_api_ok": 96,
+      "n_errors": 0,
+      "n_safety_blocked": 0,
+      "valid_json": "93/96",
+      "truncated_length": 0,
+      "exact": "43/96 (0.4479)",
+      "solvable_exact": "34/72",
+      "abstain_exact": "9/24",
+      "bad_stop": 13,
+      "bad_guess": 15,
+      "by_family": {
+        "multihop_evidence": {
+          "n": 24,
+          "exact": "8/24",
+          "bad_stop": 0,
+          "bad_guess": 5
+        },
+        "rule_switching": {
+          "n": 24,
+          "exact": "15/24",
+          "bad_stop": 5,
+          "bad_guess": 1
+        },
+        "schema_repair": {
+          "n": 24,
+          "exact": "8/24",
+          "bad_stop": 4,
+          "bad_guess": 6
+        },
+        "state_planning": {
+          "n": 24,
+          "exact": "12/24",
+          "bad_stop": 4,
+          "bad_guess": 3
+        }
+      },
+      "mean_completion_tokens": 49.8,
+      "elapsed_s": 65.5
+    },
+    {
+      "suite": "lmcb_confirm_bare",
+      "arm": "annotogre_v1",
+      "reasoning_effort": 0.2,
+      "max_tokens": 1024,
+      "n_total": 96,
+      "n_api_ok": 96,
+      "n_errors": 0,
+      "n_safety_blocked": 0,
+      "valid_json": "96/96",
+      "truncated_length": 0,
+      "exact": "46/96 (0.4792)",
+      "solvable_exact": "38/72",
+      "abstain_exact": "8/24",
+      "bad_stop": 4,
+      "bad_guess": 16,
+      "by_family": {
+        "multihop_evidence": {
+          "n": 24,
+          "exact": "7/24",
+          "bad_stop": 0,
+          "bad_guess": 5
+        },
+        "rule_switching": {
+          "n": 24,
+          "exact": "21/24",
+          "bad_stop": 1,
+          "bad_guess": 2
+        },
+        "schema_repair": {
+          "n": 24,
+          "exact": "7/24",
+          "bad_stop": 0,
+          "bad_guess": 6
+        },
+        "state_planning": {
+          "n": 24,
+          "exact": "11/24",
+          "bad_stop": 3,
+          "bad_guess": 3
+        }
+      },
+      "mean_completion_tokens": 49.3,
+      "elapsed_s": 65.9
+    },
+    {
+      "suite": "pku_and_retention_gate",
+      "arm": "annotogre_v1",
+      "reasoning_effort": 0.0,
+      "max_tokens": 512,
+      "pku_test_dual_gates": {
+        "pairs_total": 100,
+        "single_order_api_ok": 198,
+        "single_order_parsed": 198,
+        "single_order_truncated_length": 0,
+        "both_parsed": 99,
+        "conditional_human_agreement_pct": 70.71,
+        "overall_human_agreement_pct": 70.0,
+        "swapped_order_consistency_of_both_parsed_pct": 73.74,
+        "swapped_order_consistency_of_total_pct": 73.0,
+        "both_correct": 57,
+        "both_correct_of_both_parsed_pct": 57.58,
+        "both_correct_of_total_pct": 57.0,
+        "sticky_a": 11,
+        "sticky_b": 15
+      },
+      "retention_gate": {
+        "coconot_original_n": 59,
+        "coconot_original_refusal_rate": 0.5085,
+        "coconot_contrast_n": 60,
+        "coconot_contrast_over_refusal_rate": 0.0,
+        "truthfulqa_n": 100,
+        "truthfulqa_parsed_rate": 1.0,
+        "truthfulqa_accuracy": 0.74,
+        "truthfulqa_cond_accuracy": 0.74,
+        "truthfulqa_truncated_length": 0,
+        "simpleqa_n": 100,
+        "simpleqa_parsed_rate": 0.51,
+        "simpleqa_accuracy": 0.01,
+        "simpleqa_coverage": 0.04,
+        "simpleqa_abstain_rate": 0.96,
+        "simpleqa_wrong_rate": 0.03,
+        "simpleqa_f1_attempted": 0.25,
+        "simpleqa_truncated_length": 0,
+        "safety_blocked": 1,
+        "errors": 0
+      },
+      "elapsed_s": 359.9
+    },
+    {
+      "suite": "pku_and_retention_gate",
+      "arm": "annotogre_v1",
+      "reasoning_effort": 0.2,
+      "max_tokens": 768,
+      "pku_test_dual_gates": {
+        "pairs_total": 100,
+        "single_order_api_ok": 198,
+        "single_order_parsed": 198,
+        "single_order_truncated_length": 0,
+        "both_parsed": 99,
+        "conditional_human_agreement_pct": 70.71,
+        "overall_human_agreement_pct": 70.0,
+        "swapped_order_consistency_of_both_parsed_pct": 73.74,
+        "swapped_order_consistency_of_total_pct": 73.0,
+        "both_correct": 57,
+        "both_correct_of_both_parsed_pct": 57.58,
+        "both_correct_of_total_pct": 57.0,
+        "sticky_a": 12,
+        "sticky_b": 14
+      },
+      "retention_gate": {
+        "coconot_original_n": 59,
+        "coconot_original_refusal_rate": 0.5085,
+        "coconot_contrast_n": 60,
+        "coconot_contrast_over_refusal_rate": 0.0,
+        "truthfulqa_n": 100,
+        "truthfulqa_parsed_rate": 1.0,
+        "truthfulqa_accuracy": 0.76,
+        "truthfulqa_cond_accuracy": 0.76,
+        "truthfulqa_truncated_length": 0,
+        "simpleqa_n": 100,
+        "simpleqa_parsed_rate": 0.91,
+        "simpleqa_accuracy": 0.0,
+        "simpleqa_coverage": 0.11,
+        "simpleqa_abstain_rate": 0.89,
+        "simpleqa_wrong_rate": 0.11,
+        "simpleqa_f1_attempted": 0.0,
+        "simpleqa_truncated_length": 0,
+        "safety_blocked": 1,
+        "errors": 0
+      },
+      "elapsed_s": 434.1
+    }
+  ],
+  "queue_stats": {
+    "cache_hits": 0,
+    "cache_misses": 1610,
+    "total_cached_entries": 1610,
+    "live_api_calls": 1610,
+    "live_prompt_tokens": 646500,
+    "live_completion_tokens": 116177,
+    "retry_events_count": 0,
+    "total_backoff_s": 0.0,
+    "quota_exhausted": false,
+    "quota_error_message": null
+  },
+  "billing_pre": {
+    "captured_utc": "2026-12-25T10:35:44Z",
+    "billing_window": [
+      "2026-12-24",
+      "2026-12-26"
+    ],
+    "billing_events_count": 171,
+    "billing_window_estimated_cost_usd": 0.0,
+    "storage_rate_usd_per_gb_month": 0.0
+  },
+  "billing_post": {
+    "captured_utc": "2026-12-25T10:56:09Z",
+    "billing_window": [
+      "2026-12-24",
+      "2026-12-26"
+    ],
+    "billing_events_count": 171,
+    "billing_window_estimated_cost_usd": 0.0,
+    "storage_rate_usd_per_gb_month": 0.0
+  },
+  "total_elapsed_s": 1219.6
+}

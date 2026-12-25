@@ -20,7 +20,12 @@ import time
 from pathlib import Path
 from typing import Any
 
-from goose_eval import DATAOGRE_V3_SAMPLER_URI, DISTILLOGRE_V1_SAMPLER_URI, FREE_MODEL
+from goose_eval import (
+    ANNOTOGRE_V1_SAMPLER_URI,
+    DATAOGRE_V3_SAMPLER_URI,
+    DISTILLOGRE_V1_SAMPLER_URI,
+    FREE_MODEL,
+)
 
 INKY_WITH_GOOSE_R8_URI = (
     "tinker://d3f636b5-64c0-5dc7-9d53-3006fe98c937:train:0/"
@@ -42,6 +47,11 @@ GOOSE03_ARMS: dict[str, dict[str, Any]] = {
         "kind": "sampler",
         "uri": DISTILLOGRE_V1_SAMPLER_URI,
         "label": "DistillOgre (r=32 fast DCA/DistillBench/CoCoNot specialist; effort=0.0; does not replace DataOgre v3)",
+    },
+    "annotogre_v1": {
+        "kind": "sampler",
+        "uri": ANNOTOGRE_V1_SAMPLER_URI,
+        "label": "AnnotOgre v1 (r=32 DataAnnotation confirm_v3_west specialist; balanced PKU/LMCB/MRMB/DB/JSON-reconciled)",
     },
     "dataogre_v4": {
         "kind": "sampler",
