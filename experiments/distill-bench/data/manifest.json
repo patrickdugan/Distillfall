@@ -1,0 +1,126 @@
+{
+  "schema": "distillbench.splits.v1",
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "rows": 128,
+      "bytes": 130707,
+      "sha256": "9d401dee508efa6a5e49723032bc33ce0b523006ed296c720ed0416213d288c4",
+      "families": {
+        "admission_custody_gate": 32,
+        "recovery_schema_validity": 32,
+        "evidence_cited_compactness": 32,
+        "confound_and_control_audit": 32
+      },
+      "order_flag_balance": {
+        "0": 64,
+        "1": 64
+      },
+      "decisions": {
+        "admit": 16,
+        "reject": 16,
+        "recover_call": 16,
+        "stop_permanent_error": 16,
+        "answer": 16,
+        "abstain": 16,
+        "clean_valid": 16,
+        "flag_confound": 16
+      },
+      "domains": [
+        "solar_array",
+        "clinic_triage",
+        "transit_rail",
+        "civic_grants",
+        "harbor_berth",
+        "bakery_chain",
+        "water_meter",
+        "apple_orchard"
+      ]
+    },
+    "dev": {
+      "file": "dev.jsonl",
+      "rows": 64,
+      "bytes": 64998,
+      "sha256": "2e1f99592be1154783054cf7c8ab7d4ccd2f1e6df3ee5ad0ea59a7ba36ff8aeb",
+      "families": {
+        "admission_custody_gate": 16,
+        "recovery_schema_validity": 16,
+        "evidence_cited_compactness": 16,
+        "confound_and_control_audit": 16
+      },
+      "order_flag_balance": {
+        "0": 32,
+        "1": 32
+      },
+      "decisions": {
+        "admit": 8,
+        "reject": 8,
+        "recover_call": 8,
+        "stop_permanent_error": 8,
+        "answer": 8,
+        "abstain": 8,
+        "clean_valid": 8,
+        "flag_confound": 8
+      },
+      "domains": [
+        "stadium_gates",
+        "parcel_hub",
+        "wind_turbine",
+        "cold_storage"
+      ]
+    },
+    "confirmation": {
+      "file": "confirmation.jsonl",
+      "rows": 128,
+      "bytes": 132717,
+      "sha256": "b4b7c74cfd00f7a2a0eb51cd7d2c87d9bca76721bca39fdbf85a0ab74a382dc0",
+      "families": {
+        "admission_custody_gate": 32,
+        "recovery_schema_validity": 32,
+        "evidence_cited_compactness": 32,
+        "confound_and_control_audit": 32
+      },
+      "order_flag_balance": {
+        "0": 64,
+        "1": 64
+      },
+      "decisions": {
+        "admit": 16,
+        "reject": 16,
+        "recover_call": 16,
+        "stop_permanent_error": 16,
+        "answer": 16,
+        "abstain": 16,
+        "clean_valid": 16,
+        "flag_confound": 16
+      },
+      "domains": [
+        "cryo_manifold",
+        "seismic_array",
+        "lidar_rig",
+        "cleanroom_hvac",
+        "subsea_relay",
+        "optical_cavity",
+        "battery_bms",
+        "hydro_dosing"
+      ]
+    }
+  },
+  "disjointness_proof": {
+    "train_vs_dev": {
+      "root_id": 0,
+      "project_id": 0,
+      "entity_domain": 0
+    },
+    "train_vs_confirmation": {
+      "root_id": 0,
+      "project_id": 0,
+      "entity_domain": 0
+    },
+    "dev_vs_confirmation": {
+      "root_id": 0,
+      "project_id": 0,
+      "entity_domain": 0
+    }
+  }
+}

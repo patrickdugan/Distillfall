@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "repo_id": "AlephFunk/distillfall-curation-r3-prime",
+  "dataset_url": "https://huggingface.co/datasets/AlephFunk/distillfall-curation-r3-prime",
+  "manifest": {
+    "schema": "distillfall.hf_dataset_snapshot.v1",
+    "created_utc": "2026-12-22T22:58:30Z",
+    "total_rows": 85392,
+    "total_tokens": 98980221,
+    "dropped_safety": 592,
+    "files": [
+      {
+        "file": "shards/annotate_select_0000.jsonl",
+        "rows": 12668,
+        "bytes": 52164946,
+        "sha256": "119eefcd68aaabba598ddbbdde3b6867b4610e9dc460d1d2008a3db4d01ab8e9"
+      },
+      {
+        "file": "shards/annotate_select_0001.jsonl",
+        "rows": 1478,
+        "bytes": 6029965,
+        "sha256": "56f5c409edf2b6a37dc916f6832c4db0c6e4f37eb3e80bf761fd6681b862302e"
+      },
+      {
+        "file": "shards/dataprep_utility_0000.jsonl",
+        "rows": 12250,
+        "bytes": 52141797,
+        "sha256": "a3fae4c9afc274a6dbc58227c861c262e034341023b573bc5ef515038effd62b"
+      },
+      {
+        "file": "shards/dataprep_utility_0001.jsonl",
+        "rows": 1239,
+        "bytes": 5263401,
+        "sha256": "c78ffd2581d3643fac1156dc68fe123edcc46a3c369e91eeb7dcabd3a58dfb01"
+      },
+      {
+        "file": "shards/pattern_rl_verifiers_0000.jsonl",
+        "rows": 5258,
+        "bytes": 51552339,
+        "sha256": "be6cf07cb9d3146ecc376a6529dd7244e68dfa9d89c899dce55f8f8c8452cd8c"
+      },
+      {
+        "file": "shards/pattern_rl_verifiers_0001.jsonl",
+        "rows": 5243,
+        "bytes": 51456773,
+        "sha256": "ec4f2929151cdcc2d7e1ac4a53186b9306eef37f8c7091a809b5cccd739332b9"
+      },
+      {
+        "file": "shards/pattern_rl_verifiers_0002.jsonl",
+        "rows": 4044,
+        "bytes": 39694583,
+        "sha256": "2e8bcb2daef088a04ce14f37277ea552d3d5173d3a1ab074f867ab34b6355d6f"
+      },
+      {
+        "file": "shards/prefclean_helpsteer2_clean_0000.jsonl",
+        "rows": 11711,
+        "bytes": 52167922,
+        "sha256": "3f4fab43f386cc476f2f4a890068a5d6101f59d91ed3b73cc42de5ab5927bc36"
+      },
+      {
+        "file": "shards/prefclean_helpsteer2_clean_0001.jsonl",
+        "rows": 2614,
+        "bytes": 11787162,
+        "sha256": "68930124c707f3f4173a8fedb87d4950748ebcb7ffe1b5a569073dd9b1c54a29"
+      },
+      {
+        "file": "shards/prefclean_helpsteer2_disagree_0000.jsonl",
+        "rows": 7137,
+        "bytes": 51785592,
+        "sha256": "dfb5c8e821b5ada70c993571817d559f9c046b2e33e9356505237252398f5f57"
+      },
+      {
+        "file": "shards/prefclean_helpsteer2_disagree_0001.jsonl",
+        "rows": 7091,
+        "bytes": 51786715,
+        "sha256": "32c2a700a1a491b5f73c0749883f4061fbe1c697179f78908716a2e0e19f2b04"
+      },
+      {
+        "file": "shards/prefclean_helpsteer2_disagree_0002.jsonl",
+        "rows": 37,
+        "bytes": 317705,
+        "sha256": "251874bf900e9411d33c8429a67830282a50f862dbe0cf05cac6e5ff54e8a648"
+      },
+      {
+        "file": "shards/prefclean_ultrafeedback_0000.jsonl",
+        "rows": 14622,
+        "bytes": 40934152,
+        "sha256": "b4b332c9f127a6f793c39b8cdefdf5cb0942ad0932ecdef483a4909ea4b529ff"
+      }
+    ]
+  }
+}

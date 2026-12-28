@@ -1,0 +1,56 @@
+{
+  "campaign_id": "ACCOUNT-INKY-01",
+  "counts": {
+    "distillfall_v1_by_action": {
+      "abstain": 625,
+      "route": 4375
+    },
+    "distillfall_v1_by_family": {
+      "accrual_and_reversal": 625,
+      "bank_reconciliation": 625,
+      "depreciation_schedule": 625,
+      "fx_invoice_settlement": 625,
+      "inconsistency_and_abstention": 625,
+      "period_close_multi": 625,
+      "sales_invoice_ar": 625,
+      "vendor_bill_ap": 625
+    },
+    "distillfall_v1_decision_rows": 5000,
+    "verified_sft_traces": 1395,
+    "verified_traces_by_mode": {
+      "cyborg_exact_calc": 720,
+      "neural_only": 120,
+      "symbolic_ledger_assisted": 555
+    },
+    "verified_traces_by_source": {
+      "canonical_counterfactual": 40,
+      "canonical_ledger_oracle": 440,
+      "canonical_rewrite": 40,
+      "intellect4_teacher": 81,
+      "stock_inky_teacher": 74,
+      "v3_cyborg_canonical": 640,
+      "v3_cyborg_counterfactual": 40,
+      "v3_cyborg_rewrite": 40
+    }
+  },
+  "deduplicated": true,
+  "excluded_noncommercial_or_unlicensed": [
+    "https://huggingface.co/datasets/mindweave/accounting-ledger-us",
+    "https://huggingface.co/datasets/flarexio/accounting-distill"
+  ],
+  "external_holdout_excluded": "https://huggingface.co/datasets/Entendre/Crypto-Accounting-Bench",
+  "files": {
+    "account_inky_01_verified_traces.jsonl": {
+      "bytes": 1327718,
+      "sha256": "a0281edb815789c14a71ba068c63eae4b1ba6dd6547680ef0c9ae0dee8a053e7"
+    },
+    "distillfall_v1_decisions.jsonl": {
+      "bytes": 6261609,
+      "sha256": "dd9b5a71f7c79af6998195160027352fee898ac96f78034af1a5bfa47c795199"
+    }
+  },
+  "rights_ref": "first-party-synthetic-apache-2.0-moralitylabai",
+  "schema": "distillfall.account_inky_01.export_manifest.v1",
+  "training_ready": true,
+  "zero_dev_sealed_leakage_verified": true
+}

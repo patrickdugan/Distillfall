@@ -1,0 +1,183 @@
+{
+  "schema": "distillfall.df_omega_01.omega_certificate.v1",
+  "provenance": "first_principles_finite_prefix_surrogate (TGR-OMEGA-05 artifact not found in checked local/remote repos; aligned with TranscendgramReals MATH_SPEC.md \u00a71)",
+  "rigor_tier": "EMPIRICAL_PROXY",
+  "guardrails": {
+    "universal_omega_claimed": false,
+    "kolmogorov_complexity_uncomputable": true,
+    "kraft_prefix_free_framing": "2-bit_codec_tag + 32-bit_BE_len + compressed_bytes",
+    "mass_temperature_bits_for_viz_and_sensitivity": 728.0,
+    "note": "All prefix-mass sums are finite-catalog, encoder-relative empirical proxies. A recoding overhead constant c_U can reorder nearby classes without reflecting true universal Solomonoff mass."
+  },
+  "roundtrip_verifications_passed": 72,
+  "n_distinct_classes": 543,
+  "n_total_implementations": 2592,
+  "base_config": "canon_json:zlib_9",
+  "kraft_checks_by_config": {
+    "canon_json:zlib_9": {
+      "n_codewords": 543,
+      "min_bits": 2410,
+      "median_bits": 3746.0,
+      "max_bits": 6794,
+      "log2_kraft_sum": -2410.0,
+      "kraft_partial_sum_proxy": 0.0,
+      "kraft_ok": true,
+      "rigor_tier": "EMPIRICAL_PROXY"
+    },
+    "canon_json:bz2_9": {
+      "n_codewords": 543,
+      "min_bits": 2818,
+      "median_bits": 4482.0,
+      "max_bits": 7754,
+      "log2_kraft_sum": -2818.0,
+      "kraft_partial_sum_proxy": 0.0,
+      "kraft_ok": true,
+      "rigor_tier": "EMPIRICAL_PROXY"
+    },
+    "canon_json:lzma_6": {
+      "n_codewords": 543,
+      "min_bits": 3074,
+      "median_bits": 4706.0,
+      "max_bits": 7778,
+      "log2_kraft_sum": -3074.0,
+      "kraft_partial_sum_proxy": 0.0,
+      "kraft_ok": true,
+      "rigor_tier": "EMPIRICAL_PROXY"
+    },
+    "key_permuted:zlib_9": {
+      "n_codewords": 543,
+      "min_bits": 2450,
+      "median_bits": 3978.0,
+      "max_bits": 6898,
+      "log2_kraft_sum": -2450.0,
+      "kraft_partial_sum_proxy": 0.0,
+      "kraft_ok": true,
+      "rigor_tier": "EMPIRICAL_PROXY"
+    },
+    "xml_tagged:zlib_9": {
+      "n_codewords": 543,
+      "min_bits": 2578,
+      "median_bits": 4138.0,
+      "max_bits": 7098,
+      "log2_kraft_sum": -2578.0,
+      "kraft_partial_sum_proxy": 0.0,
+      "kraft_ok": true,
+      "rigor_tier": "EMPIRICAL_PROXY"
+    }
+  },
+  "kraft_check_all_implementations_raw": {
+    "n_codewords": 2592,
+    "min_bits": 2410,
+    "median_bits": 3898.0,
+    "max_bits": 6922,
+    "log2_kraft_sum": -2410.0,
+    "kraft_partial_sum_proxy": 0.0,
+    "kraft_ok": true,
+    "rigor_tier": "EMPIRICAL_PROXY"
+  },
+  "recoding_sensitivity": {
+    "canon_json:bz2_9": {
+      "median_overhead_bits": 744.0,
+      "p95_abs_diff_bits": 1343.2,
+      "max_abs_diff_bits": 1880.0,
+      "spearman_rank_corr": 0.939735,
+      "normalized_dist_tv_shift": 0.120239,
+      "mean_bits_ratio": 1.198395
+    },
+    "canon_json:lzma_6": {
+      "median_overhead_bits": 872.0,
+      "p95_abs_diff_bits": 1567.2,
+      "max_abs_diff_bits": 2080.0,
+      "spearman_rank_corr": 0.937202,
+      "normalized_dist_tv_shift": 0.116156,
+      "mean_bits_ratio": 1.245855
+    },
+    "key_permuted:zlib_9": {
+      "median_overhead_bits": 96.0,
+      "p95_abs_diff_bits": 847.2,
+      "max_abs_diff_bits": 1264.0,
+      "spearman_rank_corr": 0.938685,
+      "normalized_dist_tv_shift": 0.112678,
+      "mean_bits_ratio": 1.056993
+    },
+    "xml_tagged:zlib_9": {
+      "median_overhead_bits": 248.0,
+      "p95_abs_diff_bits": 1008.0,
+      "max_abs_diff_bits": 1424.0,
+      "spearman_rank_corr": 0.937979,
+      "normalized_dist_tv_shift": 0.113398,
+      "mean_bits_ratio": 1.097747
+    }
+  },
+  "recoding_summary": {
+    "max_normalized_tv_shift": 0.120239,
+    "min_spearman_rank_corr": 0.937202
+  },
+  "multiplicity_probe_classes": [
+    "d9ae3fb127df9902",
+    "fcd1165778deabbe",
+    "38d709183e3d3c83",
+    "a8b0ae89bc6162f7",
+    "df244a9e4d03d472"
+  ],
+  "clone_injection_sensitivity": [
+    {
+      "clone_factor_k": 1,
+      "raw_prefix_mass_ratio_mean": 1.0,
+      "raw_prefix_mass_ratio_max": 1.0,
+      "mean_mass_impl_ratio_mean": 1.0,
+      "mean_mass_impl_max_rel_drift": 0.0,
+      "exact_clone_invariance_pass": true
+    },
+    {
+      "clone_factor_k": 2,
+      "raw_prefix_mass_ratio_mean": 2.0,
+      "raw_prefix_mass_ratio_max": 2.0,
+      "mean_mass_impl_ratio_mean": 1.0,
+      "mean_mass_impl_max_rel_drift": 0.0,
+      "exact_clone_invariance_pass": true
+    },
+    {
+      "clone_factor_k": 4,
+      "raw_prefix_mass_ratio_mean": 4.0,
+      "raw_prefix_mass_ratio_max": 4.0,
+      "mean_mass_impl_ratio_mean": 1.0,
+      "mean_mass_impl_max_rel_drift": 0.0,
+      "exact_clone_invariance_pass": true
+    },
+    {
+      "clone_factor_k": 8,
+      "raw_prefix_mass_ratio_mean": 8.0,
+      "raw_prefix_mass_ratio_max": 8.0,
+      "mean_mass_impl_ratio_mean": 1.0,
+      "mean_mass_impl_max_rel_drift": 0.0,
+      "exact_clone_invariance_pass": true
+    }
+  ],
+  "rewrite_injection_sensitivity": [
+    {
+      "rewrite_copies_added": 0,
+      "raw_prefix_mass_ratio_mean": 1.0,
+      "mean_mass_impl_ratio_mean": 1.0,
+      "mean_mass_impl_log2_drift_max": 0.0
+    },
+    {
+      "rewrite_copies_added": 1,
+      "raw_prefix_mass_ratio_mean": 13108.20026,
+      "mean_mass_impl_ratio_mean": 6554.374509,
+      "mean_mass_impl_log2_drift_max": 15.000022
+    },
+    {
+      "rewrite_copies_added": 3,
+      "raw_prefix_mass_ratio_mean": 26215.400521,
+      "mean_mass_impl_ratio_mean": 6554.164633,
+      "mean_mass_impl_log2_drift_max": 15.000011
+    },
+    {
+      "rewrite_copies_added": 7,
+      "raw_prefix_mass_ratio_mean": 52429.801042,
+      "mean_mass_impl_ratio_mean": 6553.975131,
+      "mean_mass_impl_log2_drift_max": 15.000006
+    }
+  ]
+}

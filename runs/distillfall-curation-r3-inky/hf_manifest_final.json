@@ -1,0 +1,29 @@
+{
+  "schema": "distillfall.hf_dataset_manifest.v1",
+  "status": "final",
+  "hf_repo_id": "AlephFunk/distillfall-curation-r3-inky",
+  "hf_dataset_url": "https://huggingface.co/datasets/AlephFunk/distillfall-curation-r3-inky",
+  "private": true,
+  "model_id": "tinker:inky_with_goose_r8",
+  "verified_cost_usd": 0.0,
+  "raw_total_rows": 52985,
+  "raw_total_tokens": 100000789,
+  "total_rows": 52528,
+  "total_tokens": 99130064,
+  "total_bytes": 539655987,
+  "dropped_safety": 457,
+  "hs2_human_check": {
+    "n": 8871,
+    "parsed": 8059,
+    "bad_lines": 10,
+    "mean_mae_0_4": 0.877
+  },
+  "lanes": [
+    "prefclean_helpsteer2_clean",
+    "prefclean_helpsteer2_disagree",
+    "prefclean_ultrafeedback",
+    "dataprep_utility",
+    "annotate_select",
+    "pattern_rl_verifiers"
+  ]
+}

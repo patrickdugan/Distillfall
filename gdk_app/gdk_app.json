@@ -1,0 +1,22 @@
+{
+  "id": "distillfall-conveyor-gdk",
+  "name": "Distillfall Conveyor GDK",
+  "version": "0.1.0",
+  "description": "Goose GDK app & MCP console targeting Prime INTELLECT-4, Tinker InkyMini, local XDNA2 NPU runners, and custom OpenAI-compatible APIs to conveyor-belt verified traces to smaller student models.",
+  "entrypoints": {
+    "web_ui": {
+      "command": "python -u -m gdk_app.server --port 18740",
+      "url": "http://127.0.0.1:18740"
+    },
+    "mcp_stdio": {
+      "command": "python -u -m gdk_app.mcp_server",
+      "ui_resource": "ui://distillfall/conveyor.html"
+    }
+  },
+  "security": {
+    "loopback_only": true,
+    "never_expose_api_keys": true,
+    "free_route_default": true,
+    "non_zdr_safety_gate": true
+  }
+}

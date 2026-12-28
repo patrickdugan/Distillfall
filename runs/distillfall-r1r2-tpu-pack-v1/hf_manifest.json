@@ -1,0 +1,45 @@
+{
+  "schema": "distillfall.hf_tpu_pack_manifest.v1",
+  "hf_repo_id": "AlephFunk/distillfall-r1r2-tpu-pack-v1",
+  "hf_dataset_url": "https://huggingface.co/datasets/AlephFunk/distillfall-r1r2-tpu-pack-v1",
+  "private": true,
+  "seq_len": 2048,
+  "total_packs": 13736,
+  "total_positions": 28131328,
+  "supervised_tokens": 8861583,
+  "supervised_pct_of_positions": 31.501,
+  "padding_pct_of_positions": 3.946,
+  "admitted_unique_docs": 32372,
+  "artifacts": {
+    "input_ids.npy": {
+      "shape": [13736, 2048],
+      "dtype": "uint16",
+      "bytes": 56262784,
+      "sha256": "f6712fd95b0f4ad6c4b306d8845ce9b550345eb7ad2e580336916dbebaff0087",
+      "uri": "https://huggingface.co/datasets/AlephFunk/distillfall-r1r2-tpu-pack-v1/resolve/main/input_ids.npy"
+    },
+    "loss_mask.npy": {
+      "shape": [13736, 2048],
+      "dtype": "uint8",
+      "bytes": 28131456,
+      "sha256": "15a081ecb18b78105d8fa6fbf83a81bc8d676183031c4c68f40afe3b8d388ad2",
+      "uri": "https://huggingface.co/datasets/AlephFunk/distillfall-r1r2-tpu-pack-v1/resolve/main/loss_mask.npy"
+    },
+    "loss_weight.npy": {
+      "shape": [13736, 2048],
+      "dtype": "float16",
+      "bytes": 56262784,
+      "sha256": "a1c502d1e929c699fd65af6daf9d46435b30a17ca493b9bb1e8747b5426321da",
+      "uri": "https://huggingface.co/datasets/AlephFunk/distillfall-r1r2-tpu-pack-v1/resolve/main/loss_weight.npy"
+    },
+    "pack_index.jsonl": {
+      "rows": 13736,
+      "bytes": 4385767,
+      "sha256": "0fa5f0f7e37ffe007c94689d4b85d22cd03a5ee78eed0fe956b6aa45235d2a1f",
+      "uri": "https://huggingface.co/datasets/AlephFunk/distillfall-r1r2-tpu-pack-v1/resolve/main/pack_index.jsonl"
+    },
+    "manifest.json": {
+      "uri": "https://huggingface.co/datasets/AlephFunk/distillfall-r1r2-tpu-pack-v1/resolve/main/manifest.json"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "repo_id": "AlephFunk/distillfall-compactification-bench-inky",
+  "dataset_url": "https://huggingface.co/datasets/AlephFunk/distillfall-compactification-bench-inky",
+  "manifest": {
+    "schema": "distillfall.hf_dataset_snapshot.v1",
+    "created_utc": "2026-12-23T03:53:42Z",
+    "total_rows": 159,
+    "total_tokens": 6981564,
+    "dropped_safety": 1,
+    "files": [
+      {
+        "file": "shards/cb_inky_procedural.jsonl",
+        "rows": 119,
+        "bytes": 4007598,
+        "sha256": "3b2757f2fcf08b8626e2922e814bf8b2e41fe02530e1e92ce90e826fb3c3d2bc"
+      },
+      {
+        "file": "shards/cb_inky_train.jsonl",
+        "rows": 40,
+        "bytes": 1302170,
+        "sha256": "e56fa5a03cb277b3bb70c13dadf37d8840c6a29cd0a223cb68e5d9cc5ba32f04"
+      }
+    ]
+  }
+}

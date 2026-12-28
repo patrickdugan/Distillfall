@@ -1,0 +1,20 @@
+{
+  "schema": "dg.hf_posttrain_500m_manifest.v1",
+  "hf_repo_id": "AlephFunk/aleph-posttrain-500m-v1",
+  "hf_dataset_url": "https://huggingface.co/datasets/AlephFunk/aleph-posttrain-500m-v1",
+  "resolve_base": "https://huggingface.co/datasets/AlephFunk/aleph-posttrain-500m-v1/resolve/main",
+  "private": true,
+  "seq_len": 2048,
+  "truncation": false,
+  "total_shards": 48,
+  "total_packs": 363710,
+  "total_positions": 744878080,
+  "total_supervised_tokens": 501040394,
+  "supervised_pct_of_positions": 67.265,
+  "padding_pct_of_positions": 8.106,
+  "total_unique_docs": 959117,
+  "total_bytes": 2234646528,
+  "manifest_uri": "https://huggingface.co/datasets/AlephFunk/aleph-posttrain-500m-v1/resolve/main/manifest.json",
+  "readme_uri": "https://huggingface.co/datasets/AlephFunk/aleph-posttrain-500m-v1/resolve/main/README.md",
+  "note": "Shard pairs: input_ids_0000..0047.npy (uint16) and loss_mask_0000..0047.npy (uint8); exact per-shard SHA-256 digests in manifest.json."
+}

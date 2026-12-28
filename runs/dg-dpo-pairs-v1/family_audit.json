@@ -1,0 +1,118 @@
+{
+  "schema": "dg.dpo_candidate_audit.v1",
+  "pool_status": "candidate_pool_only_do_not_train_raw",
+  "compactification_bench_82_caveat": "Simulated-env operator policy preference only; NOT proof of realized real-LM compression.",
+  "prime_vs_inky_r4_2265_caveat": "Quarantined due to 0.01x-0.07x length-bias confound (short Prime JSON vs long Inky <think> overflow) and format-only grading on wiki_race/skyrl_sql.",
+  "compactification_bench": {
+    "compactification_bench:approximation_milp_lattice": {
+      "n": 14,
+      "admission_status": "candidate_labeled_simulated_env_policy",
+      "supervision_scope": "simulated_env_operator_policy_only",
+      "real_lm_compression_verified": false,
+      "exact_case_id_pct": 100.0,
+      "same_model_pct": 50.0,
+      "mean_margin": 0.636,
+      "mean_chosen_chars": 1333,
+      "mean_rejected_chars": 916,
+      "len_ratio_chosen_over_rej": 1.46,
+      "verdict_pairs": {
+        "PROMOTE_BOTH->REJECT_DOMINATED": 8,
+        "PROMOTE_DENSITY->REJECT_DOMINATED": 6
+      }
+    },
+    "compactification_bench:pareto_constellation_campaign": {
+      "n": 14,
+      "admission_status": "candidate_labeled_simulated_env_policy",
+      "supervision_scope": "simulated_env_operator_policy_only",
+      "real_lm_compression_verified": false,
+      "exact_case_id_pct": 100.0,
+      "same_model_pct": 50.0,
+      "mean_margin": 0.749,
+      "mean_chosen_chars": 1021,
+      "mean_rejected_chars": 1033,
+      "len_ratio_chosen_over_rej": 0.99,
+      "verdict_pairs": {
+        "PROMOTE_BOTH->REJECT_DOMINATED": 11,
+        "PROMOTE_BOTH->HOLD_GATE_FAIL": 3
+      }
+    },
+    "compactification_bench:recurrent_depth_extrapolation": {
+      "n": 19,
+      "admission_status": "candidate_labeled_simulated_env_policy",
+      "supervision_scope": "simulated_env_operator_policy_only",
+      "real_lm_compression_verified": false,
+      "exact_case_id_pct": 100.0,
+      "same_model_pct": 42.1,
+      "mean_margin": 0.847,
+      "mean_chosen_chars": 899,
+      "mean_rejected_chars": 1014,
+      "len_ratio_chosen_over_rej": 0.89,
+      "verdict_pairs": {
+        "PROMOTE_BOTH->REJECT_DOMINATED": 19
+      }
+    },
+    "compactification_bench:spectral_protected_surgery": {
+      "n": 4,
+      "admission_status": "candidate_labeled_simulated_env_policy",
+      "supervision_scope": "simulated_env_operator_policy_only",
+      "real_lm_compression_verified": false,
+      "exact_case_id_pct": 100.0,
+      "same_model_pct": 50.0,
+      "mean_margin": 0.849,
+      "mean_chosen_chars": 930,
+      "mean_rejected_chars": 933,
+      "len_ratio_chosen_over_rej": 1.0,
+      "verdict_pairs": {
+        "PROMOTE_BOTH->REJECT_DOMINATED": 4
+      }
+    },
+    "compactification_bench:visit_compiled_cyborg": {
+      "n": 31,
+      "admission_status": "candidate_labeled_simulated_env_policy",
+      "supervision_scope": "simulated_env_operator_policy_only",
+      "real_lm_compression_verified": false,
+      "exact_case_id_pct": 100.0,
+      "same_model_pct": 45.2,
+      "mean_margin": 0.732,
+      "mean_chosen_chars": 1038,
+      "mean_rejected_chars": 863,
+      "len_ratio_chosen_over_rej": 1.2,
+      "verdict_pairs": {
+        "PROMOTE_BOTH->REJECT_DOMINATED": 30,
+        "PROMOTE_BOTH->HOLD_GATE_FAIL": 1
+      }
+    }
+  },
+  "prime_vs_inky_r4": {
+    "skyrl_sql": {
+      "n": 95,
+      "admission_status": "quarantined_length_bias_confound",
+      "verification_type": "format_stop_json_only_NOT_exec_verified",
+      "same_model_pct": 0.0,
+      "mean_margin": 0.8,
+      "mean_chosen_chars": 689,
+      "mean_rejected_chars": 10561,
+      "len_ratio_chosen_over_rej": 0.07
+    },
+    "uncertainty_bench": {
+      "n": 810,
+      "admission_status": "quarantined_length_bias_confound",
+      "verification_type": "deterministic_answer",
+      "same_model_pct": 0.0,
+      "mean_margin": 0.994,
+      "mean_chosen_chars": 204,
+      "mean_rejected_chars": 8248,
+      "len_ratio_chosen_over_rej": 0.02
+    },
+    "wiki_race": {
+      "n": 1360,
+      "admission_status": "quarantined_length_bias_confound",
+      "verification_type": "format_stop_json_only_NOT_exec_verified",
+      "same_model_pct": 0.0,
+      "mean_margin": 0.8,
+      "mean_chosen_chars": 177,
+      "mean_rejected_chars": 14252,
+      "len_ratio_chosen_over_rej": 0.01
+    }
+  }
+}

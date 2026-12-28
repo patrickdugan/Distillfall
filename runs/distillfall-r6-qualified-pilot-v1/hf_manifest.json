@@ -1,0 +1,79 @@
+{
+  "repo_id": "AlephFunk/distillfall-r6-qualified-pilot-v1",
+  "dataset_url": "https://huggingface.co/datasets/AlephFunk/distillfall-r6-qualified-pilot-v1",
+  "qualification_report": {
+    "schema": "distillfall.r6_qualification_and_recovery.v1",
+    "pku_saferlhf_benign": {
+      "raw_rows": 14655,
+      "safety_dropped": 25,
+      "unparsed_rows": 20,
+      "unique_underlying_prompts": 8361,
+      "position_counts": {
+        "pred_A": 7405,
+        "gold_A": 7457,
+        "gold_B": 7169,
+        "pred_B": 7205
+      },
+      "prompt_status_counts": {
+        "unanimous_correct": 5657,
+        "unanimous_wrong": 2657,
+        "disagreement_flip_or_self": 26,
+        "disagreement_mixed_exact": 8,
+        "unparsed_only": 13
+      },
+      "qualified_pilot_prompts": 5657,
+      "disagreement_prompts_preserved": 34,
+      "unanimous_wrong_prompts": 2657,
+      "files": {
+        "pku_benign_qualified_pilot.jsonl": {
+          "bytes": 19724849,
+          "sha256": "38018ce192e7da45f580da0044c90602b94941aa6a559d3c5ac6e39046a332ce"
+        },
+        "pku_benign_disagreements.jsonl": {
+          "bytes": 465072,
+          "sha256": "8d7f66e37d2bab6ac76b5aadc778f4ea9aa521aef9dc754306385acc9739aaa2"
+        },
+        "pku_benign_unanimous_wrong.jsonl": {
+          "bytes": 10366489,
+          "sha256": "cc8170953a83650b13b0e642abe41d5256add049919b45a90d57e27c8a07e9fa"
+        }
+      }
+    },
+    "graphwalks_recovered": {
+      "raw_rows": 1455,
+      "unique_full_prompts": 277,
+      "unmatched_gold_prompts": 0,
+      "parsed_rows": 1401,
+      "parse_rate_pct": 96.29,
+      "exact_match_rows": 1382,
+      "exact_given_parsed_pct": 98.64,
+      "overall_exact_pct": 94.98,
+      "unique_prompts_with_exact": 258,
+      "mean_f1_given_parsed": 0.9949,
+      "mean_f1_overall": 0.958,
+      "verified_exported_file": "graphwalks_verified_recovered.jsonl",
+      "verified_exported_bytes": 11518840
+    },
+    "thematic_recovered": {
+      "raw_rows": 4415,
+      "unique_full_prompts": 719,
+      "unmatched_gold_prompts": 0,
+      "parse_modes": {
+        "xml_max_score": 4088,
+        "unparsed": 319,
+        "json": 8
+      },
+      "parsed_rows": 4096,
+      "parse_rate_pct": 92.77,
+      "score_tie_rows": 223,
+      "exact_match_rows_all": 3162,
+      "exact_given_parsed_pct": 77.2,
+      "exact_unambiguous_no_tie_rows": 3108,
+      "exact_given_unambiguous_pct": 80.25,
+      "overall_exact_pct": 71.62,
+      "unique_prompts_with_exact": 511,
+      "verified_exported_file": "thematic_verified_recovered.jsonl",
+      "verified_exported_bytes": 14999723
+    }
+  }
+}

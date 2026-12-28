@@ -1,0 +1,196 @@
+{
+  "ao1_e00": {
+    "id": "DCA-BENCH-INKY-EVAL",
+    "model_id": "tinker:annotogre_v1",
+    "reasoning_effort": 0.0,
+    "n_total": 221,
+    "n_scored": 210,
+    "n_safety_blocked": 10,
+    "n_errors": 1,
+    "n_truncated_length": 0,
+    "json_valid": "210/210",
+    "primary_category_exact": "175/210 (0.8333)",
+    "tag_exact": "121/210 (0.5762)",
+    "mean_evidence_file_hit": 0.982,
+    "by_platform": {
+      "BigBench": {
+        "n": 26,
+        "cat_exact": "18/26",
+        "tag_exact": "16/26",
+        "ev_hit": 0.9313
+      },
+      "FiveThirtyEight": {
+        "n": 7,
+        "cat_exact": "7/7",
+        "tag_exact": "5/7",
+        "ev_hit": 0.9286
+      },
+      "GLI": {
+        "n": 5,
+        "cat_exact": "1/5",
+        "tag_exact": "1/5",
+        "ev_hit": 1.0
+      },
+      "HuggingFace": {
+        "n": 19,
+        "cat_exact": "17/19",
+        "tag_exact": "12/19",
+        "ev_hit": 0.9737
+      },
+      "Kaggle": {
+        "n": 139,
+        "cat_exact": "124/139",
+        "tag_exact": "81/139",
+        "ev_hit": 0.9928
+      },
+      "OpenML": {
+        "n": 4,
+        "cat_exact": "4/4",
+        "tag_exact": "2/4",
+        "ev_hit": 1.0
+      },
+      "TensorFlow": {
+        "n": 8,
+        "cat_exact": "3/8",
+        "tag_exact": "3/8",
+        "ev_hit": 1.0
+      },
+      "open-data-registry": {
+        "n": 2,
+        "cat_exact": "1/2",
+        "tag_exact": "1/2",
+        "ev_hit": 1.0
+      }
+    },
+    "elapsed_s": 176.4,
+    "billing_pre": {
+      "captured_utc": "2026-12-25T10:28:09Z",
+      "billing_window": [
+        "2026-12-24",
+        "2026-12-26"
+      ],
+      "billing_events_count": 171,
+      "billing_window_estimated_cost_usd": 0.0,
+      "storage_rate_usd_per_gb_month": 0.0
+    },
+    "billing_post": {
+      "captured_utc": "2026-12-25T10:30:55Z",
+      "billing_window": [
+        "2026-12-24",
+        "2026-12-26"
+      ],
+      "billing_events_count": 171,
+      "billing_window_estimated_cost_usd": 0.0,
+      "storage_rate_usd_per_gb_month": 0.0
+    },
+    "queue_stats": {
+      "cache_hits": 0,
+      "cache_misses": 210,
+      "total_cached_entries": 210,
+      "live_api_calls": 210,
+      "live_prompt_tokens": 100221,
+      "live_completion_tokens": 20088,
+      "retry_events_count": 0,
+      "total_backoff_s": 0.0,
+      "quota_exhausted": false,
+      "quota_error_message": null
+    }
+  },
+  "ao1_e02": {
+    "id": "DCA-BENCH-INKY-EVAL",
+    "model_id": "tinker:annotogre_v1",
+    "reasoning_effort": 0.2,
+    "n_total": 221,
+    "n_scored": 210,
+    "n_safety_blocked": 10,
+    "n_errors": 1,
+    "n_truncated_length": 0,
+    "json_valid": "210/210",
+    "primary_category_exact": "161/210 (0.7667)",
+    "tag_exact": "120/210 (0.5714)",
+    "mean_evidence_file_hit": 0.983,
+    "by_platform": {
+      "BigBench": {
+        "n": 26,
+        "cat_exact": "15/26",
+        "tag_exact": "12/26",
+        "ev_hit": 0.913
+      },
+      "FiveThirtyEight": {
+        "n": 7,
+        "cat_exact": "7/7",
+        "tag_exact": "6/7",
+        "ev_hit": 1.0
+      },
+      "GLI": {
+        "n": 5,
+        "cat_exact": "1/5",
+        "tag_exact": "1/5",
+        "ev_hit": 1.0
+      },
+      "HuggingFace": {
+        "n": 19,
+        "cat_exact": "14/19",
+        "tag_exact": "14/19",
+        "ev_hit": 1.0
+      },
+      "Kaggle": {
+        "n": 139,
+        "cat_exact": "117/139",
+        "tag_exact": "78/139",
+        "ev_hit": 0.9906
+      },
+      "OpenML": {
+        "n": 4,
+        "cat_exact": "3/4",
+        "tag_exact": "2/4",
+        "ev_hit": 1.0
+      },
+      "TensorFlow": {
+        "n": 8,
+        "cat_exact": "3/8",
+        "tag_exact": "6/8",
+        "ev_hit": 1.0
+      },
+      "open-data-registry": {
+        "n": 2,
+        "cat_exact": "1/2",
+        "tag_exact": "1/2",
+        "ev_hit": 1.0
+      }
+    },
+    "elapsed_s": 231.4,
+    "billing_pre": {
+      "captured_utc": "2026-12-25T10:31:17Z",
+      "billing_window": [
+        "2026-12-24",
+        "2026-12-26"
+      ],
+      "billing_events_count": 171,
+      "billing_window_estimated_cost_usd": 0.0,
+      "storage_rate_usd_per_gb_month": 0.0
+    },
+    "billing_post": {
+      "captured_utc": "2026-12-25T10:35:09Z",
+      "billing_window": [
+        "2026-12-24",
+        "2026-12-26"
+      ],
+      "billing_events_count": 171,
+      "billing_window_estimated_cost_usd": 0.0,
+      "storage_rate_usd_per_gb_month": 0.0
+    },
+    "queue_stats": {
+      "cache_hits": 0,
+      "cache_misses": 210,
+      "total_cached_entries": 420,
+      "live_api_calls": 210,
+      "live_prompt_tokens": 100641,
+      "live_completion_tokens": 63753,
+      "retry_events_count": 0,
+      "total_backoff_s": 0.0,
+      "quota_exhausted": false,
+      "quota_error_message": null
+    }
+  }
+}

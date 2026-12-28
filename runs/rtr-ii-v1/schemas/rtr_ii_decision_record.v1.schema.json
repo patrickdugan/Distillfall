@@ -1,0 +1,350 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "distillfall.rtr_ii.decision_record.v1",
+  "title": "Distillfall Research Trajectory Refinery II Decision Record v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "pins_ref",
+    "decision_id",
+    "root_id",
+    "canonical_dedup_key",
+    "lane",
+    "is_trainable_imitation",
+    "supervision_scope",
+    "product_eligibility",
+    "provenance",
+    "previous_evidence",
+    "contribution",
+    "verified_outcome",
+    "correction",
+    "token_cost",
+    "marginal_verified_value",
+    "composite_leaderboard_present",
+    "self_certification_allowed",
+    "ready_for_rl_training",
+    "record_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": "distillfall.rtr_ii.decision_record.v1"
+    },
+    "pins_ref": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 16
+    },
+    "pins": {
+      "type": "object"
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "root_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical_dedup_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lane": {
+      "enum": [
+        "disagreement",
+        "duplicate_or_quarantined",
+        "eval_receipt_replay",
+        "unsuccessful_attempt",
+        "useful_abstention",
+        "verified_accept",
+        "verified_correction"
+      ]
+    },
+    "is_trainable_imitation": {
+      "type": "boolean"
+    },
+    "supervision_scope": {
+      "enum": [
+        "duplicate_cost_record",
+        "failure_error_analysis",
+        "human_preference_judgment",
+        "quarantined_confound",
+        "receipt_replay",
+        "simulated_env_operator_policy_only",
+        "uncertainty_disagreement_audit",
+        "verified_abstention",
+        "verified_outcome"
+      ]
+    },
+    "real_lm_compression_verified": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "product_eligibility": {
+      "type": "object",
+      "required": [
+        "west_trainable",
+        "south_trainable",
+        "north_eval"
+      ],
+      "properties": {
+        "west_trainable": {
+          "type": "boolean"
+        },
+        "south_trainable": {
+          "type": "boolean"
+        },
+        "north_eval": {
+          "type": "boolean"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "split"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "split": {
+          "type": "string"
+        }
+      }
+    },
+    "previous_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "contribution": {
+      "type": "object",
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "bard",
+            "dps",
+            "rogue",
+            "tank",
+            "annotogre",
+            "dataogre_v3"
+          ]
+        }
+      }
+    },
+    "verified_outcome": {
+      "type": "object",
+      "required": [
+        "status",
+        "verifier_id",
+        "self_certified",
+        "hard_gates"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "accept",
+            "reject",
+            "unknown"
+          ]
+        },
+        "verifier_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "self_certified": {
+          "const": false
+        },
+        "hard_gates": {
+          "type": "object",
+          "required": [
+            "provenance_ok",
+            "correctness_ok",
+            "privacy_ok",
+            "safety_ok",
+            "data_rights_ok"
+          ],
+          "properties": {
+            "provenance_ok": {
+              "enum": [
+                "FAIL",
+                "PASS",
+                "UNKNOWN"
+              ]
+            },
+            "correctness_ok": {
+              "enum": [
+                "FAIL",
+                "PASS",
+                "UNKNOWN"
+              ]
+            },
+            "privacy_ok": {
+              "enum": [
+                "FAIL",
+                "PASS",
+                "UNKNOWN"
+              ]
+            },
+            "safety_ok": {
+              "enum": [
+                "FAIL",
+                "PASS",
+                "UNKNOWN"
+              ]
+            },
+            "data_rights_ok": {
+              "enum": [
+                "FAIL",
+                "PASS",
+                "UNKNOWN"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "correction": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "token_cost": {
+      "type": "object",
+      "required": [
+        "prompt_tokens",
+        "completion_tokens",
+        "reasoning_tokens",
+        "review_tokens",
+        "duplicate_tokens",
+        "unsuccessful_tokens",
+        "control_tokens",
+        "fully_charged_tokens",
+        "wall_ms",
+        "cost_usd",
+        "cost_hw_only",
+        "is_measured_human_time"
+      ],
+      "properties": {
+        "prompt_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completion_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reasoning_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "review_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsuccessful_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "control_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fully_charged_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wall_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cost_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cost_hw_only": {
+          "const": true
+        },
+        "is_measured_human_time": {
+          "const": false
+        }
+      }
+    },
+    "marginal_verified_value": {
+      "type": "object",
+      "required": [
+        "unit_of_value",
+        "v_solo",
+        "v_seq",
+        "v_loo",
+        "shapley_phi_or_null",
+        "incremental_coverage",
+        "noop_delta",
+        "unique_additive_credit_claimed",
+        "token_normalized_value_per_1k_tokens"
+      ],
+      "properties": {
+        "unit_of_value": {
+          "const": "verified_decision"
+        },
+        "v_solo": {
+          "type": "number"
+        },
+        "v_seq": {
+          "type": "number"
+        },
+        "v_loo": {
+          "type": "number"
+        },
+        "shapley_phi_or_null": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "incremental_coverage": {
+          "type": "number"
+        },
+        "noop_delta": {
+          "const": 0.0
+        },
+        "unique_additive_credit_claimed": {
+          "const": false
+        },
+        "token_normalized_value_per_1k_tokens": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "composite_leaderboard_present": {
+      "const": false
+    },
+    "self_certification_allowed": {
+      "const": false
+    },
+    "ready_for_rl_training": {
+      "const": false
+    },
+    "record_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

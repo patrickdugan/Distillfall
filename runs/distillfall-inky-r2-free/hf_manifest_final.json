@@ -1,0 +1,23 @@
+{
+  "schema": "distillfall.hf_dataset_manifest.v1",
+  "status": "final",
+  "hf_repo_id": "AlephFunk/distillfall-inky-r2-free",
+  "hf_dataset_url": "https://huggingface.co/datasets/AlephFunk/distillfall-inky-r2-free",
+  "private": true,
+  "model_id": "tinker:inky_with_goose_r8",
+  "verified_cost_usd": 0.0,
+  "total_rows": 51684,
+  "total_tokens": 99583293,
+  "dropped_safety": 250,
+  "files_count": 14,
+  "total_bytes": 371634918,
+  "lanes": [
+    "cf_families",
+    "wiki_compact_cited",
+    "mrmb_train",
+    "distill_bench_train",
+    "constellation_train",
+    "agonist_train"
+  ],
+  "note": "pattern_rl_verifiers had 0 rows due to '_PII_RE' matching 'Diagnosis'; fixed in commit 84b2fb7 for subsequent runs."
+}

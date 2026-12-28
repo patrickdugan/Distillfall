@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Distillfall Conveyor GDK</title>
+<style>
+  :root {
+    --bg: #0b0e14; --panel: #121824; --panel2: #182030; --border: #243044;
+    --text: #e6edf7; --muted: #8b9bb4; --accent: #38bdf8; --good: #22c55e;
+    --warn: #f59e0b; --bad: #ef4444; --purple: #a78bfa;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--border); background: #0e131d; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: .2px; }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 600; border: 1px solid var(--border); background: var(--panel2); color: var(--muted); }
+  .badge.free { color: #86efac; border-color: #166534; background: #052e16; }
+  .badge.paid { color: #fcd34d; border-color: #92400e; background: #451a03; }
+  .badge.run { color: #7dd3fc; border-color: #075985; background: #082f49; }
+  .badge.err { color: #fca5a5; border-color: #991b1b; background: #450a0a; }
+  nav { display: flex; gap: 6px; padding: 10px 20px 0; border-bottom: 1px solid var(--border); background: #0e131d; }
+  nav button { background: transparent; color: var(--muted); border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; font-weight: 600; cursor: pointer; font-size: 13px; }
+  nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+  main { padding: 18px 20px 40px; max-width: 1280px; margin: 0 auto; }
+  .tab { display: none; } .tab.active { display: block; }
+  .belt { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
+  .node { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--border); border-radius: 10px; padding: 12px; position: relative; }
+  .node h4 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .7px; color: var(--accent); }
+  .node .val { font-size: 13px; font-weight: 600; color: var(--text); word-break: break-word; }
+  .node .sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 16px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .kpi .lbl { font-size: 11px; color: var(--muted); }
+  .kpi .num { font-size: 20px; font-weight: 700; margin-top: 4px; font-family: var(--mono); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 12px; font-size: 14px; display: flex; align-items: center; justify-content: space-between; }
+  .bar-wrap { height: 10px; background: #0a0f18; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
+  .bar { height: 100%; background: linear-gradient(90deg, #0ea5e9, #22c55e); transition: width .4s ease; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+  .mono { font-family: var(--mono); }
+  .btn { background: #1e293b; color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); color: #fff; }
+  .btn.primary { background: #0284c7; border-color: #0ea5e9; color: #fff; }
+  .btn.danger { background: #7f1d1d; border-color: #dc2626; color: #fff; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .4px; }
+  input, select, textarea { width: 100%; background: #0b1019; color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; font-size: 13px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .checks label { display: flex; align-items: center; gap: 6px; text-transform: none; color: var(--text); font-size: 12px; margin: 0; }
+  .checks input { width: auto; }
+  .toast { position: fixed; right: 18px; bottom: 18px; background: #111827; border: 1px solid var(--accent); color: var(--text); padding: 10px 14px; border-radius: 8px; font-size: 12px; display: none; max-width: 420px; z-index: 99; }
+  .sample { background: #0b1019; border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 8px; font-size: 12px; }
+  .sample pre { margin: 6px 0 0; white-space: pre-wrap; color: #cbd5e1; font-family: var(--mono); font-size: 11px; max-height: 160px; overflow: auto; }
+  @media (max-width: 960px) { .belt, .kpis, .grid2, .grid3 { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>Distillfall Conveyor GDK</span>
+    <span class="badge free">FREE-ROUTE DEFAULT</span>
+    <span class="badge">NON-ZDR GATE ON</span>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <span id="live-status" class="badge run">loading…</span>
+    <button class="btn" onclick="refreshAll()">Refresh</button>
+  </div>
+</header>
+
+<nav>
+  <button class="active" data-tab="overview" onclick="switchTab('overview')">Pipeline Overview</button>
+  <button data-tab="conveyor" onclick="switchTab('conveyor')">Build Conveyor</button>
+  <button data-tab="connections" onclick="switchTab('connections')">Models &amp; APIs</button>
+  <button data-tab="exports" onclick="switchTab('exports')">Student Packs &amp; Samples</button>
+</nav>
+
+<main>
+  <!-- OVERVIEW -->
+  <section id="tab-overview" class="tab active">
+    <div class="belt">
+      <div class="node"><h4>1 · Sources</h4><div class="val">Gyms · Dyads · RLM · MCP</div><div class="sub">12k blueprints + Toucan + procedural</div></div>
+      <div class="node"><h4>2 · Stage 1 Teacher</h4><div class="val" id="belt-teacher">INTELLECT-4-free</div><div class="sub" id="belt-teacher-sub">4 concurrent · $0.00/M</div></div>
+      <div class="node"><h4>3 · Verify &amp; Mask</h4><div class="val">Safety + Dedup + REPL</div><div class="sub">Secrets/PII blocked · bad turns masked</div></div>
+      <div class="node"><h4>4 · Stage 2 Relay</h4><div class="val">InkyMini / Dory / Nanbeige</div><div class="sub">Optional distill &amp; reformat step</div></div>
+      <div class="node"><h4>5 · Small Student</h4><div class="val">Aleph-A-1B / Basil-1B</div><div class="sub">ChatML JSONL (input_ids + loss_mask)</div></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Daemon Total Tokens</div><div class="num" id="kpi-tot">—</div></div>
+      <div class="kpi"><div class="lbl">Completion Tokens</div><div class="num" id="kpi-comp">—</div></div>
+      <div class="kpi"><div class="lbl">Reasoning Tokens</div><div class="num" id="kpi-reas">—</div></div>
+      <div class="kpi"><div class="lbl">Live Throughput</div><div class="num" id="kpi-tps">—</div></div>
+      <div class="kpi"><div class="lbl">ETA → 100M</div><div class="num" id="kpi-eta">—</div></div>
+      <div class="kpi"><div class="lbl">Safety Blocks</div><div class="num" id="kpi-blk">—</div></div>
+    </div>
+
+    <div class="card">
+      <h3>
+        <span>Active 100M-Token Extraction Daemon (<code>distillfall_prime_extract_01</code>)</span>
+        <button class="btn primary" onclick="exportPack('prime_daemon')">Export Student Pack</button>
+      </h3>
+      <div class="bar-wrap"><div class="bar" id="daemon-bar" style="width:0%"></div></div>
+      <div id="daemon-meta" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
+      <table>
+        <thead><tr><th>Lane</th><th>Rows</th><th>Total Tok</th><th>Completion Tok</th><th>Reasoning Tok</th></tr></thead>
+        <tbody id="daemon-lanes"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3><span>Managed Conveyor Jobs</span></h3>
+      <table>
+        <thead><tr><th>Job ID</th><th>Status</th><th>Pipeline</th><th>Progress</th><th>Tokens</th><th>Actions</th></tr></thead>
+        <tbody id="jobs-body"><tr><td colspan="6" style="color:var(--muted)">No managed jobs yet — launch one in Build Conveyor.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CONVEYOR BUILDER -->
+  <section id="tab-conveyor" class="tab">
+    <div class="card">
+      <h3><span>Launch New Multi-Stage Conveyor Job</span></h3>
+      <div class="grid3">
+        <div><label>Stage 1 Teacher</label><select id="cv-teacher"></select></div>
+        <div><label>Stage 2 Relay (Optional)</label><select id="cv-relay"></select></div>
+        <div><label>Target Small Student</label>
+          <select id="cv-student">
+            <option value="aleph-a-1b">Aleph-A-1B (shard_104)</option>
+            <option value="basil-1b">Basil-1B (looped)</option>
+            <option value="dory-4b">Dory-1.0-4B</option>
+            <option value="custom_jsonl">Generic ChatML JSONL</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:12px;">
+        <div><label>Jobs Count</label><input id="cv-jobs" type="number" value="12" min="1" max="5000" /></div>
+        <div><label>Max Tokens / Turn</label><input id="cv-maxtok" type="number" value="2048" min="128" max="8192" /></div>
+        <div><label>Reasoning Effort (Prime)</label>
+          <select id="cv-effort">
+            <option value="low">low (fast, rich content)</option>
+            <option value="high">high</option>
+            <option value="max">max</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <label>Source Lanes</label>
+        <div class="checks">
+          <label><input type="checkbox" class="cv-lane" value="prime_rlm" checked /> prime_rlm (live Python REPL)</label>
+          <label><input type="checkbox" class="cv-lane" value="dyads" checked /> dyads (teacher-student)</label>
+          <label><input type="checkbox" class="cv-lane" value="dg_gym" checked /> dg_gym (blueprints)</label>
+          <label><input type="checkbox" class="cv-lane" value="goose_fillout" checked /> goose_fillout (MCP/Toucan)</label>
+        </div>
+      </div>
+      <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;">
+        <label style="display:flex;align-items:center;gap:8px;text-transform:none;color:var(--warn);margin:0;">
+          <input id="cv-paid" type="checkbox" style="width:auto;" /> Explicitly allow paid connections (locked off by default)
+        </label>
+        <button class="btn primary" onclick="launchConveyor()">Launch Conveyor Job</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECTIONS -->
+  <section id="tab-connections" class="tab">
+    <div class="card">
+      <h3><span>Registered Models &amp; API Connections (keys never exposed)</span></h3>
+      <table>
+        <thead><tr><th>ID / Label</th><th>Provider</th><th>Role</th><th>Model / URL</th><th>Cost</th><th>Key</th><th>Actions</th></tr></thead>
+        <tbody id="conns-body"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3><span>Add Custom OpenAI-Compatible API / Local Server</span></h3>
+      <div class="grid3">
+        <div><label>Connection ID</label><input id="cn-id" placeholder="openrouter_qwen3" /></div>
+        <div><label>Display Label</label><input id="cn-label" placeholder="OpenRouter · Qwen3 Coder" /></div>
+        <div><label>Role</label>
+          <select id="cn-role"><option value="teacher">teacher</option><option value="relay">relay</option><option value="student">student</option><option value="any">any</option></select>
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:10px;">
+        <div><label>Base URL (no trailing /)</label><input id="cn-url" placeholder="https://openrouter.ai/api/v1" /></div>
+        <div><label>Model ID</label><input id="cn-model" placeholder="qwen/qwen3-coder:free" /></div>
+        <div><label>Key File Path (optional)</label><input id="cn-keypath" placeholder="C:\...\my_key.txt" /></div>
+      </div>
+      <div class="grid3" style="margin-top:10px;">
+        <div><label>Env Var (optional)</label><input id="cn-env" placeholder="OPENROUTER_API_KEY" /></div>
+        <div><label>Max Concurrency</label><input id="cn-conc" type="number" value="2" min="1" max="32" /></div>
+        <div style="display:flex;align-items:flex-end;gap:14px;">
+          <label style="display:flex;align-items:center;gap:6px;text-transform:none;color:var(--text);"><input id="cn-free" type="checkbox" style="width:auto;" /> Free</label>
+          <label style="display:flex;align-items:center;gap:6px;text-transform:none;color:var(--text);"><input id="cn-nonzdr" type="checkbox" checked style="width:auto;" /> Non-ZDR gate</label>
+        </div>
+      </div>
+      <div style="margin-top:12px;text-align:right;">
+        <button class="btn primary" onclick="addConnection()">Save Connection</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPORTS & SAMPLES -->
+  <section id="tab-exports" class="tab">
+    <div class="card">
+      <h3>
+        <span>Exported Student Packs</span>
+        <button class="btn primary" onclick="exportPack('prime_daemon')">Export From Prime Daemon Now</button>
+      </h3>
+      <table>
+        <thead><tr><th>Export ID</th><th>Source</th><th>Student</th><th>Kept Rows</th><th>Sup Tok</th><th>SHA-256</th></tr></thead>
+        <tbody id="exports-body"><tr><td colspan="6" style="color:var(--muted)">No exports yet.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3><span>Latest Extracted Rows Preview</span><button class="btn" onclick="loadSamples('prime_daemon')">Reload</button></h3>
+      <div id="samples-box"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const fmt = n => (n === null || n === undefined) ? '—' : Number(n).toLocaleString();
+function toast(msg, isErr=false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.borderColor = isErr ? '#ef4444' : '#38bdf8';
+  el.style.display = 'block';
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.style.display = 'none', 4500);
+}
+function switchTab(name) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab').forEach(s => s.classList.toggle('active', s.id === 'tab-' + name));
+  if (name === 'exports') loadSamples('prime_daemon');
+}
+async function api(path, opts={}) {
+  const r = await fetch(path, { headers: {'Content-Type': 'application/json'}, ...opts });
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error || ('HTTP ' + r.status));
+  return d;
+}
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function refreshAll() {
+  try {
+    const ov = await api('/api/overview');
+    const dm = ov.prime_daemon;
+    const badge = document.getElementById('live-status');
+    if (dm) {
+      badge.textContent = dm.status.toUpperCase() + ' · ' + fmt(dm.corpus.total_tokens) + ' tok';
+      badge.className = 'badge ' + (dm.status === 'running' ? 'run' : '');
+      document.getElementById('kpi-tot').textContent = fmt(dm.corpus.total_tokens);
+      document.getElementById('kpi-comp').textContent = fmt(dm.corpus.completion_tokens);
+      document.getElementById('kpi-reas').textContent = fmt(dm.corpus.reasoning_tokens);
+      document.getElementById('kpi-tps').textContent = dm.client.live_total_tok_per_s.toFixed(1) + ' tok/s';
+      document.getElementById('kpi-eta').textContent = (dm.eta_hours_at_live_tps ?? '—') + ' h';
+      document.getElementById('kpi-blk').textContent = fmt(dm.session_blocked_safety);
+      document.getElementById('daemon-bar').style.width = Math.min(100, Math.max(0.2, dm.progress_pct)) + '%';
+      document.getElementById('daemon-meta').textContent =
+        `${dm.corpus.total_rows} rows · ${dm.progress_pct.toFixed(3)}% of ${fmt(dm.target_tokens)} · 429s=${dm.client.retries_429} · errs=${dm.session_errors} · updated ${dm.updated_utc}`;
+      const lanes = Object.keys(dm.corpus.by_lane_rows || {}).sort();
+      document.getElementById('daemon-lanes').innerHTML = lanes.map(l => `
+        <tr><td class="mono">${esc(l)}</td><td class="mono">${fmt(dm.corpus.by_lane_rows[l])}</td>
+        <td class="mono">${fmt(dm.corpus.by_lane_total_tokens[l])}</td>
+        <td class="mono">${fmt(dm.corpus.by_lane_completion_tokens[l])}</td>
+        <td class="mono">${fmt(dm.corpus.by_lane_reasoning_tokens[l])}</td></tr>`).join('');
+    } else {
+      badge.textContent = 'IDLE';
+    }
+
+    // Connections
+    const conns = ov.connections || [];
+    window._conns = conns;
+    document.getElementById('conns-body').innerHTML = conns.map(c => `
+      <tr>
+        <td><b>${esc(c.label)}</b><div class="mono" style="color:var(--muted);font-size:11px;">${esc(c.id)}</div></td>
+        <td>${esc(c.provider)}</td>
+        <td>${esc(c.role)}</td>
+        <td class="mono" style="font-size:11px;">${esc(c.model_id)}<div style="color:var(--muted)">${esc(c.base_url)}</div></td>
+        <td>${c.is_free ? '<span class="badge free">FREE</span>' : '<span class="badge paid">PAID</span>'}</td>
+        <td class="mono" style="font-size:11px;">${c.key_status.present ? '✓ ' : '✗ '}${esc(c.key_status.source)}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn" onclick="probeConn('${esc(c.id)}')">Probe</button>
+          ${c.builtin ? '' : `<button class="btn danger" onclick="delConn('${esc(c.id)}')">Del</button>`}
+        </td>
+      </tr>`).join('');
+
+    // Dropdowns (preserve selection)
+    const tSel = document.getElementById('cv-teacher');
+    const rSel = document.getElementById('cv-relay');
+    const prevT = tSel.value, prevR = rSel.value;
+    tSel.innerHTML = conns.filter(c => c.provider !== 'tinker').map(c => `<option value="${esc(c.id)}">${esc(c.label)} ${c.is_free ? '(free)' : '(PAID)'}</option>`).join('');
+    rSel.innerHTML = '<option value="">(None — direct to student pack)</option>' + conns.filter(c => c.provider !== 'tinker').map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
+    if (prevT) tSel.value = prevT;
+    if (prevR) rSel.value = prevR;
+
+    // Jobs
+    const jobs = ov.jobs || [];
+    document.getElementById('jobs-body').innerHTML = jobs.length ? jobs.map(j => `
+      <tr>
+        <td class="mono">${esc(j.job_id)}</td>
+        <td><span class="badge ${j.status === 'running' ? 'run' : (j.status === 'failed' ? 'err' : '')}">${esc(j.status)}</span></td>
+        <td style="font-size:11px;">${esc(j.teacher_id)} ${j.relay_id ? '→ ' + esc(j.relay_id) : ''} → <b>${esc(j.student_target)}</b></td>
+        <td class="mono">${j.completed}/${j.max_jobs} (blk=${j.blocked}, err=${j.errors})</td>
+        <td class="mono">${fmt(j.total_tokens)}</td>
+        <td style="white-space:nowrap;">
+          ${j.status === 'running' ? `<button class="btn danger" onclick="stopJob('${esc(j.job_id)}')">Stop</button>` : ''}
+          <button class="btn" onclick="exportPack('${esc(j.job_id)}')">Export</button>
+          <button class="btn" onclick="loadSamples('${esc(j.job_id)}');switchTab('exports')">View</button>
+        </td>
+      </tr>`).join('') : '<tr><td colspan="6" style="color:var(--muted)">No managed jobs yet — launch one in Build Conveyor.</td></tr>';
+
+    // Exports
+    const exps = ov.exports || [];
+    document.getElementById('exports-body').innerHTML = exps.length ? exps.map(e => `
+      <tr>
+        <td class="mono">${esc(e.export_id)}</td>
+        <td class="mono">${esc(e.source)}</td>
+        <td>${esc(e.student_target)}</td>
+        <td class="mono">${fmt(e.kept_rows)}</td>
+        <td class="mono">${fmt(e.total_sup_tokens)}</td>
+        <td class="mono" style="font-size:11px;">${esc((e.sha256||'').slice(0,16))}…</td>
+      </tr>`).join('') : '<tr><td colspan="6" style="color:var(--muted)">No exports yet.</td></tr>';
+  } catch (e) {
+    toast('Refresh error: ' + e.message, true);
+  }
+}
+
+async function probeConn(id) {
+  try {
+    const r = await api('/api/connections/probe', { method: 'POST', body: JSON.stringify({ id }) });
+    toast(r.ok ? `✓ ${id} OK (${r.latency_ms}ms): ${r.detail}` : `✗ ${id}: ${r.error}`, !r.ok);
+  } catch (e) { toast(e.message, true); }
+}
+async function addConnection() {
+  try {
+    await api('/api/connections', { method: 'POST', body: JSON.stringify({
+      id: document.getElementById('cn-id').value,
+      label: document.getElementById('cn-label').value,
+      role: document.getElementById('cn-role').value,
+      provider: 'openai_compat',
+      base_url: document.getElementById('cn-url').value,
+      model_id: document.getElementById('cn-model').value,
+      key_path: document.getElementById('cn-keypath').value,
+      env_var: document.getElementById('cn-env').value,
+      max_concurrency: Number(document.getElementById('cn-conc').value),
+      is_free: document.getElementById('cn-free').checked,
+      non_zdr: document.getElementById('cn-nonzdr').checked,
+    })});
+    toast('Saved custom connection.');
+    refreshAll();
+  } catch (e) { toast(e.message, true); }
+}
+async function delConn(id) {
+  try { await api('/api/connections/' + encodeURIComponent(id), { method: 'DELETE' }); toast('Deleted ' + id); refreshAll(); }
+  catch (e) { toast(e.message, true); }
+}
+async function launchConveyor() {
+  try {
+    const lanes = [...document.querySelectorAll('.cv-lane:checked')].map(x => x.value);
+    const j = await api('/api/jobs/start', { method: 'POST', body: JSON.stringify({
+      teacher_id: document.getElementById('cv-teacher').value,
+      relay_id: document.getElementById('cv-relay').value,
+      student_target: document.getElementById('cv-student').value,
+      max_jobs: Number(document.getElementById('cv-jobs').value),
+      max_tokens: Number(document.getElementById('cv-maxtok').value),
+      reasoning_effort: document.getElementById('cv-effort').value,
+      allow_paid: document.getElementById('cv-paid').checked,
+      lanes,
+    })});
+    toast('Started conveyor job ' + j.job_id);
+    switchTab('overview');
+    refreshAll();
+  } catch (e) { toast(e.message, true); }
+}
+async function stopJob(id) {
+  try { await api('/api/jobs/stop', { method: 'POST', body: JSON.stringify({ job_id: id }) }); toast('Stop signaled for ' + id); refreshAll(); }
+  catch (e) { toast(e.message, true); }
+}
+async function exportPack(source) {
+  try {
+    toast('Exporting student pack from ' + source + '…');
+    const r = await api('/api/export', { method: 'POST', body: JSON.stringify({ source, student_target: 'aleph-a-1b', max_seq_len: 2048 }) });
+    toast(`Exported ${r.kept_rows} rows (${fmt(r.total_sup_tokens)} sup tok) -> ${r.export_id}`);
+    refreshAll();
+  } catch (e) { toast(e.message, true); }
+}
+async function loadSamples(source) {
+  try {
+    const r = await api('/api/samples?source=' + encodeURIComponent(source) + '&limit=8');
+    document.getElementById('samples-box').innerHTML = (r.rows || []).map(x => `
+      <div class="sample">
+        <div><b>${esc(x.root_id)}</b> · <span class="badge">${esc(x.lane)}</span> · <span class="mono">${fmt(x.total_tokens)} tok</span> ${x.verified === true ? '<span class="badge free">VERIFIED</span>' : ''}</div>
+        <pre>${esc(x.preview)}</pre>
+      </div>`).join('') || '<div style="color:var(--muted)">No rows yet.</div>';
+  } catch (e) { toast(e.message, true); }
+}
+refreshAll();
+setInterval(refreshAll, 3000);
+</script>
+</body>
+</html>

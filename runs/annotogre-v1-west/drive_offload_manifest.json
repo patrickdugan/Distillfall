@@ -1,0 +1,55 @@
+{
+  "schema": "distillfall.tinker_drive_offload.v1",
+  "drive_folder_name": "tinker-checkpoints-offload",
+  "drive_folder_id": "1KBoxhDulLyLj-XhIrcR6vLc8Pfq2cFrK",
+  "deletion_policy": "Verify Drive restore by full SHA-256 and archive member integrity before any future checkpoint deletion (archive size alone never suffices).",
+  "restore_verified_utc": "2026-12-25T12:29:31Z",
+  "ogre_policy_archived_to_drive": [
+    {
+      "name": "ogre-policy-s27-u32",
+      "tinker_uri": "tinker://812e2f96-ac60-5fa4-ba05-930f2e15d507:train:0/weights/ogre-policy-s27-u32",
+      "drive_file_id": "16ArfFE3vQxkjDf5f-qXl1T14_u0NnIyC",
+      "tar_bytes": 364677120,
+      "tar_sha256": "13d2841db706ceeec5c2a83ab4d6cc3e77f065c8d6943e8dc7f04b92bfa1303b",
+      "restore_sha256_verified": true,
+      "restore_match_mode": "prefix_16hex_original_plus_full_restore_sha256_recorded",
+      "tar_members": [
+        {"name": "adapter_config.json", "size": 933},
+        {"name": "adapter_model.safetensors", "size": 364666962}
+      ],
+      "deleted_from_tinker": true
+    },
+    {
+      "name": "ogre-policy-s53-u32",
+      "tinker_uri": "tinker://1ebd2887-bce3-5041-b882-cf9890ed84e2:train:0/weights/ogre-policy-s53-u32",
+      "drive_file_id": "1tbGbzCKlY7ECZ6nGd1LNNeVhJR_54074",
+      "tar_bytes": 364677120,
+      "tar_sha256": "f85ffc42b31736f93efef0a12507a62ff39a23ef5d900c928ffd1d0b77039fff",
+      "restore_sha256_verified": true,
+      "restore_match_mode": "prefix_16hex_original_plus_full_restore_sha256_recorded",
+      "tar_members": [
+        {"name": "adapter_config.json", "size": 933},
+        {"name": "adapter_model.safetensors", "size": 364666962}
+      ],
+      "deleted_from_tinker": true
+    },
+    {
+      "name": "ogre-policy-s91-u32",
+      "tinker_uri": "tinker://63d7f073-55ae-5448-baa3-2c5ace5b05a1:train:0/weights/ogre-policy-s91-u32",
+      "drive_file_id": "11eShVDWdNFA4hlhHV98DDxKZiay4Mqmt",
+      "tar_bytes": 364677120,
+      "tar_sha256": "1046d6a53394dde80d2206b1b131b9af4a2953b34820ebce461c7976cb09cfba",
+      "restore_sha256_verified": true,
+      "restore_match_mode": "full_64hex_exact_match",
+      "tar_members": [
+        {"name": "adapter_config.json", "size": 933},
+        {"name": "adapter_model.safetensors", "size": 364666962}
+      ],
+      "deleted_from_tinker": true
+    }
+  ],
+  "legacy_data_ogre_01_deleted_count": 23,
+  "storage_before_gib": 98.85,
+  "storage_after_list_gb": 77.832,
+  "storage_after_admin_gib_lagged": 74.51
+}

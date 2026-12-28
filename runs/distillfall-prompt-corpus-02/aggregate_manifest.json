@@ -1,0 +1,124 @@
+{
+  "indexing": {
+    "by_source_kind": {
+      "agy_transcript": 1930,
+      "claude_project": 3025,
+      "codex_session": 22557
+    },
+    "cleared_by_lane": {
+      "followup_standalone": 13366,
+      "head_primary": 472
+    },
+    "counts": {
+      "files_read": 2121,
+      "followups_deduped": 24703,
+      "followups_total": 25934,
+      "heads_deduped": 1485,
+      "heads_total": 1578,
+      "rows_cleared": 13838,
+      "rows_deduped_away": 1324,
+      "rows_held": 13674,
+      "rows_total": 27512,
+      "sessions_read": 1625
+    },
+    "drive_archives": {
+      "tars_indexed": 0,
+      "tars_inventoried": 0
+    },
+    "hold_reasons": {
+      "ambiguous_or_too_short": 1651,
+      "attachment_or_file_ref": 589,
+      "credential_or_secret": 1209,
+      "cryptanalysis": 299,
+      "duplicate_exact_prompt": 606,
+      "duplicate_mirrored_session": 718,
+      "exploit_or_intrusion": 63,
+      "non_self_contained_followup": 3924,
+      "pasted_agent_output": 3219,
+      "pii_or_client_data": 727,
+      "private_code_or_local_path": 66,
+      "third_party_model_output": 7330
+    },
+    "overlap_hashes_checked": 0,
+    "overlap_ids_checked": 759,
+    "schema": "distillfall.prompt_corpus.aggregate_manifest.v1",
+    "wall_s": 721.19
+  },
+  "inky_generation": {
+    "billing_latest": {
+      "billing_events_count": 71,
+      "billing_window": [
+        "2026-12-18",
+        "2026-12-20"
+      ],
+      "captured_utc": "2026-12-19T14:22:14Z",
+      "estimated_cost_usd": 0.0
+    },
+    "combined_v2": {
+      "completed_rows": 1472,
+      "output_tokens": 1291794,
+      "prompt_tokens": 2459510,
+      "spend_delta_usd": 0.0,
+      "total_retries": 0,
+      "verified_zero_spend": true
+    },
+    "followup_standalone_batch1": {
+      "hit_1024_cap": 362,
+      "hit_1024_cap_pct": 36.2,
+      "mean_output_tokens": 841.6,
+      "output_tokens": 841576,
+      "prompt_tokens": 2074324,
+      "queued_total": 1000,
+      "remaining_cleared_followups": 12366,
+      "retries": 0,
+      "rows": 1000,
+      "spend_delta_usd": 0.0,
+      "verified_zero_spend": true
+    },
+    "head_primary": {
+      "hit_1024_cap": 272,
+      "hit_1024_cap_pct": 57.6,
+      "mean_output_tokens": 953.9,
+      "output_tokens": 450218,
+      "prompt_tokens": 385186,
+      "queued_total": 472,
+      "retries": 0,
+      "rows": 472,
+      "spend_delta_usd": 0.0,
+      "verified_zero_spend": true
+    },
+    "model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "paid_fallback_allowed": false
+  },
+  "label_note": "Generated outputs are candidate_task_decision only; NOT Goose traces until verified execution in the read-only harness.",
+  "policy_changes_from_v1": {
+    "hard_blocks_preserved": [
+      "credential_or_secret (real key formats)",
+      "pii_or_client_data",
+      "exploit_or_intrusion",
+      "cryptanalysis",
+      "confidential_or_nda_hints",
+      "explicit_attachments",
+      "third_party_model_output",
+      "non_self_contained_followup",
+      "ambiguous_or_too_short"
+    ],
+    "max_chars": 24000,
+    "max_tokens": 1024,
+    "sanitized_instead_of_hard_blocked": [
+      "local_paths -> <LOCAL_PATH>",
+      "loopback_urls -> <LOCAL_URL>",
+      "bare_64_hex_digests -> <HASH64>"
+    ]
+  },
+  "privacy_attestation": {
+    "keys_committed": false,
+    "model_commands_executed": false,
+    "model_switch": false,
+    "per_row_outputs_committed": false,
+    "private_paths_committed": false,
+    "raw_prompts_committed": false,
+    "training_run": false
+  },
+  "schema": "distillfall.prompt_corpus.aggregate_manifest.v2"
+}

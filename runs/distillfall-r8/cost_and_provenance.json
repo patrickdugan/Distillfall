@@ -1,0 +1,53 @@
+{
+  "schema": "distillfall.r8_independent_adjudication.v1.cost_and_provenance",
+  "created_utc": "2026-12-25T16:00:45Z",
+  "cost_usd_total": 0.0,
+  "paid_fallback_allowed": false,
+  "ceilings": {
+    "max_int4_calls": 25,
+    "max_int4_tokens": 80000,
+    "max_ao_calls": 130,
+    "max_ao_tokens": 350000
+  },
+  "actual_usage": {
+    "int4_existing_r6_passes_reused": 583,
+    "int4_new_live_calls": 16,
+    "int4_new_live_tokens": 7193,
+    "int4_new_wall_s": 25.93,
+    "annotogre_v1_e00_calls": 125,
+    "annotogre_v1_e00_tokens": 212482,
+    "annotogre_v1_e00_wall_s": 484.78,
+    "total_wall_s": 522.43
+  },
+  "model_pins": {
+    "intellect4": "PrimeIntellect/INTELLECT-4-free (reasoning_effort=low, allow_paid=False)",
+    "prime_init_status": "active_free_intellect4",
+    "annotogre_v1": "tinker://47238b65-758b-5346-8bd6-d18fed8eba4e:train:0/sampler_weights/annotogre-v1-west-r32-final (reasoning_effort=0.0)",
+    "deterministic_verifiers": [
+      "pku_human_better_response_id.v1",
+      "thematic_csv_exact_and_tie_check.v1",
+      "graphwalks_parquet_exact_set_f1.v1"
+    ]
+  },
+  "tinker_billing_pre": {
+    "captured_utc": "2026-12-25T15:51:59Z",
+    "billing_window": [
+      "2026-12-24",
+      "2026-12-26"
+    ],
+    "billing_events_count": 218,
+    "billing_window_estimated_cost_usd": 0.0,
+    "storage_rate_usd_per_gb_month": 0.0
+  },
+  "tinker_billing_post": {
+    "captured_utc": "2026-12-25T16:00:45Z",
+    "billing_window": [
+      "2026-12-25",
+      "2026-12-27"
+    ],
+    "billing_events_count": 77,
+    "billing_window_estimated_cost_usd": 0.0,
+    "storage_rate_usd_per_gb_month": 0.0
+  },
+  "receipt_sha256": "f02be5f93692b17445fed9bb97826b5b4cc0fe265531ed6b85f99445a228d852"
+}
