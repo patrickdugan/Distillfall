@@ -1,0 +1,219 @@
+{
+  "schema": "distillfall.df_omega_01.delivery_receipt.v1",
+  "created_utc": "2026-12-28T08:29:55Z",
+  "pinned_rtr_ii_ledger_sha256": "e6963615df33f2f9b21c666fc434750e5173f5678b85f8a9938ff754d1425cc4",
+  "pool_sha256": "c07e9e22e19f73a2983420071077e45d351583829709251d5d38c61776e010f5",
+  "worker1_label": "NB43-DG-RCO-01 (Nanbeige4.3-3B bf16)",
+  "worker2_label": "dg_aleph_terminal_annot_01 (Aleph-A-1B Floodgates)",
+  "worker1_packs": [
+    {
+      "budget": "100k",
+      "objective": "uniform",
+      "file": "df_omega_01_100k_uniform.jsonl",
+      "rows": 497,
+      "bytes": 1356485,
+      "sha256": "e73a83553f40c6561ab8bbf2e79533dce9e78cb401ed183e4225409fb719618e"
+    },
+    {
+      "budget": "100k",
+      "objective": "primitive_only_rco",
+      "file": "df_omega_01_100k_primitive_only_rco.jsonl",
+      "rows": 956,
+      "bytes": 2271849,
+      "sha256": "2f287c88e50e1af0c9555bdc85f6f634515df79cc125d618d4e4f2e120eca167"
+    },
+    {
+      "budget": "100k",
+      "objective": "raw_prefix_mass_rco",
+      "file": "df_omega_01_100k_raw_prefix_mass_rco.jsonl",
+      "rows": 1190,
+      "bytes": 2834913,
+      "sha256": "839fe68d8fc030579a9681d15113c3d5ad41199ba06a55857c7e2646dee9ae7e"
+    },
+    {
+      "budget": "100k",
+      "objective": "mean_mass_impl_rco",
+      "file": "df_omega_01_100k_mean_mass_impl_rco.jsonl",
+      "rows": 559,
+      "bytes": 1186868,
+      "sha256": "6ef661a4f852568b828d2103c152f56acae4ce568f6954ea515894efaadc3273"
+    },
+    {
+      "budget": "500k",
+      "objective": "uniform",
+      "file": "df_omega_01_500k_uniform.jsonl",
+      "rows": 2618,
+      "bytes": 7111810,
+      "sha256": "04ef9722083a994adf4c2c0d160b76c54188c9e347c1c8ec11c6303b088f4287"
+    },
+    {
+      "budget": "500k",
+      "objective": "primitive_only_rco",
+      "file": "df_omega_01_500k_primitive_only_rco.jsonl",
+      "rows": 3857,
+      "bytes": 9354768,
+      "sha256": "5c87a1a10e0d974f904bf1011f72956b6d66f3451546e7527cc35c2982dd07e8"
+    },
+    {
+      "budget": "500k",
+      "objective": "raw_prefix_mass_rco",
+      "file": "df_omega_01_500k_raw_prefix_mass_rco.jsonl",
+      "rows": 5027,
+      "bytes": 12069668,
+      "sha256": "4f2609fc22865efb049458b08da1b7a43ce97d00c416c6b5977411c3bbf9cfa8"
+    },
+    {
+      "budget": "500k",
+      "objective": "mean_mass_impl_rco",
+      "file": "df_omega_01_500k_mean_mass_impl_rco.jsonl",
+      "rows": 2379,
+      "bytes": 5498002,
+      "sha256": "9883a3a23c1fa4e46f9633c9a8051ba4515cff5813e7361415195af677437de9"
+    },
+    {
+      "budget": "1m",
+      "objective": "uniform",
+      "file": "df_omega_01_1m_uniform.jsonl",
+      "rows": 7100,
+      "bytes": 20301272,
+      "sha256": "fdac7b0f7477bfbb2b3126c02360eec15736a577eec0c7281299f770e319bc08"
+    },
+    {
+      "budget": "1m",
+      "objective": "primitive_only_rco",
+      "file": "df_omega_01_1m_primitive_only_rco.jsonl",
+      "rows": 8074,
+      "bytes": 20024598,
+      "sha256": "21baa9dafeb75b3c2d03205fe91555d41a4586270d626d3a9570bb1e187406c9"
+    },
+    {
+      "budget": "1m",
+      "objective": "raw_prefix_mass_rco",
+      "file": "df_omega_01_1m_raw_prefix_mass_rco.jsonl",
+      "rows": 10107,
+      "bytes": 24593953,
+      "sha256": "6e1035168a84da9eaa2b08bacd048dcac724af156b1cf18e899a8d6045dcf30c"
+    },
+    {
+      "budget": "1m",
+      "objective": "mean_mass_impl_rco",
+      "file": "df_omega_01_1m_mean_mass_impl_rco.jsonl",
+      "rows": 6640,
+      "bytes": 16442647,
+      "sha256": "3b9e900d63ca2e3a9129014820856c84f31d509d3aceebe1ef44dcc0cd4d3fc2"
+    }
+  ],
+  "worker2_packs": [
+    {
+      "budget": "100k",
+      "objective": "uniform",
+      "file": "df_omega_01_100k_uniform.jsonl",
+      "gzipped": false,
+      "rows": 497,
+      "bytes": 6493432,
+      "sha256": "ab89d24f8536c7b58b51d91df2205ccdaf789db6806e814f5c72645dbafc4d8a"
+    },
+    {
+      "budget": "100k",
+      "objective": "primitive_only_rco",
+      "file": "df_omega_01_100k_primitive_only_rco.jsonl",
+      "gzipped": false,
+      "rows": 956,
+      "bytes": 8819826,
+      "sha256": "cca29f2b7775f2025540542a79375eb1bb144fc69c047257fb7d7fe29ea0b3dc"
+    },
+    {
+      "budget": "100k",
+      "objective": "raw_prefix_mass_rco",
+      "file": "df_omega_01_100k_raw_prefix_mass_rco.jsonl",
+      "gzipped": false,
+      "rows": 1190,
+      "bytes": 10932636,
+      "sha256": "587bd945d5c9fd0e5707bf5bc571ab6c8872378c62f002db5b557f9fb9eeb24e"
+    },
+    {
+      "budget": "100k",
+      "objective": "mean_mass_impl_rco",
+      "file": "df_omega_01_100k_mean_mass_impl_rco.jsonl",
+      "gzipped": false,
+      "rows": 559,
+      "bytes": 5331308,
+      "sha256": "7dcf6c08b9abe52f1010a2c9b22645ea7a85042adea5d9af61fda9bc11211839"
+    },
+    {
+      "budget": "500k",
+      "objective": "uniform",
+      "file": "df_omega_01_500k_uniform.jsonl",
+      "gzipped": false,
+      "rows": 2618,
+      "bytes": 33693971,
+      "sha256": "1a6cfbd4c4215edf231e83d6e342793d446faab40b82d2b89a6319ba74d2f9aa"
+    },
+    {
+      "budget": "500k",
+      "objective": "primitive_only_rco",
+      "file": "df_omega_01_500k_primitive_only_rco.jsonl",
+      "gzipped": false,
+      "rows": 3857,
+      "bytes": 37115622,
+      "sha256": "7c0568373e631b9eaf64d80a16b699b70a5f0e83e5a23b2b0e1a31671f5f0271"
+    },
+    {
+      "budget": "500k",
+      "objective": "raw_prefix_mass_rco",
+      "file": "df_omega_01_500k_raw_prefix_mass_rco.jsonl",
+      "gzipped": false,
+      "rows": 5027,
+      "bytes": 45905992,
+      "sha256": "4caac0f346ec956cdd60fc88ba6a32c8465dd6b9b24a42b9e883fd636804607e"
+    },
+    {
+      "budget": "500k",
+      "objective": "mean_mass_impl_rco",
+      "file": "df_omega_01_500k_mean_mass_impl_rco.jsonl",
+      "gzipped": false,
+      "rows": 2379,
+      "bytes": 24740646,
+      "sha256": "439f23945b42a3769e8e94f308b6aaf3de8a8ed5a120afce5ee95a4e5bc27bb5"
+    },
+    {
+      "budget": "1m",
+      "objective": "uniform",
+      "file": "df_omega_01_1m_uniform.jsonl",
+      "gzipped": false,
+      "rows": 7100,
+      "bytes": 86488097,
+      "sha256": "b28af9c1ca1fb6521ded5471a16c56036eecd25bc535f61425573b25d06e8bfe"
+    },
+    {
+      "budget": "1m",
+      "objective": "primitive_only_rco",
+      "file": "df_omega_01_1m_primitive_only_rco.jsonl",
+      "gzipped": false,
+      "rows": 8074,
+      "bytes": 80379049,
+      "sha256": "05394479b694a774ea129541b3c19c084f687dbeff1fd665e2a9e56356b6b246"
+    },
+    {
+      "budget": "1m",
+      "objective": "raw_prefix_mass_rco",
+      "file": "df_omega_01_1m_raw_prefix_mass_rco.jsonl",
+      "gzipped": false,
+      "rows": 10107,
+      "bytes": 95199577,
+      "sha256": "03fde32b1d527e2a6af00826ae083993bbae20aece99f2fb771b1e0150f1c65f"
+    },
+    {
+      "budget": "1m",
+      "objective": "mean_mass_impl_rco",
+      "file": "df_omega_01_1m_mean_mass_impl_rco.jsonl",
+      "gzipped": false,
+      "rows": 6640,
+      "bytes": 69905333,
+      "sha256": "7bdf999d2a26e0286f4bfa014c2465dc355de15e97b083a1294850d59d973a37"
+    }
+  ],
+  "peak_rss_mb": 0.0,
+  "total_runtime_s": 346.03,
+  "delivery_sha256": "ad2fba5829b6f1ad69be7e151b465c2b96e171cfde85bb5da874f3253381f411"
+}

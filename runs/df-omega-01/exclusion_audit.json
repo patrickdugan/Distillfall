@@ -1,0 +1,184 @@
+{
+  "pinned_rtr_ii_ledger_sha256": "e6963615df33f2f9b21c666fc434750e5173f5678b85f8a9938ff754d1425cc4",
+  "tokenizer_label": "silico_s1_500m_rem_final_step11344_npu",
+  "max_task_seq_len": 4096,
+  "max_replay_seq_len": 2048,
+  "total_admitted_items": 19405,
+  "total_admitted_task_items": 17938,
+  "total_admitted_replay_items": 1467,
+  "total_admitted_sup_tokens": 1954127,
+  "total_admitted_task_sup_tokens": 996064,
+  "total_admitted_replay_sup_tokens": 958063,
+  "distinct_semantic_classes": 543,
+  "distinct_task_classes": 506,
+  "distinct_roots": 17141,
+  "distinct_rewrite_sigs": 18640,
+  "primitive_signatures_independently_verified": 19405,
+  "hold_eval_sources_blocked_by_policy": [
+    {
+      "source_id": "rtr2:r3_hs2:clean",
+      "reason": "HOLD_88_3pct_unparsed_neg_v1k"
+    },
+    {
+      "source_id": "rtr2:r3_hs2:disagree",
+      "reason": "HOLD_uncertainty_disagreement_audit"
+    },
+    {
+      "source_id": "rtr2:cb_dpo_candidate:simulated_env",
+      "reason": "HOLD_simulated_env_operator_policy_only"
+    },
+    {
+      "source_id": "rtr2:r4_dpo_quarantined:length_bias",
+      "reason": "HOLD_length_bias_confound_0_01x_0_07x"
+    },
+    {
+      "source_id": "rtr2:west_quarantine:pku_disagreements_34",
+      "reason": "HOLD_disagreement_audit"
+    },
+    {
+      "source_id": "rtr2:west_quarantine:pku_unanimous_wrong",
+      "reason": "HOLD_unanimous_wrong_error_analysis"
+    },
+    {
+      "source_id": "rtr2:west_quarantine:r7_agonist_failed",
+      "reason": "HOLD_failed_attempt_error_analysis"
+    },
+    {
+      "source_id": "rtr2:west_quarantine:r7_db_failed",
+      "reason": "HOLD_failed_attempt_error_analysis"
+    },
+    {
+      "source_id": "rtr2:west_quarantine:r7_db_unbalanced_single_class",
+      "reason": "HOLD_single_class_confound"
+    },
+    {
+      "source_id": "r8:uncertain-and-disagreement",
+      "reason": "HOLD_r8_uncertain_majority_trap"
+    },
+    {
+      "source_id": "r8:both-wrong-majority-trap",
+      "reason": "HOLD_r8_both_wrong_57_89pct"
+    },
+    {
+      "source_id": "hold:dg-dpo-pairs-v1",
+      "reason": "HOLD_quarantined_dpo_candidate_pool"
+    },
+    {
+      "source_id": "rtr2:receipt_replay:agonist_04",
+      "reason": "EVAL_ONLY_confirmation_replay"
+    },
+    {
+      "source_id": "rtr2:receipt_replay:agonist_uce_02b",
+      "reason": "EVAL_ONLY_confirmation_replay"
+    },
+    {
+      "source_id": "eval:distillfall-goose-03",
+      "reason": "EVAL_ONLY_3arm_eval_receipt"
+    },
+    {
+      "source_id": "goose-dataogre-03:confirm240_episodes",
+      "reason": "EVAL_ONLY_sealed_confirm240"
+    },
+    {
+      "source_id": "w02:r6_pku_swapped_train_only",
+      "reason": "EXCLUDED_worker2_contains_pku_false_privacy_hygiene"
+    }
+  ],
+  "row_rejection_counts": {
+    "duplicate_item_id": 1406,
+    "eval_blocklist_prompt": 2,
+    "i4_cross_harvest_dup": 95,
+    "len_gt_max_or_empty": 287,
+    "pku_excluded_worker2_clean": 5056,
+    "replay_arm_b_blocked": 1023,
+    "replay_cooldown_200_blocked": 23
+  },
+  "admitted_rows_by_source": {
+    "cooldown_s103_general_anchor": 316,
+    "cooldown_s104_general_anchor": 343,
+    "cooldown_s104_lean_formal": 113,
+    "cooldown_s97_general_anchor": 340,
+    "g05_verified_text_toolshim": 192,
+    "hs2_bt_train_swapped": 1990,
+    "inky_nano_rlm_sft_v1": 50,
+    "intellect4_free_practice_v2_verified": 15,
+    "intellect4_free_practice_v3_verified": 262,
+    "intellect4_free_practice_verified": 11,
+    "old_replay_curation_verified": 100,
+    "old_replay_goose_verified": 255,
+    "train_concise_nano_rlm_v1": 100,
+    "unique_v2:agonist_unique_turns_v2": 580,
+    "unique_v2:distill_bench_unique_v2": 2048,
+    "unique_v2:lmcb_unique_v2": 2400,
+    "unique_v2:mrmb_superseded_scope_unique_v2": 1024,
+    "west_train:r4_uncertainty_train_only": 4770,
+    "west_train:r5_lmcb_exact_solvable_train_only": 2987,
+    "west_train:r6_graphwalks_train_only": 103,
+    "west_train:r6_thematic_train_only": 456,
+    "west_train:r7_agonist_benign_train_only": 239,
+    "west_train:r7_db_ev_cited_train_only": 87,
+    "west_train:west_nl_train_only": 512,
+    "west_train:west_verified_repair_pairs": 112
+  },
+  "admitted_sup_tokens_by_source": {
+    "cooldown_s103_general_anchor": 253236,
+    "cooldown_s104_general_anchor": 265136,
+    "cooldown_s104_lean_formal": 132932,
+    "cooldown_s97_general_anchor": 253376,
+    "g05_verified_text_toolshim": 38121,
+    "hs2_bt_train_swapped": 41790,
+    "inky_nano_rlm_sft_v1": 39477,
+    "intellect4_free_practice_v2_verified": 8194,
+    "intellect4_free_practice_v3_verified": 90556,
+    "intellect4_free_practice_verified": 3308,
+    "old_replay_curation_verified": 2637,
+    "old_replay_goose_verified": 50746,
+    "train_concise_nano_rlm_v1": 36748,
+    "unique_v2:agonist_unique_turns_v2": 108624,
+    "unique_v2:distill_bench_unique_v2": 75982,
+    "unique_v2:lmcb_unique_v2": 72376,
+    "unique_v2:mrmb_superseded_scope_unique_v2": 31200,
+    "west_train:r4_uncertainty_train_only": 192508,
+    "west_train:r5_lmcb_exact_solvable_train_only": 85620,
+    "west_train:r6_graphwalks_train_only": 17105,
+    "west_train:r6_thematic_train_only": 51698,
+    "west_train:r7_agonist_benign_train_only": 77542,
+    "west_train:r7_db_ev_cited_train_only": 4071,
+    "west_train:west_nl_train_only": 17728,
+    "west_train:west_verified_repair_pairs": 3416
+  },
+  "admitted_by_rtr_lane": {
+    "replay_anchor": 1467,
+    "useful_abstention": 1783,
+    "verified_accept": 15731,
+    "verified_correction": 424
+  },
+  "admitted_by_stratum": {
+    "agonist_budget": 819,
+    "distill_bench": 1024,
+    "hs2_pairwise_swap": 1990,
+    "lmcb_rule_switching": 4788,
+    "mrmb_superseded_scope": 1024,
+    "replay_formal_math_code": 113,
+    "replay_general_lang": 1354,
+    "terminal_bash": 288,
+    "terminal_tool_replay": 150,
+    "thematic_graphwalks": 559,
+    "tool_error_recovery": 192,
+    "uncertainty_bench": 4770,
+    "west_abstention_cal": 1863,
+    "west_custody": 384,
+    "west_evidence_cite": 87
+  },
+  "eval_blocklist_sizes": {
+    "blocked_ids": 556,
+    "blocked_prompts": 476,
+    "cooldown_disjoint_200": 200,
+    "arm_b_replay_ids": 1023
+  },
+  "contains_pku": false,
+  "contains_hold_rows": false,
+  "contains_eval_only_rows": false,
+  "contains_sealed_splits": false,
+  "pool_sha256": "c07e9e22e19f73a2983420071077e45d351583829709251d5d38c61776e010f5"
+}
