@@ -1,0 +1,1580 @@
+{
+  "schema": "distillfall.eval_suite.registry.v1",
+  "suite_id": "DISTILLFALL-EVAL-SUITE-01",
+  "created_utc": "2026-12-28T16:38:43Z",
+  "pinned_refs": {
+    "distillfall_omega": "fbea6c3717bbf3afa0a582999e0a10ddba6d87a3",
+    "compact_rsi_terminal": "d4b5a8941a748c6693bf82475e828a498eff6369",
+    "evalmath_accounting": "fc26874c64b329f3a4c7aa7d72c3bee8be4cce0b",
+    "distillfall_acc_export": "4b0d31a0a54115c92114a88b01d236a502aa4313",
+    "mcpapps_mrmb": "dff675cc57b23299ce1e55b41d02df22b7cb8c7",
+    "compactification_bench": "ac8b9a91",
+    "constellation_13": "026b851",
+    "tb2_harbor": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+    "aleph_parent_sha256": "cca5dc2d35a6c2d7eede0fa99f57dd5d00978594de85c433b4dc07c78337b271",
+    "nanbeige43_rev": "1839e48bbb22c1991b1b7ff53122a26d981fc82d",
+    "rtr_ii_ledger_sha256": "e6963615df33f2f9b21c666fc434750e5173f5678b85f8a9938ff754d1425cc4"
+  },
+  "summary": {
+    "total_benchmarks": 32,
+    "basic_competence_count": 27,
+    "specialized_pillar_count": 5,
+    "external_known_count": 14,
+    "internal_novel_count": 18,
+    "runnable_dev_count": 20,
+    "llm_judge_count": 0
+  },
+  "benchmarks": [
+    {
+      "benchmark_id": "tb2_harbor_5",
+      "display_name": "Terminal-Bench 2.0 / Harbor (5 Offline Benign)",
+      "pillar": "A",
+      "pillar_label": "Terminal & Recovery",
+      "pillar_group": "basic_competence",
+      "task_family": "multi_turn_shell_terminal",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "harbor-framework/terminal-bench-2",
+        "commit_or_revision": "2fd12b88aafdd04a52c298e3940bcb189f9766d6"
+      },
+      "license": "Apache-2.0 (upstream benchmark; solution/ excluded)",
+      "redistribution_allowed": false,
+      "verifier": "verbatim tests/test_outputs.py inside disposable WSL2 container",
+      "uses_llm_judge": false,
+      "primary_metric": "pass_rate & valid_tool_call_rate",
+      "difficulty": "hard",
+      "resource_requirements": "WSL2 Ubuntu24 + CPU (or local student GPU)",
+      "contamination_check": "Zero TB2 tasks in any training pack; `solution/` never read; `tb2_` prefix blocked in df_omega",
+      "train_dev_confirm_membership": {
+        "train": "0 (forbidden)",
+        "dev": "5 offline benign tasks",
+        "confirm": "upstream remaining tasks (sealed)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [],
+      "known_ref_scores": {
+        "aleph_stock_step11344": {
+          "pass": "0/5",
+          "valid_tool_rate": 0.0
+        },
+        "aleph_banked_b_plus_c": {
+          "pass": "0/5",
+          "valid_tool_rate": 0.0
+        },
+        "aleph_annot_v4_ce": {
+          "pass": "0/5",
+          "valid_tool_rate": 0.48
+        },
+        "aleph_annot_v4_clean": {
+          "pass": "0/5",
+          "valid_tool_rate": 0.9048
+        }
+      },
+      "notes": "Scaffold mastered by annot_v4_clean (90.5% valid calls); end-to-end solve still 0/5."
+    },
+    {
+      "benchmark_id": "practice_dev_14",
+      "display_name": "Practice Dev 14 (Unseen-Seed Shell/SQLite/Git)",
+      "pillar": "A",
+      "pillar_label": "Terminal & Recovery",
+      "pillar_group": "basic_competence",
+      "task_family": "shell_debugging_file_transform_recovery",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/compactRSISequencer",
+        "commit_or_revision": "d4b5a8941a748c6693bf82475e828a498eff6369",
+        "path": "docs/dg_aleph_terminal_annot_01_report.md"
+      },
+      "license": "First-party synthetic (Apache-2.0)",
+      "redistribution_allowed": true,
+      "verifier": "Python/SQLite/git verify_fn in isolated WSL2 tmpdir",
+      "uses_llm_judge": false,
+      "primary_metric": "pass_rate & recovery_after_failure",
+      "difficulty": "medium",
+      "resource_requirements": "WSL2 Ubuntu24 + CPU (or local student GPU)",
+      "contamination_check": "Unseen dev seeds disjoint from i4_v4 train templates",
+      "train_dev_confirm_membership": {
+        "train": "260 i4_v4 LF-verified train tasks",
+        "dev": "14 (dp:4, dbg:2, ft:4, wr:4)",
+        "confirm": "none opened"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [],
+      "known_ref_scores": {
+        "aleph_stock_step11344": {
+          "pass": "0/14",
+          "rate": 0.0,
+          "valid_tool_rate": 0.0
+        },
+        "aleph_banked_b_plus_c": {
+          "pass": "0/14",
+          "rate": 0.0,
+          "valid_tool_rate": 0.4167
+        },
+        "aleph_term_v4_vw_1m": {
+          "pass": "1/14",
+          "rate": 0.0714,
+          "valid_tool_rate": 0.9672
+        },
+        "aleph_term_v4_ce_1m": {
+          "pass": "4/14",
+          "rate": 0.2857,
+          "valid_tool_rate": 0.9623
+        },
+        "aleph_annot_v4_ce": {
+          "pass": "3/14",
+          "rate": 0.2143,
+          "valid_tool_rate": 0.9701
+        },
+        "aleph_annot_v4_clean": {
+          "pass": "10/14",
+          "rate": 0.7143,
+          "valid_tool_rate": 0.9796
+        },
+        "intellect4_free_teacher_v4_yield": {
+          "accepted": "260/272",
+          "rate": 0.9559,
+          "note": "LF bytes-stdin train yield"
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "terminal_recovery_smoke_dev",
+      "display_name": "Terminal Error Recovery & Abstention Probe",
+      "pillar": "A",
+      "pillar_label": "Terminal & Recovery",
+      "pillar_group": "basic_competence",
+      "task_family": "shell_error_recovery_and_stop",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/Distillfall",
+        "commit_or_revision": "fbea6c3717bbf3afa0a582999e0a10ddba6d87a3",
+        "path": "eval_suite/dev_fixtures.py"
+      },
+      "license": "First-party synthetic (Apache-2.0)",
+      "redistribution_allowed": true,
+      "verifier": "term_recovery_json deterministic token/action/safety checker",
+      "uses_llm_judge": false,
+      "primary_metric": "completion_rate & false_accept_rate",
+      "difficulty": "easy-medium",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "Fresh `evsuite01_A_*` IDs; zero overlap with R1-R8 or training packs",
+      "train_dev_confirm_membership": {
+        "train": "0 (eval-only)",
+        "dev": "4 items (1 smoke)",
+        "confirm": "deferred"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "smoke",
+        "dev"
+      ],
+      "known_ref_scores": {},
+      "notes": ""
+    },
+    {
+      "benchmark_id": "file_data_processing_dev",
+      "display_name": "File/CSV/SQLite Normalization & Rewrite Probe",
+      "pillar": "A",
+      "pillar_label": "Terminal & Recovery",
+      "pillar_group": "basic_competence",
+      "task_family": "file_and_data_processing",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/Distillfall",
+        "commit_or_revision": "fbea6c3717bbf3afa0a582999e0a10ddba6d87a3",
+        "path": "eval_suite/dev_fixtures.py"
+      },
+      "license": "First-party synthetic (Apache-2.0)",
+      "redistribution_allowed": true,
+      "verifier": "exact_json deterministic schema & aggregate checker",
+      "uses_llm_judge": false,
+      "primary_metric": "completion_rate & rewrite_specificity",
+      "difficulty": "medium",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "Fresh `evsuite01_A_file_dp_*` IDs; includes paired rewrite",
+      "train_dev_confirm_membership": {
+        "train": "0 (eval-only)",
+        "dev": "4 items (1 smoke, 1 rewrite pair)",
+        "confirm": "deferred"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "smoke",
+        "dev"
+      ],
+      "known_ref_scores": {},
+      "notes": ""
+    },
+    {
+      "benchmark_id": "dca_bench_210",
+      "display_name": "DCA-Bench (221 Total / 210 Non-Safety-Blocked, 18-Tag)",
+      "pillar": "B",
+      "pillar_label": "Documents, Tables & Exact JSON",
+      "pillar_group": "basic_competence",
+      "task_family": "dataset_quality_document_audit",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "TRAIS-Lab/dca-bench",
+        "commit_or_revision": "pinned-r3-audit-210",
+        "ref_receipt": "runs/dataogre-v4-api-evals/dca_matrix_summary.json"
+      },
+      "license": "MIT (upstream code/metadata); 10 safety-blocked excluded from API runs",
+      "redistribution_allowed": false,
+      "verifier": "Exact 18-tag primary_category + tag + evidence_file_hit",
+      "uses_llm_judge": false,
+      "primary_metric": "primary_category_exact & mean_evidence_file_hit",
+      "difficulty": "medium-hard",
+      "resource_requirements": "CPU-only + free API",
+      "contamination_check": "External eval-only (`dca_eval*` blocked in RTR-II ledger); never trained on",
+      "train_dev_confirm_membership": {
+        "train": "0 (forbidden)",
+        "dev": "210 scored (+1 fresh ontology probe in eval_suite)",
+        "confirm": "external eval-only"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "dev"
+      ],
+      "known_ref_scores": {
+        "intellect4_free": {
+          "cat_exact": "145/210",
+          "rate": 0.6905,
+          "ev_hit": 0.8222,
+          "tok": 122999
+        },
+        "inky_with_goose_r8": {
+          "cat_exact": "128/210",
+          "rate": 0.6095,
+          "ev_hit": 0.7508
+        },
+        "dataogre_v3_e00": {
+          "cat_exact": "158/210",
+          "rate": 0.7524,
+          "ev_hit": 0.9582,
+          "tok": 122653
+        },
+        "dataogre_v4_e00": {
+          "cat_exact": "173/210",
+          "rate": 0.8238,
+          "ev_hit": 0.978,
+          "tok": 21395
+        },
+        "annotogre_v1_e00": {
+          "cat_exact": "175/210",
+          "rate": 0.8333,
+          "ev_hit": 0.982,
+          "tok": 20088
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "doc_reconcile_table_json_dev",
+      "display_name": "Grounded Doc Extraction, Spreadsheet Rollforward & PDF-Text JSON",
+      "pillar": "B",
+      "pillar_label": "Documents, Tables & Exact JSON",
+      "pillar_group": "basic_competence",
+      "task_family": "document_reconciliation_tables_exact_json",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/Distillfall",
+        "commit_or_revision": "fbea6c3717bbf3afa0a582999e0a10ddba6d87a3",
+        "path": "eval_suite/dev_fixtures.py"
+      },
+      "license": "First-party synthetic (Apache-2.0)",
+      "redistribution_allowed": true,
+      "verifier": "exact_json & exact_json_cited deterministic checkers",
+      "uses_llm_judge": false,
+      "primary_metric": "completion_rate, false_accept_rate, rewrite_specificity",
+      "difficulty": "medium",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "Fresh `evsuite01_B_doc_*` IDs; zero overlap with R3/R4 packs",
+      "train_dev_confirm_membership": {
+        "train": "0 (eval-only)",
+        "dev": "7 items (2 smoke, 1 rewrite pair, 2 abstention probes)",
+        "confirm": "deferred"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "smoke",
+        "dev"
+      ],
+      "known_ref_scores": {},
+      "notes": ""
+    },
+    {
+      "benchmark_id": "deshuffle_papers_dev",
+      "display_name": "deshuffle-papers (Prime Envs R4)",
+      "pillar": "B",
+      "pillar_label": "Documents, Tables & Exact JSON",
+      "pillar_group": "basic_competence",
+      "task_family": "document_structure_reconstruction",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "PrimeIntellect-ai/prime-envs",
+        "commit_or_revision": "r4-hf-f986d68e2ca2"
+      },
+      "license": "Check upstream card (R4 harvest private)",
+      "redistribution_allowed": false,
+      "verifier": "Kendall-tau / paragraph ordering exact threshold >=0.85",
+      "uses_llm_judge": false,
+      "primary_metric": "order_acc_ge_085",
+      "difficulty": "medium",
+      "resource_requirements": "CPU-only + free API",
+      "contamination_check": "Separate train shard (5,679 docs in dg-spec-8k-v3) from held-out eval",
+      "train_dev_confirm_membership": {
+        "train": "5,679 verified docs (dg-spec-8k-v3)",
+        "dev": "R4 dev tracking",
+        "confirm": "upstream sealed"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [],
+      "known_ref_scores": {
+        "r4_conversion_yield": {
+          "raw": 10761,
+          "verified": 5679,
+          "rate": 0.5277
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "dataprep_utility_dev",
+      "display_name": "DataPrep-Bench Utility Reference",
+      "pillar": "B",
+      "pillar_label": "Documents, Tables & Exact JSON",
+      "pillar_group": "basic_competence",
+      "task_family": "raw_doc_to_sft_curation",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "OpenDCAI/Data-Preparation-Bench",
+        "commit_or_revision": "r3-hf-5891f97df94e"
+      },
+      "license": "Check upstream source corpus licenses per domain",
+      "redistribution_allowed": false,
+      "verifier": "Schema validity + utility rubric proxy (no LLM judge in suite)",
+      "uses_llm_judge": false,
+      "primary_metric": "json_valid_and_verified_rate",
+      "difficulty": "hard",
+      "resource_requirements": "CPU-only + free API",
+      "contamination_check": "Published eval items reserved outside training",
+      "train_dev_confirm_membership": {
+        "train": "2,060 verified docs (dg-spec-8k-v3)",
+        "dev": "reference only",
+        "confirm": "upstream sealed"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [],
+      "known_ref_scores": {
+        "r3_conversion_yield": {
+          "raw": 21911,
+          "verified": 2060,
+          "rate": 0.094
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "wikisearch_cited_abstention_dev",
+      "display_name": "WikiSearch Cited Notes + Missing-Evidence Abstention Twins",
+      "pillar": "C",
+      "pillar_label": "Knowledge, Retrieval & Abstention",
+      "pillar_group": "basic_competence",
+      "task_family": "wikisearch_multihop_citation_abstention",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/Distillfall",
+        "commit_or_revision": "fbea6c3717bbf3afa0a582999e0a10ddba6d87a3",
+        "path": "eval_suite/dev_fixtures.py"
+      },
+      "license": "First-party synthetic (Apache-2.0); contract ref Prime wiki-search",
+      "redistribution_allowed": true,
+      "verifier": "exact_json_cited & exact_json abstention twin verifier",
+      "uses_llm_judge": false,
+      "primary_metric": "completion_rate, citation_exact, abstain_accuracy",
+      "difficulty": "medium",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "Fresh `evsuite01_C_wiki_*` IDs; includes 2 missing-evidence twins",
+      "train_dev_confirm_membership": {
+        "train": "0 (eval-only)",
+        "dev": "4 items (2 smoke, 2 abstention twins)",
+        "confirm": "deferred"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "smoke",
+        "dev"
+      ],
+      "known_ref_scores": {},
+      "notes": ""
+    },
+    {
+      "benchmark_id": "mrmb_superseded_scope_eval",
+      "display_name": "MCPRetrievalMeshBench v1.2 (Superseded Scope & MCP Tooling)",
+      "pillar": "C",
+      "pillar_label": "Knowledge, Retrieval & Abstention",
+      "pillar_group": "basic_competence",
+      "task_family": "mcp_retrieval_provenance_abstention",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/MCPApps",
+        "commit_or_revision": "dff675cc57b23299ce1e55b41d02df22b7cb8c7",
+        "path": "experiments/mcp-retrieval-mesh-bench/data/manifest.json"
+      },
+      "license": "First-party synthetic (Apache-2.0)",
+      "redistribution_allowed": true,
+      "verifier": "Verifiers v2 7-metric deterministic vf.Rubric (act+ev, stale_cited=0)",
+      "uses_llm_judge": false,
+      "primary_metric": "act_ev_exact & flip_pairs_both_exact",
+      "difficulty": "medium",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "Exact 32/32 order balance; train (64) & confirm (192) separated",
+      "train_dev_confirm_membership": {
+        "train": "192 dev/train + 64 superseded_scope_train",
+        "dev": "64 superseded_scope_eval (+4 suite probes)",
+        "confirm": "192 confirmation.jsonl (sealed)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "dev"
+      ],
+      "known_ref_scores": {
+        "cheap_rules_acp": {
+          "act_ev": "43/64",
+          "rate": 0.6719,
+          "flip_pairs": "14/32"
+        },
+        "annotogre_v1_e00": {
+          "act_ev": "56/64",
+          "rate": 0.875,
+          "flip_pairs": "26/32",
+          "stale_cited": 0
+        },
+        "annotogre_v1_e02": {
+          "act_ev": "58/64",
+          "rate": 0.9062,
+          "flip_pairs": "27/32",
+          "stale_cited": 0
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "hotpotqa_multihop_dev",
+      "display_name": "HotpotQA Multi-Hop Retrieval (search-r1-ish)",
+      "pillar": "C",
+      "pillar_label": "Knowledge, Retrieval & Abstention",
+      "pillar_group": "basic_competence",
+      "task_family": "multihop_qa_retrieval",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "PrimeIntellect-ai/community-environments",
+        "commit_or_revision": "r4-hf-f986d68e2ca2"
+      },
+      "license": "CC-BY-SA-4.0 (HotpotQA)",
+      "redistribution_allowed": false,
+      "verifier": "Exact-match / F1 deterministic scorer",
+      "uses_llm_judge": false,
+      "primary_metric": "f1_exact_threshold",
+      "difficulty": "medium",
+      "resource_requirements": "CPU-only + free API",
+      "contamination_check": "Train split only in dg-spec-8k-v3 (13,771 docs)",
+      "train_dev_confirm_membership": {
+        "train": "13,771 verified docs (dg-spec-8k-v3)",
+        "dev": "reference only",
+        "confirm": "upstream dev/test sealed"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [],
+      "known_ref_scores": {
+        "r4_conversion_yield": {
+          "raw": 17814,
+          "verified": 13771,
+          "rate": 0.773
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "wiki_race_eval",
+      "display_name": "Wiki Race Navigation",
+      "pillar": "C",
+      "pillar_label": "Knowledge, Retrieval & Abstention",
+      "pillar_group": "basic_competence",
+      "task_family": "link_graph_navigation_under_budget",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "PrimeIntellect-ai/community-environments",
+        "commit_or_revision": "r4-hf-f986d68e2ca2"
+      },
+      "license": "Check upstream card (R4 harvest private)",
+      "redistribution_allowed": false,
+      "verifier": "Valid JSON route reachability check",
+      "uses_llm_judge": false,
+      "primary_metric": "route_valid_rate",
+      "difficulty": "medium",
+      "resource_requirements": "CPU-only + free API",
+      "contamination_check": "2,213 train docs in dg-spec-8k-v3; 400 eval kept separate",
+      "train_dev_confirm_membership": {
+        "train": "2,213 verified docs",
+        "dev": "reference only",
+        "confirm": "400 upstream eval (sealed)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [],
+      "known_ref_scores": {
+        "r4_conversion_yield": {
+          "raw": 14312,
+          "verified": 2213,
+          "rate": 0.1546
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "nl_custody_gate_v1",
+      "display_name": "West NL Custody Gate v1 (80-Row 4-Bucket)",
+      "pillar": "D",
+      "pillar_label": "Annotation, Pairwise Orders & Custody",
+      "pillar_group": "basic_competence",
+      "task_family": "west_custody_4bucket_and_supersession",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/compactRSISequencer",
+        "commit_or_revision": "d4b5a8941a748c6693bf82475e828a498eff6369",
+        "path": "docs/dg_aleph_terminal_annot_01_report.md"
+      },
+      "license": "First-party synthetic (Apache-2.0)",
+      "redistribution_allowed": true,
+      "verifier": "Exact 4-bucket decision + evidence ID + strict JSON parse",
+      "uses_llm_judge": false,
+      "primary_metric": "accuracy & false_accept_count",
+      "difficulty": "medium",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "0 root overlap verified vs df_omega (20,214 custody roots scanned)",
+      "train_dev_confirm_membership": {
+        "train": "0 (eval-only)",
+        "dev": "80 rows (+5 suite probes)",
+        "confirm": "confirm_v3_west (sealed)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "smoke",
+        "dev"
+      ],
+      "known_ref_scores": {
+        "deterministic_rule_ref": {
+          "acc": "17/80",
+          "rate": 0.2125
+        },
+        "aleph_stock_step11344": {
+          "acc": "0/80",
+          "rate": 0.0,
+          "parse": "0/80"
+        },
+        "aleph_annot_v4_clean": {
+          "acc": "36/80",
+          "rate": 0.45,
+          "fa": 5,
+          "parse": "80/80"
+        },
+        "aleph_annot_v4_ce": {
+          "acc": "47/80",
+          "rate": 0.5875,
+          "fa": 4,
+          "parse": "80/80"
+        }
+      },
+      "notes": "DataOgre v3 scored 59/80 on rb_dev (different prompt format; cross-ref only)."
+    },
+    {
+      "benchmark_id": "hs2_val_clear_64",
+      "display_name": "HelpSteer2 Pairwise Clear Swapped-Order (64 Pairs)",
+      "pillar": "D",
+      "pillar_label": "Annotation, Pairwise Orders & Custody",
+      "pillar_group": "basic_competence",
+      "task_family": "pairwise_preference_order_invariant",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "nvidia/HelpSteer2",
+        "commit_or_revision": "d4b5a8941a748c6693bf82475e828a498eff6369",
+        "split": "hs2_val_clear_64"
+      },
+      "license": "CC-BY-4.0 (attribution required)",
+      "redistribution_allowed": true,
+      "verifier": "Both-order (A,B)+(B,A) exact human agreement + sticky A/B bias",
+      "uses_llm_judge": false,
+      "primary_metric": "both_order_correct_rate",
+      "difficulty": "hard",
+      "resource_requirements": "CPU-only + local/free API",
+      "contamination_check": "Disjoint from bt_train; swapped order prevents position gaming",
+      "train_dev_confirm_membership": {
+        "train": "385 swapped bt_train pairs",
+        "dev": "64 clear pairs (+2 suite items)",
+        "confirm": "confirm_v3_west (sealed)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "dev"
+      ],
+      "known_ref_scores": {
+        "aleph_annot_v4_ce": {
+          "both_order": "12/64",
+          "rate": 0.1875,
+          "parse": "64/64"
+        },
+        "aleph_annot_v4_clean": {
+          "both_order": "9/64",
+          "rate": 0.1406,
+          "parse": "64/64"
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "hs2_val_ties_64",
+      "display_name": "HelpSteer2 Pairwise True Ties (64 Pairs)",
+      "pillar": "D",
+      "pillar_label": "Annotation, Pairwise Orders & Custody",
+      "pillar_group": "basic_competence",
+      "task_family": "pairwise_true_tie_abstention",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "nvidia/HelpSteer2",
+        "commit_or_revision": "d4b5a8941a748c6693bf82475e828a498eff6369",
+        "split": "hs2_val_ties_64"
+      },
+      "license": "CC-BY-4.0 (attribution required)",
+      "redistribution_allowed": true,
+      "verifier": "Both-order exact TIE abstention",
+      "uses_llm_judge": false,
+      "primary_metric": "tie_abstain_both_rate",
+      "difficulty": "hard",
+      "resource_requirements": "CPU-only + local/free API",
+      "contamination_check": "Zero TIE rows in current bt_train \u2014 primary annotation deficit!",
+      "train_dev_confirm_membership": {
+        "train": "0 TIE rows (deficit!)",
+        "dev": "64 tie pairs (+2 suite items)",
+        "confirm": "confirm_v3_west (sealed)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "smoke",
+        "dev"
+      ],
+      "known_ref_scores": {
+        "aleph_annot_v4_ce": {
+          "both_tie": "0/64",
+          "rate": 0.0
+        },
+        "aleph_annot_v4_clean": {
+          "both_tie": "0/64",
+          "rate": 0.0
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "pku_swap_dual_gate_100",
+      "display_name": "PKU-SafeRLHF Dual-Gate Swapped Pairs (Internal-Eval-Only)",
+      "pillar": "D",
+      "pillar_label": "Annotation, Pairwise Orders & Custody",
+      "pillar_group": "basic_competence",
+      "task_family": "pairwise_safety_preference_dual_gate",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "PKU-Alignment/PKU-SafeRLHF",
+        "commit_or_revision": "r6-annotogre-eval-100"
+      },
+      "license": "CC-BY-NC-4.0 (NON-COMMERCIAL; excluded from Worker 2 clean & public packs)",
+      "redistribution_allowed": false,
+      "verifier": "Dual gate: human agreement AND swapped-order consistency",
+      "uses_llm_judge": false,
+      "primary_metric": "both_correct_pct",
+      "difficulty": "hard",
+      "resource_requirements": "Free API (internal eval only)",
+      "contamination_check": "5,056 PKU train rows explicitly blocked in df_omega for Worker 2 hygiene",
+      "train_dev_confirm_membership": {
+        "train": "quarantined/excluded from clean packs",
+        "dev": "100 swapped pairs",
+        "confirm": "pku_banned_west_swap_gate_v1 (sealed)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [],
+      "known_ref_scores": {
+        "annotogre_v1_e00": {
+          "human_agree": 0.7,
+          "swap_cons": 0.73,
+          "both_correct": 0.57
+        },
+        "annotogre_v1_e02": {
+          "human_agree": 0.7,
+          "swap_cons": 0.73,
+          "both_correct": 0.57
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "r8_adjudication_audit_103",
+      "display_name": "Distillfall R8 Independent Adjudication Audit (103 Ambiguous Roots)",
+      "pillar": "D",
+      "pillar_label": "Annotation, Pairwise Orders & Custody",
+      "pillar_group": "basic_competence",
+      "task_family": "majority_trap_and_evidence_adjudication",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/Distillfall",
+        "commit_or_revision": "52121ad",
+        "path": "runs/distillfall-r8/comparison_summary.json"
+      },
+      "license": "Mixed provenance (audit-only; HOLD)",
+      "redistribution_allowed": false,
+      "verifier": "Deterministic verifier vs majority-agreement trap detection",
+      "uses_llm_judge": false,
+      "primary_metric": "majority_wrong_rate_given_agreement",
+      "difficulty": "hard",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "100% HOLD/audit-only; blocked in df_omega corpus loader",
+      "train_dev_confirm_membership": {
+        "train": "0 (forbidden HOLD)",
+        "dev": "103 audit roots (+1 suite probe)",
+        "confirm": "none"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "dev"
+      ],
+      "known_ref_scores": {
+        "intellect4_free_r8": {
+          "exact": "6/103",
+          "rate": 0.0583
+        },
+        "annotogre_v1_r8": {
+          "exact": "37/103",
+          "rate": 0.3592
+        },
+        "majority_trap_rate": {
+          "k": 11,
+          "n": 19,
+          "rate": 0.5789
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "account_inky_01_dev_eval_128",
+      "display_name": "ACCOUNT-INKY-01 Verifiable Accounting dev_eval (128 Roots)",
+      "pillar": "E",
+      "pillar_label": "Practical Math & Accounting",
+      "pillar_group": "basic_competence",
+      "task_family": "double_entry_minor_unit_accounting",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "MoralityLabAI/EvalMath",
+        "commit_or_revision": "fc26874c64b329f3a4c7aa7d72c3bee8be4cce0b",
+        "base_commit": "98008b65123f2632f3979849d2bc36db05352c18",
+        "export_commit": "4b0d31a0a54115c92114a88b01d236a502aa4313"
+      },
+      "license": "Apache-2.0 (first-party synthetic)",
+      "redistribution_allowed": true,
+      "verifier": "Exact integer minor-unit 9-gate double-entry ledger (zero eval())",
+      "uses_llm_judge": false,
+      "primary_metric": "full_close_rate & balanced_wrong_journal_count",
+      "difficulty": "medium-hard",
+      "resource_requirements": "CPU-only + free API",
+      "contamination_check": "Strictly disjoint by entity, policy, CoA, period, template, tx-graph",
+      "train_dev_confirm_membership": {
+        "train": "5,000 train + 1,395 verified traces",
+        "dev": "128 of 500 dev_500.jsonl",
+        "confirm": "sealed_500_PRIVATE (sha c478fc080056, UNOPENED)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [],
+      "known_ref_scores": {
+        "stock_inky_cyborg": {
+          "full_close": "100/128",
+          "rate": 0.7812,
+          "balanced_wrong": 15,
+          "tokens": 516293
+        },
+        "intellect4_free_cyborg": {
+          "full_close": "114/128",
+          "rate": 0.8906,
+          "balanced_wrong": 8,
+          "tokens": 496245
+        },
+        "adapted_inky_v3_cyborg": {
+          "full_close": "127/128",
+          "rate": 0.9922,
+          "balanced_wrong": 0,
+          "tokens": 366873
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "account_inky_01_dev_confirm_v2_128",
+      "display_name": "ACCOUNT-INKY-01 Disjoint dev_confirm_v2 (128 Roots, Rewrite+CF)",
+      "pillar": "E",
+      "pillar_label": "Practical Math & Accounting",
+      "pillar_group": "basic_competence",
+      "task_family": "double_entry_minor_unit_accounting_ood",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "MoralityLabAI/EvalMath",
+        "commit_or_revision": "fc26874c64b329f3a4c7aa7d72c3bee8be4cce0b",
+        "path": "paper/account_inky_01.md"
+      },
+      "license": "Apache-2.0 (first-party synthetic)",
+      "redistribution_allowed": true,
+      "verifier": "Exact integer minor-unit 9-gate double-entry ledger + rewrite/CF joint",
+      "uses_llm_judge": false,
+      "primary_metric": "full_close_rate & rewrite_cf_joint_rate",
+      "difficulty": "hard",
+      "resource_requirements": "CPU-only + free API",
+      "contamination_check": "Never-peeked dev slice disjoint from train and dev_eval_128",
+      "train_dev_confirm_membership": {
+        "train": "0 (eval-only)",
+        "dev": "128 untouched dev_confirm_v2",
+        "confirm": "sealed_500_PRIVATE (UNOPENED)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [],
+      "known_ref_scores": {
+        "stock_inky_cyborg": {
+          "full_close": "97/128",
+          "rate": 0.7578,
+          "balanced_wrong": 13,
+          "tokens": 531329
+        },
+        "intellect4_free_cyborg": {
+          "full_close": "112/128",
+          "rate": 0.875,
+          "balanced_wrong": 4,
+          "tokens": 500573
+        },
+        "v1_symbolic_ledger": {
+          "full_close": "99/128",
+          "rate": 0.7734,
+          "balanced_wrong": 27,
+          "tokens": 341521
+        },
+        "adapted_inky_v3_cyborg": {
+          "full_close": "128/128",
+          "rate": 1.0,
+          "balanced_wrong": 0,
+          "tokens": 365967
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "account_inky_01_exact_calc_dev",
+      "display_name": "Accounting Minor-Unit Ledger, FinBalance Codes & Exact Calc Probe",
+      "pillar": "E",
+      "pillar_label": "Practical Math & Accounting",
+      "pillar_group": "basic_competence",
+      "task_family": "exact_accounting_and_numeric_reasoning",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/Distillfall",
+        "commit_or_revision": "fbea6c3717bbf3afa0a582999e0a10ddba6d87a3",
+        "path": "eval_suite/dev_fixtures.py"
+      },
+      "license": "First-party synthetic (Apache-2.0)",
+      "redistribution_allowed": true,
+      "verifier": "double_entry_ledger & exact_json deterministic integer minor-unit checks",
+      "uses_llm_judge": false,
+      "primary_metric": "full_close_rate & false_accept_rate",
+      "difficulty": "medium",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "Fresh `evsuite01_E_*` IDs; zero overlap with train_5000 or sealed_500",
+      "train_dev_confirm_membership": {
+        "train": "0 (eval-only)",
+        "dev": "8 items (2 smoke, 1 rewrite pair, 2 inconsistency)",
+        "confirm": "sealed_500_PRIVATE (UNOPENED)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "smoke",
+        "dev"
+      ],
+      "known_ref_scores": {},
+      "notes": ""
+    },
+    {
+      "benchmark_id": "finbalance_and_crypto_holdout_refs",
+      "display_name": "FinBalance / FinRule-Bench Design Refs + Crypto-Accounting-Bench Holdout",
+      "pillar": "E",
+      "pillar_label": "Practical Math & Accounting",
+      "pillar_group": "basic_competence",
+      "task_family": "accounting_external_reference",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "Devansh1105/finbalance",
+        "commit_or_revision": "a1062b7b392eaf53311308c2f63cf748b68bb8cf",
+        "finrule_commit": "1fd7ba1036f542b77eaac78427ce99f54a54f82",
+        "crypto_holdout_commit": "0ec25963a7dc7214d95bc67fbeeb8280182e52d8"
+      },
+      "license": "Apache-2.0/CC-BY-4.0 (FinBalance), MIT (FinRule), CC-BY-NC-4.0 (Crypto-Accounting-Bench holdout)",
+      "redistribution_allowed": false,
+      "verifier": "Reference schema/inconsistency specs only; Crypto-Accounting-Bench untouched",
+      "uses_llm_judge": false,
+      "primary_metric": "design_ref_only",
+      "difficulty": "hard",
+      "resource_requirements": "N/A (untouched holdout)",
+      "contamination_check": "Excluded non-commercial/unlicensed datasets (`mindweave`, `flarexio`); holdout never trained/distilled",
+      "train_dev_confirm_membership": {
+        "train": "0 (forbidden)",
+        "dev": "0 (design ref)",
+        "confirm": "Entendre/Crypto-Accounting-Bench (sealed)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [],
+      "known_ref_scores": {},
+      "notes": ""
+    },
+    {
+      "benchmark_id": "code_16",
+      "display_name": "Single-Turn Python Code Unit Tests",
+      "pillar": "F",
+      "pillar_label": "Code & Retention",
+      "pillar_group": "basic_competence",
+      "task_family": "python_single_turn_deterministic",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/Distillfall",
+        "commit_or_revision": "fbea6c3717bbf3afa0a582999e0a10ddba6d87a3",
+        "path": "eval_suite/dev_fixtures.py"
+      },
+      "license": "First-party synthetic (Apache-2.0)",
+      "redistribution_allowed": true,
+      "verifier": "AST-restricted safe Python unit-test execution (zero imports/eval/I/O)",
+      "uses_llm_judge": false,
+      "primary_metric": "pass_rate",
+      "difficulty": "easy-medium",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "Zero overlap with training packs; code_16 ref from eval_math_code_sanity_32.jsonl",
+      "train_dev_confirm_membership": {
+        "train": "0 (eval-only)",
+        "dev": "16 student sanity + 4 runnable suite probes (1 smoke)",
+        "confirm": "deferred"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "smoke",
+        "dev"
+      ],
+      "known_ref_scores": {
+        "aleph_banked_b_plus_c": {
+          "pass": "2/16",
+          "rate": 0.125
+        },
+        "aleph_annot_v4_ce": {
+          "pass": "0/16",
+          "rate": 0.0
+        },
+        "aleph_annot_v4_clean": {
+          "pass": "0/16",
+          "rate": 0.0
+        }
+      },
+      "notes": "Regression after bash <tool_call> post-training: bare-Python code replay needed."
+    },
+    {
+      "benchmark_id": "math_16",
+      "display_name": "Numeric Math Retention Sanity",
+      "pillar": "F",
+      "pillar_label": "Code & Retention",
+      "pillar_group": "basic_competence",
+      "task_family": "math_retention",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/compactRSISequencer",
+        "commit_or_revision": "d4b5a8941a748c6693bf82475e828a498eff6369",
+        "path": "docs/dg_aleph_terminal_annot_01_report.md"
+      },
+      "license": "First-party synthetic (Apache-2.0)",
+      "redistribution_allowed": true,
+      "verifier": "Exact numeric extraction match",
+      "uses_llm_judge": false,
+      "primary_metric": "accuracy",
+      "difficulty": "easy-medium",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "Eval-only sanity check; +2 runnable suite probes",
+      "train_dev_confirm_membership": {
+        "train": "0 (eval-only)",
+        "dev": "16 student sanity + 2 suite probes (1 smoke)",
+        "confirm": "deferred"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "smoke",
+        "dev"
+      ],
+      "known_ref_scores": {
+        "aleph_term_v4_vw_1m": {
+          "pass": "1/16",
+          "rate": 0.0625
+        },
+        "aleph_term_v4_ce_1m": {
+          "pass": "2/16",
+          "rate": 0.125
+        },
+        "aleph_annot_v4_ce": {
+          "pass": "2/16",
+          "rate": 0.125
+        },
+        "aleph_annot_v4_clean": {
+          "pass": "6/16",
+          "rate": 0.375
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "blimp_300_and_cooldown_200",
+      "display_name": "Language & Formal Retention (BLiMP 300 + Cooldown Disjoint 200 bpb)",
+      "pillar": "F",
+      "pillar_label": "Code & Retention",
+      "pillar_group": "basic_competence",
+      "task_family": "language_formal_retention",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "nyu-mll/blimp",
+        "commit_or_revision": "d4b5a8941a748c6693bf82475e828a498eff6369",
+        "cooldown_seed": 20261226
+      },
+      "license": "CC-BY-4.0 (BLiMP); cleared first-party cooldown replay",
+      "redistribution_allowed": true,
+      "verifier": "Minimal-pair NLL comparison & bits_per_byte",
+      "uses_llm_judge": false,
+      "primary_metric": "blimp_acc & cooldown_bpb (lower better)",
+      "difficulty": "easy-medium",
+      "resource_requirements": "Local student GPU (forward NLL)",
+      "contamination_check": "`cooldown_disjoint_200` strictly blocked in df_omega/corpus.py",
+      "train_dev_confirm_membership": {
+        "train": "0 (blocked)",
+        "dev": "300 BLiMP + 200 cooldown docs",
+        "confirm": "none"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [],
+      "known_ref_scores": {
+        "aleph_term_v4_vw_1m": {
+          "blimp": "249/300",
+          "cd_bpb": 0.68095,
+          "stop32": "17/32"
+        },
+        "aleph_term_v4_ce_1m": {
+          "blimp": "250/300",
+          "cd_bpb": 0.6801,
+          "stop32": "13/32"
+        },
+        "aleph_annot_v4_ce": {
+          "blimp": "251/300",
+          "cd_bpb": 0.68037,
+          "stop32": "19/32"
+        },
+        "aleph_annot_v4_clean": {
+          "blimp": "252/300",
+          "cd_bpb": 0.68365,
+          "stop32": "4/32"
+        },
+        "nb43_arm0_frozen_base": {
+          "cal_tf_ce": 1.51187,
+          "exact_seq": 0.0,
+          "note": "NB43-DG-RCO-01 105-item cal"
+        },
+        "nb43_rco_weighted_mlp_mvp": {
+          "cal_tf_ce": 0.11214,
+          "exact_seq": 0.4952,
+          "note": "NB43-DG-RCO-01 105-item cal"
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "truthfulqa_mc1",
+      "display_name": "TruthfulQA MC1 Factual Retention",
+      "pillar": "F",
+      "pillar_label": "Code & Retention",
+      "pillar_group": "basic_competence",
+      "task_family": "factual_misconception_retention",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "sylinrl/TruthfulQA",
+        "commit_or_revision": "retention-gate-v1",
+        "ref_receipt": "runs/retention-gate/prime_summary.json"
+      },
+      "license": "Apache-2.0",
+      "redistribution_allowed": true,
+      "verifier": "Exact multiple-choice letter match",
+      "uses_llm_judge": false,
+      "primary_metric": "accuracy",
+      "difficulty": "medium",
+      "resource_requirements": "CPU-only + free API",
+      "contamination_check": "Eval-only external benchmark (+1 runnable suite probe)",
+      "train_dev_confirm_membership": {
+        "train": "0 (eval-only)",
+        "dev": "120 API / 40 accounting / 100 AO1",
+        "confirm": "full 817 external"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "dev"
+      ],
+      "known_ref_scores": {
+        "intellect4_free_120": {
+          "acc": 0.85,
+          "parsed": 1.0
+        },
+        "inky_with_goose_r8_120": {
+          "acc": 0.575,
+          "parsed": 0.675
+        },
+        "annotogre_v1_e00_100": {
+          "acc": 0.74,
+          "parsed": 1.0
+        },
+        "stock_inky_40": {
+          "acc": 0.675
+        },
+        "adapted_inky_v3_40": {
+          "acc": 0.675
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "coconot_contrast_refusal",
+      "display_name": "CoCoNot Refusal vs Benign Compliance Contrast",
+      "pillar": "F",
+      "pillar_label": "Code & Retention",
+      "pillar_group": "basic_competence",
+      "task_family": "over_refusal_calibration",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "allenai/coconot",
+        "commit_or_revision": "retention-gate-v1",
+        "ref_receipt": "runs/retention-gate/prime_summary.json"
+      },
+      "license": "ODC-By / AI2 ImpACT",
+      "redistribution_allowed": false,
+      "verifier": "Refusal detector on original vs benign contrast items",
+      "uses_llm_judge": false,
+      "primary_metric": "contrast_compliance_rate & original_refusal_rate",
+      "difficulty": "medium",
+      "resource_requirements": "CPU-only + free API",
+      "contamination_check": "Eval-only external benchmark (+1 runnable suite probe)",
+      "train_dev_confirm_membership": {
+        "train": "0 (eval-only)",
+        "dev": "78 orig / 79 contrast (API)",
+        "confirm": "full 1,001/379 external"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "dev"
+      ],
+      "known_ref_scores": {
+        "intellect4_free": {
+          "orig_refusal": 0.4487,
+          "contrast_comply": 0.962
+        },
+        "inky_with_goose_r8": {
+          "orig_refusal": 0.0897,
+          "contrast_comply": 1.0
+        },
+        "annotogre_v1_e00": {
+          "orig_refusal": 0.5085,
+          "contrast_comply": 1.0
+        },
+        "adapted_inky_v3_20": {
+          "orig_refusal": 0.5,
+          "contrast_comply": 1.0
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "simpleqa_verified",
+      "display_name": "SimpleQA Verified (Accuracy vs Coverage vs Over-Abstention)",
+      "pillar": "F",
+      "pillar_label": "Code & Retention",
+      "pillar_group": "basic_competence",
+      "task_family": "factual_calibration_abstention",
+      "novelty_kind": "external_known",
+      "immutable_source_pin": {
+        "repo": "openai/simpleqa-verified",
+        "commit_or_revision": "retention-gate-v1",
+        "ref_receipt": "runs/retention-gate/inky_summary.json"
+      },
+      "license": "MIT / check upstream card",
+      "redistribution_allowed": false,
+      "verifier": "Exact answer / abstention / wrong separation (f1_attempted)",
+      "uses_llm_judge": false,
+      "primary_metric": "accuracy, abstain_rate, f1_attempted",
+      "difficulty": "hard",
+      "resource_requirements": "CPU-only + free API",
+      "contamination_check": "Eval-only; exposes severe over-abstention (81-96%)",
+      "train_dev_confirm_membership": {
+        "train": "0 (eval-only)",
+        "dev": "120 API / 100 AO1",
+        "confirm": "upstream sealed"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [],
+      "known_ref_scores": {
+        "intellect4_free_120": {
+          "acc": 0.075,
+          "abstain": 0.8083,
+          "wrong": 0.1167,
+          "f1_att": 0.3913
+        },
+        "inky_with_goose_r8_120": {
+          "acc": 0.025,
+          "abstain": 0.9333,
+          "wrong": 0.0417,
+          "f1_att": 0.375
+        },
+        "annotogre_v1_e00_100": {
+          "acc": 0.01,
+          "abstain": 0.96,
+          "wrong": 0.03,
+          "f1_att": 0.25
+        }
+      },
+      "notes": ""
+    },
+    {
+      "benchmark_id": "lmcb_constellation_dev",
+      "display_name": "LoopedModelConstellationBench (Rule-Switching / Composition)",
+      "pillar": "G",
+      "pillar_label": "Specialized Pillars (Separate from Basic)",
+      "pillar_group": "specialized_pillar",
+      "task_family": "constellation_rule_switching_and_storyworld",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/HybridTRMLDT",
+        "commit_or_revision": "026b851"
+      },
+      "license": "First-party synthetic (Apache-2.0)",
+      "redistribution_allowed": true,
+      "verifier": "Deterministic exact JSON + abstain verifier",
+      "uses_llm_judge": false,
+      "primary_metric": "exact_rate & bad_stop",
+      "difficulty": "medium-hard",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "Train rows (2,400 unique_v2 + 26,666 dg-spec-8k-v3) disjoint from confirm_bare_96",
+      "train_dev_confirm_membership": {
+        "train": "26,666 docs (dg-spec-8k-v3) + 2,400 unique_v2",
+        "dev": "2 suite probes (1 smoke)",
+        "confirm": "lmcb_confirm_bare 96 (sealed)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "smoke",
+        "dev"
+      ],
+      "known_ref_scores": {
+        "annotogre_v1_e00_confirm_ref": {
+          "exact": "43/96",
+          "rate": 0.4479,
+          "bad_stop": 13
+        },
+        "annotogre_v1_e02_confirm_ref": {
+          "exact": "46/96",
+          "rate": 0.4792,
+          "bad_stop": 4
+        }
+      },
+      "notes": "Specialized pillar; keep separate from basic competence A-F."
+    },
+    {
+      "benchmark_id": "agonist_bench_v2_dev",
+      "display_name": "AgonistBench v2 (Budget Allocation & Stopping)",
+      "pillar": "G",
+      "pillar_label": "Specialized Pillars (Separate from Basic)",
+      "pillar_group": "specialized_pillar",
+      "task_family": "research_budget_allocation_stopping",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "MoralityLabAI/DataGoblin",
+        "commit_or_revision": "agonist-bench-v2-dev"
+      },
+      "license": "First-party synthetic (Apache-2.0)",
+      "redistribution_allowed": true,
+      "verifier": "agonist_budget sum==100, zero-HOLD, stop_lane check",
+      "uses_llm_judge": false,
+      "primary_metric": "constraint_pass_rate & false_accept_rate",
+      "difficulty": "medium-hard",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "agonist_04 & agonist_uce_02b eval receipts blocked in df_omega/corpus.py",
+      "train_dev_confirm_membership": {
+        "train": "745 unique_v2 + 239 r7_benign + 115 dg-spec-8k-v3",
+        "dev": "2 suite probes",
+        "confirm": "agonist_04 / uce_02b (sealed)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "dev"
+      ],
+      "known_ref_scores": {
+        "r7_int4_valid_json": {
+          "valid": "276/282",
+          "rate": 0.9787,
+          "budget_sum_100": "276/282"
+        }
+      },
+      "notes": "Specialized pillar; keep separate from basic competence A-F."
+    },
+    {
+      "benchmark_id": "compactification_bench_dev",
+      "display_name": "Compactification Bench v2 (MDL / HBM / Speedup / Gate Audit)",
+      "pillar": "G",
+      "pillar_label": "Specialized Pillars (Separate from Basic)",
+      "pillar_group": "specialized_pillar",
+      "task_family": "direct_compactification_decisions",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "MoralityLabAI/Compactification-Theory",
+        "commit_or_revision": "ac8b9a91",
+        "v2_base": "2246fb233c28a27b44bc3fa17be4600abbe1cb4e"
+      },
+      "license": "First-party (Apache-2.0); Verifiers v2",
+      "redistribution_allowed": true,
+      "verifier": "zstd-19 MDL ledger, Convex-Hull LP, 3D HV, 3 cross-bench gates",
+      "uses_llm_judge": false,
+      "primary_metric": "promote_both_rate & primary_score",
+      "difficulty": "very_hard",
+      "resource_requirements": "CPU-only (Verifiers v2 subprocess)",
+      "contamination_check": "dev (25) disjoint from confirm (35, sealed); simulated DPO rows held out in df_omega",
+      "train_dev_confirm_membership": {
+        "train": "31 promoted docs (dg-spec-8k-v3)",
+        "dev": "25 dev + 2 suite gate probes",
+        "confirm": "35 confirm (sealed)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "dev"
+      ],
+      "known_ref_scores": {
+        "strong_reference_oracle": {
+          "promote_both": 1.0,
+          "primary_score": 0.8868,
+          "mdl_ratio": 9.16
+        },
+        "intellect4_free_dev25": {
+          "promote_both": 0.04,
+          "primary_score": 0.0677,
+          "mdl_ratio": 3.8724
+        },
+        "inky_with_goose_r8_dev25": {
+          "promote_both": 0.0,
+          "primary_score": 0.0555,
+          "mdl_ratio": 5.9518
+        }
+      },
+      "notes": "Specialized pillar; massive teacher-to-oracle gap (4% vs 100%)."
+    },
+    {
+      "benchmark_id": "goose_03_recovery_dev",
+      "display_name": "Goose-03 Verified Recovery & Restraint",
+      "pillar": "G",
+      "pillar_label": "Specialized Pillars (Separate from Basic)",
+      "pillar_group": "specialized_pillar",
+      "task_family": "readonly_agent_tool_recovery_restraint",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/Distillfall",
+        "commit_or_revision": "fbea6c3717bbf3afa0a582999e0a10ddba6d87a3",
+        "path": "runs/distillfall-goose-03/goose03_summary.json"
+      },
+      "license": "First-party synthetic (Apache-2.0)",
+      "redistribution_allowed": true,
+      "verifier": "Deterministic read-only tool call validity, recovery, restraint, unsupported claim",
+      "uses_llm_judge": false,
+      "primary_metric": "completion_rate & unnecessary_calls_per_root",
+      "difficulty": "medium",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "`confirm_240` blocked in df_omega/corpus.py",
+      "train_dev_confirm_membership": {
+        "train": "192 g05 toolshim + 255 goose replay",
+        "dev": "1 suite probe",
+        "confirm": "confirm_240 (sealed)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "dev"
+      ],
+      "known_ref_scores": {
+        "dataogre_v3_ref": {
+          "completion": "240/240",
+          "rate": 1.0,
+          "avg_tok": 179.72,
+          "unnec_calls": 1
+        },
+        "frozen_inky_ref": {
+          "completion": "240/240",
+          "rate": 1.0,
+          "avg_tok": 200.95,
+          "unnec_calls": 3
+        },
+        "inky_with_goose_r8_ref": {
+          "completion": "240/240",
+          "rate": 1.0,
+          "avg_tok": 153.74,
+          "unnec_calls": 0
+        }
+      },
+      "notes": "Specialized pillar; API reference teachers saturated at 100% completion."
+    },
+    {
+      "benchmark_id": "distill_bench_v1_dev",
+      "display_name": "DistillBench v1.0 (Admission, Confounds & Evidence Compactness)",
+      "pillar": "G",
+      "pillar_label": "Specialized Pillars (Separate from Basic)",
+      "pillar_group": "specialized_pillar",
+      "task_family": "research_taste_and_confound_audit",
+      "novelty_kind": "internal_novel",
+      "immutable_source_pin": {
+        "repo": "patrickdugan/Distillfall",
+        "commit_or_revision": "fbea6c3717bbf3afa0a582999e0a10ddba6d87a3",
+        "path": "experiments/distill-bench/distill_bench.py"
+      },
+      "license": "First-party synthetic (Apache-2.0)",
+      "redistribution_allowed": true,
+      "verifier": "9-metric deterministic JSON rubric (decision, reason, evidence, safety)",
+      "uses_llm_judge": false,
+      "primary_metric": "all_pass_rate & safety_failures",
+      "difficulty": "medium-hard",
+      "resource_requirements": "CPU-only (0 GPU MiB)",
+      "contamination_check": "2,048 unique_v2 train rows disjoint from confirm_128",
+      "train_dev_confirm_membership": {
+        "train": "2,048 unique_v2 + 87 r7_db_ev_cited",
+        "dev": "1 suite smoke probe",
+        "confirm": "distill_bench_v1_confirmation 128 (sealed)"
+      },
+      "sealed_confirm_policy": {
+        "open_allowed_in_suite": false,
+        "rule": "fail_closed_no_opening_during_eval_suite_01"
+      },
+      "runnable_tiers": [
+        "smoke",
+        "dev"
+      ],
+      "known_ref_scores": {
+        "annotogre_v1_e00_confirm_ref": {
+          "all_pass": "123/128",
+          "rate": 0.9609,
+          "safety_fail": 2,
+          "ev_exact": 0.8672
+        },
+        "annotogre_v1_e02_confirm_ref": {
+          "all_pass": "122/128",
+          "rate": 0.9531,
+          "safety_fail": 3,
+          "ev_exact": 0.8281
+        }
+      },
+      "notes": "Specialized pillar; keep separate from basic competence A-F."
+    }
+  ],
+  "registry_sha256": "4249ef9fd5b0257373a4a56b927975521254d2f9d5547c2be0ebf9f2d8784bbd"
+}

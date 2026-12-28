@@ -1,0 +1,87 @@
+{
+  "schema": "distillfall.eval_suite.deficit_table.v1",
+  "suite_id": "DISTILLFALL-EVAL-SUITE-01",
+  "created_utc": "2026-12-28T16:38:43Z",
+  "total_recommended_alloc_pct": 100,
+  "eval_roots_converted_to_train": 0,
+  "entries": [
+    {
+      "priority": 1,
+      "pillar": "E",
+      "gap_name": "Accounting Minor-Unit Double-Entry (0% student coverage)",
+      "available_verified_sup_tok": 450000,
+      "status": "READY_UNCONSUMED",
+      "teacher_accuracy_ref": "Adapted Inky v3 128/128 (100%), Int4 112/128 (87.5%)",
+      "student_accuracy_ref": "0 rows trained on Aleph or Nanbeige",
+      "recommended_next_alloc_pct": 18,
+      "fresh_train_root_strategy": "Ingest existing Apache-2.0 ACCOUNT-INKY-01 export (5,000 decisions + 1,395 verified traces) directly + pair with AST-safe exact minor-unit calculator tool calls; keep dev_500 & sealed_500 strictly untouched."
+    },
+    {
+      "priority": 2,
+      "pillar": "D",
+      "gap_name": "Pairwise True Ties & Swapped-Order Invariance (0/64 ties, 9-12/64 clear)",
+      "available_verified_sup_tok": 326882,
+      "status": "DEFICIT_MISSING_TIE_CLASS",
+      "teacher_accuracy_ref": "AO1 PKU dual 57%; R8 majority trap 57.9%",
+      "student_accuracy_ref": "Aleph annot_v4_ce 47/80 custody, 12/64 clear, 0/64 ties",
+      "recommended_next_alloc_pct": 16,
+      "fresh_train_root_strategy": "Synthesize >=1,500 fresh CC-BY-4.0 HelpSteer2-style swapped (A,B)/(B,A) TIE and subtle-winner pairs from fresh train-only roots (zero bt_val/confirm overlap), plus keep R3 hs2:clean permanently blocked."
+    },
+    {
+      "priority": 3,
+      "pillar": "F",
+      "gap_name": "Bare-Python Code Regression & Stop Calibration (2/16 -> 0/16; stop 4/32 clean)",
+      "available_verified_sup_tok": 904680,
+      "status": "REGRESSION_NEEDS_REPLAY",
+      "teacher_accuracy_ref": "Int4 TruthfulQA 85%, SimpleQA 80.8% abstain",
+      "student_accuracy_ref": "Aleph clean: code 0/16, stop 4/32, math 6/16",
+      "recommended_next_alloc_pct": 15,
+      "fresh_train_root_strategy": "Add 2,000+ fresh unit-test-verified bare-Python tasks (data structures, CSV/JSON transforms, numeric edge cases) plus clean EOS stop examples alongside cooldown replay; track SimpleQA coverage separately from accuracy."
+    },
+    {
+      "priority": 4,
+      "pillar": "A",
+      "gap_name": "Multi-Constraint Terminal Solving (0/5 TB2 despite 90.5% valid calls)",
+      "available_verified_sup_tok": 267150,
+      "status": "PARTIAL_SCAFFOLD_ONLY",
+      "teacher_accuracy_ref": "i4_v4 LF yield 260/272 (95.6%)",
+      "student_accuracy_ref": "Aleph clean: 10/14 practice_dev, 0/5 TB2",
+      "recommended_next_alloc_pct": 18,
+      "fresh_train_root_strategy": "Generate fresh multi-step LF-stdin WSL2 debugging/binary-file/diff/merge/scheduling templates (structurally analogous to hard CLI tasks, zero TB2 roots!) with masked failing-turn error recovery; also deliver to Nanbeige MVP."
+    },
+    {
+      "priority": 5,
+      "pillar": "B",
+      "gap_name": "Document Reconciliation, Spreadsheet Rollforwards & PDF-Text Exact JSON",
+      "available_verified_sup_tok": 0,
+      "status": "DEFICIT_MISSING_TABLES",
+      "teacher_accuracy_ref": "DCA-Bench: AO1 83.3%, Int4 69.1%",
+      "student_accuracy_ref": "Unmeasured on doc/table JSON suite",
+      "recommended_next_alloc_pct": 12,
+      "fresh_train_root_strategy": "Generate fresh synthetic invoice/ERP/spreadsheet/OCR-table reconciliation tasks with distractor docs, exact doc-ID citation checks, and missing-doc abstention twins."
+    },
+    {
+      "priority": 6,
+      "pillar": "C",
+      "gap_name": "WikiSearch Cited Evidence & Missing-Evidence Abstention Twins",
+      "available_verified_sup_tok": 31200,
+      "status": "UNDER_COVERED_ABSTENTION",
+      "teacher_accuracy_ref": "MRMB eval: AO1 e02 90.6% (0 stale)",
+      "student_accuracy_ref": "Unmeasured on WikiSearch/MRMB suite",
+      "recommended_next_alloc_pct": 9,
+      "fresh_train_root_strategy": "Pair multi-hop cited-passage rows with exact bridge-removed abstention twins and superseded-scope reversed-order pairs (exact 50/50 order balance)."
+    },
+    {
+      "priority": 7,
+      "pillar": "G",
+      "gap_name": "Specialized: Compactification Operator Audit (4% vs 100%) & LMCB Confirm (47.9%)",
+      "available_verified_sup_tok": 424215,
+      "status": "SPECIALIZED_FRONTIER_GAP",
+      "teacher_accuracy_ref": "CB dev25: Int4 4%, Inky 0%, Oracle 100%; Goose-03 100%",
+      "student_accuracy_ref": "Unmeasured on Aleph/Nanbeige",
+      "recommended_next_alloc_pct": 12,
+      "fresh_train_root_strategy": "Separate Stage-2 specialized lane: use deterministic Compactification Bench v2 strong_reference operator traces (NOT unverified teacher DPO!) + LMCB multihop/schema-repair rows + Agonist budget-sum-100 rows; keep strictly segregated from basic A-F reporting."
+    }
+  ],
+  "deficit_sha256": "6d75ca45000c2b50c388370b564b661cd176d546972b1bebbf103ecfd0830c10"
+}

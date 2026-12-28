@@ -1,0 +1,73 @@
+{
+  "schema": "distillfall.eval_suite.next_training_syllabus.v1",
+  "suite_id": "DISTILLFALL-EVAL-SUITE-01",
+  "created_utc": "2026-12-28T16:38:43Z",
+  "total_target_next_stage_sup_tokens": 5000000,
+  "replay_floor_pct": 30,
+  "selection_method": "DF-OMEGA-01 mean_mass_impl_rco (multiplicity-invariant, train-only, zero HOLD/EVAL_ONLY)",
+  "tracks": [
+    {
+      "phase": "Stage 1 \u2014 Basic Competence Patch (A\u2013F, Clean Lineage)",
+      "target_sup_tok": 3500000,
+      "allocation": [
+        {
+          "pillar": "E",
+          "share_pct": 18,
+          "source": "ACCOUNT-INKY-01 Apache-2.0 export + fresh exact-calc minor-unit rows"
+        },
+        {
+          "pillar": "A",
+          "share_pct": 18,
+          "source": "DF-OMEGA-01 i4_v4 LF + fresh multi-constraint WSL2 recovery templates"
+        },
+        {
+          "pillar": "D",
+          "share_pct": 16,
+          "source": "Fresh HelpSteer2-style swapped TIE + subtle-winner pairs + West 4-bucket"
+        },
+        {
+          "pillar": "F",
+          "share_pct": 15,
+          "source": "Bare-Python unit-tested code + EOS stop + cleared cooldown replay"
+        },
+        {
+          "pillar": "B",
+          "share_pct": 12,
+          "source": "Fresh invoice/spreadsheet/OCR-table reconciliation + DCA-style schema audits"
+        },
+        {
+          "pillar": "C",
+          "share_pct": 9,
+          "source": "WikiSearch bridge-removed abstention twins + balanced MRMB superseded-scope"
+        },
+        {
+          "pillar": "G",
+          "share_pct": 12,
+          "source": "Deterministic Compactification strong_reference + LMCB + Agonist (tagged separately)"
+        }
+      ],
+      "promotion_gates": [
+        "Run unified eval_suite.runner (smoke -> dev) on candidate Aleph & Nanbeige checkpoints before any confirm proposal",
+        "Require non-regression on BLiMP 300, cooldown_disjoint_200 bpb, and bare-Python code_16 >= 2/16",
+        "Require true-tie abstention > 0/64 and zero balanced-wrong accounting false accepts",
+        "Keep sealed confirmations (sealed_500_PRIVATE, confirm_v3_west, CB confirm_35) UNOPENED until final release gate"
+      ]
+    },
+    {
+      "phase": "Stage 2 \u2014 Teacher Calibration & Specialized Distillation (G)",
+      "target_sup_tok": 1500000,
+      "allocation": [
+        {
+          "pillar": "G",
+          "share_pct": 100,
+          "source": "Verified strong_reference Compactification traces, fresh LMCB state-planning/schema-repair, and Agonist allocation trajectories"
+        }
+      ],
+      "promotion_gates": [
+        "Report basic_competence_A_to_F strictly separately from specialized_pillar_G",
+        "Require teacher_accuracy & oracle verification before admitting any trace into SFT"
+      ]
+    }
+  ],
+  "syllabus_sha256": "7d00f1666a9bc157ec691d03dd3189e4a4f935c45a39e4d301e49d5862231ffd"
+}

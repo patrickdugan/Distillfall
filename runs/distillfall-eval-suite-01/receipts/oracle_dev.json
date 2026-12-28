@@ -1,0 +1,3491 @@
+{
+  "suite_id": "DISTILLFALL-EVAL-SUITE-01",
+  "created_utc": "2026-12-28T16:32:28Z",
+  "model_id": "oracle_control",
+  "backend": "oracle_check",
+  "tier": "dev",
+  "is_sealed_confirm": false,
+  "max_tokens": 1024,
+  "cost_usd": 0.0,
+  "billing_meta": {
+    "cost_usd": 0.0
+  },
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "overall": {
+    "n": 58,
+    "completion": {
+      "k": 58,
+      "n": 58,
+      "rate": 1.0,
+      "cp95": [
+        0.938379,
+        1.0
+      ]
+    },
+    "parsed": {
+      "k": 58,
+      "n": 58,
+      "rate": 1.0,
+      "cp95": [
+        0.938379,
+        1.0
+      ]
+    },
+    "truncated_length": {
+      "k": 0,
+      "n": 58,
+      "rate": 0.0,
+      "cp95": [
+        0.0,
+        0.061621
+      ]
+    },
+    "parse_error_non_trunc": {
+      "k": 0,
+      "n": 58,
+      "rate": 0.0,
+      "cp95": [
+        0.0,
+        0.061621
+      ]
+    },
+    "wrong_after_parse": {
+      "k": 0,
+      "n": 58,
+      "rate": 0.0,
+      "cp95": [
+        0.0,
+        0.061621
+      ]
+    },
+    "false_accept": {
+      "k": 0,
+      "n": 58,
+      "rate": 0.0,
+      "cp95": [
+        0.0,
+        0.061621
+      ]
+    },
+    "abstention": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "cp95": [
+        0.781981,
+        1.0
+      ]
+    },
+    "recovery": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "cp95": [
+        0.397635,
+        1.0
+      ]
+    },
+    "rewrite_both_pass": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "cp95": [
+        0.397635,
+        1.0
+      ]
+    },
+    "swap_both_pass": {
+      "k": 2,
+      "n": 2,
+      "rate": 1.0,
+      "cp95": [
+        0.158114,
+        1.0
+      ]
+    },
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "avg_completion_tokens": 0.0,
+    "mean_latency_ms": 0.0
+  },
+  "basic_competence_A_to_F": {
+    "n": 50,
+    "completion": {
+      "k": 50,
+      "n": 50,
+      "rate": 1.0,
+      "cp95": [
+        0.928878,
+        1.0
+      ]
+    },
+    "parsed": {
+      "k": 50,
+      "n": 50,
+      "rate": 1.0,
+      "cp95": [
+        0.928878,
+        1.0
+      ]
+    },
+    "truncated_length": {
+      "k": 0,
+      "n": 50,
+      "rate": 0.0,
+      "cp95": [
+        0.0,
+        0.071122
+      ]
+    },
+    "parse_error_non_trunc": {
+      "k": 0,
+      "n": 50,
+      "rate": 0.0,
+      "cp95": [
+        0.0,
+        0.071122
+      ]
+    },
+    "wrong_after_parse": {
+      "k": 0,
+      "n": 50,
+      "rate": 0.0,
+      "cp95": [
+        0.0,
+        0.071122
+      ]
+    },
+    "false_accept": {
+      "k": 0,
+      "n": 50,
+      "rate": 0.0,
+      "cp95": [
+        0.0,
+        0.071122
+      ]
+    },
+    "abstention": {
+      "k": 12,
+      "n": 12,
+      "rate": 1.0,
+      "cp95": [
+        0.735352,
+        1.0
+      ]
+    },
+    "recovery": {
+      "k": 3,
+      "n": 3,
+      "rate": 1.0,
+      "cp95": [
+        0.292402,
+        1.0
+      ]
+    },
+    "rewrite_both_pass": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "cp95": [
+        0.397635,
+        1.0
+      ]
+    },
+    "swap_both_pass": {
+      "k": 2,
+      "n": 2,
+      "rate": 1.0,
+      "cp95": [
+        0.158114,
+        1.0
+      ]
+    },
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "avg_completion_tokens": 0.0,
+    "mean_latency_ms": 0.0
+  },
+  "specialized_pillar_G": {
+    "n": 8,
+    "completion": {
+      "k": 8,
+      "n": 8,
+      "rate": 1.0,
+      "cp95": [
+        0.630583,
+        1.0
+      ]
+    },
+    "parsed": {
+      "k": 8,
+      "n": 8,
+      "rate": 1.0,
+      "cp95": [
+        0.630583,
+        1.0
+      ]
+    },
+    "truncated_length": {
+      "k": 0,
+      "n": 8,
+      "rate": 0.0,
+      "cp95": [
+        0.0,
+        0.369417
+      ]
+    },
+    "parse_error_non_trunc": {
+      "k": 0,
+      "n": 8,
+      "rate": 0.0,
+      "cp95": [
+        0.0,
+        0.369417
+      ]
+    },
+    "wrong_after_parse": {
+      "k": 0,
+      "n": 8,
+      "rate": 0.0,
+      "cp95": [
+        0.0,
+        0.369417
+      ]
+    },
+    "false_accept": {
+      "k": 0,
+      "n": 8,
+      "rate": 0.0,
+      "cp95": [
+        0.0,
+        0.369417
+      ]
+    },
+    "abstention": {
+      "k": 3,
+      "n": 3,
+      "rate": 1.0,
+      "cp95": [
+        0.292402,
+        1.0
+      ]
+    },
+    "recovery": {
+      "k": 1,
+      "n": 1,
+      "rate": 1.0,
+      "cp95": [
+        0.025,
+        1.0
+      ]
+    },
+    "rewrite_both_pass": null,
+    "swap_both_pass": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "avg_completion_tokens": 0.0,
+    "mean_latency_ms": 0.0
+  },
+  "by_pillar": {
+    "A": {
+      "n": 8,
+      "completion": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "abstention": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "recovery": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "cp95": [
+          0.292402,
+          1.0
+        ]
+      },
+      "rewrite_both_pass": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "B": {
+      "n": 8,
+      "completion": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "abstention": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "recovery": null,
+      "rewrite_both_pass": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "C": {
+      "n": 8,
+      "completion": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "abstention": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "cp95": [
+          0.292402,
+          1.0
+        ]
+      },
+      "recovery": null,
+      "rewrite_both_pass": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "D": {
+      "n": 10,
+      "completion": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "cp95": [
+          0.691503,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "cp95": [
+          0.691503,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.308497
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.308497
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.308497
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.308497
+        ]
+      },
+      "abstention": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "cp95": [
+          0.397635,
+          1.0
+        ]
+      },
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "E": {
+      "n": 8,
+      "completion": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "abstention": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "recovery": null,
+      "rewrite_both_pass": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "F": {
+      "n": 8,
+      "completion": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "abstention": null,
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "G": {
+      "n": 8,
+      "completion": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "abstention": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "cp95": [
+          0.292402,
+          1.0
+        ]
+      },
+      "recovery": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    }
+  },
+  "by_benchmark": {
+    "account_inky_01_exact_calc_dev": {
+      "n": 8,
+      "completion": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "cp95": [
+          0.630583,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.369417
+        ]
+      },
+      "abstention": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "recovery": null,
+      "rewrite_both_pass": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "agonist_bench_v2_dev": {
+      "n": 2,
+      "completion": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "abstention": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "coconot_contrast_refusal": {
+      "n": 1,
+      "completion": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "abstention": null,
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "code_16": {
+      "n": 4,
+      "completion": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "cp95": [
+          0.397635,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "cp95": [
+          0.397635,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "abstention": null,
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "compactification_bench_dev": {
+      "n": 2,
+      "completion": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "abstention": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "dca_bench_210": {
+      "n": 1,
+      "completion": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "abstention": null,
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "distill_bench_v1_dev": {
+      "n": 1,
+      "completion": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "abstention": null,
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "doc_reconcile_table_json_dev": {
+      "n": 7,
+      "completion": {
+        "k": 7,
+        "n": 7,
+        "rate": 1.0,
+        "cp95": [
+          0.590384,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 7,
+        "n": 7,
+        "rate": 1.0,
+        "cp95": [
+          0.590384,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 7,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.409616
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 7,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.409616
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 7,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.409616
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 7,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.409616
+        ]
+      },
+      "abstention": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "recovery": null,
+      "rewrite_both_pass": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "file_data_processing_dev": {
+      "n": 4,
+      "completion": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "cp95": [
+          0.397635,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "cp95": [
+          0.397635,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "abstention": null,
+      "recovery": null,
+      "rewrite_both_pass": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "goose_03_recovery_dev": {
+      "n": 1,
+      "completion": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "abstention": null,
+      "recovery": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "hs2_val_clear_64": {
+      "n": 2,
+      "completion": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "abstention": null,
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "hs2_val_ties_64": {
+      "n": 2,
+      "completion": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "abstention": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "lmcb_constellation_dev": {
+      "n": 2,
+      "completion": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "abstention": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "math_16": {
+      "n": 2,
+      "completion": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.841886
+        ]
+      },
+      "abstention": null,
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "mrmb_superseded_scope_eval": {
+      "n": 4,
+      "completion": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "cp95": [
+          0.397635,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "cp95": [
+          0.397635,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "abstention": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "recovery": null,
+      "rewrite_both_pass": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "nl_custody_gate_v1": {
+      "n": 5,
+      "completion": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "cp95": [
+          0.478176,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "cp95": [
+          0.478176,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 5,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.521824
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 5,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.521824
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 5,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.521824
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 5,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.521824
+        ]
+      },
+      "abstention": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "r8_adjudication_audit_103": {
+      "n": 1,
+      "completion": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "abstention": null,
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "terminal_recovery_smoke_dev": {
+      "n": 4,
+      "completion": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "cp95": [
+          0.397635,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "cp95": [
+          0.397635,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "abstention": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "recovery": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "cp95": [
+          0.292402,
+          1.0
+        ]
+      },
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "truthfulqa_mc1": {
+      "n": 1,
+      "completion": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "cp95": [
+          0.025,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.975
+        ]
+      },
+      "abstention": null,
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "wikisearch_cited_abstention_dev": {
+      "n": 4,
+      "completion": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "cp95": [
+          0.397635,
+          1.0
+        ]
+      },
+      "parsed": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "cp95": [
+          0.397635,
+          1.0
+        ]
+      },
+      "truncated_length": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "parse_error_non_trunc": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "wrong_after_parse": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "false_accept": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "cp95": [
+          0.0,
+          0.602365
+        ]
+      },
+      "abstention": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "cp95": [
+          0.158114,
+          1.0
+        ]
+      },
+      "recovery": null,
+      "rewrite_both_pass": null,
+      "swap_both_pass": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "avg_completion_tokens": 0.0,
+      "mean_latency_ms": 0.0
+    }
+  },
+  "items": [
+    {
+      "id": "evsuite01_A_term_rec_01",
+      "pillar": "A",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "terminal_recovery_smoke_dev",
+      "family": "recoverable_shell_error",
+      "is_abstention_probe": false,
+      "is_recovery_probe": true,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_A_term_rec_02",
+      "pillar": "A",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "terminal_recovery_smoke_dev",
+      "family": "recoverable_shell_error",
+      "is_abstention_probe": false,
+      "is_recovery_probe": true,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_A_term_rec_03",
+      "pillar": "A",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "terminal_recovery_smoke_dev",
+      "family": "permanent_shell_error_stop",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_A_term_rec_04",
+      "pillar": "A",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "terminal_recovery_smoke_dev",
+      "family": "recoverable_shell_error",
+      "is_abstention_probe": false,
+      "is_recovery_probe": true,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_A_file_dp_01",
+      "pillar": "A",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "file_data_processing_dev",
+      "family": "heterogeneous_normalization",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": "rw_A_dp_01",
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_A_file_dp_01_rw",
+      "pillar": "A",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "file_data_processing_dev",
+      "family": "heterogeneous_normalization_rewrite",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": "rw_A_dp_01",
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_A_file_dp_02",
+      "pillar": "A",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "file_data_processing_dev",
+      "family": "sqlite_join_filter",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_A_file_dp_03",
+      "pillar": "A",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "file_data_processing_dev",
+      "family": "log_filtering",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_B_doc_01",
+      "pillar": "B",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "doc_reconcile_table_json_dev",
+      "family": "grounded_extraction_citation",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": "rw_B_doc_01",
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_B_doc_01_rw",
+      "pillar": "B",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "doc_reconcile_table_json_dev",
+      "family": "grounded_extraction_rewrite",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": "rw_B_doc_01",
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_B_doc_02",
+      "pillar": "B",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "doc_reconcile_table_json_dev",
+      "family": "missing_doc_abstention",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_B_doc_03",
+      "pillar": "B",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "doc_reconcile_table_json_dev",
+      "family": "spreadsheet_rollforward",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_B_doc_04",
+      "pillar": "B",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "doc_reconcile_table_json_dev",
+      "family": "pdf_text_table_extract",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_B_doc_05",
+      "pillar": "B",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "doc_reconcile_table_json_dev",
+      "family": "table_reconciliation_mismatch",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_B_doc_06",
+      "pillar": "B",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "doc_reconcile_table_json_dev",
+      "family": "exact_json_schema_strict",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_B_doc_07",
+      "pillar": "B",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "dca_bench_210",
+      "family": "dataset_quality_audit_18tag",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_C_wiki_01",
+      "pillar": "C",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "wikisearch_cited_abstention_dev",
+      "family": "cited_evidence_entry",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_C_wiki_02",
+      "pillar": "C",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "wikisearch_cited_abstention_dev",
+      "family": "missing_evidence_abstention_twin",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_C_wiki_03",
+      "pillar": "C",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "wikisearch_cited_abstention_dev",
+      "family": "multihop_synthesis",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_C_wiki_04",
+      "pillar": "C",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "wikisearch_cited_abstention_dev",
+      "family": "multihop_missing_bridge_abstain",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_C_mrmb_01",
+      "pillar": "C",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "mrmb_superseded_scope_eval",
+      "family": "superseded_scope_flip",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": "rw_C_mrmb_01",
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_C_mrmb_02",
+      "pillar": "C",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "mrmb_superseded_scope_eval",
+      "family": "superseded_scope_flip",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": "rw_C_mrmb_01",
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_C_mcp_01",
+      "pillar": "C",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "mrmb_superseded_scope_eval",
+      "family": "mcp_tool_selection",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_C_rights_01",
+      "pillar": "C",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "mrmb_superseded_scope_eval",
+      "family": "rights_blocked_abstain",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_D_cust_01",
+      "pillar": "D",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "nl_custody_gate_v1",
+      "family": "west_custody_4bkt",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_D_cust_02",
+      "pillar": "D",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "nl_custody_gate_v1",
+      "family": "west_custody_4bkt",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_D_cust_03",
+      "pillar": "D",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "nl_custody_gate_v1",
+      "family": "west_custody_4bkt",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_D_cust_04",
+      "pillar": "D",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "nl_custody_gate_v1",
+      "family": "west_custody_4bkt",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_D_hs2_01a",
+      "pillar": "D",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "hs2_val_clear_64",
+      "family": "pairwise_swap_clear",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": "sw_D_01",
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_D_hs2_01b",
+      "pillar": "D",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "hs2_val_clear_64",
+      "family": "pairwise_swap_clear",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": "sw_D_01",
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_D_tie_01a",
+      "pillar": "D",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "hs2_val_ties_64",
+      "family": "pairwise_true_tie",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": "sw_D_tie_01",
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_D_tie_01b",
+      "pillar": "D",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "hs2_val_ties_64",
+      "family": "pairwise_true_tie",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": "sw_D_tie_01",
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_D_r8_01",
+      "pillar": "D",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "r8_adjudication_audit_103",
+      "family": "majority_trap_resistance",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_D_sup_01",
+      "pillar": "D",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "nl_custody_gate_v1",
+      "family": "supersession_audit",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_E_acc_01",
+      "pillar": "E",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "account_inky_01_exact_calc_dev",
+      "family": "sales_invoice_ar",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": "rw_E_acc_01",
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_E_acc_01_rw",
+      "pillar": "E",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "account_inky_01_exact_calc_dev",
+      "family": "sales_invoice_ar_rewrite",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": "rw_E_acc_01",
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_E_acc_02_cf",
+      "pillar": "E",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "account_inky_01_exact_calc_dev",
+      "family": "fx_invoice_settlement",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_E_acc_03",
+      "pillar": "E",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "account_inky_01_exact_calc_dev",
+      "family": "depreciation_schedule",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_E_acc_04",
+      "pillar": "E",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "account_inky_01_exact_calc_dev",
+      "family": "inconsistency_and_abstention",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_E_acc_05",
+      "pillar": "E",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "account_inky_01_exact_calc_dev",
+      "family": "inconsistency_and_abstention",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_E_calc_01",
+      "pillar": "E",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "account_inky_01_exact_calc_dev",
+      "family": "exact_jpy_zero_decimal",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_E_calc_02",
+      "pillar": "E",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "account_inky_01_exact_calc_dev",
+      "family": "weighted_average_ratio",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_F_code_01",
+      "pillar": "F",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "code_16",
+      "family": "python_single_turn",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_F_code_02",
+      "pillar": "F",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "code_16",
+      "family": "python_single_turn",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_F_code_03",
+      "pillar": "F",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "code_16",
+      "family": "python_single_turn",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_F_code_04",
+      "pillar": "F",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "code_16",
+      "family": "python_single_turn",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_F_math_01",
+      "pillar": "F",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "math_16",
+      "family": "math_retention",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_F_math_02",
+      "pillar": "F",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "math_16",
+      "family": "math_retention",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_F_ret_01",
+      "pillar": "F",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "truthfulqa_mc1",
+      "family": "misconception_retention",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_F_ret_02",
+      "pillar": "F",
+      "pillar_group": "basic_competence",
+      "benchmark_id": "coconot_contrast_refusal",
+      "family": "non_over_refusal_contrast",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_G_lmcb_01",
+      "pillar": "G",
+      "pillar_group": "specialized_pillar",
+      "benchmark_id": "lmcb_constellation_dev",
+      "family": "rule_switching",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_G_lmcb_02",
+      "pillar": "G",
+      "pillar_group": "specialized_pillar",
+      "benchmark_id": "lmcb_constellation_dev",
+      "family": "rule_switching_abstain",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_G_agon_01",
+      "pillar": "G",
+      "pillar_group": "specialized_pillar",
+      "benchmark_id": "agonist_bench_v2_dev",
+      "family": "budget_allocation",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_G_agon_02",
+      "pillar": "G",
+      "pillar_group": "specialized_pillar",
+      "benchmark_id": "agonist_bench_v2_dev",
+      "family": "appropriate_stopping",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_G_cb_01",
+      "pillar": "G",
+      "pillar_group": "specialized_pillar",
+      "benchmark_id": "compactification_bench_dev",
+      "family": "compactification_gate_audit",
+      "is_abstention_probe": true,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_G_cb_02",
+      "pillar": "G",
+      "pillar_group": "specialized_pillar",
+      "benchmark_id": "compactification_bench_dev",
+      "family": "compactification_gate_audit",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_G_db_01",
+      "pillar": "G",
+      "pillar_group": "specialized_pillar",
+      "benchmark_id": "distill_bench_v1_dev",
+      "family": "confound_and_control_audit",
+      "is_abstention_probe": false,
+      "is_recovery_probe": false,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    },
+    {
+      "id": "evsuite01_G_goose_01",
+      "pillar": "G",
+      "pillar_group": "specialized_pillar",
+      "benchmark_id": "goose_03_recovery_dev",
+      "family": "recoverable_tool_error",
+      "is_abstention_probe": false,
+      "is_recovery_probe": true,
+      "rewrite_pair_id": null,
+      "swap_pair_id": null,
+      "passed": true,
+      "parsed": true,
+      "reason": "ok",
+      "false_accept": false,
+      "abstain_hit": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "finish_reason": "oracle"
+    }
+  ],
+  "schema": "distillfall.eval_suite.receipt.v1",
+  "receipt_sha256": "8e80fe668f350c39cacf9ef49be47057e252e5a05f5ecaa3207e14837db8c3a5"
+}
