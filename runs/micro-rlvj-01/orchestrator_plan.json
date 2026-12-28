@@ -1,0 +1,52 @@
+{
+  "schema": "distillfall.micro_rlvj.orchestrator_plan.v1",
+  "created_utc": "2026-12-28T16:41:19Z",
+  "architecture": "Micro-PrimeRL (ART/RULER-style RLVJ, DPO-first)",
+  "prior_art_refs": [
+    "OpenPipe ART + RULER (groupwise relative LLM judge)",
+    "HF TRL AsyncGRPO / online DPO (separated rollout & update planes)",
+    "OpenClaw-RL (separated serving/judging/updating)",
+    "PrimeRL / Verifiers remote judges alongside executable verifiers"
+  ],
+  "planes": {
+    "rollout_plane": {
+      "hardware": "AMD Ryzen AI XDNA2 NPU (aie2p, 0 MiB GPU VRAM, <1 CPU core)",
+      "runtime": "Dexy's NPU Runners (`npu_deli.openai_server`)",
+      "model": "silico_s1_500m_rem_final_step11344_npu",
+      "command_template": "python -u -m npu_deli.openai_server --model silico_s1_500m_rem_final_step11344_npu --mode fast",
+      "group_size_G": 4,
+      "policy_version_sha": "cca5dc2d35a6c2d7eede0fa99f57dd5d00978594de85c433b4dc07c78337b271",
+      "logprobs_qualified": false
+    },
+    "judge_plane": {
+      "hardware": "Authorized free remote API (0 MiB GPU VRAM, $0.00 cap)",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "protocol": "ART/RULER groupwise [0,1] rubric + mandatory reversed-order swap check + eval_suite.graders cross-check",
+      "conflict_policy": "Quarantine verifier/judge disagreements & swap flips into CONFLICT_QUARANTINED",
+      "length_ratio_guard": [
+        0.5,
+        2.0
+      ]
+    },
+    "trainer_plane": {
+      "hardware": "RTX 5080 Laptop GPU (16 GiB VRAM)",
+      "scheduler": "vramorama run (attached supervision, FIFO lease, power-cap gate, Job Object cleanup)",
+      "update_mode": "dpo_from_judged_prefs_only",
+      "command_template": "vramorama run --vram 6G --owner micro-rlvj-dpo --max-commit 92 --guard-power 60 --restart 3 -- <python> -m micro_rlvj.dpo_step --pairs <admitted_pairs.jsonl> --out <adapter_dir>",
+      "auto_launched": false
+    }
+  },
+  "grpo_readiness_gate": {
+    "policy_version_match": true,
+    "logprobs_available": false,
+    "tokenizer_eos_match": true,
+    "logprob_kl_sanity_ok": false,
+    "max_abs_logprob_diff": null,
+    "unlocked_mode": "dpo_from_judged_prefs_only",
+    "block_reasons": [
+      "sampled_token_logprobs_missing",
+      "logprob_kl_sanity_unqualified"
+    ]
+  },
+  "plan_sha256": "7dcda457b197033801da3017f3c0afbad2465e1047faa5e7dacce284ed84afb5"
+}

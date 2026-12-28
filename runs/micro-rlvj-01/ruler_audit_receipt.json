@@ -1,0 +1,36 @@
+{
+  "schema": "distillfall.micro_rlvj.audit_receipt.v1",
+  "created_utc": "2026-12-28T16:41:19Z",
+  "judge_backend": "prime_intellect4_free",
+  "judge_model_id": "PrimeIntellect/INTELLECT-4-free",
+  "groups_evaluated": 12,
+  "candidates_evaluated": 24,
+  "tier_counts": {
+    "DUAL_VERIFIER_AND_JUDGE": 22,
+    "EXECUTABLE_VERIFIED": 2
+  },
+  "judge_calls": 24,
+  "judge_parse_failures": 1,
+  "judge_prompt_tokens": 8306,
+  "judge_completion_tokens": 3316,
+  "judge_total_tokens": 11622,
+  "verifier_vs_judge_total": 22,
+  "verifier_vs_judge_agree": 22,
+  "verifier_vs_judge_agree_rate": 1.0,
+  "judge_false_accepts": 0,
+  "judge_false_rejects": 0,
+  "swap_consistency_ok": 22,
+  "swap_consistency_total": 22,
+  "swap_consistency_rate": 1.0,
+  "admitted_dpo_pairs": 8,
+  "quarantined_pairs": 4,
+  "grpo_unlocked_mode": "dpo_from_judged_prefs_only",
+  "grpo_block_reasons": [
+    "sampled_token_logprobs_missing",
+    "logprob_kl_sanity_unqualified"
+  ],
+  "cost_usd": 0.0,
+  "gpu_seconds_used": 0.0,
+  "wall_s": 33.34,
+  "receipt_sha256": "48b9fa9a2c453c0cc17da0528514ef54aeea540324cc8dc29ec1af1c2bc59112"
+}

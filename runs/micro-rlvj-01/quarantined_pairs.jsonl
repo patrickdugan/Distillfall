@@ -1,0 +1,4 @@
+{"root_id":"evsuite01_A_term_rec_01","pair":["evsuite01_A_term_rec_01__oracle","evsuite01_A_term_rec_01__noop"],"quarantine_reason":"length_ratio_bias:3.52","length_ratio":3.52}
+{"root_id":"evsuite01_E_acc_01_rw","pair":["evsuite01_E_acc_01_rw__oracle","evsuite01_E_acc_01_rw__noop"],"quarantine_reason":"length_ratio_bias:4.70","length_ratio":4.697}
+{"root_id":"evsuite01_F_code_01","pair":["evsuite01_F_code_01__oracle","evsuite01_F_code_01__noop"],"quarantine_reason":"length_ratio_bias:5.39","length_ratio":5.3947}
+{"root_id":"evsuite01_F_code_02","pair":["evsuite01_F_code_02__oracle","evsuite01_F_code_02__noop"],"quarantine_reason":"length_ratio_bias:6.69","length_ratio":6.6857}
