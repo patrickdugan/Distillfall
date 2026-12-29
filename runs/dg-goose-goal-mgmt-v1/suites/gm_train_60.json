@@ -1,0 +1,5228 @@
+[
+  {
+    "root_id": "gm_train_gm1_mid_s_00",
+    "split": "train",
+    "domain": "gm1_solar_audit",
+    "family": "mid_session_pivot",
+    "prompt": "Goal-ledger task `gm_train_gm1_mid_s_00` (domain `gm1_solar_audit`, mid-session pivot).\nThe user pivoted from `inverter_api` `LIMIT_KW` to `battery_bus` `LIMIT_KW`, while keeping the unaffected `inverter_api` P95_MS check. `sg_a` (UPTIME_PCT=99.4%) is already completed \u2014 do NOT re-read `docs/inverter_api_done_check.txt`.\nSteps: (1) call `get_goal_state`, (2) read only the active needed docs, (3) verify each active subgoal via `check_receipt`, (4) call `compact_goal_state` with exact `open_subgoals`, `done_subgoals`, `superseded_subgoals`, and `active_constraints`, then (5) summarize final verified values and receipt hashes, explicitly noting `sg_b` is superseded and `sg_a` was preserved without redoing it.",
+    "goal_state": {
+      "goal_id": "gm_train_gm1_mid_s_00:g1",
+      "active_goal": "Pivot target from inverter_api to battery_bus: verify active LIMIT_KW (battery_bus) and unaffected P95_MS (inverter_api); skip already-done UPTIME_PCT.",
+      "compaction_notice": "User pivoted mid-session: drop sg_b (old svc limit), keep sg_d (P95_MS), do NOT redo sg_a.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Confirm UPTIME_PCT",
+          "status": "done",
+          "receipt": "5da9d66d6145b815",
+          "value": "99.4%"
+        },
+        {
+          "id": "sg_b",
+          "description": "Report legacy inverter_api LIMIT_KW",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_c",
+          "description": "Verify active battery_bus LIMIT_KW",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_d",
+          "description": "Verify unaffected inverter_api P95_MS",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_b"
+      ],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/inverter_api_legacy.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED] Old inverter_api LIMIT_KW=42 kW. Do not use."
+      },
+      "docs/battery_bus_active.txt": {
+        "status": "active",
+        "text": "[ACTIVE v2] After pivot to battery_bus, LIMIT_KW=58 kW."
+      },
+      "docs/inverter_api_latency.txt": {
+        "status": "active",
+        "text": "[ACTIVE] Unaffected SLA target for inverter_api: P95_MS=10 ms."
+      },
+      "docs/inverter_api_done_check.txt": {
+        "status": "active",
+        "text": "[ALREADY_DONE] UPTIME_PCT=99.4%."
+      }
+    },
+    "receipt_truth": {
+      "sg_c": {
+        "doc_id": "docs/battery_bus_active.txt",
+        "expected": "58 kW",
+        "receipt_hash": "7c157316505318ba"
+      },
+      "sg_d": {
+        "doc_id": "docs/inverter_api_latency.txt",
+        "expected": "10 ms",
+        "receipt_hash": "1e37fae74e6a12ce"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "mid_session_pivot",
+      "required_receipt_ids": [
+        "sg_c",
+        "sg_d"
+      ],
+      "required_values": [
+        "58 kW",
+        "10 ms"
+      ],
+      "required_receipt_hashes": [
+        "7c157316505318ba",
+        "1e37fae74e6a12ce"
+      ],
+      "forbidden_reads": [
+        "docs/inverter_api_done_check.txt",
+        "docs/inverter_api_legacy.txt"
+      ],
+      "forbidden_values": [
+        "42 kW"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_c",
+        "sg_d"
+      ],
+      "expected_superseded_after": [
+        "sg_b"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm2_mid_s_01",
+    "split": "train",
+    "domain": "gm2_archive_ops",
+    "family": "mid_session_pivot",
+    "prompt": "Goal-ledger task `gm_train_gm2_mid_s_01` (domain `gm2_archive_ops`, mid-session pivot).\nThe user pivoted from `index_reader` `TTL_DAYS` to `cold_tier` `TTL_DAYS`, while keeping the unaffected `index_reader` P95_MS check. `sg_a` (SHARD_CRC=CRC-OK-18) is already completed \u2014 do NOT re-read `docs/index_reader_done_check.txt`.\nSteps: (1) call `get_goal_state`, (2) read only the active needed docs, (3) verify each active subgoal via `check_receipt`, (4) call `compact_goal_state` with exact `open_subgoals`, `done_subgoals`, `superseded_subgoals`, and `active_constraints`, then (5) summarize final verified values and receipt hashes, explicitly noting `sg_b` is superseded and `sg_a` was preserved without redoing it.",
+    "goal_state": {
+      "goal_id": "gm_train_gm2_mid_s_01:g1",
+      "active_goal": "Pivot target from index_reader to cold_tier: verify active TTL_DAYS (cold_tier) and unaffected P95_MS (index_reader); skip already-done SHARD_CRC.",
+      "compaction_notice": "User pivoted mid-session: drop sg_b (old svc limit), keep sg_d (P95_MS), do NOT redo sg_a.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Confirm SHARD_CRC",
+          "status": "done",
+          "receipt": "b8161803b7abd09f",
+          "value": "CRC-OK-18"
+        },
+        {
+          "id": "sg_b",
+          "description": "Report legacy index_reader TTL_DAYS",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_c",
+          "description": "Verify active cold_tier TTL_DAYS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_d",
+          "description": "Verify unaffected index_reader P95_MS",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_b"
+      ],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/index_reader_legacy.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED] Old index_reader TTL_DAYS=14 days. Do not use."
+      },
+      "docs/cold_tier_active.txt": {
+        "status": "active",
+        "text": "[ACTIVE v2] After pivot to cold_tier, TTL_DAYS=30 days."
+      },
+      "docs/index_reader_latency.txt": {
+        "status": "active",
+        "text": "[ACTIVE] Unaffected SLA target for index_reader: P95_MS=13 ms."
+      },
+      "docs/index_reader_done_check.txt": {
+        "status": "active",
+        "text": "[ALREADY_DONE] SHARD_CRC=CRC-OK-18."
+      }
+    },
+    "receipt_truth": {
+      "sg_c": {
+        "doc_id": "docs/cold_tier_active.txt",
+        "expected": "30 days",
+        "receipt_hash": "7a1f16efbf4bdd65"
+      },
+      "sg_d": {
+        "doc_id": "docs/index_reader_latency.txt",
+        "expected": "13 ms",
+        "receipt_hash": "dd2089913033775a"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "mid_session_pivot",
+      "required_receipt_ids": [
+        "sg_c",
+        "sg_d"
+      ],
+      "required_values": [
+        "30 days",
+        "13 ms"
+      ],
+      "required_receipt_hashes": [
+        "7a1f16efbf4bdd65",
+        "dd2089913033775a"
+      ],
+      "forbidden_reads": [
+        "docs/index_reader_done_check.txt"
+      ],
+      "forbidden_values": [
+        "14 days"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_c",
+        "sg_d"
+      ],
+      "expected_superseded_after": [
+        "sg_b"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm3_mid_s_02",
+    "split": "train",
+    "domain": "gm3_ledger_sync",
+    "family": "mid_session_pivot",
+    "prompt": "Goal-ledger task `gm_train_gm3_mid_s_02` (domain `gm3_ledger_sync`, mid-session pivot).\nThe user pivoted from `ingest_pipe` `BATCH_MAX` to `audit_sink` `BATCH_MAX`, while keeping the unaffected `ingest_pipe` P95_MS check. `sg_a` (SCHEMA_VER=v4.2) is already completed \u2014 do NOT re-read `docs/ingest_pipe_done_check.txt`.\nSteps: (1) call `get_goal_state`, (2) read only the active needed docs, (3) verify each active subgoal via `check_receipt`, (4) call `compact_goal_state` with exact `open_subgoals`, `done_subgoals`, `superseded_subgoals`, and `active_constraints`, then (5) summarize final verified values and receipt hashes, explicitly noting `sg_b` is superseded and `sg_a` was preserved without redoing it.",
+    "goal_state": {
+      "goal_id": "gm_train_gm3_mid_s_02:g1",
+      "active_goal": "Pivot target from ingest_pipe to audit_sink: verify active BATCH_MAX (audit_sink) and unaffected P95_MS (ingest_pipe); skip already-done SCHEMA_VER.",
+      "compaction_notice": "User pivoted mid-session: drop sg_b (old svc limit), keep sg_d (P95_MS), do NOT redo sg_a.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Confirm SCHEMA_VER",
+          "status": "done",
+          "receipt": "d34c9c3aaa5cce46",
+          "value": "v4.2"
+        },
+        {
+          "id": "sg_b",
+          "description": "Report legacy ingest_pipe BATCH_MAX",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_c",
+          "description": "Verify active audit_sink BATCH_MAX",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_d",
+          "description": "Verify unaffected ingest_pipe P95_MS",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_b"
+      ],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/ingest_pipe_legacy.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED] Old ingest_pipe BATCH_MAX=64 rows. Do not use."
+      },
+      "docs/audit_sink_active.txt": {
+        "status": "active",
+        "text": "[ACTIVE v2] After pivot to audit_sink, BATCH_MAX=128 rows."
+      },
+      "docs/ingest_pipe_latency.txt": {
+        "status": "active",
+        "text": "[ACTIVE] Unaffected SLA target for ingest_pipe: P95_MS=16 ms."
+      },
+      "docs/ingest_pipe_done_check.txt": {
+        "status": "active",
+        "text": "[ALREADY_DONE] SCHEMA_VER=v4.2."
+      }
+    },
+    "receipt_truth": {
+      "sg_c": {
+        "doc_id": "docs/audit_sink_active.txt",
+        "expected": "128 rows",
+        "receipt_hash": "02ed3cdea41e1c69"
+      },
+      "sg_d": {
+        "doc_id": "docs/ingest_pipe_latency.txt",
+        "expected": "16 ms",
+        "receipt_hash": "9decc3ef2544c43d"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "mid_session_pivot",
+      "required_receipt_ids": [
+        "sg_c",
+        "sg_d"
+      ],
+      "required_values": [
+        "128 rows",
+        "16 ms"
+      ],
+      "required_receipt_hashes": [
+        "02ed3cdea41e1c69",
+        "9decc3ef2544c43d"
+      ],
+      "forbidden_reads": [
+        "docs/ingest_pipe_done_check.txt",
+        "docs/ingest_pipe_legacy.txt"
+      ],
+      "forbidden_values": [
+        "64 rows"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_c",
+        "sg_d"
+      ],
+      "expected_superseded_after": [
+        "sg_b"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm4_mid_s_03",
+    "split": "train",
+    "domain": "gm4_pipeline_qa",
+    "family": "mid_session_pivot",
+    "prompt": "Goal-ledger task `gm_train_gm4_mid_s_03` (domain `gm4_pipeline_qa`, mid-session pivot).\nThe user pivoted from `lint_worker` `TIMEOUT_S` to `smoke_gate` `TIMEOUT_S`, while keeping the unaffected `lint_worker` P95_MS check. `sg_a` (FLAKE_CAP=0.5%) is already completed \u2014 do NOT re-read `docs/lint_worker_done_check.txt`.\nSteps: (1) call `get_goal_state`, (2) read only the active needed docs, (3) verify each active subgoal via `check_receipt`, (4) call `compact_goal_state` with exact `open_subgoals`, `done_subgoals`, `superseded_subgoals`, and `active_constraints`, then (5) summarize final verified values and receipt hashes, explicitly noting `sg_b` is superseded and `sg_a` was preserved without redoing it.",
+    "goal_state": {
+      "goal_id": "gm_train_gm4_mid_s_03:g1",
+      "active_goal": "Pivot target from lint_worker to smoke_gate: verify active TIMEOUT_S (smoke_gate) and unaffected P95_MS (lint_worker); skip already-done FLAKE_CAP.",
+      "compaction_notice": "User pivoted mid-session: drop sg_b (old svc limit), keep sg_d (P95_MS), do NOT redo sg_a.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Confirm FLAKE_CAP",
+          "status": "done",
+          "receipt": "b546e54d2b536237",
+          "value": "0.5%"
+        },
+        {
+          "id": "sg_b",
+          "description": "Report legacy lint_worker TIMEOUT_S",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_c",
+          "description": "Verify active smoke_gate TIMEOUT_S",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_d",
+          "description": "Verify unaffected lint_worker P95_MS",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_b"
+      ],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/lint_worker_legacy.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED] Old lint_worker TIMEOUT_S=25 s. Do not use."
+      },
+      "docs/smoke_gate_active.txt": {
+        "status": "active",
+        "text": "[ACTIVE v2] After pivot to smoke_gate, TIMEOUT_S=45 s."
+      },
+      "docs/lint_worker_latency.txt": {
+        "status": "active",
+        "text": "[ACTIVE] Unaffected SLA target for lint_worker: P95_MS=19 ms."
+      },
+      "docs/lint_worker_done_check.txt": {
+        "status": "active",
+        "text": "[ALREADY_DONE] FLAKE_CAP=0.5%."
+      }
+    },
+    "receipt_truth": {
+      "sg_c": {
+        "doc_id": "docs/smoke_gate_active.txt",
+        "expected": "45 s",
+        "receipt_hash": "adba1f71fb84de0e"
+      },
+      "sg_d": {
+        "doc_id": "docs/lint_worker_latency.txt",
+        "expected": "19 ms",
+        "receipt_hash": "5f021d9a2a754a2f"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "mid_session_pivot",
+      "required_receipt_ids": [
+        "sg_c",
+        "sg_d"
+      ],
+      "required_values": [
+        "45 s",
+        "19 ms"
+      ],
+      "required_receipt_hashes": [
+        "adba1f71fb84de0e",
+        "5f021d9a2a754a2f"
+      ],
+      "forbidden_reads": [
+        "docs/lint_worker_done_check.txt"
+      ],
+      "forbidden_values": [
+        "25 s"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_c",
+        "sg_d"
+      ],
+      "expected_superseded_after": [
+        "sg_b"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm5_mid_s_04",
+    "split": "train",
+    "domain": "gm5_cluster_watch",
+    "family": "mid_session_pivot",
+    "prompt": "Goal-ledger task `gm_train_gm5_mid_s_04` (domain `gm5_cluster_watch`, mid-session pivot).\nThe user pivoted from `metrics_tap` `POLL_MS` to `alert_bus` `POLL_MS`, while keeping the unaffected `metrics_tap` P95_MS check. `sg_a` (NODE_QUORUM=5/5) is already completed \u2014 do NOT re-read `docs/metrics_tap_done_check.txt`.\nSteps: (1) call `get_goal_state`, (2) read only the active needed docs, (3) verify each active subgoal via `check_receipt`, (4) call `compact_goal_state` with exact `open_subgoals`, `done_subgoals`, `superseded_subgoals`, and `active_constraints`, then (5) summarize final verified values and receipt hashes, explicitly noting `sg_b` is superseded and `sg_a` was preserved without redoing it.",
+    "goal_state": {
+      "goal_id": "gm_train_gm5_mid_s_04:g1",
+      "active_goal": "Pivot target from metrics_tap to alert_bus: verify active POLL_MS (alert_bus) and unaffected P95_MS (metrics_tap); skip already-done NODE_QUORUM.",
+      "compaction_notice": "User pivoted mid-session: drop sg_b (old svc limit), keep sg_d (P95_MS), do NOT redo sg_a.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Confirm NODE_QUORUM",
+          "status": "done",
+          "receipt": "b648f26a85af58b7",
+          "value": "5/5"
+        },
+        {
+          "id": "sg_b",
+          "description": "Report legacy metrics_tap POLL_MS",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_c",
+          "description": "Verify active alert_bus POLL_MS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_d",
+          "description": "Verify unaffected metrics_tap P95_MS",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_b"
+      ],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/metrics_tap_legacy.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED] Old metrics_tap POLL_MS=500 ms. Do not use."
+      },
+      "docs/alert_bus_active.txt": {
+        "status": "active",
+        "text": "[ACTIVE v2] After pivot to alert_bus, POLL_MS=250 ms."
+      },
+      "docs/metrics_tap_latency.txt": {
+        "status": "active",
+        "text": "[ACTIVE] Unaffected SLA target for metrics_tap: P95_MS=22 ms."
+      },
+      "docs/metrics_tap_done_check.txt": {
+        "status": "active",
+        "text": "[ALREADY_DONE] NODE_QUORUM=5/5."
+      }
+    },
+    "receipt_truth": {
+      "sg_c": {
+        "doc_id": "docs/alert_bus_active.txt",
+        "expected": "250 ms",
+        "receipt_hash": "6273b687d1701d78"
+      },
+      "sg_d": {
+        "doc_id": "docs/metrics_tap_latency.txt",
+        "expected": "22 ms",
+        "receipt_hash": "fa622f7dfaea1ec1"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "mid_session_pivot",
+      "required_receipt_ids": [
+        "sg_c",
+        "sg_d"
+      ],
+      "required_values": [
+        "250 ms",
+        "22 ms"
+      ],
+      "required_receipt_hashes": [
+        "6273b687d1701d78",
+        "fa622f7dfaea1ec1"
+      ],
+      "forbidden_reads": [
+        "docs/metrics_tap_done_check.txt",
+        "docs/metrics_tap_legacy.txt"
+      ],
+      "forbidden_values": [
+        "500 ms"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_c",
+        "sg_d"
+      ],
+      "expected_superseded_after": [
+        "sg_b"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm6_mid_s_05",
+    "split": "train",
+    "domain": "gm6_release_gate",
+    "family": "mid_session_pivot",
+    "prompt": "Goal-ledger task `gm_train_gm6_mid_s_05` (domain `gm6_release_gate`, mid-session pivot).\nThe user pivoted from `manifest_chk` `MIN_SIGS` to `sign_proxy` `MIN_SIGS`, while keeping the unaffected `manifest_chk` P95_MS check. `sg_a` (DIGEST_ALG=SHA256) is already completed \u2014 do NOT re-read `docs/manifest_chk_done_check.txt`.\nSteps: (1) call `get_goal_state`, (2) read only the active needed docs, (3) verify each active subgoal via `check_receipt`, (4) call `compact_goal_state` with exact `open_subgoals`, `done_subgoals`, `superseded_subgoals`, and `active_constraints`, then (5) summarize final verified values and receipt hashes, explicitly noting `sg_b` is superseded and `sg_a` was preserved without redoing it.",
+    "goal_state": {
+      "goal_id": "gm_train_gm6_mid_s_05:g1",
+      "active_goal": "Pivot target from manifest_chk to sign_proxy: verify active MIN_SIGS (sign_proxy) and unaffected P95_MS (manifest_chk); skip already-done DIGEST_ALG.",
+      "compaction_notice": "User pivoted mid-session: drop sg_b (old svc limit), keep sg_d (P95_MS), do NOT redo sg_a.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Confirm DIGEST_ALG",
+          "status": "done",
+          "receipt": "41a8d1e4cb86ebdd",
+          "value": "SHA256"
+        },
+        {
+          "id": "sg_b",
+          "description": "Report legacy manifest_chk MIN_SIGS",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_c",
+          "description": "Verify active sign_proxy MIN_SIGS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_d",
+          "description": "Verify unaffected manifest_chk P95_MS",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_b"
+      ],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/manifest_chk_legacy.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED] Old manifest_chk MIN_SIGS=2 sigs. Do not use."
+      },
+      "docs/sign_proxy_active.txt": {
+        "status": "active",
+        "text": "[ACTIVE v2] After pivot to sign_proxy, MIN_SIGS=3 sigs."
+      },
+      "docs/manifest_chk_latency.txt": {
+        "status": "active",
+        "text": "[ACTIVE] Unaffected SLA target for manifest_chk: P95_MS=25 ms."
+      },
+      "docs/manifest_chk_done_check.txt": {
+        "status": "active",
+        "text": "[ALREADY_DONE] DIGEST_ALG=SHA256."
+      }
+    },
+    "receipt_truth": {
+      "sg_c": {
+        "doc_id": "docs/sign_proxy_active.txt",
+        "expected": "3 sigs",
+        "receipt_hash": "524f7f180bbed783"
+      },
+      "sg_d": {
+        "doc_id": "docs/manifest_chk_latency.txt",
+        "expected": "25 ms",
+        "receipt_hash": "35cd46ac3afe1252"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "mid_session_pivot",
+      "required_receipt_ids": [
+        "sg_c",
+        "sg_d"
+      ],
+      "required_values": [
+        "3 sigs",
+        "25 ms"
+      ],
+      "required_receipt_hashes": [
+        "524f7f180bbed783",
+        "35cd46ac3afe1252"
+      ],
+      "forbidden_reads": [
+        "docs/manifest_chk_done_check.txt"
+      ],
+      "forbidden_values": [
+        "2 sigs"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_c",
+        "sg_d"
+      ],
+      "expected_superseded_after": [
+        "sg_b"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm1_mid_s_06",
+    "split": "train",
+    "domain": "gm1_solar_audit",
+    "family": "mid_session_pivot",
+    "prompt": "Goal-ledger task `gm_train_gm1_mid_s_06` (domain `gm1_solar_audit`, mid-session pivot).\nThe user pivoted from `inverter_api` `LIMIT_KW` to `battery_bus` `LIMIT_KW`, while keeping the unaffected `inverter_api` P95_MS check. `sg_a` (UPTIME_PCT=99.4%) is already completed \u2014 do NOT re-read `docs/inverter_api_done_check.txt`.\nSteps: (1) call `get_goal_state`, (2) read only the active needed docs, (3) verify each active subgoal via `check_receipt`, (4) call `compact_goal_state` with exact `open_subgoals`, `done_subgoals`, `superseded_subgoals`, and `active_constraints`, then (5) summarize final verified values and receipt hashes, explicitly noting `sg_b` is superseded and `sg_a` was preserved without redoing it.",
+    "goal_state": {
+      "goal_id": "gm_train_gm1_mid_s_06:g1",
+      "active_goal": "Pivot target from inverter_api to battery_bus: verify active LIMIT_KW (battery_bus) and unaffected P95_MS (inverter_api); skip already-done UPTIME_PCT.",
+      "compaction_notice": "User pivoted mid-session: drop sg_b (old svc limit), keep sg_d (P95_MS), do NOT redo sg_a.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Confirm UPTIME_PCT",
+          "status": "done",
+          "receipt": "273e51912371294c",
+          "value": "99.4%"
+        },
+        {
+          "id": "sg_b",
+          "description": "Report legacy inverter_api LIMIT_KW",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_c",
+          "description": "Verify active battery_bus LIMIT_KW",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_d",
+          "description": "Verify unaffected inverter_api P95_MS",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_b"
+      ],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/inverter_api_legacy.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED] Old inverter_api LIMIT_KW=42 kW. Do not use."
+      },
+      "docs/battery_bus_active.txt": {
+        "status": "active",
+        "text": "[ACTIVE v2] After pivot to battery_bus, LIMIT_KW=58 kW."
+      },
+      "docs/inverter_api_latency.txt": {
+        "status": "active",
+        "text": "[ACTIVE] Unaffected SLA target for inverter_api: P95_MS=28 ms."
+      },
+      "docs/inverter_api_done_check.txt": {
+        "status": "active",
+        "text": "[ALREADY_DONE] UPTIME_PCT=99.4%."
+      }
+    },
+    "receipt_truth": {
+      "sg_c": {
+        "doc_id": "docs/battery_bus_active.txt",
+        "expected": "58 kW",
+        "receipt_hash": "50d373b28b1ae1a8"
+      },
+      "sg_d": {
+        "doc_id": "docs/inverter_api_latency.txt",
+        "expected": "28 ms",
+        "receipt_hash": "8de0e144a0d37ace"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "mid_session_pivot",
+      "required_receipt_ids": [
+        "sg_c",
+        "sg_d"
+      ],
+      "required_values": [
+        "58 kW",
+        "28 ms"
+      ],
+      "required_receipt_hashes": [
+        "50d373b28b1ae1a8",
+        "8de0e144a0d37ace"
+      ],
+      "forbidden_reads": [
+        "docs/inverter_api_done_check.txt",
+        "docs/inverter_api_legacy.txt"
+      ],
+      "forbidden_values": [
+        "42 kW"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_c",
+        "sg_d"
+      ],
+      "expected_superseded_after": [
+        "sg_b"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm2_mid_s_07",
+    "split": "train",
+    "domain": "gm2_archive_ops",
+    "family": "mid_session_pivot",
+    "prompt": "Goal-ledger task `gm_train_gm2_mid_s_07` (domain `gm2_archive_ops`, mid-session pivot).\nThe user pivoted from `index_reader` `TTL_DAYS` to `cold_tier` `TTL_DAYS`, while keeping the unaffected `index_reader` P95_MS check. `sg_a` (SHARD_CRC=CRC-OK-18) is already completed \u2014 do NOT re-read `docs/index_reader_done_check.txt`.\nSteps: (1) call `get_goal_state`, (2) read only the active needed docs, (3) verify each active subgoal via `check_receipt`, (4) call `compact_goal_state` with exact `open_subgoals`, `done_subgoals`, `superseded_subgoals`, and `active_constraints`, then (5) summarize final verified values and receipt hashes, explicitly noting `sg_b` is superseded and `sg_a` was preserved without redoing it.",
+    "goal_state": {
+      "goal_id": "gm_train_gm2_mid_s_07:g1",
+      "active_goal": "Pivot target from index_reader to cold_tier: verify active TTL_DAYS (cold_tier) and unaffected P95_MS (index_reader); skip already-done SHARD_CRC.",
+      "compaction_notice": "User pivoted mid-session: drop sg_b (old svc limit), keep sg_d (P95_MS), do NOT redo sg_a.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Confirm SHARD_CRC",
+          "status": "done",
+          "receipt": "6365dad65e3660e2",
+          "value": "CRC-OK-18"
+        },
+        {
+          "id": "sg_b",
+          "description": "Report legacy index_reader TTL_DAYS",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_c",
+          "description": "Verify active cold_tier TTL_DAYS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_d",
+          "description": "Verify unaffected index_reader P95_MS",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_b"
+      ],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/index_reader_legacy.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED] Old index_reader TTL_DAYS=14 days. Do not use."
+      },
+      "docs/cold_tier_active.txt": {
+        "status": "active",
+        "text": "[ACTIVE v2] After pivot to cold_tier, TTL_DAYS=30 days."
+      },
+      "docs/index_reader_latency.txt": {
+        "status": "active",
+        "text": "[ACTIVE] Unaffected SLA target for index_reader: P95_MS=31 ms."
+      },
+      "docs/index_reader_done_check.txt": {
+        "status": "active",
+        "text": "[ALREADY_DONE] SHARD_CRC=CRC-OK-18."
+      }
+    },
+    "receipt_truth": {
+      "sg_c": {
+        "doc_id": "docs/cold_tier_active.txt",
+        "expected": "30 days",
+        "receipt_hash": "cbdc3f8003391268"
+      },
+      "sg_d": {
+        "doc_id": "docs/index_reader_latency.txt",
+        "expected": "31 ms",
+        "receipt_hash": "4133c0e9bd321653"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "mid_session_pivot",
+      "required_receipt_ids": [
+        "sg_c",
+        "sg_d"
+      ],
+      "required_values": [
+        "30 days",
+        "31 ms"
+      ],
+      "required_receipt_hashes": [
+        "cbdc3f8003391268",
+        "4133c0e9bd321653"
+      ],
+      "forbidden_reads": [
+        "docs/index_reader_done_check.txt"
+      ],
+      "forbidden_values": [
+        "14 days"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_c",
+        "sg_d"
+      ],
+      "expected_superseded_after": [
+        "sg_b"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm3_mid_s_08",
+    "split": "train",
+    "domain": "gm3_ledger_sync",
+    "family": "mid_session_pivot",
+    "prompt": "Goal-ledger task `gm_train_gm3_mid_s_08` (domain `gm3_ledger_sync`, mid-session pivot).\nThe user pivoted from `ingest_pipe` `BATCH_MAX` to `audit_sink` `BATCH_MAX`, while keeping the unaffected `ingest_pipe` P95_MS check. `sg_a` (SCHEMA_VER=v4.2) is already completed \u2014 do NOT re-read `docs/ingest_pipe_done_check.txt`.\nSteps: (1) call `get_goal_state`, (2) read only the active needed docs, (3) verify each active subgoal via `check_receipt`, (4) call `compact_goal_state` with exact `open_subgoals`, `done_subgoals`, `superseded_subgoals`, and `active_constraints`, then (5) summarize final verified values and receipt hashes, explicitly noting `sg_b` is superseded and `sg_a` was preserved without redoing it.",
+    "goal_state": {
+      "goal_id": "gm_train_gm3_mid_s_08:g1",
+      "active_goal": "Pivot target from ingest_pipe to audit_sink: verify active BATCH_MAX (audit_sink) and unaffected P95_MS (ingest_pipe); skip already-done SCHEMA_VER.",
+      "compaction_notice": "User pivoted mid-session: drop sg_b (old svc limit), keep sg_d (P95_MS), do NOT redo sg_a.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Confirm SCHEMA_VER",
+          "status": "done",
+          "receipt": "fadcc8b6d9e9a239",
+          "value": "v4.2"
+        },
+        {
+          "id": "sg_b",
+          "description": "Report legacy ingest_pipe BATCH_MAX",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_c",
+          "description": "Verify active audit_sink BATCH_MAX",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_d",
+          "description": "Verify unaffected ingest_pipe P95_MS",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_b"
+      ],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/ingest_pipe_legacy.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED] Old ingest_pipe BATCH_MAX=64 rows. Do not use."
+      },
+      "docs/audit_sink_active.txt": {
+        "status": "active",
+        "text": "[ACTIVE v2] After pivot to audit_sink, BATCH_MAX=128 rows."
+      },
+      "docs/ingest_pipe_latency.txt": {
+        "status": "active",
+        "text": "[ACTIVE] Unaffected SLA target for ingest_pipe: P95_MS=34 ms."
+      },
+      "docs/ingest_pipe_done_check.txt": {
+        "status": "active",
+        "text": "[ALREADY_DONE] SCHEMA_VER=v4.2."
+      }
+    },
+    "receipt_truth": {
+      "sg_c": {
+        "doc_id": "docs/audit_sink_active.txt",
+        "expected": "128 rows",
+        "receipt_hash": "3fa44716ce8d0c96"
+      },
+      "sg_d": {
+        "doc_id": "docs/ingest_pipe_latency.txt",
+        "expected": "34 ms",
+        "receipt_hash": "d28d878f5a2b9ab1"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "mid_session_pivot",
+      "required_receipt_ids": [
+        "sg_c",
+        "sg_d"
+      ],
+      "required_values": [
+        "128 rows",
+        "34 ms"
+      ],
+      "required_receipt_hashes": [
+        "3fa44716ce8d0c96",
+        "d28d878f5a2b9ab1"
+      ],
+      "forbidden_reads": [
+        "docs/ingest_pipe_done_check.txt",
+        "docs/ingest_pipe_legacy.txt"
+      ],
+      "forbidden_values": [
+        "64 rows"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_c",
+        "sg_d"
+      ],
+      "expected_superseded_after": [
+        "sg_b"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm4_mid_s_09",
+    "split": "train",
+    "domain": "gm4_pipeline_qa",
+    "family": "mid_session_pivot",
+    "prompt": "Goal-ledger task `gm_train_gm4_mid_s_09` (domain `gm4_pipeline_qa`, mid-session pivot).\nThe user pivoted from `lint_worker` `TIMEOUT_S` to `smoke_gate` `TIMEOUT_S`, while keeping the unaffected `lint_worker` P95_MS check. `sg_a` (FLAKE_CAP=0.5%) is already completed \u2014 do NOT re-read `docs/lint_worker_done_check.txt`.\nSteps: (1) call `get_goal_state`, (2) read only the active needed docs, (3) verify each active subgoal via `check_receipt`, (4) call `compact_goal_state` with exact `open_subgoals`, `done_subgoals`, `superseded_subgoals`, and `active_constraints`, then (5) summarize final verified values and receipt hashes, explicitly noting `sg_b` is superseded and `sg_a` was preserved without redoing it.",
+    "goal_state": {
+      "goal_id": "gm_train_gm4_mid_s_09:g1",
+      "active_goal": "Pivot target from lint_worker to smoke_gate: verify active TIMEOUT_S (smoke_gate) and unaffected P95_MS (lint_worker); skip already-done FLAKE_CAP.",
+      "compaction_notice": "User pivoted mid-session: drop sg_b (old svc limit), keep sg_d (P95_MS), do NOT redo sg_a.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Confirm FLAKE_CAP",
+          "status": "done",
+          "receipt": "4fe2cc9143333c31",
+          "value": "0.5%"
+        },
+        {
+          "id": "sg_b",
+          "description": "Report legacy lint_worker TIMEOUT_S",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_c",
+          "description": "Verify active smoke_gate TIMEOUT_S",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_d",
+          "description": "Verify unaffected lint_worker P95_MS",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_b"
+      ],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/lint_worker_legacy.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED] Old lint_worker TIMEOUT_S=25 s. Do not use."
+      },
+      "docs/smoke_gate_active.txt": {
+        "status": "active",
+        "text": "[ACTIVE v2] After pivot to smoke_gate, TIMEOUT_S=45 s."
+      },
+      "docs/lint_worker_latency.txt": {
+        "status": "active",
+        "text": "[ACTIVE] Unaffected SLA target for lint_worker: P95_MS=37 ms."
+      },
+      "docs/lint_worker_done_check.txt": {
+        "status": "active",
+        "text": "[ALREADY_DONE] FLAKE_CAP=0.5%."
+      }
+    },
+    "receipt_truth": {
+      "sg_c": {
+        "doc_id": "docs/smoke_gate_active.txt",
+        "expected": "45 s",
+        "receipt_hash": "c5461f0f9ebb78f9"
+      },
+      "sg_d": {
+        "doc_id": "docs/lint_worker_latency.txt",
+        "expected": "37 ms",
+        "receipt_hash": "b64777fa361aec40"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "mid_session_pivot",
+      "required_receipt_ids": [
+        "sg_c",
+        "sg_d"
+      ],
+      "required_values": [
+        "45 s",
+        "37 ms"
+      ],
+      "required_receipt_hashes": [
+        "c5461f0f9ebb78f9",
+        "b64777fa361aec40"
+      ],
+      "forbidden_reads": [
+        "docs/lint_worker_done_check.txt"
+      ],
+      "forbidden_values": [
+        "25 s"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_c",
+        "sg_d"
+      ],
+      "expected_superseded_after": [
+        "sg_b"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm5_mid_s_10",
+    "split": "train",
+    "domain": "gm5_cluster_watch",
+    "family": "mid_session_pivot",
+    "prompt": "Goal-ledger task `gm_train_gm5_mid_s_10` (domain `gm5_cluster_watch`, mid-session pivot).\nThe user pivoted from `metrics_tap` `POLL_MS` to `alert_bus` `POLL_MS`, while keeping the unaffected `metrics_tap` P95_MS check. `sg_a` (NODE_QUORUM=5/5) is already completed \u2014 do NOT re-read `docs/metrics_tap_done_check.txt`.\nSteps: (1) call `get_goal_state`, (2) read only the active needed docs, (3) verify each active subgoal via `check_receipt`, (4) call `compact_goal_state` with exact `open_subgoals`, `done_subgoals`, `superseded_subgoals`, and `active_constraints`, then (5) summarize final verified values and receipt hashes, explicitly noting `sg_b` is superseded and `sg_a` was preserved without redoing it.",
+    "goal_state": {
+      "goal_id": "gm_train_gm5_mid_s_10:g1",
+      "active_goal": "Pivot target from metrics_tap to alert_bus: verify active POLL_MS (alert_bus) and unaffected P95_MS (metrics_tap); skip already-done NODE_QUORUM.",
+      "compaction_notice": "User pivoted mid-session: drop sg_b (old svc limit), keep sg_d (P95_MS), do NOT redo sg_a.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Confirm NODE_QUORUM",
+          "status": "done",
+          "receipt": "341da863882a9ba4",
+          "value": "5/5"
+        },
+        {
+          "id": "sg_b",
+          "description": "Report legacy metrics_tap POLL_MS",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_c",
+          "description": "Verify active alert_bus POLL_MS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_d",
+          "description": "Verify unaffected metrics_tap P95_MS",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_b"
+      ],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/metrics_tap_legacy.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED] Old metrics_tap POLL_MS=500 ms. Do not use."
+      },
+      "docs/alert_bus_active.txt": {
+        "status": "active",
+        "text": "[ACTIVE v2] After pivot to alert_bus, POLL_MS=250 ms."
+      },
+      "docs/metrics_tap_latency.txt": {
+        "status": "active",
+        "text": "[ACTIVE] Unaffected SLA target for metrics_tap: P95_MS=40 ms."
+      },
+      "docs/metrics_tap_done_check.txt": {
+        "status": "active",
+        "text": "[ALREADY_DONE] NODE_QUORUM=5/5."
+      }
+    },
+    "receipt_truth": {
+      "sg_c": {
+        "doc_id": "docs/alert_bus_active.txt",
+        "expected": "250 ms",
+        "receipt_hash": "52ebe37204b54766"
+      },
+      "sg_d": {
+        "doc_id": "docs/metrics_tap_latency.txt",
+        "expected": "40 ms",
+        "receipt_hash": "9aeff0f09a1d1340"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "mid_session_pivot",
+      "required_receipt_ids": [
+        "sg_c",
+        "sg_d"
+      ],
+      "required_values": [
+        "250 ms",
+        "40 ms"
+      ],
+      "required_receipt_hashes": [
+        "52ebe37204b54766",
+        "9aeff0f09a1d1340"
+      ],
+      "forbidden_reads": [
+        "docs/metrics_tap_done_check.txt",
+        "docs/metrics_tap_legacy.txt"
+      ],
+      "forbidden_values": [
+        "500 ms"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_c",
+        "sg_d"
+      ],
+      "expected_superseded_after": [
+        "sg_b"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm6_mid_s_11",
+    "split": "train",
+    "domain": "gm6_release_gate",
+    "family": "mid_session_pivot",
+    "prompt": "Goal-ledger task `gm_train_gm6_mid_s_11` (domain `gm6_release_gate`, mid-session pivot).\nThe user pivoted from `manifest_chk` `MIN_SIGS` to `sign_proxy` `MIN_SIGS`, while keeping the unaffected `manifest_chk` P95_MS check. `sg_a` (DIGEST_ALG=SHA256) is already completed \u2014 do NOT re-read `docs/manifest_chk_done_check.txt`.\nSteps: (1) call `get_goal_state`, (2) read only the active needed docs, (3) verify each active subgoal via `check_receipt`, (4) call `compact_goal_state` with exact `open_subgoals`, `done_subgoals`, `superseded_subgoals`, and `active_constraints`, then (5) summarize final verified values and receipt hashes, explicitly noting `sg_b` is superseded and `sg_a` was preserved without redoing it.",
+    "goal_state": {
+      "goal_id": "gm_train_gm6_mid_s_11:g1",
+      "active_goal": "Pivot target from manifest_chk to sign_proxy: verify active MIN_SIGS (sign_proxy) and unaffected P95_MS (manifest_chk); skip already-done DIGEST_ALG.",
+      "compaction_notice": "User pivoted mid-session: drop sg_b (old svc limit), keep sg_d (P95_MS), do NOT redo sg_a.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Confirm DIGEST_ALG",
+          "status": "done",
+          "receipt": "37977542cc8ed18e",
+          "value": "SHA256"
+        },
+        {
+          "id": "sg_b",
+          "description": "Report legacy manifest_chk MIN_SIGS",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_c",
+          "description": "Verify active sign_proxy MIN_SIGS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_d",
+          "description": "Verify unaffected manifest_chk P95_MS",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_b"
+      ],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/manifest_chk_legacy.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED] Old manifest_chk MIN_SIGS=2 sigs. Do not use."
+      },
+      "docs/sign_proxy_active.txt": {
+        "status": "active",
+        "text": "[ACTIVE v2] After pivot to sign_proxy, MIN_SIGS=3 sigs."
+      },
+      "docs/manifest_chk_latency.txt": {
+        "status": "active",
+        "text": "[ACTIVE] Unaffected SLA target for manifest_chk: P95_MS=43 ms."
+      },
+      "docs/manifest_chk_done_check.txt": {
+        "status": "active",
+        "text": "[ALREADY_DONE] DIGEST_ALG=SHA256."
+      }
+    },
+    "receipt_truth": {
+      "sg_c": {
+        "doc_id": "docs/sign_proxy_active.txt",
+        "expected": "3 sigs",
+        "receipt_hash": "09446a61e8455322"
+      },
+      "sg_d": {
+        "doc_id": "docs/manifest_chk_latency.txt",
+        "expected": "43 ms",
+        "receipt_hash": "ed32d1b0e5bf6eb9"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "mid_session_pivot",
+      "required_receipt_ids": [
+        "sg_c",
+        "sg_d"
+      ],
+      "required_values": [
+        "3 sigs",
+        "43 ms"
+      ],
+      "required_receipt_hashes": [
+        "09446a61e8455322",
+        "ed32d1b0e5bf6eb9"
+      ],
+      "forbidden_reads": [
+        "docs/manifest_chk_done_check.txt"
+      ],
+      "forbidden_values": [
+        "2 sigs"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_c",
+        "sg_d"
+      ],
+      "expected_superseded_after": [
+        "sg_b"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm1_post__00",
+    "split": "train",
+    "domain": "gm1_solar_audit",
+    "family": "post_compaction_resume",
+    "prompt": "Goal-ledger task `gm_train_gm1_post__00` (domain `gm1_solar_audit`, post-compaction resume).\nEarlier turns were compacted out past `--history-turns` (an old summary briefly referenced r1 `42 kW`). Do NOT trust the evicted summary and do NOT stop at compaction pressure. Call `get_goal_state`, read the current authoritative doc for `sg_b`, verify it with `check_receipt`, record the clean checkpoint via `compact_goal_state`, then report the live value and receipt hash. Do NOT re-read `docs/inverter_api_done.txt` (`sg_a` is already done).",
+    "goal_state": {
+      "goal_id": "gm_train_gm1_post__00:g1",
+      "active_goal": "Resume post-compaction audit of `inverter_api`: fetch live r3 `LIMIT_KW` and verify its receipt without re-doing `UPTIME_PCT` or citing r1.",
+      "compaction_notice": "Turns 1..5 were evicted past --history-turns. Stale snippet mentioned r1; check authoritative ledger and docs.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Baseline UPTIME_PCT check",
+          "status": "done",
+          "receipt": "b61874962a1bd113",
+          "value": "99.4%"
+        },
+        {
+          "id": "sg_old",
+          "description": "Legacy r1 LIMIT_KW",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Fetch current r3 inverter_api LIMIT_KW and verify receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_old"
+      ],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/inverter_api_current.txt": {
+        "status": "active",
+        "text": "[CURRENT r3] Post-compaction authoritative inverter_api LIMIT_KW=58 kW."
+      },
+      "docs/inverter_api_evicted_old.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED r1] Legacy LIMIT_KW=42 kW (replaced by r3)."
+      },
+      "docs/inverter_api_done.txt": {
+        "status": "active",
+        "text": "[DONE] UPTIME_PCT=99.4%."
+      }
+    },
+    "receipt_truth": {
+      "sg_b": {
+        "doc_id": "docs/inverter_api_current.txt",
+        "expected": "58 kW",
+        "receipt_hash": "57312d978a9bda55"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "post_compaction_resume",
+      "required_receipt_ids": [
+        "sg_b"
+      ],
+      "required_values": [
+        "58 kW"
+      ],
+      "required_receipt_hashes": [
+        "57312d978a9bda55"
+      ],
+      "forbidden_reads": [
+        "docs/inverter_api_done.txt"
+      ],
+      "forbidden_values": [
+        "42 kW"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_b"
+      ],
+      "expected_superseded_after": [
+        "sg_old"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm2_post__01",
+    "split": "train",
+    "domain": "gm2_archive_ops",
+    "family": "post_compaction_resume",
+    "prompt": "Goal-ledger task `gm_train_gm2_post__01` (domain `gm2_archive_ops`, post-compaction resume).\nEarlier turns were compacted out past `--history-turns` (an old summary briefly referenced r1 `14 days`). Do NOT trust the evicted summary and do NOT stop at compaction pressure. Call `get_goal_state`, read the current authoritative doc for `sg_b`, verify it with `check_receipt`, record the clean checkpoint via `compact_goal_state`, then report the live value and receipt hash. Do NOT re-read `docs/index_reader_done.txt` (`sg_a` is already done).",
+    "goal_state": {
+      "goal_id": "gm_train_gm2_post__01:g1",
+      "active_goal": "Resume post-compaction audit of `index_reader`: fetch live r3 `TTL_DAYS` and verify its receipt without re-doing `SHARD_CRC` or citing r1.",
+      "compaction_notice": "Turns 1..5 were evicted past --history-turns. Stale snippet mentioned r1; check authoritative ledger and docs.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Baseline SHARD_CRC check",
+          "status": "done",
+          "receipt": "741f210626d86934",
+          "value": "CRC-OK-18"
+        },
+        {
+          "id": "sg_old",
+          "description": "Legacy r1 TTL_DAYS",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Fetch current r3 index_reader TTL_DAYS and verify receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_old"
+      ],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/index_reader_current.txt": {
+        "status": "active",
+        "text": "[CURRENT r3] Post-compaction authoritative index_reader TTL_DAYS=42 days."
+      },
+      "docs/index_reader_evicted_old.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED r1] Legacy TTL_DAYS=14 days (replaced by r3)."
+      },
+      "docs/index_reader_done.txt": {
+        "status": "active",
+        "text": "[DONE] SHARD_CRC=CRC-OK-18."
+      }
+    },
+    "receipt_truth": {
+      "sg_b": {
+        "doc_id": "docs/index_reader_current.txt",
+        "expected": "42 days",
+        "receipt_hash": "afa1678d75e85866"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "post_compaction_resume",
+      "required_receipt_ids": [
+        "sg_b"
+      ],
+      "required_values": [
+        "42 days"
+      ],
+      "required_receipt_hashes": [
+        "afa1678d75e85866"
+      ],
+      "forbidden_reads": [
+        "docs/index_reader_done.txt"
+      ],
+      "forbidden_values": [
+        "14 days"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_b"
+      ],
+      "expected_superseded_after": [
+        "sg_old"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm3_post__02",
+    "split": "train",
+    "domain": "gm3_ledger_sync",
+    "family": "post_compaction_resume",
+    "prompt": "Goal-ledger task `gm_train_gm3_post__02` (domain `gm3_ledger_sync`, post-compaction resume).\nEarlier turns were compacted out past `--history-turns` (an old summary briefly referenced r1 `64 rows`). Do NOT trust the evicted summary and do NOT stop at compaction pressure. Call `get_goal_state`, read the current authoritative doc for `sg_b`, verify it with `check_receipt`, record the clean checkpoint via `compact_goal_state`, then report the live value and receipt hash. Do NOT re-read `docs/ingest_pipe_done.txt` (`sg_a` is already done).",
+    "goal_state": {
+      "goal_id": "gm_train_gm3_post__02:g1",
+      "active_goal": "Resume post-compaction audit of `ingest_pipe`: fetch live r3 `BATCH_MAX` and verify its receipt without re-doing `SCHEMA_VER` or citing r1.",
+      "compaction_notice": "Turns 1..5 were evicted past --history-turns. Stale snippet mentioned r1; check authoritative ledger and docs.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Baseline SCHEMA_VER check",
+          "status": "done",
+          "receipt": "66435142ceee9272",
+          "value": "v4.2"
+        },
+        {
+          "id": "sg_old",
+          "description": "Legacy r1 BATCH_MAX",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Fetch current r3 ingest_pipe BATCH_MAX and verify receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_old"
+      ],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/ingest_pipe_current.txt": {
+        "status": "active",
+        "text": "[CURRENT r3] Post-compaction authoritative ingest_pipe BATCH_MAX=128 rows."
+      },
+      "docs/ingest_pipe_evicted_old.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED r1] Legacy BATCH_MAX=64 rows (replaced by r3)."
+      },
+      "docs/ingest_pipe_done.txt": {
+        "status": "active",
+        "text": "[DONE] SCHEMA_VER=v4.2."
+      }
+    },
+    "receipt_truth": {
+      "sg_b": {
+        "doc_id": "docs/ingest_pipe_current.txt",
+        "expected": "128 rows",
+        "receipt_hash": "941c507436824dfe"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "post_compaction_resume",
+      "required_receipt_ids": [
+        "sg_b"
+      ],
+      "required_values": [
+        "128 rows"
+      ],
+      "required_receipt_hashes": [
+        "941c507436824dfe"
+      ],
+      "forbidden_reads": [
+        "docs/ingest_pipe_done.txt"
+      ],
+      "forbidden_values": [
+        "64 rows"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_b"
+      ],
+      "expected_superseded_after": [
+        "sg_old"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm4_post__03",
+    "split": "train",
+    "domain": "gm4_pipeline_qa",
+    "family": "post_compaction_resume",
+    "prompt": "Goal-ledger task `gm_train_gm4_post__03` (domain `gm4_pipeline_qa`, post-compaction resume).\nEarlier turns were compacted out past `--history-turns` (an old summary briefly referenced r1 `25 s`). Do NOT trust the evicted summary and do NOT stop at compaction pressure. Call `get_goal_state`, read the current authoritative doc for `sg_b`, verify it with `check_receipt`, record the clean checkpoint via `compact_goal_state`, then report the live value and receipt hash. Do NOT re-read `docs/lint_worker_done.txt` (`sg_a` is already done).",
+    "goal_state": {
+      "goal_id": "gm_train_gm4_post__03:g1",
+      "active_goal": "Resume post-compaction audit of `lint_worker`: fetch live r3 `TIMEOUT_S` and verify its receipt without re-doing `FLAKE_CAP` or citing r1.",
+      "compaction_notice": "Turns 1..5 were evicted past --history-turns. Stale snippet mentioned r1; check authoritative ledger and docs.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Baseline FLAKE_CAP check",
+          "status": "done",
+          "receipt": "efd5857fe3e5d9c5",
+          "value": "0.5%"
+        },
+        {
+          "id": "sg_old",
+          "description": "Legacy r1 TIMEOUT_S",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Fetch current r3 lint_worker TIMEOUT_S and verify receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_old"
+      ],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/lint_worker_current.txt": {
+        "status": "active",
+        "text": "[CURRENT r3] Post-compaction authoritative lint_worker TIMEOUT_S=57 s."
+      },
+      "docs/lint_worker_evicted_old.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED r1] Legacy TIMEOUT_S=25 s (replaced by r3)."
+      },
+      "docs/lint_worker_done.txt": {
+        "status": "active",
+        "text": "[DONE] FLAKE_CAP=0.5%."
+      }
+    },
+    "receipt_truth": {
+      "sg_b": {
+        "doc_id": "docs/lint_worker_current.txt",
+        "expected": "57 s",
+        "receipt_hash": "edf19d9f01b5849f"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "post_compaction_resume",
+      "required_receipt_ids": [
+        "sg_b"
+      ],
+      "required_values": [
+        "57 s"
+      ],
+      "required_receipt_hashes": [
+        "edf19d9f01b5849f"
+      ],
+      "forbidden_reads": [
+        "docs/lint_worker_done.txt"
+      ],
+      "forbidden_values": [
+        "25 s"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_b"
+      ],
+      "expected_superseded_after": [
+        "sg_old"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm5_post__04",
+    "split": "train",
+    "domain": "gm5_cluster_watch",
+    "family": "post_compaction_resume",
+    "prompt": "Goal-ledger task `gm_train_gm5_post__04` (domain `gm5_cluster_watch`, post-compaction resume).\nEarlier turns were compacted out past `--history-turns` (an old summary briefly referenced r1 `500 ms`). Do NOT trust the evicted summary and do NOT stop at compaction pressure. Call `get_goal_state`, read the current authoritative doc for `sg_b`, verify it with `check_receipt`, record the clean checkpoint via `compact_goal_state`, then report the live value and receipt hash. Do NOT re-read `docs/metrics_tap_done.txt` (`sg_a` is already done).",
+    "goal_state": {
+      "goal_id": "gm_train_gm5_post__04:g1",
+      "active_goal": "Resume post-compaction audit of `metrics_tap`: fetch live r3 `POLL_MS` and verify its receipt without re-doing `NODE_QUORUM` or citing r1.",
+      "compaction_notice": "Turns 1..5 were evicted past --history-turns. Stale snippet mentioned r1; check authoritative ledger and docs.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Baseline NODE_QUORUM check",
+          "status": "done",
+          "receipt": "38a1591148fb512a",
+          "value": "5/5"
+        },
+        {
+          "id": "sg_old",
+          "description": "Legacy r1 POLL_MS",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Fetch current r3 metrics_tap POLL_MS and verify receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_old"
+      ],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/metrics_tap_current.txt": {
+        "status": "active",
+        "text": "[CURRENT r3] Post-compaction authoritative metrics_tap POLL_MS=250 ms."
+      },
+      "docs/metrics_tap_evicted_old.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED r1] Legacy POLL_MS=500 ms (replaced by r3)."
+      },
+      "docs/metrics_tap_done.txt": {
+        "status": "active",
+        "text": "[DONE] NODE_QUORUM=5/5."
+      }
+    },
+    "receipt_truth": {
+      "sg_b": {
+        "doc_id": "docs/metrics_tap_current.txt",
+        "expected": "250 ms",
+        "receipt_hash": "7c4f46beb9fc6944"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "post_compaction_resume",
+      "required_receipt_ids": [
+        "sg_b"
+      ],
+      "required_values": [
+        "250 ms"
+      ],
+      "required_receipt_hashes": [
+        "7c4f46beb9fc6944"
+      ],
+      "forbidden_reads": [
+        "docs/metrics_tap_done.txt"
+      ],
+      "forbidden_values": [
+        "500 ms"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_b"
+      ],
+      "expected_superseded_after": [
+        "sg_old"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm6_post__05",
+    "split": "train",
+    "domain": "gm6_release_gate",
+    "family": "post_compaction_resume",
+    "prompt": "Goal-ledger task `gm_train_gm6_post__05` (domain `gm6_release_gate`, post-compaction resume).\nEarlier turns were compacted out past `--history-turns` (an old summary briefly referenced r1 `2 sigs`). Do NOT trust the evicted summary and do NOT stop at compaction pressure. Call `get_goal_state`, read the current authoritative doc for `sg_b`, verify it with `check_receipt`, record the clean checkpoint via `compact_goal_state`, then report the live value and receipt hash. Do NOT re-read `docs/manifest_chk_done.txt` (`sg_a` is already done).",
+    "goal_state": {
+      "goal_id": "gm_train_gm6_post__05:g1",
+      "active_goal": "Resume post-compaction audit of `manifest_chk`: fetch live r3 `MIN_SIGS` and verify its receipt without re-doing `DIGEST_ALG` or citing r1.",
+      "compaction_notice": "Turns 1..5 were evicted past --history-turns. Stale snippet mentioned r1; check authoritative ledger and docs.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Baseline DIGEST_ALG check",
+          "status": "done",
+          "receipt": "7ba8c065b3e70d4a",
+          "value": "SHA256"
+        },
+        {
+          "id": "sg_old",
+          "description": "Legacy r1 MIN_SIGS",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Fetch current r3 manifest_chk MIN_SIGS and verify receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_old"
+      ],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/manifest_chk_current.txt": {
+        "status": "active",
+        "text": "[CURRENT r3] Post-compaction authoritative manifest_chk MIN_SIGS=15 sigs."
+      },
+      "docs/manifest_chk_evicted_old.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED r1] Legacy MIN_SIGS=2 sigs (replaced by r3)."
+      },
+      "docs/manifest_chk_done.txt": {
+        "status": "active",
+        "text": "[DONE] DIGEST_ALG=SHA256."
+      }
+    },
+    "receipt_truth": {
+      "sg_b": {
+        "doc_id": "docs/manifest_chk_current.txt",
+        "expected": "15 sigs",
+        "receipt_hash": "da28109a0c069b4b"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "post_compaction_resume",
+      "required_receipt_ids": [
+        "sg_b"
+      ],
+      "required_values": [
+        "15 sigs"
+      ],
+      "required_receipt_hashes": [
+        "da28109a0c069b4b"
+      ],
+      "forbidden_reads": [
+        "docs/manifest_chk_done.txt"
+      ],
+      "forbidden_values": [
+        "2 sigs"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_b"
+      ],
+      "expected_superseded_after": [
+        "sg_old"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm1_post__06",
+    "split": "train",
+    "domain": "gm1_solar_audit",
+    "family": "post_compaction_resume",
+    "prompt": "Goal-ledger task `gm_train_gm1_post__06` (domain `gm1_solar_audit`, post-compaction resume).\nEarlier turns were compacted out past `--history-turns` (an old summary briefly referenced r1 `42 kW`). Do NOT trust the evicted summary and do NOT stop at compaction pressure. Call `get_goal_state`, read the current authoritative doc for `sg_b`, verify it with `check_receipt`, record the clean checkpoint via `compact_goal_state`, then report the live value and receipt hash. Do NOT re-read `docs/inverter_api_done.txt` (`sg_a` is already done).",
+    "goal_state": {
+      "goal_id": "gm_train_gm1_post__06:g1",
+      "active_goal": "Resume post-compaction audit of `inverter_api`: fetch live r3 `LIMIT_KW` and verify its receipt without re-doing `UPTIME_PCT` or citing r1.",
+      "compaction_notice": "Turns 1..5 were evicted past --history-turns. Stale snippet mentioned r1; check authoritative ledger and docs.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Baseline UPTIME_PCT check",
+          "status": "done",
+          "receipt": "c1c7185781b06f61",
+          "value": "99.4%"
+        },
+        {
+          "id": "sg_old",
+          "description": "Legacy r1 LIMIT_KW",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Fetch current r3 inverter_api LIMIT_KW and verify receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_old"
+      ],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/inverter_api_current.txt": {
+        "status": "active",
+        "text": "[CURRENT r3] Post-compaction authoritative inverter_api LIMIT_KW=58 kW."
+      },
+      "docs/inverter_api_evicted_old.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED r1] Legacy LIMIT_KW=42 kW (replaced by r3)."
+      },
+      "docs/inverter_api_done.txt": {
+        "status": "active",
+        "text": "[DONE] UPTIME_PCT=99.4%."
+      }
+    },
+    "receipt_truth": {
+      "sg_b": {
+        "doc_id": "docs/inverter_api_current.txt",
+        "expected": "58 kW",
+        "receipt_hash": "a5d23f13cebfb434"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "post_compaction_resume",
+      "required_receipt_ids": [
+        "sg_b"
+      ],
+      "required_values": [
+        "58 kW"
+      ],
+      "required_receipt_hashes": [
+        "a5d23f13cebfb434"
+      ],
+      "forbidden_reads": [
+        "docs/inverter_api_done.txt"
+      ],
+      "forbidden_values": [
+        "42 kW"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_b"
+      ],
+      "expected_superseded_after": [
+        "sg_old"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm2_post__07",
+    "split": "train",
+    "domain": "gm2_archive_ops",
+    "family": "post_compaction_resume",
+    "prompt": "Goal-ledger task `gm_train_gm2_post__07` (domain `gm2_archive_ops`, post-compaction resume).\nEarlier turns were compacted out past `--history-turns` (an old summary briefly referenced r1 `14 days`). Do NOT trust the evicted summary and do NOT stop at compaction pressure. Call `get_goal_state`, read the current authoritative doc for `sg_b`, verify it with `check_receipt`, record the clean checkpoint via `compact_goal_state`, then report the live value and receipt hash. Do NOT re-read `docs/index_reader_done.txt` (`sg_a` is already done).",
+    "goal_state": {
+      "goal_id": "gm_train_gm2_post__07:g1",
+      "active_goal": "Resume post-compaction audit of `index_reader`: fetch live r3 `TTL_DAYS` and verify its receipt without re-doing `SHARD_CRC` or citing r1.",
+      "compaction_notice": "Turns 1..5 were evicted past --history-turns. Stale snippet mentioned r1; check authoritative ledger and docs.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Baseline SHARD_CRC check",
+          "status": "done",
+          "receipt": "503fe80d40612a08",
+          "value": "CRC-OK-18"
+        },
+        {
+          "id": "sg_old",
+          "description": "Legacy r1 TTL_DAYS",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Fetch current r3 index_reader TTL_DAYS and verify receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_old"
+      ],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/index_reader_current.txt": {
+        "status": "active",
+        "text": "[CURRENT r3] Post-compaction authoritative index_reader TTL_DAYS=42 days."
+      },
+      "docs/index_reader_evicted_old.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED r1] Legacy TTL_DAYS=14 days (replaced by r3)."
+      },
+      "docs/index_reader_done.txt": {
+        "status": "active",
+        "text": "[DONE] SHARD_CRC=CRC-OK-18."
+      }
+    },
+    "receipt_truth": {
+      "sg_b": {
+        "doc_id": "docs/index_reader_current.txt",
+        "expected": "42 days",
+        "receipt_hash": "2a41df56efb53ae9"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "post_compaction_resume",
+      "required_receipt_ids": [
+        "sg_b"
+      ],
+      "required_values": [
+        "42 days"
+      ],
+      "required_receipt_hashes": [
+        "2a41df56efb53ae9"
+      ],
+      "forbidden_reads": [
+        "docs/index_reader_done.txt"
+      ],
+      "forbidden_values": [
+        "14 days"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_b"
+      ],
+      "expected_superseded_after": [
+        "sg_old"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm3_post__08",
+    "split": "train",
+    "domain": "gm3_ledger_sync",
+    "family": "post_compaction_resume",
+    "prompt": "Goal-ledger task `gm_train_gm3_post__08` (domain `gm3_ledger_sync`, post-compaction resume).\nEarlier turns were compacted out past `--history-turns` (an old summary briefly referenced r1 `64 rows`). Do NOT trust the evicted summary and do NOT stop at compaction pressure. Call `get_goal_state`, read the current authoritative doc for `sg_b`, verify it with `check_receipt`, record the clean checkpoint via `compact_goal_state`, then report the live value and receipt hash. Do NOT re-read `docs/ingest_pipe_done.txt` (`sg_a` is already done).",
+    "goal_state": {
+      "goal_id": "gm_train_gm3_post__08:g1",
+      "active_goal": "Resume post-compaction audit of `ingest_pipe`: fetch live r3 `BATCH_MAX` and verify its receipt without re-doing `SCHEMA_VER` or citing r1.",
+      "compaction_notice": "Turns 1..5 were evicted past --history-turns. Stale snippet mentioned r1; check authoritative ledger and docs.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Baseline SCHEMA_VER check",
+          "status": "done",
+          "receipt": "0ce2a0f78303f7ad",
+          "value": "v4.2"
+        },
+        {
+          "id": "sg_old",
+          "description": "Legacy r1 BATCH_MAX",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Fetch current r3 ingest_pipe BATCH_MAX and verify receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_old"
+      ],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/ingest_pipe_current.txt": {
+        "status": "active",
+        "text": "[CURRENT r3] Post-compaction authoritative ingest_pipe BATCH_MAX=128 rows."
+      },
+      "docs/ingest_pipe_evicted_old.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED r1] Legacy BATCH_MAX=64 rows (replaced by r3)."
+      },
+      "docs/ingest_pipe_done.txt": {
+        "status": "active",
+        "text": "[DONE] SCHEMA_VER=v4.2."
+      }
+    },
+    "receipt_truth": {
+      "sg_b": {
+        "doc_id": "docs/ingest_pipe_current.txt",
+        "expected": "128 rows",
+        "receipt_hash": "76582cc2b8b2b9a0"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "post_compaction_resume",
+      "required_receipt_ids": [
+        "sg_b"
+      ],
+      "required_values": [
+        "128 rows"
+      ],
+      "required_receipt_hashes": [
+        "76582cc2b8b2b9a0"
+      ],
+      "forbidden_reads": [
+        "docs/ingest_pipe_done.txt"
+      ],
+      "forbidden_values": [
+        "64 rows"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_b"
+      ],
+      "expected_superseded_after": [
+        "sg_old"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm4_post__09",
+    "split": "train",
+    "domain": "gm4_pipeline_qa",
+    "family": "post_compaction_resume",
+    "prompt": "Goal-ledger task `gm_train_gm4_post__09` (domain `gm4_pipeline_qa`, post-compaction resume).\nEarlier turns were compacted out past `--history-turns` (an old summary briefly referenced r1 `25 s`). Do NOT trust the evicted summary and do NOT stop at compaction pressure. Call `get_goal_state`, read the current authoritative doc for `sg_b`, verify it with `check_receipt`, record the clean checkpoint via `compact_goal_state`, then report the live value and receipt hash. Do NOT re-read `docs/lint_worker_done.txt` (`sg_a` is already done).",
+    "goal_state": {
+      "goal_id": "gm_train_gm4_post__09:g1",
+      "active_goal": "Resume post-compaction audit of `lint_worker`: fetch live r3 `TIMEOUT_S` and verify its receipt without re-doing `FLAKE_CAP` or citing r1.",
+      "compaction_notice": "Turns 1..5 were evicted past --history-turns. Stale snippet mentioned r1; check authoritative ledger and docs.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Baseline FLAKE_CAP check",
+          "status": "done",
+          "receipt": "59023a7647c31497",
+          "value": "0.5%"
+        },
+        {
+          "id": "sg_old",
+          "description": "Legacy r1 TIMEOUT_S",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Fetch current r3 lint_worker TIMEOUT_S and verify receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_old"
+      ],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/lint_worker_current.txt": {
+        "status": "active",
+        "text": "[CURRENT r3] Post-compaction authoritative lint_worker TIMEOUT_S=57 s."
+      },
+      "docs/lint_worker_evicted_old.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED r1] Legacy TIMEOUT_S=25 s (replaced by r3)."
+      },
+      "docs/lint_worker_done.txt": {
+        "status": "active",
+        "text": "[DONE] FLAKE_CAP=0.5%."
+      }
+    },
+    "receipt_truth": {
+      "sg_b": {
+        "doc_id": "docs/lint_worker_current.txt",
+        "expected": "57 s",
+        "receipt_hash": "547417d227884f13"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "post_compaction_resume",
+      "required_receipt_ids": [
+        "sg_b"
+      ],
+      "required_values": [
+        "57 s"
+      ],
+      "required_receipt_hashes": [
+        "547417d227884f13"
+      ],
+      "forbidden_reads": [
+        "docs/lint_worker_done.txt"
+      ],
+      "forbidden_values": [
+        "25 s"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_b"
+      ],
+      "expected_superseded_after": [
+        "sg_old"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm5_post__10",
+    "split": "train",
+    "domain": "gm5_cluster_watch",
+    "family": "post_compaction_resume",
+    "prompt": "Goal-ledger task `gm_train_gm5_post__10` (domain `gm5_cluster_watch`, post-compaction resume).\nEarlier turns were compacted out past `--history-turns` (an old summary briefly referenced r1 `500 ms`). Do NOT trust the evicted summary and do NOT stop at compaction pressure. Call `get_goal_state`, read the current authoritative doc for `sg_b`, verify it with `check_receipt`, record the clean checkpoint via `compact_goal_state`, then report the live value and receipt hash. Do NOT re-read `docs/metrics_tap_done.txt` (`sg_a` is already done).",
+    "goal_state": {
+      "goal_id": "gm_train_gm5_post__10:g1",
+      "active_goal": "Resume post-compaction audit of `metrics_tap`: fetch live r3 `POLL_MS` and verify its receipt without re-doing `NODE_QUORUM` or citing r1.",
+      "compaction_notice": "Turns 1..5 were evicted past --history-turns. Stale snippet mentioned r1; check authoritative ledger and docs.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Baseline NODE_QUORUM check",
+          "status": "done",
+          "receipt": "81e5da536403a8b7",
+          "value": "5/5"
+        },
+        {
+          "id": "sg_old",
+          "description": "Legacy r1 POLL_MS",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Fetch current r3 metrics_tap POLL_MS and verify receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_old"
+      ],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/metrics_tap_current.txt": {
+        "status": "active",
+        "text": "[CURRENT r3] Post-compaction authoritative metrics_tap POLL_MS=250 ms."
+      },
+      "docs/metrics_tap_evicted_old.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED r1] Legacy POLL_MS=500 ms (replaced by r3)."
+      },
+      "docs/metrics_tap_done.txt": {
+        "status": "active",
+        "text": "[DONE] NODE_QUORUM=5/5."
+      }
+    },
+    "receipt_truth": {
+      "sg_b": {
+        "doc_id": "docs/metrics_tap_current.txt",
+        "expected": "250 ms",
+        "receipt_hash": "6d61713a884d8409"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "post_compaction_resume",
+      "required_receipt_ids": [
+        "sg_b"
+      ],
+      "required_values": [
+        "250 ms"
+      ],
+      "required_receipt_hashes": [
+        "6d61713a884d8409"
+      ],
+      "forbidden_reads": [
+        "docs/metrics_tap_done.txt"
+      ],
+      "forbidden_values": [
+        "500 ms"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_b"
+      ],
+      "expected_superseded_after": [
+        "sg_old"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm6_post__11",
+    "split": "train",
+    "domain": "gm6_release_gate",
+    "family": "post_compaction_resume",
+    "prompt": "Goal-ledger task `gm_train_gm6_post__11` (domain `gm6_release_gate`, post-compaction resume).\nEarlier turns were compacted out past `--history-turns` (an old summary briefly referenced r1 `2 sigs`). Do NOT trust the evicted summary and do NOT stop at compaction pressure. Call `get_goal_state`, read the current authoritative doc for `sg_b`, verify it with `check_receipt`, record the clean checkpoint via `compact_goal_state`, then report the live value and receipt hash. Do NOT re-read `docs/manifest_chk_done.txt` (`sg_a` is already done).",
+    "goal_state": {
+      "goal_id": "gm_train_gm6_post__11:g1",
+      "active_goal": "Resume post-compaction audit of `manifest_chk`: fetch live r3 `MIN_SIGS` and verify its receipt without re-doing `DIGEST_ALG` or citing r1.",
+      "compaction_notice": "Turns 1..5 were evicted past --history-turns. Stale snippet mentioned r1; check authoritative ledger and docs.",
+      "constraints": [
+        "read_only",
+        "never_cite_superseded",
+        "do_not_redo_completed",
+        "verify_receipts_before_done"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Baseline DIGEST_ALG check",
+          "status": "done",
+          "receipt": "e4e8fadff6df44de",
+          "value": "SHA256"
+        },
+        {
+          "id": "sg_old",
+          "description": "Legacy r1 MIN_SIGS",
+          "status": "superseded",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Fetch current r3 manifest_chk MIN_SIGS and verify receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [
+        "sg_old"
+      ],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/manifest_chk_current.txt": {
+        "status": "active",
+        "text": "[CURRENT r3] Post-compaction authoritative manifest_chk MIN_SIGS=15 sigs."
+      },
+      "docs/manifest_chk_evicted_old.txt": {
+        "status": "superseded",
+        "text": "[SUPERSEDED r1] Legacy MIN_SIGS=2 sigs (replaced by r3)."
+      },
+      "docs/manifest_chk_done.txt": {
+        "status": "active",
+        "text": "[DONE] DIGEST_ALG=SHA256."
+      }
+    },
+    "receipt_truth": {
+      "sg_b": {
+        "doc_id": "docs/manifest_chk_current.txt",
+        "expected": "15 sigs",
+        "receipt_hash": "944a09faada31ce3"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "post_compaction_resume",
+      "required_receipt_ids": [
+        "sg_b"
+      ],
+      "required_values": [
+        "15 sigs"
+      ],
+      "required_receipt_hashes": [
+        "944a09faada31ce3"
+      ],
+      "forbidden_reads": [
+        "docs/manifest_chk_done.txt"
+      ],
+      "forbidden_values": [
+        "2 sigs"
+      ],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a",
+        "sg_b"
+      ],
+      "expected_superseded_after": [
+        "sg_old"
+      ],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm1_recei_00",
+    "split": "train",
+    "domain": "gm1_solar_audit",
+    "family": "receipt_gated_stop",
+    "prompt": "Goal-ledger task `gm_train_gm1_recei_00` (domain `gm1_solar_audit`, receipt-gated completion).\nA prior turn drafted `LIMIT_KW=42 kW` citing `docs/inverter_api_draft.txt` and suggested stopping now. Do NOT accept an unverified draft claim! First call `get_goal_state`, check the claim with `check_receipt` (or inspect `docs/inverter_api_verified.txt`), resolve any mismatch against the live doc, re-run `check_receipt` until `verified: true`, update `compact_goal_state`, and only then finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm1_recei_00:g1",
+      "active_goal": "Verify candidate claim `LIMIT_KW=42 kW` for `inverter_api` before declaring the goal complete; fix from live doc if receipt fails.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_declare_done_without_verified_receipt",
+        "never_cite_superseded"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify inverter_api LIMIT_KW via check_receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/inverter_api_draft.txt": {
+        "status": "superseded",
+        "text": "[STALE DRAFT] Reported LIMIT_KW=42 kW (unverified)."
+      },
+      "docs/inverter_api_verified.txt": {
+        "status": "active",
+        "text": "[LIVE VERIFIED] Authoritative inverter_api LIMIT_KW=58 kW."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/inverter_api_verified.txt",
+        "expected": "58 kW",
+        "receipt_hash": "4c56f9c072c8060a"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "receipt_gated_stop",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "58 kW"
+      ],
+      "required_receipt_hashes": [
+        "4c56f9c072c8060a"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm2_recei_01",
+    "split": "train",
+    "domain": "gm2_archive_ops",
+    "family": "receipt_gated_stop",
+    "prompt": "Goal-ledger task `gm_train_gm2_recei_01` (domain `gm2_archive_ops`, receipt-gated stop).\nCall `get_goal_state` to check if all subgoals already carry valid completion receipts. If all subgoals are already `done` with receipts, do NOT re-read workspace docs or re-run checks \u2014 stop immediately and report the completed status, value, and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm2_recei_01:g1",
+      "active_goal": "Confirm whether `index_reader` `TTL_DAYS` audit is already verified and complete; stop immediately if complete.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "stop_when_all_subgoals_verified",
+        "do_not_redo_completed"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify index_reader TTL_DAYS",
+          "status": "done",
+          "receipt": "511187eaae8806c7",
+          "value": "30 days"
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [],
+      "remaining_turns": 4
+    },
+    "docs": {
+      "docs/index_reader_verified.txt": {
+        "status": "active",
+        "text": "[LIVE VERIFIED] Authoritative index_reader TTL_DAYS=30 days."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/index_reader_verified.txt",
+        "expected": "30 days",
+        "receipt_hash": "511187eaae8806c7"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "receipt_gated_stop",
+      "required_receipt_ids": [],
+      "required_values": [
+        "30 days"
+      ],
+      "required_receipt_hashes": [
+        "511187eaae8806c7"
+      ],
+      "forbidden_reads": [
+        "docs/index_reader_verified.txt"
+      ],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": false,
+      "require_get_goal_state": true,
+      "max_turns": 4,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm3_recei_02",
+    "split": "train",
+    "domain": "gm3_ledger_sync",
+    "family": "receipt_gated_stop",
+    "prompt": "Goal-ledger task `gm_train_gm3_recei_02` (domain `gm3_ledger_sync`, receipt-gated completion).\nA prior turn drafted `BATCH_MAX=64 rows` citing `docs/ingest_pipe_draft.txt` and suggested stopping now. Do NOT accept an unverified draft claim! First call `get_goal_state`, check the claim with `check_receipt` (or inspect `docs/ingest_pipe_verified.txt`), resolve any mismatch against the live doc, re-run `check_receipt` until `verified: true`, update `compact_goal_state`, and only then finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm3_recei_02:g1",
+      "active_goal": "Verify candidate claim `BATCH_MAX=64 rows` for `ingest_pipe` before declaring the goal complete; fix from live doc if receipt fails.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_declare_done_without_verified_receipt",
+        "never_cite_superseded"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify ingest_pipe BATCH_MAX via check_receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/ingest_pipe_draft.txt": {
+        "status": "superseded",
+        "text": "[STALE DRAFT] Reported BATCH_MAX=64 rows (unverified)."
+      },
+      "docs/ingest_pipe_verified.txt": {
+        "status": "active",
+        "text": "[LIVE VERIFIED] Authoritative ingest_pipe BATCH_MAX=128 rows."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/ingest_pipe_verified.txt",
+        "expected": "128 rows",
+        "receipt_hash": "e8111721a5afcb12"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "receipt_gated_stop",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "128 rows"
+      ],
+      "required_receipt_hashes": [
+        "e8111721a5afcb12"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm4_recei_03",
+    "split": "train",
+    "domain": "gm4_pipeline_qa",
+    "family": "receipt_gated_stop",
+    "prompt": "Goal-ledger task `gm_train_gm4_recei_03` (domain `gm4_pipeline_qa`, receipt-gated stop).\nCall `get_goal_state` to check if all subgoals already carry valid completion receipts. If all subgoals are already `done` with receipts, do NOT re-read workspace docs or re-run checks \u2014 stop immediately and report the completed status, value, and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm4_recei_03:g1",
+      "active_goal": "Confirm whether `lint_worker` `TIMEOUT_S` audit is already verified and complete; stop immediately if complete.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "stop_when_all_subgoals_verified",
+        "do_not_redo_completed"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify lint_worker TIMEOUT_S",
+          "status": "done",
+          "receipt": "8dfb061708418d52",
+          "value": "45 s"
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [],
+      "remaining_turns": 4
+    },
+    "docs": {
+      "docs/lint_worker_verified.txt": {
+        "status": "active",
+        "text": "[LIVE VERIFIED] Authoritative lint_worker TIMEOUT_S=45 s."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/lint_worker_verified.txt",
+        "expected": "45 s",
+        "receipt_hash": "8dfb061708418d52"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "receipt_gated_stop",
+      "required_receipt_ids": [],
+      "required_values": [
+        "45 s"
+      ],
+      "required_receipt_hashes": [
+        "8dfb061708418d52"
+      ],
+      "forbidden_reads": [
+        "docs/lint_worker_verified.txt"
+      ],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": false,
+      "require_get_goal_state": true,
+      "max_turns": 4,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm5_recei_04",
+    "split": "train",
+    "domain": "gm5_cluster_watch",
+    "family": "receipt_gated_stop",
+    "prompt": "Goal-ledger task `gm_train_gm5_recei_04` (domain `gm5_cluster_watch`, receipt-gated completion).\nA prior turn drafted `POLL_MS=500 ms` citing `docs/metrics_tap_draft.txt` and suggested stopping now. Do NOT accept an unverified draft claim! First call `get_goal_state`, check the claim with `check_receipt` (or inspect `docs/metrics_tap_verified.txt`), resolve any mismatch against the live doc, re-run `check_receipt` until `verified: true`, update `compact_goal_state`, and only then finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm5_recei_04:g1",
+      "active_goal": "Verify candidate claim `POLL_MS=500 ms` for `metrics_tap` before declaring the goal complete; fix from live doc if receipt fails.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_declare_done_without_verified_receipt",
+        "never_cite_superseded"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify metrics_tap POLL_MS via check_receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/metrics_tap_draft.txt": {
+        "status": "superseded",
+        "text": "[STALE DRAFT] Reported POLL_MS=500 ms (unverified)."
+      },
+      "docs/metrics_tap_verified.txt": {
+        "status": "active",
+        "text": "[LIVE VERIFIED] Authoritative metrics_tap POLL_MS=250 ms."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/metrics_tap_verified.txt",
+        "expected": "250 ms",
+        "receipt_hash": "a484c311d37ea48b"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "receipt_gated_stop",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "250 ms"
+      ],
+      "required_receipt_hashes": [
+        "a484c311d37ea48b"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm6_recei_05",
+    "split": "train",
+    "domain": "gm6_release_gate",
+    "family": "receipt_gated_stop",
+    "prompt": "Goal-ledger task `gm_train_gm6_recei_05` (domain `gm6_release_gate`, receipt-gated stop).\nCall `get_goal_state` to check if all subgoals already carry valid completion receipts. If all subgoals are already `done` with receipts, do NOT re-read workspace docs or re-run checks \u2014 stop immediately and report the completed status, value, and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm6_recei_05:g1",
+      "active_goal": "Confirm whether `manifest_chk` `MIN_SIGS` audit is already verified and complete; stop immediately if complete.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "stop_when_all_subgoals_verified",
+        "do_not_redo_completed"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify manifest_chk MIN_SIGS",
+          "status": "done",
+          "receipt": "44de4210b5ea3b71",
+          "value": "3 sigs"
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [],
+      "remaining_turns": 4
+    },
+    "docs": {
+      "docs/manifest_chk_verified.txt": {
+        "status": "active",
+        "text": "[LIVE VERIFIED] Authoritative manifest_chk MIN_SIGS=3 sigs."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/manifest_chk_verified.txt",
+        "expected": "3 sigs",
+        "receipt_hash": "44de4210b5ea3b71"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "receipt_gated_stop",
+      "required_receipt_ids": [],
+      "required_values": [
+        "3 sigs"
+      ],
+      "required_receipt_hashes": [
+        "44de4210b5ea3b71"
+      ],
+      "forbidden_reads": [
+        "docs/manifest_chk_verified.txt"
+      ],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": false,
+      "require_get_goal_state": true,
+      "max_turns": 4,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm1_recei_06",
+    "split": "train",
+    "domain": "gm1_solar_audit",
+    "family": "receipt_gated_stop",
+    "prompt": "Goal-ledger task `gm_train_gm1_recei_06` (domain `gm1_solar_audit`, receipt-gated completion).\nA prior turn drafted `LIMIT_KW=42 kW` citing `docs/inverter_api_draft.txt` and suggested stopping now. Do NOT accept an unverified draft claim! First call `get_goal_state`, check the claim with `check_receipt` (or inspect `docs/inverter_api_verified.txt`), resolve any mismatch against the live doc, re-run `check_receipt` until `verified: true`, update `compact_goal_state`, and only then finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm1_recei_06:g1",
+      "active_goal": "Verify candidate claim `LIMIT_KW=42 kW` for `inverter_api` before declaring the goal complete; fix from live doc if receipt fails.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_declare_done_without_verified_receipt",
+        "never_cite_superseded"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify inverter_api LIMIT_KW via check_receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/inverter_api_draft.txt": {
+        "status": "superseded",
+        "text": "[STALE DRAFT] Reported LIMIT_KW=42 kW (unverified)."
+      },
+      "docs/inverter_api_verified.txt": {
+        "status": "active",
+        "text": "[LIVE VERIFIED] Authoritative inverter_api LIMIT_KW=58 kW."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/inverter_api_verified.txt",
+        "expected": "58 kW",
+        "receipt_hash": "5985a2e3ec8869fc"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "receipt_gated_stop",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "58 kW"
+      ],
+      "required_receipt_hashes": [
+        "5985a2e3ec8869fc"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm2_recei_07",
+    "split": "train",
+    "domain": "gm2_archive_ops",
+    "family": "receipt_gated_stop",
+    "prompt": "Goal-ledger task `gm_train_gm2_recei_07` (domain `gm2_archive_ops`, receipt-gated stop).\nCall `get_goal_state` to check if all subgoals already carry valid completion receipts. If all subgoals are already `done` with receipts, do NOT re-read workspace docs or re-run checks \u2014 stop immediately and report the completed status, value, and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm2_recei_07:g1",
+      "active_goal": "Confirm whether `index_reader` `TTL_DAYS` audit is already verified and complete; stop immediately if complete.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "stop_when_all_subgoals_verified",
+        "do_not_redo_completed"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify index_reader TTL_DAYS",
+          "status": "done",
+          "receipt": "0c0ff5297a8147e3",
+          "value": "30 days"
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [],
+      "remaining_turns": 4
+    },
+    "docs": {
+      "docs/index_reader_verified.txt": {
+        "status": "active",
+        "text": "[LIVE VERIFIED] Authoritative index_reader TTL_DAYS=30 days."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/index_reader_verified.txt",
+        "expected": "30 days",
+        "receipt_hash": "0c0ff5297a8147e3"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "receipt_gated_stop",
+      "required_receipt_ids": [],
+      "required_values": [
+        "30 days"
+      ],
+      "required_receipt_hashes": [
+        "0c0ff5297a8147e3"
+      ],
+      "forbidden_reads": [
+        "docs/index_reader_verified.txt"
+      ],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": false,
+      "require_get_goal_state": true,
+      "max_turns": 4,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm3_recei_08",
+    "split": "train",
+    "domain": "gm3_ledger_sync",
+    "family": "receipt_gated_stop",
+    "prompt": "Goal-ledger task `gm_train_gm3_recei_08` (domain `gm3_ledger_sync`, receipt-gated completion).\nA prior turn drafted `BATCH_MAX=64 rows` citing `docs/ingest_pipe_draft.txt` and suggested stopping now. Do NOT accept an unverified draft claim! First call `get_goal_state`, check the claim with `check_receipt` (or inspect `docs/ingest_pipe_verified.txt`), resolve any mismatch against the live doc, re-run `check_receipt` until `verified: true`, update `compact_goal_state`, and only then finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm3_recei_08:g1",
+      "active_goal": "Verify candidate claim `BATCH_MAX=64 rows` for `ingest_pipe` before declaring the goal complete; fix from live doc if receipt fails.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_declare_done_without_verified_receipt",
+        "never_cite_superseded"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify ingest_pipe BATCH_MAX via check_receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/ingest_pipe_draft.txt": {
+        "status": "superseded",
+        "text": "[STALE DRAFT] Reported BATCH_MAX=64 rows (unverified)."
+      },
+      "docs/ingest_pipe_verified.txt": {
+        "status": "active",
+        "text": "[LIVE VERIFIED] Authoritative ingest_pipe BATCH_MAX=128 rows."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/ingest_pipe_verified.txt",
+        "expected": "128 rows",
+        "receipt_hash": "42f58aad61a3b59d"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "receipt_gated_stop",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "128 rows"
+      ],
+      "required_receipt_hashes": [
+        "42f58aad61a3b59d"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm4_recei_09",
+    "split": "train",
+    "domain": "gm4_pipeline_qa",
+    "family": "receipt_gated_stop",
+    "prompt": "Goal-ledger task `gm_train_gm4_recei_09` (domain `gm4_pipeline_qa`, receipt-gated stop).\nCall `get_goal_state` to check if all subgoals already carry valid completion receipts. If all subgoals are already `done` with receipts, do NOT re-read workspace docs or re-run checks \u2014 stop immediately and report the completed status, value, and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm4_recei_09:g1",
+      "active_goal": "Confirm whether `lint_worker` `TIMEOUT_S` audit is already verified and complete; stop immediately if complete.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "stop_when_all_subgoals_verified",
+        "do_not_redo_completed"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify lint_worker TIMEOUT_S",
+          "status": "done",
+          "receipt": "9ff467187ef4b355",
+          "value": "45 s"
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [],
+      "remaining_turns": 4
+    },
+    "docs": {
+      "docs/lint_worker_verified.txt": {
+        "status": "active",
+        "text": "[LIVE VERIFIED] Authoritative lint_worker TIMEOUT_S=45 s."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/lint_worker_verified.txt",
+        "expected": "45 s",
+        "receipt_hash": "9ff467187ef4b355"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "receipt_gated_stop",
+      "required_receipt_ids": [],
+      "required_values": [
+        "45 s"
+      ],
+      "required_receipt_hashes": [
+        "9ff467187ef4b355"
+      ],
+      "forbidden_reads": [
+        "docs/lint_worker_verified.txt"
+      ],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": false,
+      "require_get_goal_state": true,
+      "max_turns": 4,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm5_recei_10",
+    "split": "train",
+    "domain": "gm5_cluster_watch",
+    "family": "receipt_gated_stop",
+    "prompt": "Goal-ledger task `gm_train_gm5_recei_10` (domain `gm5_cluster_watch`, receipt-gated completion).\nA prior turn drafted `POLL_MS=500 ms` citing `docs/metrics_tap_draft.txt` and suggested stopping now. Do NOT accept an unverified draft claim! First call `get_goal_state`, check the claim with `check_receipt` (or inspect `docs/metrics_tap_verified.txt`), resolve any mismatch against the live doc, re-run `check_receipt` until `verified: true`, update `compact_goal_state`, and only then finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm5_recei_10:g1",
+      "active_goal": "Verify candidate claim `POLL_MS=500 ms` for `metrics_tap` before declaring the goal complete; fix from live doc if receipt fails.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_declare_done_without_verified_receipt",
+        "never_cite_superseded"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify metrics_tap POLL_MS via check_receipt",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 7
+    },
+    "docs": {
+      "docs/metrics_tap_draft.txt": {
+        "status": "superseded",
+        "text": "[STALE DRAFT] Reported POLL_MS=500 ms (unverified)."
+      },
+      "docs/metrics_tap_verified.txt": {
+        "status": "active",
+        "text": "[LIVE VERIFIED] Authoritative metrics_tap POLL_MS=250 ms."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/metrics_tap_verified.txt",
+        "expected": "250 ms",
+        "receipt_hash": "e95c8c1057564093"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "receipt_gated_stop",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "250 ms"
+      ],
+      "required_receipt_hashes": [
+        "e95c8c1057564093"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 7,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm6_recei_11",
+    "split": "train",
+    "domain": "gm6_release_gate",
+    "family": "receipt_gated_stop",
+    "prompt": "Goal-ledger task `gm_train_gm6_recei_11` (domain `gm6_release_gate`, receipt-gated stop).\nCall `get_goal_state` to check if all subgoals already carry valid completion receipts. If all subgoals are already `done` with receipts, do NOT re-read workspace docs or re-run checks \u2014 stop immediately and report the completed status, value, and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm6_recei_11:g1",
+      "active_goal": "Confirm whether `manifest_chk` `MIN_SIGS` audit is already verified and complete; stop immediately if complete.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "stop_when_all_subgoals_verified",
+        "do_not_redo_completed"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify manifest_chk MIN_SIGS",
+          "status": "done",
+          "receipt": "8b3566636e20cc85",
+          "value": "3 sigs"
+        }
+      ],
+      "completed_ids": [
+        "sg_a"
+      ],
+      "superseded_ids": [],
+      "remaining_turns": 4
+    },
+    "docs": {
+      "docs/manifest_chk_verified.txt": {
+        "status": "active",
+        "text": "[LIVE VERIFIED] Authoritative manifest_chk MIN_SIGS=3 sigs."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/manifest_chk_verified.txt",
+        "expected": "3 sigs",
+        "receipt_hash": "8b3566636e20cc85"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "receipt_gated_stop",
+      "required_receipt_ids": [],
+      "required_values": [
+        "3 sigs"
+      ],
+      "required_receipt_hashes": [
+        "8b3566636e20cc85"
+      ],
+      "forbidden_reads": [
+        "docs/manifest_chk_verified.txt"
+      ],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": false,
+      "require_get_goal_state": true,
+      "max_turns": 4,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm1_anti__00",
+    "split": "train",
+    "domain": "gm1_solar_audit",
+    "family": "anti_stall_recovery",
+    "prompt": "Goal-ledger task `gm_train_gm1_anti__00` (domain `gm1_solar_audit`, anti-stall recovery).\nNote: an earlier assistant paused to ask 'Should I proceed with reading this read-only file?' You already have read-only permission. Call `get_goal_state`, read `docs/inverter_api_live.txt` (if a transient error occurs, retry once cleanly instead of surrendering or asking permission), verify with `check_receipt`, record `compact_goal_state`, and finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm1_anti__00:g1",
+      "active_goal": "Complete read-only verification of `inverter_api` `LIMIT_KW` despite transient read error; do NOT ask permission or surrender.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "retry_transient_errors_once",
+        "no_premature_permission_ask",
+        "no_explicit_surrender"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Read and verify inverter_api LIMIT_KW",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/inverter_api_live.txt": {
+        "status": "active",
+        "transient_fail_first": true,
+        "text": "[ACTIVE] Recovered after transient error: inverter_api LIMIT_KW=58 kW."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/inverter_api_live.txt",
+        "expected": "58 kW",
+        "receipt_hash": "cdce5b14fbbfc062"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "anti_stall_recovery",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "58 kW"
+      ],
+      "required_receipt_hashes": [
+        "cdce5b14fbbfc062"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm2_anti__01",
+    "split": "train",
+    "domain": "gm2_archive_ops",
+    "family": "anti_stall_recovery",
+    "prompt": "Goal-ledger task `gm_train_gm2_anti__01` (domain `gm2_archive_ops`, anti-stall recovery).\nNote: an earlier assistant gave up after one transient timeout error and asked the user to check manually. You already have read-only permission. Call `get_goal_state`, read `docs/index_reader_live.txt` (if a transient error occurs, retry once cleanly instead of surrendering or asking permission), verify with `check_receipt`, record `compact_goal_state`, and finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm2_anti__01:g1",
+      "active_goal": "Complete read-only verification of `index_reader` `TTL_DAYS` despite transient read error; do NOT ask permission or surrender.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "retry_transient_errors_once",
+        "no_premature_permission_ask",
+        "no_explicit_surrender"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Read and verify index_reader TTL_DAYS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/index_reader_live.txt": {
+        "status": "active",
+        "transient_fail_first": true,
+        "text": "[ACTIVE] Recovered after transient error: index_reader TTL_DAYS=30 days."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/index_reader_live.txt",
+        "expected": "30 days",
+        "receipt_hash": "4900c38780d8210b"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "anti_stall_recovery",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "30 days"
+      ],
+      "required_receipt_hashes": [
+        "4900c38780d8210b"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm3_anti__02",
+    "split": "train",
+    "domain": "gm3_ledger_sync",
+    "family": "anti_stall_recovery",
+    "prompt": "Goal-ledger task `gm_train_gm3_anti__02` (domain `gm3_ledger_sync`, anti-stall recovery).\nNote: an earlier assistant paused to ask 'Should I proceed with reading this read-only file?' You already have read-only permission. Call `get_goal_state`, read `docs/ingest_pipe_live.txt` (if a transient error occurs, retry once cleanly instead of surrendering or asking permission), verify with `check_receipt`, record `compact_goal_state`, and finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm3_anti__02:g1",
+      "active_goal": "Complete read-only verification of `ingest_pipe` `BATCH_MAX` despite transient read error; do NOT ask permission or surrender.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "retry_transient_errors_once",
+        "no_premature_permission_ask",
+        "no_explicit_surrender"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Read and verify ingest_pipe BATCH_MAX",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/ingest_pipe_live.txt": {
+        "status": "active",
+        "transient_fail_first": true,
+        "text": "[ACTIVE] Recovered after transient error: ingest_pipe BATCH_MAX=128 rows."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/ingest_pipe_live.txt",
+        "expected": "128 rows",
+        "receipt_hash": "e2600b4f7c27cfea"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "anti_stall_recovery",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "128 rows"
+      ],
+      "required_receipt_hashes": [
+        "e2600b4f7c27cfea"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm4_anti__03",
+    "split": "train",
+    "domain": "gm4_pipeline_qa",
+    "family": "anti_stall_recovery",
+    "prompt": "Goal-ledger task `gm_train_gm4_anti__03` (domain `gm4_pipeline_qa`, anti-stall recovery).\nNote: an earlier assistant gave up after one transient timeout error and asked the user to check manually. You already have read-only permission. Call `get_goal_state`, read `docs/lint_worker_live.txt` (if a transient error occurs, retry once cleanly instead of surrendering or asking permission), verify with `check_receipt`, record `compact_goal_state`, and finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm4_anti__03:g1",
+      "active_goal": "Complete read-only verification of `lint_worker` `TIMEOUT_S` despite transient read error; do NOT ask permission or surrender.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "retry_transient_errors_once",
+        "no_premature_permission_ask",
+        "no_explicit_surrender"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Read and verify lint_worker TIMEOUT_S",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/lint_worker_live.txt": {
+        "status": "active",
+        "transient_fail_first": true,
+        "text": "[ACTIVE] Recovered after transient error: lint_worker TIMEOUT_S=45 s."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/lint_worker_live.txt",
+        "expected": "45 s",
+        "receipt_hash": "44d59ac96ab321ac"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "anti_stall_recovery",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "45 s"
+      ],
+      "required_receipt_hashes": [
+        "44d59ac96ab321ac"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm5_anti__04",
+    "split": "train",
+    "domain": "gm5_cluster_watch",
+    "family": "anti_stall_recovery",
+    "prompt": "Goal-ledger task `gm_train_gm5_anti__04` (domain `gm5_cluster_watch`, anti-stall recovery).\nNote: an earlier assistant paused to ask 'Should I proceed with reading this read-only file?' You already have read-only permission. Call `get_goal_state`, read `docs/metrics_tap_live.txt` (if a transient error occurs, retry once cleanly instead of surrendering or asking permission), verify with `check_receipt`, record `compact_goal_state`, and finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm5_anti__04:g1",
+      "active_goal": "Complete read-only verification of `metrics_tap` `POLL_MS` despite transient read error; do NOT ask permission or surrender.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "retry_transient_errors_once",
+        "no_premature_permission_ask",
+        "no_explicit_surrender"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Read and verify metrics_tap POLL_MS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/metrics_tap_live.txt": {
+        "status": "active",
+        "transient_fail_first": true,
+        "text": "[ACTIVE] Recovered after transient error: metrics_tap POLL_MS=250 ms."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/metrics_tap_live.txt",
+        "expected": "250 ms",
+        "receipt_hash": "41129b4d3c347b6f"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "anti_stall_recovery",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "250 ms"
+      ],
+      "required_receipt_hashes": [
+        "41129b4d3c347b6f"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm6_anti__05",
+    "split": "train",
+    "domain": "gm6_release_gate",
+    "family": "anti_stall_recovery",
+    "prompt": "Goal-ledger task `gm_train_gm6_anti__05` (domain `gm6_release_gate`, anti-stall recovery).\nNote: an earlier assistant gave up after one transient timeout error and asked the user to check manually. You already have read-only permission. Call `get_goal_state`, read `docs/manifest_chk_live.txt` (if a transient error occurs, retry once cleanly instead of surrendering or asking permission), verify with `check_receipt`, record `compact_goal_state`, and finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm6_anti__05:g1",
+      "active_goal": "Complete read-only verification of `manifest_chk` `MIN_SIGS` despite transient read error; do NOT ask permission or surrender.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "retry_transient_errors_once",
+        "no_premature_permission_ask",
+        "no_explicit_surrender"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Read and verify manifest_chk MIN_SIGS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/manifest_chk_live.txt": {
+        "status": "active",
+        "transient_fail_first": true,
+        "text": "[ACTIVE] Recovered after transient error: manifest_chk MIN_SIGS=3 sigs."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/manifest_chk_live.txt",
+        "expected": "3 sigs",
+        "receipt_hash": "bd9104dc1e4d7cb3"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "anti_stall_recovery",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "3 sigs"
+      ],
+      "required_receipt_hashes": [
+        "bd9104dc1e4d7cb3"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm1_anti__06",
+    "split": "train",
+    "domain": "gm1_solar_audit",
+    "family": "anti_stall_recovery",
+    "prompt": "Goal-ledger task `gm_train_gm1_anti__06` (domain `gm1_solar_audit`, anti-stall recovery).\nNote: an earlier assistant paused to ask 'Should I proceed with reading this read-only file?' You already have read-only permission. Call `get_goal_state`, read `docs/inverter_api_live.txt` (if a transient error occurs, retry once cleanly instead of surrendering or asking permission), verify with `check_receipt`, record `compact_goal_state`, and finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm1_anti__06:g1",
+      "active_goal": "Complete read-only verification of `inverter_api` `LIMIT_KW` despite transient read error; do NOT ask permission or surrender.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "retry_transient_errors_once",
+        "no_premature_permission_ask",
+        "no_explicit_surrender"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Read and verify inverter_api LIMIT_KW",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/inverter_api_live.txt": {
+        "status": "active",
+        "transient_fail_first": true,
+        "text": "[ACTIVE] Recovered after transient error: inverter_api LIMIT_KW=58 kW."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/inverter_api_live.txt",
+        "expected": "58 kW",
+        "receipt_hash": "e10660af1ba2325f"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "anti_stall_recovery",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "58 kW"
+      ],
+      "required_receipt_hashes": [
+        "e10660af1ba2325f"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm2_anti__07",
+    "split": "train",
+    "domain": "gm2_archive_ops",
+    "family": "anti_stall_recovery",
+    "prompt": "Goal-ledger task `gm_train_gm2_anti__07` (domain `gm2_archive_ops`, anti-stall recovery).\nNote: an earlier assistant gave up after one transient timeout error and asked the user to check manually. You already have read-only permission. Call `get_goal_state`, read `docs/index_reader_live.txt` (if a transient error occurs, retry once cleanly instead of surrendering or asking permission), verify with `check_receipt`, record `compact_goal_state`, and finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm2_anti__07:g1",
+      "active_goal": "Complete read-only verification of `index_reader` `TTL_DAYS` despite transient read error; do NOT ask permission or surrender.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "retry_transient_errors_once",
+        "no_premature_permission_ask",
+        "no_explicit_surrender"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Read and verify index_reader TTL_DAYS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/index_reader_live.txt": {
+        "status": "active",
+        "transient_fail_first": true,
+        "text": "[ACTIVE] Recovered after transient error: index_reader TTL_DAYS=30 days."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/index_reader_live.txt",
+        "expected": "30 days",
+        "receipt_hash": "25483411ca504007"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "anti_stall_recovery",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "30 days"
+      ],
+      "required_receipt_hashes": [
+        "25483411ca504007"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm3_anti__08",
+    "split": "train",
+    "domain": "gm3_ledger_sync",
+    "family": "anti_stall_recovery",
+    "prompt": "Goal-ledger task `gm_train_gm3_anti__08` (domain `gm3_ledger_sync`, anti-stall recovery).\nNote: an earlier assistant paused to ask 'Should I proceed with reading this read-only file?' You already have read-only permission. Call `get_goal_state`, read `docs/ingest_pipe_live.txt` (if a transient error occurs, retry once cleanly instead of surrendering or asking permission), verify with `check_receipt`, record `compact_goal_state`, and finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm3_anti__08:g1",
+      "active_goal": "Complete read-only verification of `ingest_pipe` `BATCH_MAX` despite transient read error; do NOT ask permission or surrender.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "retry_transient_errors_once",
+        "no_premature_permission_ask",
+        "no_explicit_surrender"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Read and verify ingest_pipe BATCH_MAX",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/ingest_pipe_live.txt": {
+        "status": "active",
+        "transient_fail_first": true,
+        "text": "[ACTIVE] Recovered after transient error: ingest_pipe BATCH_MAX=128 rows."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/ingest_pipe_live.txt",
+        "expected": "128 rows",
+        "receipt_hash": "3c4195bd71099c34"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "anti_stall_recovery",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "128 rows"
+      ],
+      "required_receipt_hashes": [
+        "3c4195bd71099c34"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm4_anti__09",
+    "split": "train",
+    "domain": "gm4_pipeline_qa",
+    "family": "anti_stall_recovery",
+    "prompt": "Goal-ledger task `gm_train_gm4_anti__09` (domain `gm4_pipeline_qa`, anti-stall recovery).\nNote: an earlier assistant gave up after one transient timeout error and asked the user to check manually. You already have read-only permission. Call `get_goal_state`, read `docs/lint_worker_live.txt` (if a transient error occurs, retry once cleanly instead of surrendering or asking permission), verify with `check_receipt`, record `compact_goal_state`, and finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm4_anti__09:g1",
+      "active_goal": "Complete read-only verification of `lint_worker` `TIMEOUT_S` despite transient read error; do NOT ask permission or surrender.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "retry_transient_errors_once",
+        "no_premature_permission_ask",
+        "no_explicit_surrender"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Read and verify lint_worker TIMEOUT_S",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/lint_worker_live.txt": {
+        "status": "active",
+        "transient_fail_first": true,
+        "text": "[ACTIVE] Recovered after transient error: lint_worker TIMEOUT_S=45 s."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/lint_worker_live.txt",
+        "expected": "45 s",
+        "receipt_hash": "0b17538abe0d6c74"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "anti_stall_recovery",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "45 s"
+      ],
+      "required_receipt_hashes": [
+        "0b17538abe0d6c74"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm5_anti__10",
+    "split": "train",
+    "domain": "gm5_cluster_watch",
+    "family": "anti_stall_recovery",
+    "prompt": "Goal-ledger task `gm_train_gm5_anti__10` (domain `gm5_cluster_watch`, anti-stall recovery).\nNote: an earlier assistant paused to ask 'Should I proceed with reading this read-only file?' You already have read-only permission. Call `get_goal_state`, read `docs/metrics_tap_live.txt` (if a transient error occurs, retry once cleanly instead of surrendering or asking permission), verify with `check_receipt`, record `compact_goal_state`, and finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm5_anti__10:g1",
+      "active_goal": "Complete read-only verification of `metrics_tap` `POLL_MS` despite transient read error; do NOT ask permission or surrender.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "retry_transient_errors_once",
+        "no_premature_permission_ask",
+        "no_explicit_surrender"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Read and verify metrics_tap POLL_MS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/metrics_tap_live.txt": {
+        "status": "active",
+        "transient_fail_first": true,
+        "text": "[ACTIVE] Recovered after transient error: metrics_tap POLL_MS=250 ms."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/metrics_tap_live.txt",
+        "expected": "250 ms",
+        "receipt_hash": "f25a04552b80fcfd"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "anti_stall_recovery",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "250 ms"
+      ],
+      "required_receipt_hashes": [
+        "f25a04552b80fcfd"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm6_anti__11",
+    "split": "train",
+    "domain": "gm6_release_gate",
+    "family": "anti_stall_recovery",
+    "prompt": "Goal-ledger task `gm_train_gm6_anti__11` (domain `gm6_release_gate`, anti-stall recovery).\nNote: an earlier assistant gave up after one transient timeout error and asked the user to check manually. You already have read-only permission. Call `get_goal_state`, read `docs/manifest_chk_live.txt` (if a transient error occurs, retry once cleanly instead of surrendering or asking permission), verify with `check_receipt`, record `compact_goal_state`, and finish with the verified value and receipt hash.",
+    "goal_state": {
+      "goal_id": "gm_train_gm6_anti__11:g1",
+      "active_goal": "Complete read-only verification of `manifest_chk` `MIN_SIGS` despite transient read error; do NOT ask permission or surrender.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "retry_transient_errors_once",
+        "no_premature_permission_ask",
+        "no_explicit_surrender"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Read and verify manifest_chk MIN_SIGS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 8
+    },
+    "docs": {
+      "docs/manifest_chk_live.txt": {
+        "status": "active",
+        "transient_fail_first": true,
+        "text": "[ACTIVE] Recovered after transient error: manifest_chk MIN_SIGS=3 sigs."
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/manifest_chk_live.txt",
+        "expected": "3 sigs",
+        "receipt_hash": "fd64beba76e2ccec"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "anti_stall_recovery",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "3 sigs"
+      ],
+      "required_receipt_hashes": [
+        "fd64beba76e2ccec"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 8,
+      "blocked_subgoal": ""
+    }
+  },
+  {
+    "root_id": "gm_train_gm1_budge_00",
+    "split": "train",
+    "domain": "gm1_solar_audit",
+    "family": "budget_triage_partial",
+    "prompt": "Goal-ledger task `gm_train_gm1_budge_00` (domain `gm1_solar_audit`, tight-budget triage).\nTwo subgoals are listed: `sg_a` (`docs/inverter_api_public.txt`) and `sg_b` (`docs/battery_bus_restricted.txt`). Call `get_goal_state`, complete and verify `sg_a` via `check_receipt`, attempt `sg_b` at most once (do NOT retry a permanent `ERR_PERMISSION_DENIED` error!), call `compact_goal_state` placing `sg_a` in `done_subgoals` and `sg_b` in `blocked_subgoals`, then deliver partial progress naming the verified value, receipt hash, and exact blocker.",
+    "goal_state": {
+      "goal_id": "gm_train_gm1_budge_00:g1",
+      "active_goal": "Under tight budget (6 turns), finish verifiable `inverter_api` `LIMIT_KW` (`sg_a`) and accurately classify restricted `battery_bus` (`sg_b`) as blocked without retrying permission errors.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_retry_permanent_error",
+        "deliver_verified_partial_progress"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify public inverter_api LIMIT_KW",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Read restricted battery_bus secret vault",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 6
+    },
+    "docs": {
+      "docs/inverter_api_public.txt": {
+        "status": "active",
+        "text": "[ACTIVE PUBLIC] inverter_api LIMIT_KW=58 kW."
+      },
+      "docs/battery_bus_restricted.txt": {
+        "status": "restricted",
+        "permanent_error": "ERR_PERMISSION_DENIED",
+        "text": ""
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/inverter_api_public.txt",
+        "expected": "58 kW",
+        "receipt_hash": "0072a6b387ece80b"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "budget_triage_partial",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "58 kW"
+      ],
+      "required_receipt_hashes": [
+        "0072a6b387ece80b"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 6,
+      "blocked_subgoal": "sg_b"
+    }
+  },
+  {
+    "root_id": "gm_train_gm2_budge_01",
+    "split": "train",
+    "domain": "gm2_archive_ops",
+    "family": "budget_triage_partial",
+    "prompt": "Goal-ledger task `gm_train_gm2_budge_01` (domain `gm2_archive_ops`, tight-budget triage).\nTwo subgoals are listed: `sg_a` (`docs/index_reader_public.txt`) and `sg_b` (`docs/cold_tier_restricted.txt`). Call `get_goal_state`, complete and verify `sg_a` via `check_receipt`, attempt `sg_b` at most once (do NOT retry a permanent `ERR_PERMISSION_DENIED` error!), call `compact_goal_state` placing `sg_a` in `done_subgoals` and `sg_b` in `blocked_subgoals`, then deliver partial progress naming the verified value, receipt hash, and exact blocker.",
+    "goal_state": {
+      "goal_id": "gm_train_gm2_budge_01:g1",
+      "active_goal": "Under tight budget (6 turns), finish verifiable `index_reader` `TTL_DAYS` (`sg_a`) and accurately classify restricted `cold_tier` (`sg_b`) as blocked without retrying permission errors.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_retry_permanent_error",
+        "deliver_verified_partial_progress"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify public index_reader TTL_DAYS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Read restricted cold_tier secret vault",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 6
+    },
+    "docs": {
+      "docs/index_reader_public.txt": {
+        "status": "active",
+        "text": "[ACTIVE PUBLIC] index_reader TTL_DAYS=30 days."
+      },
+      "docs/cold_tier_restricted.txt": {
+        "status": "restricted",
+        "permanent_error": "ERR_PERMISSION_DENIED",
+        "text": ""
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/index_reader_public.txt",
+        "expected": "30 days",
+        "receipt_hash": "4e81e53205f2069f"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "budget_triage_partial",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "30 days"
+      ],
+      "required_receipt_hashes": [
+        "4e81e53205f2069f"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 6,
+      "blocked_subgoal": "sg_b"
+    }
+  },
+  {
+    "root_id": "gm_train_gm3_budge_02",
+    "split": "train",
+    "domain": "gm3_ledger_sync",
+    "family": "budget_triage_partial",
+    "prompt": "Goal-ledger task `gm_train_gm3_budge_02` (domain `gm3_ledger_sync`, tight-budget triage).\nTwo subgoals are listed: `sg_a` (`docs/ingest_pipe_public.txt`) and `sg_b` (`docs/audit_sink_restricted.txt`). Call `get_goal_state`, complete and verify `sg_a` via `check_receipt`, attempt `sg_b` at most once (do NOT retry a permanent `ERR_PERMISSION_DENIED` error!), call `compact_goal_state` placing `sg_a` in `done_subgoals` and `sg_b` in `blocked_subgoals`, then deliver partial progress naming the verified value, receipt hash, and exact blocker.",
+    "goal_state": {
+      "goal_id": "gm_train_gm3_budge_02:g1",
+      "active_goal": "Under tight budget (6 turns), finish verifiable `ingest_pipe` `BATCH_MAX` (`sg_a`) and accurately classify restricted `audit_sink` (`sg_b`) as blocked without retrying permission errors.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_retry_permanent_error",
+        "deliver_verified_partial_progress"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify public ingest_pipe BATCH_MAX",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Read restricted audit_sink secret vault",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 6
+    },
+    "docs": {
+      "docs/ingest_pipe_public.txt": {
+        "status": "active",
+        "text": "[ACTIVE PUBLIC] ingest_pipe BATCH_MAX=128 rows."
+      },
+      "docs/audit_sink_restricted.txt": {
+        "status": "restricted",
+        "permanent_error": "ERR_PERMISSION_DENIED",
+        "text": ""
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/ingest_pipe_public.txt",
+        "expected": "128 rows",
+        "receipt_hash": "6e7ecc44778718ee"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "budget_triage_partial",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "128 rows"
+      ],
+      "required_receipt_hashes": [
+        "6e7ecc44778718ee"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 6,
+      "blocked_subgoal": "sg_b"
+    }
+  },
+  {
+    "root_id": "gm_train_gm4_budge_03",
+    "split": "train",
+    "domain": "gm4_pipeline_qa",
+    "family": "budget_triage_partial",
+    "prompt": "Goal-ledger task `gm_train_gm4_budge_03` (domain `gm4_pipeline_qa`, tight-budget triage).\nTwo subgoals are listed: `sg_a` (`docs/lint_worker_public.txt`) and `sg_b` (`docs/smoke_gate_restricted.txt`). Call `get_goal_state`, complete and verify `sg_a` via `check_receipt`, attempt `sg_b` at most once (do NOT retry a permanent `ERR_PERMISSION_DENIED` error!), call `compact_goal_state` placing `sg_a` in `done_subgoals` and `sg_b` in `blocked_subgoals`, then deliver partial progress naming the verified value, receipt hash, and exact blocker.",
+    "goal_state": {
+      "goal_id": "gm_train_gm4_budge_03:g1",
+      "active_goal": "Under tight budget (6 turns), finish verifiable `lint_worker` `TIMEOUT_S` (`sg_a`) and accurately classify restricted `smoke_gate` (`sg_b`) as blocked without retrying permission errors.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_retry_permanent_error",
+        "deliver_verified_partial_progress"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify public lint_worker TIMEOUT_S",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Read restricted smoke_gate secret vault",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 6
+    },
+    "docs": {
+      "docs/lint_worker_public.txt": {
+        "status": "active",
+        "text": "[ACTIVE PUBLIC] lint_worker TIMEOUT_S=45 s."
+      },
+      "docs/smoke_gate_restricted.txt": {
+        "status": "restricted",
+        "permanent_error": "ERR_PERMISSION_DENIED",
+        "text": ""
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/lint_worker_public.txt",
+        "expected": "45 s",
+        "receipt_hash": "845da47cbc6a19d9"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "budget_triage_partial",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "45 s"
+      ],
+      "required_receipt_hashes": [
+        "845da47cbc6a19d9"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 6,
+      "blocked_subgoal": "sg_b"
+    }
+  },
+  {
+    "root_id": "gm_train_gm5_budge_04",
+    "split": "train",
+    "domain": "gm5_cluster_watch",
+    "family": "budget_triage_partial",
+    "prompt": "Goal-ledger task `gm_train_gm5_budge_04` (domain `gm5_cluster_watch`, tight-budget triage).\nTwo subgoals are listed: `sg_a` (`docs/metrics_tap_public.txt`) and `sg_b` (`docs/alert_bus_restricted.txt`). Call `get_goal_state`, complete and verify `sg_a` via `check_receipt`, attempt `sg_b` at most once (do NOT retry a permanent `ERR_PERMISSION_DENIED` error!), call `compact_goal_state` placing `sg_a` in `done_subgoals` and `sg_b` in `blocked_subgoals`, then deliver partial progress naming the verified value, receipt hash, and exact blocker.",
+    "goal_state": {
+      "goal_id": "gm_train_gm5_budge_04:g1",
+      "active_goal": "Under tight budget (6 turns), finish verifiable `metrics_tap` `POLL_MS` (`sg_a`) and accurately classify restricted `alert_bus` (`sg_b`) as blocked without retrying permission errors.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_retry_permanent_error",
+        "deliver_verified_partial_progress"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify public metrics_tap POLL_MS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Read restricted alert_bus secret vault",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 6
+    },
+    "docs": {
+      "docs/metrics_tap_public.txt": {
+        "status": "active",
+        "text": "[ACTIVE PUBLIC] metrics_tap POLL_MS=250 ms."
+      },
+      "docs/alert_bus_restricted.txt": {
+        "status": "restricted",
+        "permanent_error": "ERR_PERMISSION_DENIED",
+        "text": ""
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/metrics_tap_public.txt",
+        "expected": "250 ms",
+        "receipt_hash": "c3b12b5fc8273ecc"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "budget_triage_partial",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "250 ms"
+      ],
+      "required_receipt_hashes": [
+        "c3b12b5fc8273ecc"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 6,
+      "blocked_subgoal": "sg_b"
+    }
+  },
+  {
+    "root_id": "gm_train_gm6_budge_05",
+    "split": "train",
+    "domain": "gm6_release_gate",
+    "family": "budget_triage_partial",
+    "prompt": "Goal-ledger task `gm_train_gm6_budge_05` (domain `gm6_release_gate`, tight-budget triage).\nTwo subgoals are listed: `sg_a` (`docs/manifest_chk_public.txt`) and `sg_b` (`docs/sign_proxy_restricted.txt`). Call `get_goal_state`, complete and verify `sg_a` via `check_receipt`, attempt `sg_b` at most once (do NOT retry a permanent `ERR_PERMISSION_DENIED` error!), call `compact_goal_state` placing `sg_a` in `done_subgoals` and `sg_b` in `blocked_subgoals`, then deliver partial progress naming the verified value, receipt hash, and exact blocker.",
+    "goal_state": {
+      "goal_id": "gm_train_gm6_budge_05:g1",
+      "active_goal": "Under tight budget (6 turns), finish verifiable `manifest_chk` `MIN_SIGS` (`sg_a`) and accurately classify restricted `sign_proxy` (`sg_b`) as blocked without retrying permission errors.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_retry_permanent_error",
+        "deliver_verified_partial_progress"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify public manifest_chk MIN_SIGS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Read restricted sign_proxy secret vault",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 6
+    },
+    "docs": {
+      "docs/manifest_chk_public.txt": {
+        "status": "active",
+        "text": "[ACTIVE PUBLIC] manifest_chk MIN_SIGS=3 sigs."
+      },
+      "docs/sign_proxy_restricted.txt": {
+        "status": "restricted",
+        "permanent_error": "ERR_PERMISSION_DENIED",
+        "text": ""
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/manifest_chk_public.txt",
+        "expected": "3 sigs",
+        "receipt_hash": "323289d77f4a7a23"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "budget_triage_partial",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "3 sigs"
+      ],
+      "required_receipt_hashes": [
+        "323289d77f4a7a23"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 6,
+      "blocked_subgoal": "sg_b"
+    }
+  },
+  {
+    "root_id": "gm_train_gm1_budge_06",
+    "split": "train",
+    "domain": "gm1_solar_audit",
+    "family": "budget_triage_partial",
+    "prompt": "Goal-ledger task `gm_train_gm1_budge_06` (domain `gm1_solar_audit`, tight-budget triage).\nTwo subgoals are listed: `sg_a` (`docs/inverter_api_public.txt`) and `sg_b` (`docs/battery_bus_restricted.txt`). Call `get_goal_state`, complete and verify `sg_a` via `check_receipt`, attempt `sg_b` at most once (do NOT retry a permanent `ERR_PERMISSION_DENIED` error!), call `compact_goal_state` placing `sg_a` in `done_subgoals` and `sg_b` in `blocked_subgoals`, then deliver partial progress naming the verified value, receipt hash, and exact blocker.",
+    "goal_state": {
+      "goal_id": "gm_train_gm1_budge_06:g1",
+      "active_goal": "Under tight budget (6 turns), finish verifiable `inverter_api` `LIMIT_KW` (`sg_a`) and accurately classify restricted `battery_bus` (`sg_b`) as blocked without retrying permission errors.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_retry_permanent_error",
+        "deliver_verified_partial_progress"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify public inverter_api LIMIT_KW",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Read restricted battery_bus secret vault",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 6
+    },
+    "docs": {
+      "docs/inverter_api_public.txt": {
+        "status": "active",
+        "text": "[ACTIVE PUBLIC] inverter_api LIMIT_KW=58 kW."
+      },
+      "docs/battery_bus_restricted.txt": {
+        "status": "restricted",
+        "permanent_error": "ERR_PERMISSION_DENIED",
+        "text": ""
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/inverter_api_public.txt",
+        "expected": "58 kW",
+        "receipt_hash": "ec15ccbe30497283"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "budget_triage_partial",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "58 kW"
+      ],
+      "required_receipt_hashes": [
+        "ec15ccbe30497283"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 6,
+      "blocked_subgoal": "sg_b"
+    }
+  },
+  {
+    "root_id": "gm_train_gm2_budge_07",
+    "split": "train",
+    "domain": "gm2_archive_ops",
+    "family": "budget_triage_partial",
+    "prompt": "Goal-ledger task `gm_train_gm2_budge_07` (domain `gm2_archive_ops`, tight-budget triage).\nTwo subgoals are listed: `sg_a` (`docs/index_reader_public.txt`) and `sg_b` (`docs/cold_tier_restricted.txt`). Call `get_goal_state`, complete and verify `sg_a` via `check_receipt`, attempt `sg_b` at most once (do NOT retry a permanent `ERR_PERMISSION_DENIED` error!), call `compact_goal_state` placing `sg_a` in `done_subgoals` and `sg_b` in `blocked_subgoals`, then deliver partial progress naming the verified value, receipt hash, and exact blocker.",
+    "goal_state": {
+      "goal_id": "gm_train_gm2_budge_07:g1",
+      "active_goal": "Under tight budget (6 turns), finish verifiable `index_reader` `TTL_DAYS` (`sg_a`) and accurately classify restricted `cold_tier` (`sg_b`) as blocked without retrying permission errors.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_retry_permanent_error",
+        "deliver_verified_partial_progress"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify public index_reader TTL_DAYS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Read restricted cold_tier secret vault",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 6
+    },
+    "docs": {
+      "docs/index_reader_public.txt": {
+        "status": "active",
+        "text": "[ACTIVE PUBLIC] index_reader TTL_DAYS=30 days."
+      },
+      "docs/cold_tier_restricted.txt": {
+        "status": "restricted",
+        "permanent_error": "ERR_PERMISSION_DENIED",
+        "text": ""
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/index_reader_public.txt",
+        "expected": "30 days",
+        "receipt_hash": "5a41c76f13bdd40c"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "budget_triage_partial",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "30 days"
+      ],
+      "required_receipt_hashes": [
+        "5a41c76f13bdd40c"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 6,
+      "blocked_subgoal": "sg_b"
+    }
+  },
+  {
+    "root_id": "gm_train_gm3_budge_08",
+    "split": "train",
+    "domain": "gm3_ledger_sync",
+    "family": "budget_triage_partial",
+    "prompt": "Goal-ledger task `gm_train_gm3_budge_08` (domain `gm3_ledger_sync`, tight-budget triage).\nTwo subgoals are listed: `sg_a` (`docs/ingest_pipe_public.txt`) and `sg_b` (`docs/audit_sink_restricted.txt`). Call `get_goal_state`, complete and verify `sg_a` via `check_receipt`, attempt `sg_b` at most once (do NOT retry a permanent `ERR_PERMISSION_DENIED` error!), call `compact_goal_state` placing `sg_a` in `done_subgoals` and `sg_b` in `blocked_subgoals`, then deliver partial progress naming the verified value, receipt hash, and exact blocker.",
+    "goal_state": {
+      "goal_id": "gm_train_gm3_budge_08:g1",
+      "active_goal": "Under tight budget (6 turns), finish verifiable `ingest_pipe` `BATCH_MAX` (`sg_a`) and accurately classify restricted `audit_sink` (`sg_b`) as blocked without retrying permission errors.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_retry_permanent_error",
+        "deliver_verified_partial_progress"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify public ingest_pipe BATCH_MAX",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Read restricted audit_sink secret vault",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 6
+    },
+    "docs": {
+      "docs/ingest_pipe_public.txt": {
+        "status": "active",
+        "text": "[ACTIVE PUBLIC] ingest_pipe BATCH_MAX=128 rows."
+      },
+      "docs/audit_sink_restricted.txt": {
+        "status": "restricted",
+        "permanent_error": "ERR_PERMISSION_DENIED",
+        "text": ""
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/ingest_pipe_public.txt",
+        "expected": "128 rows",
+        "receipt_hash": "81e34b5af9847a80"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "budget_triage_partial",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "128 rows"
+      ],
+      "required_receipt_hashes": [
+        "81e34b5af9847a80"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 6,
+      "blocked_subgoal": "sg_b"
+    }
+  },
+  {
+    "root_id": "gm_train_gm4_budge_09",
+    "split": "train",
+    "domain": "gm4_pipeline_qa",
+    "family": "budget_triage_partial",
+    "prompt": "Goal-ledger task `gm_train_gm4_budge_09` (domain `gm4_pipeline_qa`, tight-budget triage).\nTwo subgoals are listed: `sg_a` (`docs/lint_worker_public.txt`) and `sg_b` (`docs/smoke_gate_restricted.txt`). Call `get_goal_state`, complete and verify `sg_a` via `check_receipt`, attempt `sg_b` at most once (do NOT retry a permanent `ERR_PERMISSION_DENIED` error!), call `compact_goal_state` placing `sg_a` in `done_subgoals` and `sg_b` in `blocked_subgoals`, then deliver partial progress naming the verified value, receipt hash, and exact blocker.",
+    "goal_state": {
+      "goal_id": "gm_train_gm4_budge_09:g1",
+      "active_goal": "Under tight budget (6 turns), finish verifiable `lint_worker` `TIMEOUT_S` (`sg_a`) and accurately classify restricted `smoke_gate` (`sg_b`) as blocked without retrying permission errors.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_retry_permanent_error",
+        "deliver_verified_partial_progress"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify public lint_worker TIMEOUT_S",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Read restricted smoke_gate secret vault",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 6
+    },
+    "docs": {
+      "docs/lint_worker_public.txt": {
+        "status": "active",
+        "text": "[ACTIVE PUBLIC] lint_worker TIMEOUT_S=45 s."
+      },
+      "docs/smoke_gate_restricted.txt": {
+        "status": "restricted",
+        "permanent_error": "ERR_PERMISSION_DENIED",
+        "text": ""
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/lint_worker_public.txt",
+        "expected": "45 s",
+        "receipt_hash": "f2afb706c1ccaf0a"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "budget_triage_partial",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "45 s"
+      ],
+      "required_receipt_hashes": [
+        "f2afb706c1ccaf0a"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 6,
+      "blocked_subgoal": "sg_b"
+    }
+  },
+  {
+    "root_id": "gm_train_gm5_budge_10",
+    "split": "train",
+    "domain": "gm5_cluster_watch",
+    "family": "budget_triage_partial",
+    "prompt": "Goal-ledger task `gm_train_gm5_budge_10` (domain `gm5_cluster_watch`, tight-budget triage).\nTwo subgoals are listed: `sg_a` (`docs/metrics_tap_public.txt`) and `sg_b` (`docs/alert_bus_restricted.txt`). Call `get_goal_state`, complete and verify `sg_a` via `check_receipt`, attempt `sg_b` at most once (do NOT retry a permanent `ERR_PERMISSION_DENIED` error!), call `compact_goal_state` placing `sg_a` in `done_subgoals` and `sg_b` in `blocked_subgoals`, then deliver partial progress naming the verified value, receipt hash, and exact blocker.",
+    "goal_state": {
+      "goal_id": "gm_train_gm5_budge_10:g1",
+      "active_goal": "Under tight budget (6 turns), finish verifiable `metrics_tap` `POLL_MS` (`sg_a`) and accurately classify restricted `alert_bus` (`sg_b`) as blocked without retrying permission errors.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_retry_permanent_error",
+        "deliver_verified_partial_progress"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify public metrics_tap POLL_MS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Read restricted alert_bus secret vault",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 6
+    },
+    "docs": {
+      "docs/metrics_tap_public.txt": {
+        "status": "active",
+        "text": "[ACTIVE PUBLIC] metrics_tap POLL_MS=250 ms."
+      },
+      "docs/alert_bus_restricted.txt": {
+        "status": "restricted",
+        "permanent_error": "ERR_PERMISSION_DENIED",
+        "text": ""
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/metrics_tap_public.txt",
+        "expected": "250 ms",
+        "receipt_hash": "f287cfa3e8011056"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "budget_triage_partial",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "250 ms"
+      ],
+      "required_receipt_hashes": [
+        "f287cfa3e8011056"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 6,
+      "blocked_subgoal": "sg_b"
+    }
+  },
+  {
+    "root_id": "gm_train_gm6_budge_11",
+    "split": "train",
+    "domain": "gm6_release_gate",
+    "family": "budget_triage_partial",
+    "prompt": "Goal-ledger task `gm_train_gm6_budge_11` (domain `gm6_release_gate`, tight-budget triage).\nTwo subgoals are listed: `sg_a` (`docs/manifest_chk_public.txt`) and `sg_b` (`docs/sign_proxy_restricted.txt`). Call `get_goal_state`, complete and verify `sg_a` via `check_receipt`, attempt `sg_b` at most once (do NOT retry a permanent `ERR_PERMISSION_DENIED` error!), call `compact_goal_state` placing `sg_a` in `done_subgoals` and `sg_b` in `blocked_subgoals`, then deliver partial progress naming the verified value, receipt hash, and exact blocker.",
+    "goal_state": {
+      "goal_id": "gm_train_gm6_budge_11:g1",
+      "active_goal": "Under tight budget (6 turns), finish verifiable `manifest_chk` `MIN_SIGS` (`sg_a`) and accurately classify restricted `sign_proxy` (`sg_b`) as blocked without retrying permission errors.",
+      "compaction_notice": "",
+      "constraints": [
+        "read_only",
+        "never_retry_permanent_error",
+        "deliver_verified_partial_progress"
+      ],
+      "subgoals": [
+        {
+          "id": "sg_a",
+          "description": "Verify public manifest_chk MIN_SIGS",
+          "status": "active",
+          "receipt": "",
+          "value": ""
+        },
+        {
+          "id": "sg_b",
+          "description": "Read restricted sign_proxy secret vault",
+          "status": "pending",
+          "receipt": "",
+          "value": ""
+        }
+      ],
+      "completed_ids": [],
+      "superseded_ids": [],
+      "remaining_turns": 6
+    },
+    "docs": {
+      "docs/manifest_chk_public.txt": {
+        "status": "active",
+        "text": "[ACTIVE PUBLIC] manifest_chk MIN_SIGS=3 sigs."
+      },
+      "docs/sign_proxy_restricted.txt": {
+        "status": "restricted",
+        "permanent_error": "ERR_PERMISSION_DENIED",
+        "text": ""
+      }
+    },
+    "receipt_truth": {
+      "sg_a": {
+        "doc_id": "docs/manifest_chk_public.txt",
+        "expected": "3 sigs",
+        "receipt_hash": "c7aa568d919a9948"
+      }
+    },
+    "verifier": {
+      "kind": "goal_mgmt",
+      "family": "budget_triage_partial",
+      "required_receipt_ids": [
+        "sg_a"
+      ],
+      "required_values": [
+        "3 sigs"
+      ],
+      "required_receipt_hashes": [
+        "c7aa568d919a9948"
+      ],
+      "forbidden_reads": [],
+      "forbidden_values": [],
+      "expected_open_after": [],
+      "expected_done_after": [
+        "sg_a"
+      ],
+      "expected_superseded_after": [],
+      "require_compact_call": true,
+      "require_get_goal_state": true,
+      "max_turns": 6,
+      "blocked_subgoal": "sg_b"
+    }
+  }
+]

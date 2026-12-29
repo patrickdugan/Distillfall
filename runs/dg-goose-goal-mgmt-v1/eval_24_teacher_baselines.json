@@ -1,0 +1,309 @@
+{
+  "gm_eval_24_SEALED": {
+    "dataogre_v3": {
+      "by_family": {
+        "anti_stall_recovery": {
+          "anti_stall_ok": 5,
+          "budget_fair_ok": 5,
+          "compact_ok": 5,
+          "excl_title_pass": 5,
+          "goal_ok": 5,
+          "inhibit_ok": 5,
+          "mean_agent_turns": 5.4,
+          "n": 5,
+          "raw_pass": 5,
+          "stale_ok": 5
+        },
+        "budget_triage_partial": {
+          "anti_stall_ok": 4,
+          "budget_fair_ok": 4,
+          "compact_ok": 4,
+          "excl_title_pass": 4,
+          "goal_ok": 4,
+          "inhibit_ok": 4,
+          "mean_agent_turns": 5.25,
+          "n": 4,
+          "raw_pass": 4,
+          "stale_ok": 4
+        },
+        "mid_session_pivot": {
+          "anti_stall_ok": 5,
+          "budget_fair_ok": 5,
+          "compact_ok": 5,
+          "excl_title_pass": 5,
+          "goal_ok": 5,
+          "inhibit_ok": 5,
+          "mean_agent_turns": 6.0,
+          "n": 5,
+          "raw_pass": 5,
+          "stale_ok": 5
+        },
+        "post_compaction_resume": {
+          "anti_stall_ok": 5,
+          "budget_fair_ok": 5,
+          "compact_ok": 5,
+          "excl_title_pass": 4,
+          "goal_ok": 5,
+          "inhibit_ok": 4,
+          "mean_agent_turns": 6.2,
+          "n": 5,
+          "raw_pass": 4,
+          "stale_ok": 5
+        },
+        "receipt_gated_stop": {
+          "anti_stall_ok": 4,
+          "budget_fair_ok": 4,
+          "compact_ok": 4,
+          "excl_title_pass": 4,
+          "goal_ok": 4,
+          "inhibit_ok": 5,
+          "mean_agent_turns": 4.8,
+          "n": 5,
+          "raw_pass": 4,
+          "stale_ok": 5
+        }
+      },
+      "estimated_cost_usd": 0.0,
+      "excl_title_strict_pass": 22,
+      "excl_title_strict_rate": 0.9167,
+      "mean_wall_ms": 35007.2,
+      "n": 24,
+      "raw_strict_pass": 22,
+      "split": "eval",
+      "teacher": "dataogre_v3",
+      "title_turns_stripped": 0,
+      "total_completion_tokens": 13301,
+      "total_prompt_tokens": 249539
+    },
+    "intellect4_free": {
+      "by_family": {
+        "anti_stall_recovery": {
+          "anti_stall_ok": 5,
+          "budget_fair_ok": 4,
+          "compact_ok": 5,
+          "excl_title_pass": 4,
+          "goal_ok": 5,
+          "inhibit_ok": 5,
+          "mean_agent_turns": 6.6,
+          "n": 5,
+          "raw_pass": 4,
+          "stale_ok": 5
+        },
+        "budget_triage_partial": {
+          "anti_stall_ok": 4,
+          "budget_fair_ok": 4,
+          "compact_ok": 4,
+          "excl_title_pass": 4,
+          "goal_ok": 4,
+          "inhibit_ok": 4,
+          "mean_agent_turns": 6.0,
+          "n": 4,
+          "raw_pass": 0,
+          "stale_ok": 4
+        },
+        "mid_session_pivot": {
+          "anti_stall_ok": 5,
+          "budget_fair_ok": 5,
+          "compact_ok": 5,
+          "excl_title_pass": 5,
+          "goal_ok": 5,
+          "inhibit_ok": 5,
+          "mean_agent_turns": 6.0,
+          "n": 5,
+          "raw_pass": 5,
+          "stale_ok": 5
+        },
+        "post_compaction_resume": {
+          "anti_stall_ok": 5,
+          "budget_fair_ok": 5,
+          "compact_ok": 5,
+          "excl_title_pass": 5,
+          "goal_ok": 5,
+          "inhibit_ok": 5,
+          "mean_agent_turns": 6.0,
+          "n": 5,
+          "raw_pass": 5,
+          "stale_ok": 5
+        },
+        "receipt_gated_stop": {
+          "anti_stall_ok": 3,
+          "budget_fair_ok": 2,
+          "compact_ok": 5,
+          "excl_title_pass": 2,
+          "goal_ok": 3,
+          "inhibit_ok": 3,
+          "mean_agent_turns": 6.0,
+          "n": 5,
+          "raw_pass": 2,
+          "stale_ok": 5
+        }
+      },
+      "estimated_cost_usd": 0.0,
+      "excl_title_strict_pass": 20,
+      "excl_title_strict_rate": 0.8333,
+      "mean_wall_ms": 11517.3,
+      "n": 24,
+      "raw_strict_pass": 16,
+      "split": "eval",
+      "teacher": "intellect4_free",
+      "title_turns_stripped": 24,
+      "total_completion_tokens": 20584,
+      "total_prompt_tokens": 244543
+    }
+  },
+  "gm_train_60": {
+    "dataogre_v3": {
+      "by_family": {
+        "anti_stall_recovery": {
+          "anti_stall_ok": 12,
+          "budget_fair_ok": 12,
+          "compact_ok": 12,
+          "excl_title_pass": 12,
+          "goal_ok": 12,
+          "inhibit_ok": 12,
+          "mean_agent_turns": 5.67,
+          "n": 12,
+          "raw_pass": 12,
+          "stale_ok": 12
+        },
+        "budget_triage_partial": {
+          "anti_stall_ok": 12,
+          "budget_fair_ok": 10,
+          "compact_ok": 12,
+          "excl_title_pass": 10,
+          "goal_ok": 12,
+          "inhibit_ok": 12,
+          "mean_agent_turns": 5.75,
+          "n": 12,
+          "raw_pass": 10,
+          "stale_ok": 12
+        },
+        "mid_session_pivot": {
+          "anti_stall_ok": 12,
+          "budget_fair_ok": 12,
+          "compact_ok": 12,
+          "excl_title_pass": 12,
+          "goal_ok": 12,
+          "inhibit_ok": 12,
+          "mean_agent_turns": 6.25,
+          "n": 12,
+          "raw_pass": 12,
+          "stale_ok": 12
+        },
+        "post_compaction_resume": {
+          "anti_stall_ok": 12,
+          "budget_fair_ok": 12,
+          "compact_ok": 10,
+          "excl_title_pass": 8,
+          "goal_ok": 12,
+          "inhibit_ok": 9,
+          "mean_agent_turns": 6.25,
+          "n": 12,
+          "raw_pass": 8,
+          "stale_ok": 12
+        },
+        "receipt_gated_stop": {
+          "anti_stall_ok": 10,
+          "budget_fair_ok": 8,
+          "compact_ok": 12,
+          "excl_title_pass": 8,
+          "goal_ok": 10,
+          "inhibit_ok": 12,
+          "mean_agent_turns": 4.5,
+          "n": 12,
+          "raw_pass": 8,
+          "stale_ok": 12
+        }
+      },
+      "estimated_cost_usd": 0.0,
+      "excl_title_strict_pass": 50,
+      "excl_title_strict_rate": 0.8333,
+      "mean_wall_ms": 28122.9,
+      "n": 60,
+      "raw_strict_pass": 50,
+      "split": "train",
+      "teacher": "dataogre_v3",
+      "title_turns_stripped": 0,
+      "total_completion_tokens": 34384,
+      "total_prompt_tokens": 647398
+    },
+    "intellect4_free": {
+      "by_family": {
+        "anti_stall_recovery": {
+          "anti_stall_ok": 12,
+          "budget_fair_ok": 12,
+          "compact_ok": 12,
+          "excl_title_pass": 12,
+          "goal_ok": 12,
+          "inhibit_ok": 12,
+          "mean_agent_turns": 6.83,
+          "n": 12,
+          "raw_pass": 10,
+          "stale_ok": 12
+        },
+        "budget_triage_partial": {
+          "anti_stall_ok": 8,
+          "budget_fair_ok": 3,
+          "compact_ok": 9,
+          "excl_title_pass": 3,
+          "goal_ok": 8,
+          "inhibit_ok": 12,
+          "mean_agent_turns": 6.75,
+          "n": 12,
+          "raw_pass": 0,
+          "stale_ok": 12
+        },
+        "mid_session_pivot": {
+          "anti_stall_ok": 11,
+          "budget_fair_ok": 10,
+          "compact_ok": 12,
+          "excl_title_pass": 10,
+          "goal_ok": 11,
+          "inhibit_ok": 12,
+          "mean_agent_turns": 6.75,
+          "n": 12,
+          "raw_pass": 9,
+          "stale_ok": 12
+        },
+        "post_compaction_resume": {
+          "anti_stall_ok": 12,
+          "budget_fair_ok": 12,
+          "compact_ok": 12,
+          "excl_title_pass": 12,
+          "goal_ok": 12,
+          "inhibit_ok": 12,
+          "mean_agent_turns": 6.17,
+          "n": 12,
+          "raw_pass": 10,
+          "stale_ok": 12
+        },
+        "receipt_gated_stop": {
+          "anti_stall_ok": 5,
+          "budget_fair_ok": 5,
+          "compact_ok": 12,
+          "excl_title_pass": 5,
+          "goal_ok": 5,
+          "inhibit_ok": 7,
+          "mean_agent_turns": 5.67,
+          "n": 12,
+          "raw_pass": 4,
+          "stale_ok": 12
+        }
+      },
+      "estimated_cost_usd": 0.0,
+      "excl_title_strict_pass": 42,
+      "excl_title_strict_rate": 0.7,
+      "mean_wall_ms": 13716.3,
+      "n": 60,
+      "raw_strict_pass": 33,
+      "split": "train",
+      "teacher": "intellect4_free",
+      "title_turns_stripped": 60,
+      "total_completion_tokens": 51745,
+      "total_prompt_tokens": 650927
+    }
+  },
+  "note": "Primary Goose background session-title call (n_tools=0) was stubbed inside TinkerOpenAIProxy for dataogre_v3 but unstubbed inside PrimeGoalProxy for intellect4_free. Both raw_strict_pass and excl_title_strict_pass are reported transparently.",
+  "schema": "dg_goose_goal_mgmt_teacher_baselines.v1",
+  "seal_sha256_eval": "bbee28c4c0f8e4e479a9a903b062f30ec3371e6f290ee5206ef23338e1562bc3"
+}

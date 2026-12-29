@@ -1,0 +1,65 @@
+{
+  "artifacts": {
+    "dg_goose_goal_mgmt_v1_aleph.jsonl": {
+      "bytes": 2024016,
+      "sha256": "ee20f588398c6517b68afb4fc378f14a867a3de83f181a4994e38270713e87a0"
+    },
+    "dg_goose_goal_mgmt_v1_aleph.jsonl.gz": {
+      "bytes": 91559,
+      "sha256": "ee8e466ca100087ec2623d591f0d25742211c93b002460a03562a65c2361427a"
+    },
+    "dg_goose_goal_mgmt_v1_chat.jsonl": {
+      "bytes": 888650,
+      "sha256": "54f132eb5810b8fa4271053a3347d9b72670f9e77b64e85386f58d898585d6ea"
+    },
+    "dg_goose_goal_mgmt_v1_chat.jsonl.gz": {
+      "bytes": 53700,
+      "sha256": "c84feb88d34ed14a68075a4b067e69a106aac52f40231994352dbec6f0e7e501"
+    }
+  },
+  "by_family": {
+    "anti_stall_recovery": {
+      "rows": 24,
+      "sup_tokens": 10201
+    },
+    "budget_triage_partial": {
+      "rows": 13,
+      "sup_tokens": 5623
+    },
+    "mid_session_pivot": {
+      "rows": 22,
+      "sup_tokens": 16542
+    },
+    "post_compaction_resume": {
+      "rows": 20,
+      "sup_tokens": 9538
+    },
+    "receipt_gated_stop": {
+      "rows": 13,
+      "sup_tokens": 3854
+    }
+  },
+  "by_teacher": {
+    "dataogre_v3": {
+      "rows": 50,
+      "sup_tokens": 21045
+    },
+    "intellect4_free": {
+      "rows": 42,
+      "sup_tokens": 24713
+    }
+  },
+  "created_utc": "2026-12-29T06:25:42.557439+00:00",
+  "leak_overlap_count": 0,
+  "rejections": {
+    "failed_verifier:dataogre_v3": 10,
+    "failed_verifier:intellect4_free": 18,
+    "sealed_or_non_train_excluded": 48
+  },
+  "schema": "dg_goose_goal_mgmt_pack.v1",
+  "tokenizer_label": "silico_s1_500m_rem_final_step11344_npu",
+  "total_rows": 92,
+  "total_supervised_tokens": 45758,
+  "total_tokens": 137779,
+  "unique_train_roots": 56
+}

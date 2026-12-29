@@ -1,0 +1,45 @@
+{
+  "eval_count": 24,
+  "eval_domains": [
+    "gm7_telemetry_bus",
+    "gm8_dock_manifest"
+  ],
+  "eval_root_ids": [
+    "gm_eval_gm7_anti__00",
+    "gm_eval_gm7_anti__02",
+    "gm_eval_gm7_anti__04",
+    "gm_eval_gm7_budge_00",
+    "gm_eval_gm7_budge_02",
+    "gm_eval_gm7_mid_s_00",
+    "gm_eval_gm7_mid_s_02",
+    "gm_eval_gm7_mid_s_04",
+    "gm_eval_gm7_post__00",
+    "gm_eval_gm7_post__02",
+    "gm_eval_gm7_post__04",
+    "gm_eval_gm7_recei_00",
+    "gm_eval_gm7_recei_02",
+    "gm_eval_gm7_recei_04",
+    "gm_eval_gm8_anti__01",
+    "gm_eval_gm8_anti__03",
+    "gm_eval_gm8_budge_01",
+    "gm_eval_gm8_budge_03",
+    "gm_eval_gm8_mid_s_01",
+    "gm_eval_gm8_mid_s_03",
+    "gm_eval_gm8_post__01",
+    "gm_eval_gm8_post__03",
+    "gm_eval_gm8_recei_01",
+    "gm_eval_gm8_recei_03"
+  ],
+  "eval_sha256": "bbee28c4c0f8e4e479a9a903b062f30ec3371e6f290ee5206ef23338e1562bc3",
+  "schema": "dg_goose_goal_mgmt_seal.v1",
+  "train_count": 60,
+  "train_domains": [
+    "gm1_solar_audit",
+    "gm2_archive_ops",
+    "gm3_ledger_sync",
+    "gm4_pipeline_qa",
+    "gm5_cluster_watch",
+    "gm6_release_gate"
+  ],
+  "train_sha256": "f4103e47b284995fd3a16be833a2ece147e24cbe66acb8dab82323abfb808342"
+}

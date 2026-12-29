@@ -1,0 +1,36 @@
+{
+  "dataset_url": "https://huggingface.co/datasets/AlephFunk/dg-goose-goal-mgmt-v1/tree/c7e44877ccc46e856ce755f2455b158b019349a8",
+  "files": [
+    {
+      "bytes": 2024016,
+      "filename": "dg_goose_goal_mgmt_v1_aleph.jsonl",
+      "sha256": "ee20f588398c6517b68afb4fc378f14a867a3de83f181a4994e38270713e87a0",
+      "uri": "https://huggingface.co/datasets/AlephFunk/dg-goose-goal-mgmt-v1/resolve/c7e44877ccc46e856ce755f2455b158b019349a8/dg_goose_goal_mgmt_v1_aleph.jsonl"
+    },
+    {
+      "bytes": 91559,
+      "filename": "dg_goose_goal_mgmt_v1_aleph.jsonl.gz",
+      "sha256": "ee8e466ca100087ec2623d591f0d25742211c93b002460a03562a65c2361427a",
+      "uri": "https://huggingface.co/datasets/AlephFunk/dg-goose-goal-mgmt-v1/resolve/c7e44877ccc46e856ce755f2455b158b019349a8/dg_goose_goal_mgmt_v1_aleph.jsonl.gz"
+    },
+    {
+      "bytes": 888650,
+      "filename": "dg_goose_goal_mgmt_v1_chat.jsonl",
+      "sha256": "54f132eb5810b8fa4271053a3347d9b72670f9e77b64e85386f58d898585d6ea",
+      "uri": "https://huggingface.co/datasets/AlephFunk/dg-goose-goal-mgmt-v1/resolve/c7e44877ccc46e856ce755f2455b158b019349a8/dg_goose_goal_mgmt_v1_chat.jsonl"
+    },
+    {
+      "bytes": 53700,
+      "filename": "dg_goose_goal_mgmt_v1_chat.jsonl.gz",
+      "sha256": "c84feb88d34ed14a68075a4b067e69a106aac52f40231994352dbec6f0e7e501",
+      "uri": "https://huggingface.co/datasets/AlephFunk/dg-goose-goal-mgmt-v1/resolve/c7e44877ccc46e856ce755f2455b158b019349a8/dg_goose_goal_mgmt_v1_chat.jsonl.gz"
+    }
+  ],
+  "private": true,
+  "repo_id": "AlephFunk/dg-goose-goal-mgmt-v1",
+  "repo_type": "dataset",
+  "revision": "c7e44877ccc46e856ce755f2455b158b019349a8",
+  "schema": "dg_goose_goal_mgmt_hf_manifest.v1",
+  "total_rows": 92,
+  "total_supervised_tokens": 45758
+}
