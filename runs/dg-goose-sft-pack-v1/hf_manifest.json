@@ -1,0 +1,36 @@
+{
+  "dataset_url": "https://huggingface.co/datasets/AlephFunk/dg-goose-sft-pack-v1/tree/8951a15c57ac666597991baf33523dfe109a0015",
+  "files": [
+    {
+      "bytes": 57842236,
+      "filename": "dg_goose_sft_pack_v1_aleph.jsonl",
+      "sha256": "0fc2d57960ad484e920465da5bd7cab362df4c6f48a83d064c445c3c29d438f5",
+      "uri": "https://huggingface.co/datasets/AlephFunk/dg-goose-sft-pack-v1/resolve/8951a15c57ac666597991baf33523dfe109a0015/dg_goose_sft_pack_v1_aleph.jsonl"
+    },
+    {
+      "bytes": 4082986,
+      "filename": "dg_goose_sft_pack_v1_aleph.jsonl.gz",
+      "sha256": "1a0c9985a7ebef49dfef9ba6ca48624326e3c378d6fe394eeead2be01cc004b3",
+      "uri": "https://huggingface.co/datasets/AlephFunk/dg-goose-sft-pack-v1/resolve/8951a15c57ac666597991baf33523dfe109a0015/dg_goose_sft_pack_v1_aleph.jsonl.gz"
+    },
+    {
+      "bytes": 26980948,
+      "filename": "dg_goose_sft_pack_v1_chat.jsonl",
+      "sha256": "299c0ff67bd1b7dc5fdc1ebe5914362fcff63b65aa2af2082722e9113576935c",
+      "uri": "https://huggingface.co/datasets/AlephFunk/dg-goose-sft-pack-v1/resolve/8951a15c57ac666597991baf33523dfe109a0015/dg_goose_sft_pack_v1_chat.jsonl"
+    },
+    {
+      "bytes": 2766230,
+      "filename": "dg_goose_sft_pack_v1_chat.jsonl.gz",
+      "sha256": "6b4db7b4d100ce8cb0f11853eb3c901af629753ad393dc04afecacaa9a6385f7",
+      "uri": "https://huggingface.co/datasets/AlephFunk/dg-goose-sft-pack-v1/resolve/8951a15c57ac666597991baf33523dfe109a0015/dg_goose_sft_pack_v1_chat.jsonl.gz"
+    }
+  ],
+  "pack_total_rows": 5197,
+  "pack_total_supervised_tokens": 576142,
+  "private": true,
+  "repo_id": "AlephFunk/dg-goose-sft-pack-v1",
+  "repo_type": "dataset",
+  "revision": "8951a15c57ac666597991baf33523dfe109a0015",
+  "schema": "dg_goose_sft_pack_hf_manifest.v1"
+}

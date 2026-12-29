@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-12-29T04:38:31.497716+00:00",
+  "eval_blocklist_sizes": {
+    "arm_b_replay_ids": 1023,
+    "blocked_ids_total": 1562,
+    "blocked_prompts_total": 534,
+    "cooldown_disjoint_200": 200,
+    "evsuite01_ids": 58,
+    "pg_rws_eval_projects": 66,
+    "pg_rws_eval_roots": 948
+  },
+  "leak_overlap_count": 0,
+  "notes": [
+    "pg-rws-{01,02,03} dev/sealed/held_out/test/former_latter_diag excluded by both root_id and project_id.",
+    "goose-03 admitted_recovery_traces.jsonl skipped because it contains summary records without original user prompts/tool outputs.",
+    "r6_pku_swapped_train_only.jsonl excluded for contains_pku=false hygiene.",
+    "All task rows included at 1.0x unique (zero artificial oversampling)."
+  ],
+  "row_rejection_counts": {
+    "duplicate_content_sha": 364,
+    "duplicate_item_id": 87,
+    "duplicate_root_id": 119,
+    "goose03_summary_only_no_prompts": 42,
+    "len_gt_max": 1,
+    "pku_excluded_hygiene": 5056,
+    "replay_arm_b_blocked": 1023,
+    "replay_cooldown_200_blocked": 2
+  },
+  "schema": "dg_goose_sft_pack_exclusion_audit.v1"
+}
