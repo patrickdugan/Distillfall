@@ -1,0 +1,40 @@
+{
+  "dataset_url": "https://huggingface.co/datasets/AlephFunk/dg-terminal-bench-30m-v1/tree/a515c0ed41cbb549270d44acbdf5234fde27a5da",
+  "files": [
+    {
+      "bytes": 396969,
+      "filename": "consumed_token_ledger.jsonl.gz",
+      "sha256": "f16ca282849a2740f1c1f9cffef2aab2ce12990f9b71e2ccc3cd967fdc67d4b5",
+      "uri": "https://huggingface.co/datasets/AlephFunk/dg-terminal-bench-30m-v1/resolve/a515c0ed41cbb549270d44acbdf5234fde27a5da/consumed_token_ledger.jsonl.gz"
+    },
+    {
+      "bytes": 171065472,
+      "filename": "input_ids.npy",
+      "sha256": "4b53e9646870fa20e0489de85be2a3794432ad208a30ee6c54b8222ab0ae7213",
+      "uri": "https://huggingface.co/datasets/AlephFunk/dg-terminal-bench-30m-v1/resolve/a515c0ed41cbb549270d44acbdf5234fde27a5da/input_ids.npy"
+    },
+    {
+      "bytes": 85532800,
+      "filename": "loss_mask.npy",
+      "sha256": "ed71425ec237247bb948c428eb87e468b5fc456daadb03a0d42aa3d95e528eb3",
+      "uri": "https://huggingface.co/datasets/AlephFunk/dg-terminal-bench-30m-v1/resolve/a515c0ed41cbb549270d44acbdf5234fde27a5da/loss_mask.npy"
+    },
+    {
+      "bytes": 766536,
+      "filename": "pack_bin_meta.json",
+      "sha256": "6d15b2db82004a26253712ab596202ba0891fc10ca4501214131de8786919a27",
+      "uri": "https://huggingface.co/datasets/AlephFunk/dg-terminal-bench-30m-v1/resolve/a515c0ed41cbb549270d44acbdf5234fde27a5da/pack_bin_meta.json"
+    }
+  ],
+  "private": true,
+  "repo_id": "AlephFunk/dg-terminal-bench-30m-v1",
+  "repo_type": "dataset",
+  "revision": "a515c0ed41cbb549270d44acbdf5234fde27a5da",
+  "schema": "dg_terminal_bench_30m_hf_manifest.v1",
+  "shape": [
+    10441,
+    8192
+  ],
+  "supervised_tokens": 30002550,
+  "unique_pct": 100.0
+}
