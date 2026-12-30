@@ -1,0 +1,79 @@
+{
+  "all_gates_pass": true,
+  "array_checks": {
+    "artifact_sha256_verified": true,
+    "input_ids_dtype": "uint16",
+    "input_ids_max": 49151,
+    "input_ids_min": 0,
+    "input_ids_shape": [
+      17704,
+      8192
+    ],
+    "loss_mask_col0_sum": 0,
+    "loss_mask_dtype": "uint8",
+    "loss_mask_shape": [
+      17704,
+      8192
+    ],
+    "loss_mask_unique": [
+      0,
+      1
+    ],
+    "pack_bin_meta_sum_match": true,
+    "supervised_tokens": 30000540,
+    "supervised_tokens_shifted": 30000540,
+    "vocab_limit": 49152
+  },
+  "decoded_sample_checks": {
+    "all_ext_bins_scanned_for_terminus2_keys": 5254,
+    "bash_gt_240_note": "Includes replayed term_v4_practice / goose_v1_contracts bash turns if present; all 10 normalized external terminal lanes capped at MAX_ASST_TURN_TOKENS=240 (max body seen 238).",
+    "bash_span_eos_terminated": "3013/3013",
+    "bash_span_len_max": 294,
+    "bash_span_len_p50": 52.0,
+    "bash_span_len_p95": 200.0,
+    "bash_spans_gt_240": 39,
+    "bash_spans_gt_256": 12,
+    "bins_sampled": 800,
+    "done_span_eos_terminated": "633/633",
+    "ext_terminal_bins_sampled": 400,
+    "other_bins_sampled": 400,
+    "terminus2_key_hits_800_sample": 0,
+    "terminus2_key_hits_all_ext_bins": 0,
+    "tool_call_json_invalid": 0,
+    "tool_call_json_valid": 3604
+  },
+  "ledger_and_balance_checks": {
+    "all_terminal_pct": 11.68,
+    "bad_root_markers": 1,
+    "bad_root_markers_word_boundary": 0,
+    "bad_root_substring_false_positives": [
+      "nem_norm_mixed_dbg:debugging_task_0432__PkUenpg"
+    ],
+    "dg_goose_goal_mgmt_v1_rows_note": "92 rows / 56 unique root_ids / 45,758 row-sup tok x 4 = 183,032 sup tok (manifest unique_sup_tokens=26,690 deduplicates by root_id).",
+    "ext_terminal_pct": 6.68,
+    "ext_terminal_sup_tokens": 2002547,
+    "hs2_bt_train_ab_balance": {
+      "A": 991,
+      "B": 991
+    },
+    "ledger_rows": 175955,
+    "strict_no_think_pct": 80.16,
+    "targeted_replay_pct": 93.32,
+    "term_v4_practice_sup_tokens": 1500040
+  },
+  "max_repeat_factor_by_lane_top10": {
+    "annot_v4_west_strict": 5,
+    "dg_goose_goal_mgmt_v1": 4,
+    "distillbench_v2_strict": 5,
+    "goose_v1_contracts": 3,
+    "hotpotqa_strict": 2,
+    "hs2_bt_train_swapped": 12,
+    "mrmb_strict": 10,
+    "skyrl_sql_strict": 3,
+    "term_v4_practice": 4,
+    "wiki_race_strict": 3
+  },
+  "pack_id": "dg-terminal-bench-30m-v2",
+  "schema": "compactrsi.pack_preflight_gate.v1",
+  "stale_manifest_label_note": "manifest.json terminal_protocol string and tok_len_or_asst_gt_220 counter key retain legacy label 220; actual code enforced MAX_ASST_TURN_TOKENS=240 (max body seen 238)."
+}
