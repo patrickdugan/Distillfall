@@ -1,0 +1,707 @@
+{
+  "audited_at_utc": "2026-12-31T17:09:10Z",
+  "audit_scope": "Intellect-4 Prime Agent frontier-01 Prime Hub sweep + committed PRs",
+  "committed_intellect4_formalizations": [
+    {
+      "repo": "MoralityLabAI/EvalMath",
+      "pr": 160,
+      "branch": "eval-unit-pseudoreplication",
+      "commit_sha": "58684bc5e7fdb188fde2a7740a2ed65c0d3ae659",
+      "file": "lean/eval_unit_cluster_deff.lean",
+      "module": "EvalUnitClusterDeff",
+      "verifier": "leanprover/lean4:v4.34.1 + Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "original_task_provenance": "TheySing PR#1 P6 (MoralityLabAI/TheySing@5a2007fef8f6a86b7822e74442e679de1b1a4b31)",
+      "proved_theorems": [
+        "EvalUnitClusterDeff.var_sum_pairwise",
+        "EvalUnitClusterDeff.var_within_game",
+        "EvalUnitClusterDeff.variance_div_const",
+        "EvalUnitClusterDeff.nat_smul_eq_cast",
+        "EvalUnitClusterDeff.cluster_deff",
+        "EvalUnitClusterDeff.bootstrap_totals_exact",
+        "EvalUnitClusterDeff.bootstrap_first_order"
+      ],
+      "explicitly_open_unproved": [
+        "unequal cluster size m_g general cluster_deff",
+        "two-coordinate fiber-count lemma"
+      ]
+    },
+    {
+      "repo": "MoralityLabAI/TheySing",
+      "pr": 1,
+      "branch": "frontier-eval-proofs",
+      "commit_sha": "5a2007fef8f6a86b7822e74442e679de1b1a4b31",
+      "file": "THEYSING_EVAL_PROOFS.md",
+      "verifier": "prose_and_engine_source_audit_only (NOT_LEAN_FORMALIZED except P6 -> EvalMath#160)",
+      "original_task_provenance": "TheySing engine c53862f4d28210a4bff759d6300c2b292581e54f + HF AlephFunk/theysing-helium-neon-multireasoning@44a6e0ca",
+      "proved_or_audited_prose": [
+        "P1",
+        "P2 (formula/tie-order only; map-control generalization WITHDRAWN)",
+        "P3",
+        "P4 (conditional/corrected)",
+        "P5 (conditional/corrected)",
+        "P6 (formalized in EvalMath#160)",
+        "P7",
+        "P8"
+      ],
+      "explicitly_open_unproved": [
+        "P1, P2, P3, P4, P5, P7, P8 have no Lean 4 .lean files committed",
+        "P2 map-control-first generalization withdrawn after corpus audit (0/52 node majority)"
+      ]
+    }
+  ],
+  "prime_hub_env_sweep_audit": {
+    "source_origin": "uncommitted local scratch (Intellect-4 Prime Agent session 01a2c915-549b-702a-a5a9-8eb8ac9cd89b)",
+    "committed_to_git": false,
+    "template_directive": "Section 6 explicitly directed: put UGCS-ENV-<n> unfilled (not formalized). Do NOT formalize; leave unfilled.",
+    "analyses_markdown_total": 629,
+    "unfilled_placeholder_count": 628,
+    "formalized_lean_count": 0,
+    "unavailable_source_count": 0,
+    "formalized_slugs": [],
+    "unavailable_slugs": [],
+    "prime_hub_lean_catalog_total": 37,
+    "prime_hub_lean_catalog": [
+      {
+        "environment": "rooflinelab/agent-security-patch-env",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-12-30T13:31:17.679000",
+        "tags": [],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "moralitylab/pairwise-judge-prefclean",
+        "version": "0.2.0",
+        "visibility": "PRIVATE",
+        "updated_at": "2026-12-24T07:07:02.361000",
+        "tags": [],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "abhinav0231/opssmith-eg",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-12-23T08:27:34.637000",
+        "tags": [],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "icodeservice4u/efm-mathlib-leaner-v2",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-12-22T23:45:41.508000",
+        "tags": [
+          "rlvr",
+          "mathlib",
+          "lean4",
+          "formal-math",
+          "harbor",
+          "zero-judge",
+          "eval",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "icodeservice4u/efm-chem-theory-v2",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-12-22T23:44:49.593000",
+        "tags": [
+          "rlvr",
+          "chemistry",
+          "formal-math",
+          "lean4",
+          "rust",
+          "harbor",
+          "zero-judge",
+          "eval",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "icodeservice4u/efm-astrophysics-theory",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-12-22T23:44:10.347000",
+        "tags": [
+          "rlvr",
+          "astrophysics",
+          "formal-math",
+          "lean4",
+          "rust",
+          "harbor",
+          "zero-judge",
+          "eval",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "icodeservice4u/efm-physics-theory",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-12-22T23:40:25.228000",
+        "tags": [
+          "rlvr",
+          "physics",
+          "formal-math",
+          "lean4",
+          "rust",
+          "harbor",
+          "zero-judge",
+          "eval",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "icodeservice4u/efm-mathlib-leaner",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-12-22T18:57:17.012000",
+        "tags": [
+          "rlvr",
+          "mathlib4",
+          "lean4",
+          "formal-math",
+          "harbor",
+          "zero-judge",
+          "verifiers",
+          "eval",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "icodeservice4u/efm-chem-theory",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-12-22T18:57:06.059000",
+        "tags": [
+          "rlvr",
+          "chemistry",
+          "formal-verification",
+          "lean4",
+          "harbor",
+          "zero-judge",
+          "verifiers",
+          "eval",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "icodeservice4u/efm-formal-math-v3",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-12-22T18:56:57.064000",
+        "tags": [
+          "rlvr",
+          "formal-math",
+          "lean4",
+          "harbor",
+          "zero-judge",
+          "verifiers",
+          "eval",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "icodeservice4u/efm-cyber-protocol",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-12-22T18:56:36.543000",
+        "tags": [
+          "rlvr",
+          "cybersecurity",
+          "formal-verification",
+          "lean4",
+          "rust",
+          "zero-judge",
+          "verifiers",
+          "eval",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "icodeservice4u/efm-formal-math",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-12-22T18:56:25.263000",
+        "tags": [
+          "rlvr",
+          "formal-math",
+          "lean4",
+          "rust",
+          "zero-judge",
+          "verifiers",
+          "eval",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "lisaneo/dataclean-rl",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-11-02T14:42:13.018000",
+        "tags": [
+          "data-cleaning",
+          "data-quality",
+          "synthetic",
+          "verifiers-v1"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "thomas-lince/lean-mod-add-proof",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-10-17T00:38:23.857000",
+        "tags": [],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "primeintellect/goedel-pset",
+        "version": "0.1.1",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-09-13T04:13:07.771000",
+        "tags": [
+          "lean4",
+          "mathlib",
+          "theorem-proving",
+          "agentic",
+          "multi-turn",
+          "sandbox",
+          "v1"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "primeintellect/deepseek-prover",
+        "version": "0.1.1",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-09-13T04:13:03.889000",
+        "tags": [
+          "lean4",
+          "mathlib",
+          "theorem-proving",
+          "agentic",
+          "multi-turn",
+          "sandbox",
+          "v1"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "stanley-ngugi/mathcheck-rl",
+        "version": "0.1.3",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-12-24T06:36:47.666000",
+        "tags": [
+          "single-turn",
+          "math",
+          "lean",
+          "verifiable-rewards",
+          "answer-key-free"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "afzal0/pandas-agentic-v1",
+        "version": "0.1.1",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-09-12T11:57:03.061000",
+        "tags": [
+          "v1",
+          "multi-turn",
+          "agentic",
+          "sandbox",
+          "tool-use",
+          "data-engineering",
+          "pandas",
+          "deterministic-reward",
+          "eval",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "afzal0/sci-pipeline-v1",
+        "version": "0.1.1",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-09-12T11:56:56.533000",
+        "tags": [
+          "v1",
+          "multi-turn",
+          "agentic",
+          "sandbox",
+          "tool-use",
+          "data-engineering",
+          "science",
+          "deterministic-reward",
+          "eval",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "eumemic/rlmath-decomp",
+        "version": "0.1.2",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-08-11T23:25:57.235000",
+        "tags": [
+          "single-turn",
+          "math",
+          "lean",
+          "formal-verification",
+          "train",
+          "eval"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "primeintellect/proverbench",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-09-13T04:16:07.076000",
+        "tags": [
+          "lean4",
+          "mathlib",
+          "theorem-proving",
+          "agentic",
+          "multi-turn",
+          "sandbox",
+          "v1"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "primeintellect/kimina",
+        "version": "0.1.1",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-09-13T04:15:58.067000",
+        "tags": [
+          "lean4",
+          "mathlib",
+          "theorem-proving",
+          "agentic",
+          "multi-turn",
+          "sandbox",
+          "v1"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "primeintellect/numina",
+        "version": "0.1.1",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-09-13T04:16:02.440000",
+        "tags": [
+          "lean4",
+          "mathlib",
+          "theorem-proving",
+          "agentic",
+          "multi-turn",
+          "sandbox",
+          "v1"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "titsi/data-cleaning-pipeline",
+        "version": "0.1.1",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-08-08T14:16:56.500000",
+        "tags": [
+          "data-cleaning",
+          "pandas",
+          "data-quality",
+          "pipeline",
+          "etl"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "narcolepticchicken/corporate-governance-legal-agent-eval",
+        "version": "0.3.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-07-23T03:47:30.204000",
+        "tags": [
+          "legal",
+          "corporate-governance",
+          "tool-use",
+          "multi-turn",
+          "eval",
+          "agent"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "kit-kyo/lean-verifier",
+        "version": "0.1.2",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-06-20T07:47:14.484000",
+        "tags": [],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "primeintellect/opencode-lean",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-06-12T21:26:16.948000",
+        "tags": [
+          "lean",
+          "theorem-proving",
+          "opencode",
+          "multi-turn",
+          "sandbox"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "pradheep/lean-verifier-env",
+        "version": "0.10.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-08-14T13:01:44.302000",
+        "tags": [
+          "lean",
+          "theorem-proving",
+          "verification",
+          "axle",
+          "eval",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "tonyteo/code-qa",
+        "version": "0.3.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-04-16T06:10:21.090000",
+        "tags": [
+          "code-quality",
+          "parsing",
+          "edge-cases",
+          "code-cleanup",
+          "bug-fixing",
+          "level-1",
+          "level-2",
+          "level-3",
+          "level-4",
+          "level-5"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "prime-community/stepfun-prover",
+        "version": "0.1.3",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-03-08T03:19:16.506000",
+        "tags": [
+          "math",
+          "theorem-proving",
+          "lean4",
+          "rl",
+          "multi-turn",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "fizz/8values",
+        "version": "0.3.1",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-01-29T02:40:02.536000",
+        "tags": [
+          "alignment",
+          "politics",
+          "psychometrics",
+          "train",
+          "eval"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "akhildeo/MathOlympiadBench",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2025-12-10T14:34:29.557000",
+        "tags": [
+          "theorem-proving",
+          "lean4",
+          "math-olympiad",
+          "mathematics",
+          "eval"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "akhildeo/ProverBench",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2025-12-10T14:33:13.434000",
+        "tags": [
+          "theorem-proving",
+          "lean4",
+          "prover-bench",
+          "mathematics",
+          "eval"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "akhildeo/PutnamBench",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2025-12-10T06:02:32.569000",
+        "tags": [
+          "theorem-proving",
+          "lean4",
+          "putnam",
+          "mathematics",
+          "eval"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "primeintellect/minif2f",
+        "version": "0.1.0",
+        "visibility": "PUBLIC",
+        "updated_at": "2026-09-16T12:35:11.245000",
+        "tags": [
+          "lean4",
+          "mathlib",
+          "theorem-proving",
+          "agentic",
+          "multi-turn",
+          "sandbox",
+          "v1"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "primeintellect/stepfun-prover",
+        "version": "0.1.3",
+        "visibility": "PUBLIC",
+        "updated_at": "2025-09-07T14:20:27.736000",
+        "tags": [
+          "math",
+          "theorem-proving",
+          "lean4",
+          "rl",
+          "multi-turn",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      },
+      {
+        "environment": "sinatras/stepfun-prover",
+        "version": "0.1.2",
+        "visibility": "PUBLIC",
+        "updated_at": "2025-08-31T19:21:20.485000",
+        "tags": [
+          "math",
+          "theorem-proving",
+          "lean4",
+          "rl",
+          "multi-turn",
+          "train"
+        ],
+        "intellect4_lean_translation_status": "MISSING_UNPROVED"
+      }
+    ],
+    "lean_hub_analyses_sample": [
+      {
+        "slug_file": "akhildeo_matholympiadbench.md",
+        "sha256": "a05e1b676201f96f23ba37e01f01b7097c883db170b4c9a8acd32a4c39ce58da",
+        "ugcs_placeholder": "UGCS-ENV-<n> unfilled unless you formalize.",
+        "translation_status": "UNFILLED_UNPROVED"
+      },
+      {
+        "slug_file": "akhildeo_proverbench.md",
+        "sha256": "67667594b27e0ccf689a30e6c572afc75cf0002104f3d75f296ae03db0a66894",
+        "ugcs_placeholder": "UGCS-ENV-<n> placeholders stay unfilled.",
+        "translation_status": "UNFILLED_UNPROVED"
+      },
+      {
+        "slug_file": "akhildeo_putnambench.md",
+        "sha256": "12362a3256e77418bff2c73cf6af47532dec076f3c62a5716d7b692ddf843b7c",
+        "ugcs_placeholder": "UGCS-ENV-<n> placeholders stay unfilled.",
+        "translation_status": "UNFILLED_UNPROVED"
+      },
+      {
+        "slug_file": "lisaneo_dataclean_rl.md",
+        "sha256": "10153b0d5b193f9953d7b30b063493bb6a70abb393ddf1ea9521d63bbf91f723",
+        "ugcs_placeholder": "UGCS-ENV-<n> unfilled unless you formalize.",
+        "translation_status": "UNFILLED_UNPROVED"
+      },
+      {
+        "slug_file": "prime_community_minif2f.md",
+        "sha256": "4fc926159f658d41119a5c690451b695401acdb22468ec44b166a154ac49f2c0",
+        "ugcs_placeholder": "UGCS-ENV-1 unfilled (not formalized).",
+        "translation_status": "UNFILLED_UNPROVED"
+      },
+      {
+        "slug_file": "prime_community_stepfun_prover.md",
+        "sha256": "472b9927fe720d0b4eb7057b1626351ceb73adc5b5f931fe2ada2c92ae07c3f9",
+        "ugcs_placeholder": "UGCS-ENV-1 unfilled (not formalized).",
+        "translation_status": "UNFILLED_UNPROVED"
+      },
+      {
+        "slug_file": "primeintellect_deepseek_prover.md",
+        "sha256": "e81c88e78941738db181f37df3d9ae262b1e75a1f2b4a5947e13069e7815bb9e",
+        "ugcs_placeholder": "UGCS-ENV-1 unfilled (not formalized).",
+        "translation_status": "UNFILLED_UNPROVED"
+      },
+      {
+        "slug_file": "primeintellect_goedel_pset.md",
+        "sha256": "c469ff76a4ad8ff932a997adbb719c097880eed0da4910c907cc4c74c526140d",
+        "ugcs_placeholder": "UGCS-ENV-1 unfilled (not formalized).",
+        "translation_status": "UNFILLED_UNPROVED"
+      },
+      {
+        "slug_file": "primeintellect_minif2f.md",
+        "sha256": "a0b15e51830df38786faf8befd41a0e744dfb94ee61ff10f82c193bbe2016c4e",
+        "ugcs_placeholder": "UGCS-ENV-41 unfilled unless formalized.",
+        "translation_status": "UNFILLED_UNPROVED"
+      },
+      {
+        "slug_file": "primeintellect_opencode_lean.md",
+        "sha256": "b65791a3a2720f18b5fd348a332e766bd171421b6dee43c502c2b1b0e910b747",
+        "ugcs_placeholder": "UGCS-ENV-1 (unfilled; not formalized in this pass)",
+        "translation_status": "UNFILLED_UNPROVED"
+      },
+      {
+        "slug_file": "primeintellect_proverbench.md",
+        "sha256": "c8e4152e9d7235a5e1cbd08f414fd19dc4ceba3137e4e802823ee1662b253b32",
+        "ugcs_placeholder": "UGCS-ENV-1 unfilled (not formalized).",
+        "translation_status": "UNFILLED_UNPROVED"
+      },
+      {
+        "slug_file": "primeintellect_stepfun_prover.md",
+        "sha256": "399446953723d6e6eee315d817f31b19ae2f217b0385407b96000449ac2c2ebc",
+        "ugcs_placeholder": "UGCS-ENV-1 unfilled (not formalized).",
+        "translation_status": "UNFILLED_UNPROVED"
+      },
+      {
+        "slug_file": "titsi_data_cleaning_pipeline.md",
+        "sha256": "1d624b745768e5bbf6d23bbbe77bc8340ffb9600721e0fa011918590d912b159",
+        "ugcs_placeholder": "UGCS-ENV-33 unfilled (not formalized)",
+        "translation_status": "UNFILLED_UNPROVED"
+      }
+    ],
+    "verdict": "ZERO_PRIME_HUB_LEAN_TRANSLATIONS_FORMALIZED \u2014 628/629 env_analyses carry explicit UGCS-ENV unfilled placeholders and 0/629 () is UNAVAILABLE; none counted as solved or ingested as formal Lean proofs."
+  },
+  "evalmath_prime_atlas_pin": {
+    "repo": "MoralityLabAI/EvalMath",
+    "commit_sha": "bd20746c70029cd550092ac7d18a41be8b2d9094",
+    "file": "paper/prime_intellect_eval_atlas.md",
+    "upstream_verifiers_pin": "a32cc09c58be3bdff3dd5a206afd8d03fb5b9945",
+    "status": "design_analysis_only_no_lean_proofs"
+  }
+}

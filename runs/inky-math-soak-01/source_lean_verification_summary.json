@@ -1,0 +1,210 @@
+{
+  "schema": "inky_math_soak_01.source_lean_verification.v1",
+  "verified_at_utc": "2026-12-31T17:30:03Z",
+  "lean_versions": {
+    "leanprover/lean4:v4.19.0": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+    "leanprover/lean4:v4.34.1": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "leanprover/lean4:v4.35.0": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "total_lean_files_checked": 113,
+  "template_stubs_skipped": 18,
+  "template_stubs": [
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_denominator_exact_to_step.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_denominator_exact_unique.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_denominator_step_to_exact.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_denominator_unique.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_extend_before.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_glue_agrees.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_glue_succ.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_glued_graph_iff.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_joint_unique.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_prefix_extend.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_prefix_graph_overlap.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_prefix_restrict.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_recurrence_iff.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_functional.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_iff_graph.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_succ_iff.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_total.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "rel_path": "gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_zero_iff.lean.in",
+      "status": "TEMPLATE_WITH_HOLE_NOT_SOURCE_PROOF",
+      "note": "RHGYM proof-completion template containing __RHGYM_FRAGMENT__; full verified proofs checked in RHCompactification.lean & RHNumeratorStep.lean."
+    }
+  ],
+  "status_counts": {
+    "PASS_KERNEL_VERIFIED": 99,
+    "FAIL_SORRY_OR_FORBIDDEN": 1,
+    "FAIL_COMPILE_ERROR": 13
+  },
+  "files_by_domain_and_status": {
+    "compaction": {
+      "PASS_KERNEL_VERIFIED": 32,
+      "FAIL_SORRY_OR_FORBIDDEN": 1
+    },
+    "omega_zeta": {
+      "PASS_KERNEL_VERIFIED": 4
+    },
+    "recurrence": {
+      "PASS_KERNEL_VERIFIED": 16,
+      "FAIL_COMPILE_ERROR": 5
+    },
+    "statistical_assurance": {
+      "PASS_KERNEL_VERIFIED": 38,
+      "FAIL_COMPILE_ERROR": 7
+    },
+    "tensor_geometry": {
+      "PASS_KERNEL_VERIFIED": 9,
+      "FAIL_COMPILE_ERROR": 1
+    }
+  },
+  "verified_theorems_total": 1797,
+  "verified_theorems_by_domain": {
+    "statistical_assurance": 380,
+    "compaction": 572,
+    "omega_zeta": 149,
+    "recurrence": 104,
+    "tensor_geometry": 592
+  },
+  "zero_sorry_verified_files": 99
+}

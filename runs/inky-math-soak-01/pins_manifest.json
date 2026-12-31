@@ -1,0 +1,1443 @@
+{
+  "schema": "inky_math_soak_01.pins_manifest.v1",
+  "generated_at_utc": "2026-12-31T17:09:10Z",
+  "total_pins": 21,
+  "total_staged_files": 145,
+  "total_staged_bytes": 1831873,
+  "missing_files": [],
+  "pins": [
+    {
+      "pin_id": "evalmath_main_stat",
+      "repo": "MoralityLabAI/EvalMath",
+      "ref_label": "main",
+      "commit_sha": "bd20746c70029cd550092ac7d18a41be8b2d9094",
+      "domain": "statistical_assurance",
+      "lean_toolchain": "leanprover/lean4:v4.34.1",
+      "needs_mathlib": true,
+      "notes": "Prompt pin: EvalMath main @ bd20746c; Mathlib pin d13f23b723b8a846827a245b89c10fc7d3f11612.",
+      "file_count": 19,
+      "files": [
+        {
+          "rel_path": "lean/FeedbackChannel/MultigenHoeffding.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/MultigenHoeffding.lean",
+          "bytes": 13859,
+          "sha256": "00c8dbab3c9238cbda6341863fc8e54348645fd8a61eaca4d771c6c07539baec",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/MultigenHoeffding.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/MultigenRunningMax.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/MultigenRunningMax.lean",
+          "bytes": 19368,
+          "sha256": "3092a2268b1a38be4791bdb16bf0ebb96b7fd29aeaaca7b9d0e7897fba9f0240",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/MultigenRunningMax.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/MultigenGate.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/MultigenGate.lean",
+          "bytes": 6903,
+          "sha256": "a83794458cb1aa052b35baa72132d62e1e7e164bf988b8ed4e69cd1be04bca30",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/MultigenGate.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/MultigenCountDominance.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/MultigenCountDominance.lean",
+          "bytes": 21398,
+          "sha256": "b4577c96b4dec8697e9337f17d01647329d14a45e9d89ea48b44175d218a943d",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/MultigenCountDominance.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/Signal.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/Signal.lean",
+          "bytes": 30030,
+          "sha256": "3df622a53aaeb2c9ac113f2b9da951451463c3233120b23e90247678e02c664c",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/Signal.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/Judge.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/Judge.lean",
+          "bytes": 7976,
+          "sha256": "d2eb1407ecda4f4dca33d5cfec7b9f573fcb65d45195fb2e2b9b6e2695d26feb",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/Judge.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/Raters.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/Raters.lean",
+          "bytes": 31541,
+          "sha256": "29090493ec2c6368b77800d3ae2b904981cfb83fb81764ee33eaa81995130dd8",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/Raters.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/RatersJacobian.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/RatersJacobian.lean",
+          "bytes": 3824,
+          "sha256": "b604faf512ca7eba1ab72410ff95537850eeb3bf14f0123da8556c07254ef78b",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/RatersJacobian.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/PatchDP.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/PatchDP.lean",
+          "bytes": 27679,
+          "sha256": "479f22aefe29733007f1ee9daaf3bcdda4ee88e1933c230d8418500ad274dde4",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/PatchDP.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/TheoremFidelity.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/TheoremFidelity.lean",
+          "bytes": 2385,
+          "sha256": "744df3950e730ef9948e0275a17865dba452ccbc4a9e250e321d10873952ae94",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/TheoremFidelity.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/LDTComp.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/LDTComp.lean",
+          "bytes": 2088,
+          "sha256": "b0f4dfa997d4c44c916e5b93ecba536a5ca91511f54fe9154257682605ae2e08",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/LDTComp.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/CFH07.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/CFH07.lean",
+          "bytes": 3041,
+          "sha256": "5110dccaf60e5f9586abd8a89116113b632fbb8497c8b54aeba0a064fcad5397",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/CFH07.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/CFH16.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/CFH16.lean",
+          "bytes": 4892,
+          "sha256": "35dd1fc8d2243189023d8776159e3300ccb28627846fa54212dcc0d558646b87",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/CFH16.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/TrainingParanoia.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/TrainingParanoia.lean",
+          "bytes": 7503,
+          "sha256": "78ae805870d278875040a135eb27bbdb42333b2c9ff9d9035ec44c0c340847e3",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/TrainingParanoia.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/CertificateRisk.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/CertificateRisk.lean",
+          "bytes": 2780,
+          "sha256": "31da0677f0e8871780b645c001ff6043f5a35e7d4f1309c3355e3a836a2e196f",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/CertificateRisk.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/CertifiedPrecision.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/CertifiedPrecision.lean",
+          "bytes": 4423,
+          "sha256": "61fe70594db7326249f7e1507c04e1ef261e5430ad3ca005c1bf9810428e1abc",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/CertifiedPrecision.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/MathReasoningBounds.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/MathReasoningBounds.lean",
+          "bytes": 3122,
+          "sha256": "5751ca03ed1045dbf37e4905b24a9f1c45c5c0a759252da2b57ede85974120b9",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/MathReasoningBounds.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/FRCAdaptiveAudit.lean",
+          "staged_rel": "pinned_sources/evalmath_main_stat/lean/FeedbackChannel/FRCAdaptiveAudit.lean",
+          "bytes": 6951,
+          "sha256": "b35c0537cf401be967b9a2050d85822e5b470ab9f025a6b922adcdfeb1382923",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/FRCAdaptiveAudit.lean"
+        },
+        {
+          "rel_path": "paper/prime_intellect_eval_atlas.md",
+          "staged_rel": "pinned_sources/evalmath_main_stat/paper/prime_intellect_eval_atlas.md",
+          "bytes": 22245,
+          "sha256": "b0273a9215938e724d73b94bb705c5dc151dfac161986e81ff47684680bfb616",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/paper/prime_intellect_eval_atlas.md"
+        }
+      ]
+    },
+    {
+      "pin_id": "evalmath_main_rec",
+      "repo": "MoralityLabAI/EvalMath",
+      "ref_label": "main",
+      "commit_sha": "bd20746c70029cd550092ac7d18a41be8b2d9094",
+      "domain": "recurrence",
+      "lean_toolchain": "leanprover/lean4:v4.34.1",
+      "needs_mathlib": true,
+      "notes": "Prompt pin: EvalMath main @ bd20746c recurrence & proof-dependency Lean modules.",
+      "file_count": 5,
+      "files": [
+        {
+          "rel_path": "lean/FeedbackChannel/RSISpectralThreshold.lean",
+          "staged_rel": "pinned_sources/evalmath_main_rec/lean/FeedbackChannel/RSISpectralThreshold.lean",
+          "bytes": 3395,
+          "sha256": "79a33063aa72a7669cedbad15dd0fb70e30cf4bec98d2dcbf7a6d6b90e1b3b5a",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/RSISpectralThreshold.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/ProofDependency.lean",
+          "staged_rel": "pinned_sources/evalmath_main_rec/lean/FeedbackChannel/ProofDependency.lean",
+          "bytes": 1194,
+          "sha256": "08a03e693f176572a40e60518160fb302f6abbe430e726963819679175988904",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/ProofDependency.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/ProofDependencyRisk.lean",
+          "staged_rel": "pinned_sources/evalmath_main_rec/lean/FeedbackChannel/ProofDependencyRisk.lean",
+          "bytes": 3268,
+          "sha256": "1049c573d025c216613022eb5ebd7d18db6fed2516c12153c1de147a0ce0e670",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/ProofDependencyRisk.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/CollatzQuotient.lean",
+          "staged_rel": "pinned_sources/evalmath_main_rec/lean/FeedbackChannel/CollatzQuotient.lean",
+          "bytes": 1707,
+          "sha256": "178f293d9e58b9f772b8ff45c4b30bdcec9b61aa82844f5c5566c38eff55d227",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/lean/FeedbackChannel/CollatzQuotient.lean"
+        },
+        {
+          "rel_path": "gyms/RHProofDistillation/lean/ProofDependencies.lean",
+          "staged_rel": "pinned_sources/evalmath_main_rec/gyms/RHProofDistillation/lean/ProofDependencies.lean",
+          "bytes": 2809,
+          "sha256": "a02951f7f77b1531586455cd2f4fdf869615284c43408f156670a7b85d90b777",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/bd20746c70029cd550092ac7d18a41be8b2d9094/gyms/RHProofDistillation/lean/ProofDependencies.lean"
+        }
+      ]
+    },
+    {
+      "pin_id": "theysing_pr1",
+      "repo": "MoralityLabAI/TheySing",
+      "ref_label": "PR#1 (frontier-eval-proofs)",
+      "commit_sha": "5a2007fef8f6a86b7822e74442e679de1b1a4b31",
+      "domain": "statistical_assurance",
+      "lean_toolchain": "prose_engine_verified",
+      "needs_mathlib": false,
+      "notes": "Prompt pin: TheySing #1 P1-P8; P6 formalized in EvalMath #160; P2 map-control withdrawn, P4/P5 conditional.",
+      "file_count": 3,
+      "files": [
+        {
+          "rel_path": "THEYSING_EVAL_PROOFS.md",
+          "staged_rel": "pinned_sources/theysing_pr1/THEYSING_EVAL_PROOFS.md",
+          "bytes": 6177,
+          "sha256": "bed2807250acad285aa4ad34a9e1485c5fa61deee94ca8924e1eedeecd0137f1",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/MoralityLabAI/TheySing/blob/5a2007fef8f6a86b7822e74442e679de1b1a4b31/THEYSING_EVAL_PROOFS.md"
+        },
+        {
+          "rel_path": "eval_receipts/gemini_helium_neon_402_balance.txt",
+          "staged_rel": "pinned_sources/theysing_pr1/eval_receipts/gemini_helium_neon_402_balance.txt",
+          "bytes": 469,
+          "sha256": "064855a8b68cc8ec61eef0e01f899115cd02916adecbfd83f463fcc284b78333",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/MoralityLabAI/TheySing/blob/5a2007fef8f6a86b7822e74442e679de1b1a4b31/eval_receipts/gemini_helium_neon_402_balance.txt"
+        },
+        {
+          "rel_path": "eval_receipts/prime_intelect4_free_429_concurrency.txt",
+          "staged_rel": "pinned_sources/theysing_pr1/eval_receipts/prime_intelect4_free_429_concurrency.txt",
+          "bytes": 392,
+          "sha256": "96cd0d5c8de7754e1daa147b2a2ceaee77406dd83e7617cba1bab48d30fdb9ea",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/MoralityLabAI/TheySing/blob/5a2007fef8f6a86b7822e74442e679de1b1a4b31/eval_receipts/prime_intelect4_free_429_concurrency.txt"
+        }
+      ]
+    },
+    {
+      "pin_id": "evalmath_pr160_ugcs04",
+      "repo": "MoralityLabAI/EvalMath",
+      "ref_label": "PR#160 (eval-unit-pseudoreplication)",
+      "commit_sha": "58684bc5e7fdb188fde2a7740a2ed65c0d3ae659",
+      "domain": "statistical_assurance",
+      "lean_toolchain": "leanprover/lean4:v4.34.1",
+      "needs_mathlib": true,
+      "notes": "Prompt pin: Intellect-4 UGCS-04 Lean formalization; unequal m_g and two-coordinate fiber-count lemma explicitly open.",
+      "file_count": 2,
+      "files": [
+        {
+          "rel_path": "lean/eval_unit_cluster_deff.lean",
+          "staged_rel": "pinned_sources/evalmath_pr160_ugcs04/lean/eval_unit_cluster_deff.lean",
+          "bytes": 19063,
+          "sha256": "b964f5f56863b6d990c600ed63df7dff88c094fbb93d89ef38e63bd6a7cff777",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/58684bc5e7fdb188fde2a7740a2ed65c0d3ae659/lean/eval_unit_cluster_deff.lean"
+        },
+        {
+          "rel_path": "paper/eval_unit_pseudoreplication.md",
+          "staged_rel": "pinned_sources/evalmath_pr160_ugcs04/paper/eval_unit_pseudoreplication.md",
+          "bytes": 3385,
+          "sha256": "c9edf7817474e34b32de411ea83cedb0d0ded907613787b61d7782114544fb69",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/58684bc5e7fdb188fde2a7740a2ed65c0d3ae659/paper/eval_unit_pseudoreplication.md"
+        }
+      ]
+    },
+    {
+      "pin_id": "evalmath_pr159_sbc01",
+      "repo": "MoralityLabAI/EvalMath",
+      "ref_label": "PR#159 (research/jinn-beast-tagger-01)",
+      "commit_sha": "32aa19344146ef9606be9ac014b223a53c09f7ea",
+      "domain": "statistical_assurance",
+      "lean_toolchain": "leanprover/lean4:v4.34.1",
+      "needs_mathlib": true,
+      "notes": "Prompt pin: SBC-01 Semantic Boundary Calculus, 15 Lean 4 theorems + MAM non-compensation.",
+      "file_count": 2,
+      "files": [
+        {
+          "rel_path": "lean/FeedbackChannel/SemanticBoundary.lean",
+          "staged_rel": "pinned_sources/evalmath_pr159_sbc01/lean/FeedbackChannel/SemanticBoundary.lean",
+          "bytes": 21276,
+          "sha256": "f4764bc61dbba78a2ade9dcf5ea72356b12af9da53219e4af8643005ee1ccbf3",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/32aa19344146ef9606be9ac014b223a53c09f7ea/lean/FeedbackChannel/SemanticBoundary.lean"
+        },
+        {
+          "rel_path": "paper/semantic_boundary_calculus.md",
+          "staged_rel": "pinned_sources/evalmath_pr159_sbc01/paper/semantic_boundary_calculus.md",
+          "bytes": 18081,
+          "sha256": "eab4eef3babc909c219732c03b3ddb09ef2aaa2bebc6b4340f55c335a8257897",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/32aa19344146ef9606be9ac014b223a53c09f7ea/paper/semantic_boundary_calculus.md"
+        }
+      ]
+    },
+    {
+      "pin_id": "evalmath_pr82_rh",
+      "repo": "MoralityLabAI/EvalMath",
+      "ref_label": "PR#82 (research/rh-pl01-obstruction-packing-20261125)",
+      "commit_sha": "3dc8c17b7dced63739d5d7bbf6f2878cda51b91b",
+      "domain": "recurrence",
+      "lean_toolchain": "leanprover/lean4:v4.34.1",
+      "needs_mathlib": true,
+      "notes": "Prompt pin: RH recurrence gym #82 (18 micro-proof Lean sources + RHCompactification/RHNumeratorStep).",
+      "file_count": 21,
+      "files": [
+        {
+          "rel_path": "lean/FeedbackChannel/RHCompactification.lean",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/lean/FeedbackChannel/RHCompactification.lean",
+          "bytes": 16432,
+          "sha256": "e7c8c6282aed3fa1392bf18b2caff43958c5839919529e6863cf5fcc57799f79",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/lean/FeedbackChannel/RHCompactification.lean"
+        },
+        {
+          "rel_path": "lean/FeedbackChannel/RHNumeratorStep.lean",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/lean/FeedbackChannel/RHNumeratorStep.lean",
+          "bytes": 6288,
+          "sha256": "9c3efa5c82409e7bc3ec337eb676be9345d1fd2e6ce7b26e4a38d3d2f8db1678",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/lean/FeedbackChannel/RHNumeratorStep.lean"
+        },
+        {
+          "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_denominator_exact_to_step.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHCompactification/pack/sources/rh_micro_denominator_exact_to_step.lean.in",
+          "bytes": 12127,
+          "sha256": "9424795a1e3c7c9baafe059ac0a0d32e6dd86c3e1db75138358c4888b3b5059a",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHCompactification/pack/sources/rh_micro_denominator_exact_to_step.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_denominator_exact_unique.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHCompactification/pack/sources/rh_micro_denominator_exact_unique.lean.in",
+          "bytes": 12917,
+          "sha256": "8612ae02a9c585959e1325fee40bae5fe888ff86ebae86dde593716915102420",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHCompactification/pack/sources/rh_micro_denominator_exact_unique.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_denominator_step_to_exact.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHCompactification/pack/sources/rh_micro_denominator_step_to_exact.lean.in",
+          "bytes": 11634,
+          "sha256": "226880227b6c3b8136f774adc29ff116b282907a878a3b40418329caf0af0af8",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHCompactification/pack/sources/rh_micro_denominator_step_to_exact.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_denominator_unique.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHCompactification/pack/sources/rh_micro_denominator_unique.lean.in",
+          "bytes": 10871,
+          "sha256": "2dc989bcbff0085d6b805a034c752910ec4343c884249635db600cfb2ee5530c",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHCompactification/pack/sources/rh_micro_denominator_unique.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_extend_before.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHCompactification/pack/sources/rh_micro_extend_before.lean.in",
+          "bytes": 2188,
+          "sha256": "c3591b33e8c62fc0c1f2336096b13aa43ba5996cd8532297db6444276bd959ab",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHCompactification/pack/sources/rh_micro_extend_before.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_glue_agrees.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHCompactification/pack/sources/rh_micro_glue_agrees.lean.in",
+          "bytes": 7143,
+          "sha256": "8dcf318f11ca46d51da10e051467a84a5cf72262893f27386644f078d210c265",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHCompactification/pack/sources/rh_micro_glue_agrees.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_glue_succ.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHCompactification/pack/sources/rh_micro_glue_succ.lean.in",
+          "bytes": 8514,
+          "sha256": "1f90e1e0085453be325a84a604fba1d5089bd8cca3597104b3bae4360a681168",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHCompactification/pack/sources/rh_micro_glue_succ.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_glued_graph_iff.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHCompactification/pack/sources/rh_micro_glued_graph_iff.lean.in",
+          "bytes": 7880,
+          "sha256": "4d7464bb61ced0578383d1b1b78f2265579eea6c47f76340d3c8ab828d6dc611",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHCompactification/pack/sources/rh_micro_glued_graph_iff.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_joint_unique.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHCompactification/pack/sources/rh_micro_joint_unique.lean.in",
+          "bytes": 15145,
+          "sha256": "aaa95fba9f53e94349bc07cb1ec2bd1a2d95e252bb53d79737f7af5a7f7db0af",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHCompactification/pack/sources/rh_micro_joint_unique.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_prefix_extend.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHCompactification/pack/sources/rh_micro_prefix_extend.lean.in",
+          "bytes": 3383,
+          "sha256": "bd05712ca96c67ba2b966ae232911207e5a4c61aa975b7dbb1419c9839a0e9fb",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHCompactification/pack/sources/rh_micro_prefix_extend.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_prefix_graph_overlap.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHCompactification/pack/sources/rh_micro_prefix_graph_overlap.lean.in",
+          "bytes": 6312,
+          "sha256": "1a9050526e68772db95d37d7a4032c6b58ea0efaf650660cd6541ee852d61a11",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHCompactification/pack/sources/rh_micro_prefix_graph_overlap.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHCompactification/pack/sources/rh_micro_prefix_restrict.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHCompactification/pack/sources/rh_micro_prefix_restrict.lean.in",
+          "bytes": 2708,
+          "sha256": "3704dc45f47cf226fcc57c864123e1851758395ffc7105175b0c5f5d0c3efe98",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHCompactification/pack/sources/rh_micro_prefix_restrict.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_recurrence_iff.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_recurrence_iff.lean.in",
+          "bytes": 21033,
+          "sha256": "bbf65ef382717610e388209f8f0a1aac70096d4eaf07cce5af4f855e61cd9495",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_recurrence_iff.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_functional.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_functional.lean.in",
+          "bytes": 20267,
+          "sha256": "49a5c3e849c8a56c96ec0bc892b72f8720f1fce46a1c0000040dc05a64cbaa42",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_functional.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_iff_graph.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_iff_graph.lean.in",
+          "bytes": 19462,
+          "sha256": "f5c6f82b64ebd02e957f7194c4e1e0db8097dcdbe2d83f6cbfe04cc23c71bd9c",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_iff_graph.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_succ_iff.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_succ_iff.lean.in",
+          "bytes": 18811,
+          "sha256": "5b8863885fb6fade2084dfb4d2005c170a9b42b3759d31e32f8009f53fded6ea",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_succ_iff.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_total.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_total.lean.in",
+          "bytes": 19879,
+          "sha256": "91fe2b4dc95d0fd1fe511fc4a4074a63cff0f1e9ccc61033ecac61f4a1f829cc",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_total.lean.in"
+        },
+        {
+          "rel_path": "gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_zero_iff.lean.in",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_zero_iff.lean.in",
+          "bytes": 18403,
+          "sha256": "b9f8f9fc14462785f8adc163d08c89ba01c51b7d1b8a01cf1c693f872b146ca6",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/gyms/RHNumeratorStep/pack/sources/rh_num_micro_affine_step_zero_iff.lean.in"
+        },
+        {
+          "rel_path": "research/rh_pl01/README.md",
+          "staged_rel": "pinned_sources/evalmath_pr82_rh/research/rh_pl01/README.md",
+          "bytes": 9667,
+          "sha256": "cef80cab3c529e05d6c883f09b5c2e03bb5fcd224e4967d7cb95c197b341b3e8",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/EvalMath/blob/3dc8c17b7dced63739d5d7bbf6f2878cda51b91b/research/rh_pl01/README.md"
+        }
+      ]
+    },
+    {
+      "pin_id": "bpd_main_theory",
+      "repo": "MoralityLabAI/BPD",
+      "ref_label": "main",
+      "commit_sha": "d48c5360d06aa4918cc0512cb1929973fbf70de4",
+      "domain": "statistical_assurance",
+      "lean_toolchain": "leanprover/lean4:v4.19.0",
+      "needs_mathlib": false,
+      "notes": "BPD identifiability, mask commutation, filtration & budget bounds (Init-only Lean 4.19.0).",
+      "file_count": 15,
+      "files": [
+        {
+          "rel_path": "mechinterp/bpd/theory/OptimalBasis.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/OptimalBasis.lean",
+          "bytes": 8612,
+          "sha256": "3a8aa5c7d795a7074fbe7733a863bb9876e5561752d3f99d239a02912cb04fc6",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/OptimalBasis.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/FiniteFiltration.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/FiniteFiltration.lean",
+          "bytes": 4368,
+          "sha256": "1b1e95362e6f5387d3fbacdaa0faf67502b282e66ea83b24368d3ca75e72bb40",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/FiniteFiltration.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/GreedyRank.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/GreedyRank.lean",
+          "bytes": 4626,
+          "sha256": "ad3d4b6481d7f938444acfb592beb8615013be83d2f7faf65b23d5292be0fec5",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/GreedyRank.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/EnergyFiberRank.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/EnergyFiberRank.lean",
+          "bytes": 3076,
+          "sha256": "8e545940290503a328ddee05228f5ef1b277b6f06b20aa58332938c6e0c5b7a1",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/EnergyFiberRank.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/pd04/PlantedCapacity.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/pd04/PlantedCapacity.lean",
+          "bytes": 2419,
+          "sha256": "db9efbb06f0d7ea0007ad2314265b56c2ef77a33ae87db149281a45f74b1cc3f",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/pd04/PlantedCapacity.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/pd05/CountSeparation.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/pd05/CountSeparation.lean",
+          "bytes": 2034,
+          "sha256": "7a38d4d0ffe88f8a5828beaa71d2d7f70586e1e950c2622c3b3414267df0f016",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/pd05/CountSeparation.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/pd06/RotatedSupportMass.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/pd06/RotatedSupportMass.lean",
+          "bytes": 2564,
+          "sha256": "2cb033ce241bc49f7b0bb43770e25445e6ed8123932fdb5697b1541fea038806",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/pd06/RotatedSupportMass.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/pd07/ReadGateSeparation.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/pd07/ReadGateSeparation.lean",
+          "bytes": 2425,
+          "sha256": "81212a6b75699051d72b4f3f8fca8a412da66785a0499f1562113ec0c69dee57",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/pd07/ReadGateSeparation.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/pd09/PairMixCost.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/pd09/PairMixCost.lean",
+          "bytes": 2417,
+          "sha256": "c348dbd753f00cf3ec16e771e0735f1d2fdfc06abd799e47aa71843cc0c5a4ee",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/pd09/PairMixCost.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/pd12/PairSearchBudget.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/pd12/PairSearchBudget.lean",
+          "bytes": 1634,
+          "sha256": "6c8c4259d7fa50a3537b3e6bb4f84a85b33fc07507aafd43ba715b0f8c022603",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/pd12/PairSearchBudget.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/pd13/PairOrderBudget.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/pd13/PairOrderBudget.lean",
+          "bytes": 2004,
+          "sha256": "67dd9397bc2362b185572f82adeab9537f34e2af275c93814ef8aa25971845c3",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/pd13/PairOrderBudget.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/pd14/PairRestartBudget.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/pd14/PairRestartBudget.lean",
+          "bytes": 1427,
+          "sha256": "7acf6de0a8f1904017f105dcd9840295815cd0d138d07ec2c27bbc1ff610894b",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/pd14/PairRestartBudget.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/pd15/NormWeightBudget.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/pd15/NormWeightBudget.lean",
+          "bytes": 1762,
+          "sha256": "5cc6f1ffd913dc4abc253cd6ad930a6837e125cbaad4174ca92a998231c2fe3e",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/pd15/NormWeightBudget.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/pd16/ShuffleBudget.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/pd16/ShuffleBudget.lean",
+          "bytes": 1423,
+          "sha256": "6fbcc853eae3f1a4b382ea9424e34a46634842650c943c7a0e710eeb658918d0",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/pd16/ShuffleBudget.lean"
+        },
+        {
+          "rel_path": "mechinterp/bpd/theory/pd17/SourceBudget.lean",
+          "staged_rel": "pinned_sources/bpd_main_theory/mechinterp/bpd/theory/pd17/SourceBudget.lean",
+          "bytes": 1474,
+          "sha256": "5ae8d98f6506ff38ff66d2a105e422b5ea5dd6c2f573acf2a6a8d428d4a56087",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/BPD/blob/d48c5360d06aa4918cc0512cb1929973fbf70de4/mechinterp/bpd/theory/pd17/SourceBudget.lean"
+        }
+      ]
+    },
+    {
+      "pin_id": "beyond_bayes_ace",
+      "repo": "patrickdugan/beyond-bayes",
+      "ref_label": "main",
+      "commit_sha": "c75a32af70bbd7f7607fdfd123f96a21cca32890",
+      "domain": "statistical_assurance",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "needs_mathlib": false,
+      "notes": "ACE quorum, admission, certificate & scope assurance proofs (Init-only Lean 4.35.0).",
+      "file_count": 10,
+      "files": [
+        {
+          "rel_path": "archive/ace_v010_cq05/lean/ACE/Foundations.lean",
+          "staged_rel": "pinned_sources/beyond_bayes_ace/archive/ace_v010_cq05/lean/ACE/Foundations.lean",
+          "bytes": 5546,
+          "sha256": "56f4c738c7c7675ddcb0883b1817de046facd43021a7f5877c8a33a3a8612699",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/patrickdugan/beyond-bayes/blob/c75a32af70bbd7f7607fdfd123f96a21cca32890/archive/ace_v010_cq05/lean/ACE/Foundations.lean"
+        },
+        {
+          "rel_path": "archive/ace_v010_cq05/lean/ACE/Admission.lean",
+          "staged_rel": "pinned_sources/beyond_bayes_ace/archive/ace_v010_cq05/lean/ACE/Admission.lean",
+          "bytes": 4804,
+          "sha256": "80638060b36d8a696f8b34604226945414d0e8d636f9d262026d7677761665b9",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/patrickdugan/beyond-bayes/blob/c75a32af70bbd7f7607fdfd123f96a21cca32890/archive/ace_v010_cq05/lean/ACE/Admission.lean"
+        },
+        {
+          "rel_path": "archive/ace_v010_cq05/lean/ACE/WitnessQuorum.lean",
+          "staged_rel": "pinned_sources/beyond_bayes_ace/archive/ace_v010_cq05/lean/ACE/WitnessQuorum.lean",
+          "bytes": 2771,
+          "sha256": "e850bd251e741bdd37f8b028224f6ffb3febc620bb21a2d19b912cd7d9816378",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/patrickdugan/beyond-bayes/blob/c75a32af70bbd7f7607fdfd123f96a21cca32890/archive/ace_v010_cq05/lean/ACE/WitnessQuorum.lean"
+        },
+        {
+          "rel_path": "archive/ace_v010_cq05/lean/ACE/AnchorQuorum.lean",
+          "staged_rel": "pinned_sources/beyond_bayes_ace/archive/ace_v010_cq05/lean/ACE/AnchorQuorum.lean",
+          "bytes": 2047,
+          "sha256": "2abb74f7238bb9afe8650a0b72ef4cef9702b0eebb48850f33f6bc8f479e51ea",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/patrickdugan/beyond-bayes/blob/c75a32af70bbd7f7607fdfd123f96a21cca32890/archive/ace_v010_cq05/lean/ACE/AnchorQuorum.lean"
+        },
+        {
+          "rel_path": "archive/ace_v010_cq05/lean/ACE/Conditional.lean",
+          "staged_rel": "pinned_sources/beyond_bayes_ace/archive/ace_v010_cq05/lean/ACE/Conditional.lean",
+          "bytes": 3194,
+          "sha256": "61564186347038547279e76cf5482079d4a36f18ebbfc17987d09d6dc373fcd2",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/patrickdugan/beyond-bayes/blob/c75a32af70bbd7f7607fdfd123f96a21cca32890/archive/ace_v010_cq05/lean/ACE/Conditional.lean"
+        },
+        {
+          "rel_path": "archive/ace_v010_cq05/lean/ACE/CertificateV2.lean",
+          "staged_rel": "pinned_sources/beyond_bayes_ace/archive/ace_v010_cq05/lean/ACE/CertificateV2.lean",
+          "bytes": 2653,
+          "sha256": "e89ed7a1fdf5e9f965438d7917e556a6954a276e883ef7953c95919d76c46738",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/patrickdugan/beyond-bayes/blob/c75a32af70bbd7f7607fdfd123f96a21cca32890/archive/ace_v010_cq05/lean/ACE/CertificateV2.lean"
+        },
+        {
+          "rel_path": "archive/ace_v010_cq05/lean/ACE/Campaign.lean",
+          "staged_rel": "pinned_sources/beyond_bayes_ace/archive/ace_v010_cq05/lean/ACE/Campaign.lean",
+          "bytes": 3190,
+          "sha256": "01a05cfc2fb6c56809ff1a24493f0f495613ce5d790b4c2f3bd74244541ce6aa",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/patrickdugan/beyond-bayes/blob/c75a32af70bbd7f7607fdfd123f96a21cca32890/archive/ace_v010_cq05/lean/ACE/Campaign.lean"
+        },
+        {
+          "rel_path": "archive/ace_v010_cq05/lean/ACE/Scope.lean",
+          "staged_rel": "pinned_sources/beyond_bayes_ace/archive/ace_v010_cq05/lean/ACE/Scope.lean",
+          "bytes": 2315,
+          "sha256": "2a43359d3c3f19edf030117639b22c0673d26e8bc6f18aa62a90af972fb10385",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/patrickdugan/beyond-bayes/blob/c75a32af70bbd7f7607fdfd123f96a21cca32890/archive/ace_v010_cq05/lean/ACE/Scope.lean"
+        },
+        {
+          "rel_path": "archive/ace_v010_cq05/lean/ACE/RootOrdering.lean",
+          "staged_rel": "pinned_sources/beyond_bayes_ace/archive/ace_v010_cq05/lean/ACE/RootOrdering.lean",
+          "bytes": 2817,
+          "sha256": "417376b483ef4e795693e6da80ee8bcc1f57c4a921fac552672cd96979a67bbf",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/patrickdugan/beyond-bayes/blob/c75a32af70bbd7f7607fdfd123f96a21cca32890/archive/ace_v010_cq05/lean/ACE/RootOrdering.lean"
+        },
+        {
+          "rel_path": "archive/ace_v010_cq05/lean/ACE/AmendmentMemory.lean",
+          "staged_rel": "pinned_sources/beyond_bayes_ace/archive/ace_v010_cq05/lean/ACE/AmendmentMemory.lean",
+          "bytes": 2227,
+          "sha256": "18ee2d12e4d3e34f6f689b59ba3ce84607c974fc72858d5660f88b69f1993e4b",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/patrickdugan/beyond-bayes/blob/c75a32af70bbd7f7607fdfd123f96a21cca32890/archive/ace_v010_cq05/lean/ACE/AmendmentMemory.lean"
+        }
+      ]
+    },
+    {
+      "pin_id": "looped_transformers_af",
+      "repo": "MoralityLabAI/LoopedTransformers",
+      "ref_label": "main",
+      "commit_sha": "47c7b70d253388e5331cae42bef77bf92ffc7e34",
+      "domain": "recurrence",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "needs_mathlib": false,
+      "notes": "Activation-funnel recurrence, Bellman iteration, Horn closure & stopping theorems (Init-only Lean 4).",
+      "file_count": 14,
+      "files": [
+        {
+          "rel_path": "experiments/activation_funnel_af10/CausalCut.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/experiments/activation_funnel_af10/CausalCut.lean",
+          "bytes": 2470,
+          "sha256": "36b816e570a5cccb3d300bf9c8d78e3edf835fb161ef5b7937f6d886927f08ae",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/experiments/activation_funnel_af10/CausalCut.lean"
+        },
+        {
+          "rel_path": "experiments/activation_funnel_af11/BooleanInfluence.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/experiments/activation_funnel_af11/BooleanInfluence.lean",
+          "bytes": 1238,
+          "sha256": "a520ed4682aa87a070c162f29820a6c9c9fb5e38362e6be0cdc920391bfd6125",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/experiments/activation_funnel_af11/BooleanInfluence.lean"
+        },
+        {
+          "rel_path": "experiments/activation_funnel_af12/HornClosure.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/experiments/activation_funnel_af12/HornClosure.lean",
+          "bytes": 672,
+          "sha256": "1cd64071f6ac2707e56c54399c61675b2acd8cdd282e05eaa6bbc7ed11d384cf",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/experiments/activation_funnel_af12/HornClosure.lean"
+        },
+        {
+          "rel_path": "experiments/activation_funnel_af13/AsyncClosure.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/experiments/activation_funnel_af13/AsyncClosure.lean",
+          "bytes": 1061,
+          "sha256": "a29acac684d63a841708d1f0a14f8a8442e1cefad976fa87f7b79ad941fb1e3b",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/experiments/activation_funnel_af13/AsyncClosure.lean"
+        },
+        {
+          "rel_path": "experiments/activation_funnel_af14/BoundedProgress.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/experiments/activation_funnel_af14/BoundedProgress.lean",
+          "bytes": 1107,
+          "sha256": "74b17a00f6ab357b2453c22562b4a704aae8e8e2828c0375bd0dbe23dc11618c",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/experiments/activation_funnel_af14/BoundedProgress.lean"
+        },
+        {
+          "rel_path": "experiments/activation_funnel_af15/RuleSoundness.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/experiments/activation_funnel_af15/RuleSoundness.lean",
+          "bytes": 972,
+          "sha256": "510e46f6fed076e892a711b0448be3442174caf3b58caec050bfe8578f0ce3fe",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/experiments/activation_funnel_af15/RuleSoundness.lean"
+        },
+        {
+          "rel_path": "experiments/activation_funnel_af16/RulePriority.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/experiments/activation_funnel_af16/RulePriority.lean",
+          "bytes": 932,
+          "sha256": "c2f5ea6da11973da8dcd17fadb27803b1c488466cf03970ec4e84e7746c51c12",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/experiments/activation_funnel_af16/RulePriority.lean"
+        },
+        {
+          "rel_path": "experiments/activation_funnel_af17/BellmanGap.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/experiments/activation_funnel_af17/BellmanGap.lean",
+          "bytes": 847,
+          "sha256": "b0494bcb0be08539344aa86c77e1e2196e57b34a1ce17801144adb356da441de",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/experiments/activation_funnel_af17/BellmanGap.lean"
+        },
+        {
+          "rel_path": "experiments/lean_ram06/ExactCurriculum.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/experiments/lean_ram06/ExactCurriculum.lean",
+          "bytes": 2171,
+          "sha256": "bd283525152ea73211d819133761fe0d3dae4962c861e64259cc0fa16d1ad6a0",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/experiments/lean_ram06/ExactCurriculum.lean"
+        },
+        {
+          "rel_path": "research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af18/CausalCone.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af18/CausalCone.lean",
+          "bytes": 609,
+          "sha256": "3e93e5deddf7cb33baa81b748d137803046070d8e1b55e22366c4670313e9447",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af18/CausalCone.lean"
+        },
+        {
+          "rel_path": "research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af19/AncestorReadout.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af19/AncestorReadout.lean",
+          "bytes": 923,
+          "sha256": "4bea431911affe734b468e4fe3022af143aa273158e9dd0a83d404f494fb2789",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af19/AncestorReadout.lean"
+        },
+        {
+          "rel_path": "research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af20/StopCalibration.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af20/StopCalibration.lean",
+          "bytes": 641,
+          "sha256": "af3f79e525d7d4d048ab52a87fa586375f01dd371805e959cee0216c7768b74f",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af20/StopCalibration.lean"
+        },
+        {
+          "rel_path": "research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af21/GreedyStop.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af21/GreedyStop.lean",
+          "bytes": 1179,
+          "sha256": "4d1cc18f116b92d24e3b4a671054b52b2af8815a87eaa97afb6db5a5df06749d",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af21/GreedyStop.lean"
+        },
+        {
+          "rel_path": "research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af22/BellmanIteration.lean",
+          "staged_rel": "pinned_sources/looped_transformers_af/research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af22/BellmanIteration.lean",
+          "bytes": 1265,
+          "sha256": "e58549e7a62316b0e4fa6f31857e77996a3386cbdad031a83af1272a1832b588",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/47c7b70d253388e5331cae42bef77bf92ffc7e34/research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af22/BellmanIteration.lean"
+        }
+      ]
+    },
+    {
+      "pin_id": "tgr_pr10_ramanujan",
+      "repo": "patrickdugan/TranscendgramReals",
+      "ref_label": "PR#10 (research/tgr-ramanujan-cover-01)",
+      "commit_sha": "e14cf2928490730c99f6143ab3f69985fcff424e",
+      "domain": "omega_zeta",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "needs_mathlib": false,
+      "notes": "Ramanujan-Selberg temperedness, Selberg 1/4 threshold, vanishing quadratic diffusion & covering-tower lifting (52+ Init-only Lean 4.35.0 thms).",
+      "file_count": 2,
+      "files": [
+        {
+          "rel_path": "research/TGR-RAMANUJAN-COVER-01/RamanujanCover.lean",
+          "staged_rel": "pinned_sources/tgr_pr10_ramanujan/research/TGR-RAMANUJAN-COVER-01/RamanujanCover.lean",
+          "bytes": 49955,
+          "sha256": "62b4462a6236adbd7196d668e7f5b39c2ef5eb90707580cdf1d4837ad6d66e0c",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/TranscendgramReals/blob/e14cf2928490730c99f6143ab3f69985fcff424e/research/TGR-RAMANUJAN-COVER-01/RamanujanCover.lean"
+        },
+        {
+          "rel_path": "research/TGR-RAMANUJAN-COVER-01/REPORT.md",
+          "staged_rel": "pinned_sources/tgr_pr10_ramanujan/research/TGR-RAMANUJAN-COVER-01/REPORT.md",
+          "bytes": 15292,
+          "sha256": "759228d0e3fcf0f480011af811fc00f77e079160f0ded4dd470a3c349c9bf671",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/TranscendgramReals/blob/e14cf2928490730c99f6143ab3f69985fcff424e/research/TGR-RAMANUJAN-COVER-01/REPORT.md"
+        }
+      ]
+    },
+    {
+      "pin_id": "tgr_pr11_schur_kreiss",
+      "repo": "patrickdugan/TranscendgramReals",
+      "ref_label": "PR#11 (research/tgr-ramanujan-real-02)",
+      "commit_sha": "722b0a688c05838f7b56db1fed678739be6545a0",
+      "domain": "omega_zeta",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "needs_mathlib": false,
+      "notes": "Schur-triangular/Kreiss early-exit soundness and Henrici defect propagation (59+ Init-only Lean 4.35.0 thms).",
+      "file_count": 2,
+      "files": [
+        {
+          "rel_path": "research/TGR-RAMANUJAN-REAL-02/SchurKreissEarlyExit.lean",
+          "staged_rel": "pinned_sources/tgr_pr11_schur_kreiss/research/TGR-RAMANUJAN-REAL-02/SchurKreissEarlyExit.lean",
+          "bytes": 98853,
+          "sha256": "d711a7cfd64a2f8ea27ff0ab0df0a643d70a6724edddcf7074ad4d5eee35e416",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/TranscendgramReals/blob/722b0a688c05838f7b56db1fed678739be6545a0/research/TGR-RAMANUJAN-REAL-02/SchurKreissEarlyExit.lean"
+        },
+        {
+          "rel_path": "research/TGR-RAMANUJAN-REAL-02/VERDICT.md",
+          "staged_rel": "pinned_sources/tgr_pr11_schur_kreiss/research/TGR-RAMANUJAN-REAL-02/VERDICT.md",
+          "bytes": 3661,
+          "sha256": "a8073204b81b0a63b91ca477aee6795bceb4834a20c139c67593d56c9466674f",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/TranscendgramReals/blob/722b0a688c05838f7b56db1fed678739be6545a0/research/TGR-RAMANUJAN-REAL-02/VERDICT.md"
+        }
+      ]
+    },
+    {
+      "pin_id": "tgr_pr12_hvm_omega",
+      "repo": "patrickdugan/TranscendgramReals",
+      "ref_label": "PR#12 (research/tgr-hvm-omega-01)",
+      "commit_sha": "b0755f48032f7e505217151b237013a4e6d05056",
+      "domain": "omega_zeta",
+      "lean_toolchain": "python_exact_rational",
+      "needs_mathlib": false,
+      "notes": "Finite Omega enumeration, Stagecraft lattice & midpoint trees.",
+      "file_count": 2,
+      "files": [
+        {
+          "rel_path": "research/TGR-HVM-OMEGA-01/REPORT.md",
+          "staged_rel": "pinned_sources/tgr_pr12_hvm_omega/research/TGR-HVM-OMEGA-01/REPORT.md",
+          "bytes": 15872,
+          "sha256": "b6ec888423099fbfd0dfffc86ceffb8c8c3bee6993c0cfded2ac56b7c540770c",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/TranscendgramReals/blob/b0755f48032f7e505217151b237013a4e6d05056/research/TGR-HVM-OMEGA-01/REPORT.md"
+        },
+        {
+          "rel_path": "experiments/omega_midpoint.py",
+          "staged_rel": "pinned_sources/tgr_pr12_hvm_omega/experiments/omega_midpoint.py",
+          "bytes": 13041,
+          "sha256": "ddabad3295d5dc72440e264f9a63a604b6e8ceaa4c20b4a96be75614556f2f2f",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/TranscendgramReals/blob/b0755f48032f7e505217151b237013a4e6d05056/experiments/omega_midpoint.py"
+        }
+      ]
+    },
+    {
+      "pin_id": "dg_pr387_omega_zeta",
+      "repo": "MoralityLabAI/DataGoblin",
+      "ref_label": "PR#387 (research/nb43-omega-zeta-01)",
+      "commit_sha": "f2a06d36594c895054d61f8a2242eea8a540910f",
+      "domain": "omega_zeta",
+      "lean_toolchain": "python_exact_rational",
+      "needs_mathlib": false,
+      "notes": "Finite Omega-zeta scheduling core for compositional nutrition & EBR.",
+      "file_count": 1,
+      "files": [
+        {
+          "rel_path": "Gimme/nb43_omega_zeta_01/omega_zeta_core.py",
+          "staged_rel": "pinned_sources/dg_pr387_omega_zeta/Gimme/nb43_omega_zeta_01/omega_zeta_core.py",
+          "bytes": 39887,
+          "sha256": "d7ecd54396a994d158cd2a5a6528b65fde6aa96d14d9c50771150aafe61bd180",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/DataGoblin/blob/f2a06d36594c895054d61f8a2242eea8a540910f/Gimme/nb43_omega_zeta_01/omega_zeta_core.py"
+        }
+      ]
+    },
+    {
+      "pin_id": "dg_pr393_omega_zeta_lean",
+      "repo": "MoralityLabAI/DataGoblin",
+      "ref_label": "PR#393 (research/nb43-omega-zeta-05)",
+      "commit_sha": "88a4a6dc4e38800cec4586078c243ec54f665030",
+      "domain": "omega_zeta",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "needs_mathlib": false,
+      "notes": "DataGoblin finite-world and mining assurance Lean modules pinned at nb43-omega-zeta-05.",
+      "file_count": 2,
+      "files": [
+        {
+          "rel_path": "research/dom_rlt/FiniteWorld.lean",
+          "staged_rel": "pinned_sources/dg_pr393_omega_zeta_lean/research/dom_rlt/FiniteWorld.lean",
+          "bytes": 2858,
+          "sha256": "f379084c221685086a75cdf40e1d3cd12a46a3794e945e4000dcb1f5733f07c3",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/MoralityLabAI/DataGoblin/blob/88a4a6dc4e38800cec4586078c243ec54f665030/research/dom_rlt/FiniteWorld.lean"
+        },
+        {
+          "rel_path": "papers/mining/lean/RTA03.lean",
+          "staged_rel": "pinned_sources/dg_pr393_omega_zeta_lean/papers/mining/lean/RTA03.lean",
+          "bytes": 7730,
+          "sha256": "0ba556ea4267a0ff5791640f0045a8077824e1049f2de485ac7fc48f9d0bad3b",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/MoralityLabAI/DataGoblin/blob/88a4a6dc4e38800cec4586078c243ec54f665030/papers/mining/lean/RTA03.lean"
+        }
+      ]
+    },
+    {
+      "pin_id": "hn_pr221_chs",
+      "repo": "patrickdugan/hybrid-notebook",
+      "ref_label": "PR#221 (research/compactness-height-synthesis-04)",
+      "commit_sha": "299ad1eaa9352ea51b8cf1a4ac56bf1a8d72fefb",
+      "domain": "tensor_geometry",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "needs_mathlib": false,
+      "notes": "CHS-01..04 height synthesis, vanishing ideals, 4-qubit invariants & asymptotic tensor spectrum bridge (Init-only Lean 4).",
+      "file_count": 4,
+      "files": [
+        {
+          "rel_path": "research/compactness_height_synthesis_01/CompactnessHeight.lean",
+          "staged_rel": "pinned_sources/hn_pr221_chs/research/compactness_height_synthesis_01/CompactnessHeight.lean",
+          "bytes": 29513,
+          "sha256": "93887e2d51fd00ea9a39942e984b47d8d59f65896c00f3e19605c74b5e96ace3",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/hybrid-notebook/blob/299ad1eaa9352ea51b8cf1a4ac56bf1a8d72fefb/research/compactness_height_synthesis_01/CompactnessHeight.lean"
+        },
+        {
+          "rel_path": "research/compactness_height_synthesis_02/IdealDiscovery.lean",
+          "staged_rel": "pinned_sources/hn_pr221_chs/research/compactness_height_synthesis_02/IdealDiscovery.lean",
+          "bytes": 33988,
+          "sha256": "a87c8a02e796463a9da8bfc1d63b84c619d7f9a6272f2fb36bc8b12236c30782",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/hybrid-notebook/blob/299ad1eaa9352ea51b8cf1a4ac56bf1a8d72fefb/research/compactness_height_synthesis_02/IdealDiscovery.lean"
+        },
+        {
+          "rel_path": "research/compactness_height_synthesis_03/FourQubitInvariants.lean",
+          "staged_rel": "pinned_sources/hn_pr221_chs/research/compactness_height_synthesis_03/FourQubitInvariants.lean",
+          "bytes": 39470,
+          "sha256": "c05cc1ec48d58f749f09d0418a41f6059c4040c5c32c051963848c873aeb48a9",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/hybrid-notebook/blob/299ad1eaa9352ea51b8cf1a4ac56bf1a8d72fefb/research/compactness_height_synthesis_03/FourQubitInvariants.lean"
+        },
+        {
+          "rel_path": "research/compactness_height_synthesis_04/AsymptoticTensorBridge.lean",
+          "staged_rel": "pinned_sources/hn_pr221_chs/research/compactness_height_synthesis_04/AsymptoticTensorBridge.lean",
+          "bytes": 121595,
+          "sha256": "c0a200de2515a3c0adf3616a664c9fcb504866c38d5266f0a4baf7de99133660",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/hybrid-notebook/blob/299ad1eaa9352ea51b8cf1a4ac56bf1a8d72fefb/research/compactness_height_synthesis_04/AsymptoticTensorBridge.lean"
+        }
+      ]
+    },
+    {
+      "pin_id": "hn_pr219_shor_cert",
+      "repo": "patrickdugan/hybrid-notebook",
+      "ref_label": "PR#219 (research/hn-shor-cert-01)",
+      "commit_sha": "84b13c0b86845af9b028bfdb9ac97b7748b316a7",
+      "domain": "tensor_geometry",
+      "lean_toolchain": "leanprover/lean4:v4.34.1",
+      "needs_mathlib": false,
+      "notes": "Rank-one Choi/instrument equality over PosStarField & exact sign-restoration counterexamples (93 Init-only Lean 4.34.1 thms).",
+      "file_count": 1,
+      "files": [
+        {
+          "rel_path": "research/hn_shor_cert_01/ShorCertTransfer.lean",
+          "staged_rel": "pinned_sources/hn_pr219_shor_cert/research/hn_shor_cert_01/ShorCertTransfer.lean",
+          "bytes": 80381,
+          "sha256": "0d9989d6af213cd8ce43be4a724fdd9aaa984c5a7e3f7838b6dd3a968be3f68d",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/patrickdugan/hybrid-notebook/blob/84b13c0b86845af9b028bfdb9ac97b7748b316a7/research/hn_shor_cert_01/ShorCertTransfer.lean"
+        }
+      ]
+    },
+    {
+      "pin_id": "mathcan_pr366_gln",
+      "repo": "patrickdugan/MathCan",
+      "ref_label": "PR#366 (research/gln-math-extrapolations-01)",
+      "commit_sha": "5430d636009fbbf90e709bc15a35ceda34eebb4b",
+      "domain": "tensor_geometry",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "needs_mathlib": false,
+      "notes": "Tensor slopes, codes-Weil bridge, gates/swaps & Strassen asymptotic preorder (Init-only Lean 4.35.0).",
+      "file_count": 4,
+      "files": [
+        {
+          "rel_path": "MathCan/GLNTensorSlopes.lean",
+          "staged_rel": "pinned_sources/mathcan_pr366_gln/MathCan/GLNTensorSlopes.lean",
+          "bytes": 40525,
+          "sha256": "8b50dde7154dab900bdd83a52c0d1104acd9ab7773f0bd5ae70d7fe4064466c0",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/MathCan/blob/5430d636009fbbf90e709bc15a35ceda34eebb4b/MathCan/GLNTensorSlopes.lean"
+        },
+        {
+          "rel_path": "MathCan/GLNCodesWeilBridge.lean",
+          "staged_rel": "pinned_sources/mathcan_pr366_gln/MathCan/GLNCodesWeilBridge.lean",
+          "bytes": 39062,
+          "sha256": "ec4ceed6f785c1d85d814fac4bf442499fab04303b922ff8c955c098173407ae",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/MathCan/blob/5430d636009fbbf90e709bc15a35ceda34eebb4b/MathCan/GLNCodesWeilBridge.lean"
+        },
+        {
+          "rel_path": "MathCan/GLNGatesAndSwaps.lean",
+          "staged_rel": "pinned_sources/mathcan_pr366_gln/MathCan/GLNGatesAndSwaps.lean",
+          "bytes": 23544,
+          "sha256": "63c6f0fc06bff19420a55fbf96a993e187e329c82ef91102f98b0b937473bf84",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/MathCan/blob/5430d636009fbbf90e709bc15a35ceda34eebb4b/MathCan/GLNGatesAndSwaps.lean"
+        },
+        {
+          "rel_path": "MathCan/GLNAsymptoticPreorder.lean",
+          "staged_rel": "pinned_sources/mathcan_pr366_gln/MathCan/GLNAsymptoticPreorder.lean",
+          "bytes": 25155,
+          "sha256": "613524007c5f98d839a110b16da4c7906ebfdab41dcbef5a10fad411d7acfa06",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/patrickdugan/MathCan/blob/5430d636009fbbf90e709bc15a35ceda34eebb4b/MathCan/GLNAsymptoticPreorder.lean"
+        }
+      ]
+    },
+    {
+      "pin_id": "mathcan_pr367_shtukas",
+      "repo": "patrickdugan/MathCan",
+      "ref_label": "PR#367 (research/gln-shtukas-atg-comparison-01)",
+      "commit_sha": "8ccbe216917aeb227cfed70f1e9513e42ab92f66",
+      "domain": "tensor_geometry",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "needs_mathlib": false,
+      "notes": "Shtukas-ATG arithmetic tensor geometry bridge (74 Init-only Lean 4.35.0 thms).",
+      "file_count": 1,
+      "files": [
+        {
+          "rel_path": "MathCan/GLNShtukasATGBridge.lean",
+          "staged_rel": "pinned_sources/mathcan_pr367_shtukas/MathCan/GLNShtukasATGBridge.lean",
+          "bytes": 53545,
+          "sha256": "163e8c4a1f13ff24eb86a8e918a04a77e90cf2372650b14ed2dd027056c975c0",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/patrickdugan/MathCan/blob/8ccbe216917aeb227cfed70f1e9513e42ab92f66/MathCan/GLNShtukasATGBridge.lean"
+        }
+      ]
+    },
+    {
+      "pin_id": "compact_pr345_pfaffian",
+      "repo": "MoralityLabAI/Compactification-Theory",
+      "ref_label": "PR#345 (research/gln-pfaffian-spectrum-01)",
+      "commit_sha": "c0ba5afda25a2849a5fae37e7ebe79765016786d",
+      "domain": "compaction",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "needs_mathlib": false,
+      "notes": "Khovanskii Pfaffian basin bounds & Strassen asymptotic cost cones (82 Init-only Lean 4.35.0 thms).",
+      "file_count": 2,
+      "files": [
+        {
+          "rel_path": "research/gln_pfaffian_spectrum_01/formal/PfaffianSpectrum.lean",
+          "staged_rel": "pinned_sources/compact_pr345_pfaffian/research/gln_pfaffian_spectrum_01/formal/PfaffianSpectrum.lean",
+          "bytes": 62917,
+          "sha256": "2185ae0e3d26d41874bdcb3104b2f03f5ec3af634762f5b2a4e88297fc489b0c",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/c0ba5afda25a2849a5fae37e7ebe79765016786d/research/gln_pfaffian_spectrum_01/formal/PfaffianSpectrum.lean"
+        },
+        {
+          "rel_path": "research/gln_pfaffian_spectrum_01/REPORT.md",
+          "staged_rel": "pinned_sources/compact_pr345_pfaffian/research/gln_pfaffian_spectrum_01/REPORT.md",
+          "bytes": 16869,
+          "sha256": "af57f5f718060acc1cf173fef2c08d6d8d8b2043f14b8952bcd0bbed1918502e",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/c0ba5afda25a2849a5fae37e7ebe79765016786d/research/gln_pfaffian_spectrum_01/REPORT.md"
+        }
+      ]
+    },
+    {
+      "pin_id": "compact_pr346_tight02",
+      "repo": "MoralityLabAI/Compactification-Theory",
+      "ref_label": "PR#346 (research/gln-pfaffian-tight-02)",
+      "commit_sha": "64cefba9120939230456779c2e51d1c044a43039",
+      "domain": "compaction",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "needs_mathlib": false,
+      "notes": "Dark-fiber Banach reduction, contractive-cell covering & quantization freeze (41 Init-only Lean 4.35.0 thms).",
+      "file_count": 2,
+      "files": [
+        {
+          "rel_path": "research/gln_pfaffian_tight_02/formal/TightPfaffianCapacity.lean",
+          "staged_rel": "pinned_sources/compact_pr346_tight02/research/gln_pfaffian_tight_02/formal/TightPfaffianCapacity.lean",
+          "bytes": 54505,
+          "sha256": "cdf2042eab69b0852c4e7fa38df56117a63dcb13f69c05573e23347834c5f65b",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/64cefba9120939230456779c2e51d1c044a43039/research/gln_pfaffian_tight_02/formal/TightPfaffianCapacity.lean"
+        },
+        {
+          "rel_path": "research/gln_pfaffian_tight_02/REPORT.md",
+          "staged_rel": "pinned_sources/compact_pr346_tight02/research/gln_pfaffian_tight_02/REPORT.md",
+          "bytes": 17522,
+          "sha256": "2a6bbd37b104a116e7805a38efdd3860caf0f458130f3fed0e73b2e0f006f67b",
+          "origin": "local_sha_verified_mirror",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/64cefba9120939230456779c2e51d1c044a43039/research/gln_pfaffian_tight_02/REPORT.md"
+        }
+      ]
+    },
+    {
+      "pin_id": "compact_main",
+      "repo": "MoralityLabAI/Compactification-Theory",
+      "ref_label": "main",
+      "commit_sha": "725f7f91e2db068d6ae8bbb506bd1531d0605f46",
+      "domain": "compaction",
+      "lean_toolchain": "leanprover/lean4:v4.34.1",
+      "needs_mathlib": false,
+      "notes": "Committed Compactification-Theory Lean modules (AEG-02, CGC-02, COG-07, NOR-10B/C, FC-14, Algernon, CB01, Shaft). Excludes uncommitted theysing_frontier_certificates placeholders.",
+      "file_count": 31,
+      "files": [
+        {
+          "rel_path": "research/aeg02_algebraic_locus/AEG02Algebraic.lean",
+          "staged_rel": "pinned_sources/compact_main/research/aeg02_algebraic_locus/AEG02Algebraic.lean",
+          "bytes": 30560,
+          "sha256": "0cf06ad438865565f521464f3b85ab34ab21562730c51612f36c04525f8b43ba",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/aeg02_algebraic_locus/AEG02Algebraic.lean"
+        },
+        {
+          "rel_path": "research/cgc02_conditioning_locus/ConditioningLocus.lean",
+          "staged_rel": "pinned_sources/compact_main/research/cgc02_conditioning_locus/ConditioningLocus.lean",
+          "bytes": 55048,
+          "sha256": "457d19f1341716238072e6bbe17537e69a836e76d09f50050b6da0d8fe502a7f",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/cgc02_conditioning_locus/ConditioningLocus.lean"
+        },
+        {
+          "rel_path": "research/cog07_trace_compression/FiniteCompression.lean",
+          "staged_rel": "pinned_sources/compact_main/research/cog07_trace_compression/FiniteCompression.lean",
+          "bytes": 2383,
+          "sha256": "1306f11953f78b91b7a64adb197354dfbf21a2cd21e1addd57d0cbb80b6a3b56",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/cog07_trace_compression/FiniteCompression.lean"
+        },
+        {
+          "rel_path": "research/nor10b_separatrix_locus/SeparatrixLocus.lean",
+          "staged_rel": "pinned_sources/compact_main/research/nor10b_separatrix_locus/SeparatrixLocus.lean",
+          "bytes": 36440,
+          "sha256": "072e9659d88cdd20185f3e90215127d1d18c0be4ae95f51adde11694eaa398eb",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/nor10b_separatrix_locus/SeparatrixLocus.lean"
+        },
+        {
+          "rel_path": "research/nor10c_heldout_separatrix/SaddleManifold.lean",
+          "staged_rel": "pinned_sources/compact_main/research/nor10c_heldout_separatrix/SaddleManifold.lean",
+          "bytes": 67988,
+          "sha256": "059d26f66952c692652fdf61d545f718e562cf804231ba361bfd24bbb80664c4",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/nor10c_heldout_separatrix/SaddleManifold.lean"
+        },
+        {
+          "rel_path": "research/refutation_bench/fc14/FC14Certificates.lean",
+          "staged_rel": "pinned_sources/compact_main/research/refutation_bench/fc14/FC14Certificates.lean",
+          "bytes": 35665,
+          "sha256": "2629054b3411227e3eca36ab24c26828d0150d8ad1e3aa39f88ad980212f4228",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/refutation_bench/fc14/FC14Certificates.lean"
+        },
+        {
+          "rel_path": "research/algernon/algebraic_machine/lean/Algernon/Semiconjugacy.lean",
+          "staged_rel": "pinned_sources/compact_main/research/algernon/algebraic_machine/lean/Algernon/Semiconjugacy.lean",
+          "bytes": 4981,
+          "sha256": "38717f5a38c2130da012176b43952a68b64602a2b529465bd47a204d2e4d10a8",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/algernon/algebraic_machine/lean/Algernon/Semiconjugacy.lean"
+        },
+        {
+          "rel_path": "research/algernon/algebraic_machine/lean/Algernon/NonlinearReceipt.lean",
+          "staged_rel": "pinned_sources/compact_main/research/algernon/algebraic_machine/lean/Algernon/NonlinearReceipt.lean",
+          "bytes": 2946,
+          "sha256": "1863f44eec4b23a3519af1dcd808e7e39fad83f38aeb1403db34c17184514612",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/algernon/algebraic_machine/lean/Algernon/NonlinearReceipt.lean"
+        },
+        {
+          "rel_path": "research/canonization_bench_cb01/CB01/Core.lean",
+          "staged_rel": "pinned_sources/compact_main/research/canonization_bench_cb01/CB01/Core.lean",
+          "bytes": 1983,
+          "sha256": "f47799ee2c1e8dc3bc6906ce11da22bda3c166a26f6dfbe482113ba68962c7d2",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/canonization_bench_cb01/CB01/Core.lean"
+        },
+        {
+          "rel_path": "research/canonization_bench_cb01/CB01/Canonical.lean",
+          "staged_rel": "pinned_sources/compact_main/research/canonization_bench_cb01/CB01/Canonical.lean",
+          "bytes": 1305,
+          "sha256": "ce11e828b4b40888fcfba0fa8f37480f73beb30fd250b14441fdd041a0612776",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/canonization_bench_cb01/CB01/Canonical.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/FiniteObservability.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/FiniteObservability.lean",
+          "bytes": 5362,
+          "sha256": "752f51252feb2a1423308c0135cda701c8c820b1aa5549a15ce87ea487c17e7e",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/FiniteObservability.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/Observability.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/Observability.lean",
+          "bytes": 4094,
+          "sha256": "f416a20861db2f30bc214eb594ecaaf2e7f6dfd33e06f8bebea7988aaddbb62e",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/Observability.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/GaugeIdentifiability.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/GaugeIdentifiability.lean",
+          "bytes": 3596,
+          "sha256": "fe0f84e196b0ccf1d08985017c9e6ed8927d23e4d7c1c41c7aaeed890cddbf73",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/GaugeIdentifiability.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/NoisyGauge.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/NoisyGauge.lean",
+          "bytes": 3621,
+          "sha256": "4093722b34f16c8c7cfb4e419de096d3792e3affc6fd2bb7a1cbd04137f55ea9",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/NoisyGauge.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/CausalSufficiency.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/CausalSufficiency.lean",
+          "bytes": 4437,
+          "sha256": "126df5c7f17d4d65d5bf58b827cbf61bf0034e4644d24c07f4224724d230a95d",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/CausalSufficiency.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/FactorizedLatch.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/FactorizedLatch.lean",
+          "bytes": 4177,
+          "sha256": "8c534f83f2ab5a1cf2df8cad4ec3441d6c407d9aac2a10dc53d21ec895e85919",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/FactorizedLatch.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/PersistentLatch.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/PersistentLatch.lean",
+          "bytes": 2182,
+          "sha256": "c217a35fe98d82e4a0477a7e9b56dbbf615ff38c8c57b4b292c24f37ce388377",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/PersistentLatch.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/PredictiveCode.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/PredictiveCode.lean",
+          "bytes": 5503,
+          "sha256": "f04df5ee0428b96c30b3e47c3da710a0a473d71a208d50a4f1bff3e9d8ddebb7",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/PredictiveCode.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/BehaviorOnlyIdentification.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/BehaviorOnlyIdentification.lean",
+          "bytes": 2822,
+          "sha256": "67128eb586d7b3a59d3000a5fb104d2dccf4836b60ae084e9426c6970e542225",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/BehaviorOnlyIdentification.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/CapacityMatched.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/CapacityMatched.lean",
+          "bytes": 2368,
+          "sha256": "60db0747e39a453bcdf6272657a7fc56f57a04ba7fc41f6c93122ce13462de8d",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/CapacityMatched.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/ClusterNoise.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/ClusterNoise.lean",
+          "bytes": 2308,
+          "sha256": "284a1ea21cb9305e3c756b40acc840d14eecdcd5fe767fe2846f1cc52bbb316d",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/ClusterNoise.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/DepthTransfer.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/DepthTransfer.lean",
+          "bytes": 4804,
+          "sha256": "34f4a1657a02d36ceda3ce0f135f654100dfb8ea991a9b2543ca5e511e11b6bd",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/DepthTransfer.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/DiagnosticSchedule.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/DiagnosticSchedule.lean",
+          "bytes": 2182,
+          "sha256": "0e7ba25e11b1deec435b22d009fd7969f642c57d612167b7ac46e0eb4a282157",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/DiagnosticSchedule.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/HistoryAlphabet.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/HistoryAlphabet.lean",
+          "bytes": 2063,
+          "sha256": "2c03065087d6ec88d52379d0bbce3d4cc03fa48253e0b806bc947c3358a52f38",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/HistoryAlphabet.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/HistoryProbe.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/HistoryProbe.lean",
+          "bytes": 1549,
+          "sha256": "a5357950eb712eadeb8676356d84464c20b8f8ddee8b9dbab48ca2d11cb8c3d3",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/HistoryProbe.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/TaskFactorial.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/TaskFactorial.lean",
+          "bytes": 1624,
+          "sha256": "eb6ea9a6d263eb35aeefbe0bb6cb03834f3b9459bdae9a1bc521789c0f9f04e5",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/TaskFactorial.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/TaskObservability.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/TaskObservability.lean",
+          "bytes": 2588,
+          "sha256": "c57487c0e37bb06f99d80b54eeb2b498d5147adb5aa488fc543c424e91a6a68e",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/TaskObservability.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/TemporalFamily.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/TemporalFamily.lean",
+          "bytes": 1660,
+          "sha256": "c88c6eb284fdabd7b54e3f4d9c53d503f644e058c035e0a0e78be818d22734a8",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/TemporalFamily.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/TemporalSupervision.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/TemporalSupervision.lean",
+          "bytes": 2026,
+          "sha256": "f3de83d6ef07dfc2dad5761a827f296d16857ce6407146b32b3d4d99fdc09487",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/TemporalSupervision.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/TriggerIdentification.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/TriggerIdentification.lean",
+          "bytes": 1261,
+          "sha256": "9edf4e02109bc3d58590a386b2a403010a260db66b4de01dbf754ee92c91ebb3",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/TriggerIdentification.lean"
+        },
+        {
+          "rel_path": "research/shaft_compactification/lean/Shaft/TriggerRule.lean",
+          "staged_rel": "pinned_sources/compact_main/research/shaft_compactification/lean/Shaft/TriggerRule.lean",
+          "bytes": 2403,
+          "sha256": "e448a0df06dab9e1c15fb385f103cf52a5f2804d6f395ccda6eb38b6a62a3411",
+          "origin": "github_raw_pinned_sha",
+          "github_blob_url": "https://github.com/MoralityLabAI/Compactification-Theory/blob/725f7f91e2db068d6ae8bbb506bd1531d0605f46/research/shaft_compactification/lean/Shaft/TriggerRule.lean"
+        }
+      ]
+    }
+  ]
+}
