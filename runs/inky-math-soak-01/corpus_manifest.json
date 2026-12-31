@@ -1,0 +1,226 @@
+{
+  "schema": "inky_math_soak_01.corpus_manifest.v1",
+  "generated_at_utc": "2026-12-31T17:44:03Z",
+  "tokenizer_model": "thinkingmachines/Inkling-2-Mini",
+  "domains": [
+    "statistical_assurance",
+    "recurrence",
+    "omega_zeta",
+    "tensor_geometry",
+    "compaction"
+  ],
+  "split_disjointness": {
+    "zero_cross_split_cluster_overlap": true,
+    "zero_cross_split_module_overlap": true,
+    "zero_cross_split_statement_sha_overlap": true,
+    "theorem_counts_by_split_domain": {
+      "train": {
+        "statistical_assurance": 347,
+        "recurrence": 74,
+        "omega_zeta": 133,
+        "tensor_geometry": 421,
+        "compaction": 551
+      },
+      "dev": {
+        "statistical_assurance": 17,
+        "recurrence": 18,
+        "omega_zeta": 11,
+        "tensor_geometry": 36,
+        "compaction": 16
+      },
+      "sealed_eval": {
+        "statistical_assurance": 16,
+        "recurrence": 12,
+        "omega_zeta": 5,
+        "tensor_geometry": 41,
+        "compaction": 99
+      }
+    },
+    "cluster_counts_by_split_domain": {
+      "train": {
+        "statistical_assurance": 33,
+        "recurrence": 11,
+        "omega_zeta": 1,
+        "tensor_geometry": 4,
+        "compaction": 4
+      },
+      "dev": {
+        "statistical_assurance": 1,
+        "recurrence": 1,
+        "omega_zeta": 1,
+        "tensor_geometry": 1,
+        "compaction": 2
+      },
+      "sealed_eval": {
+        "statistical_assurance": 2,
+        "recurrence": 2,
+        "omega_zeta": 1,
+        "tensor_geometry": 1,
+        "compaction": 1
+      }
+    }
+  },
+  "arm_parity_checks": {
+    "100k": {
+      "arm_a_tokens": 99808,
+      "arm_b_tokens": 99812,
+      "gap_pct": 0.004,
+      "matched_le_1pct": true
+    },
+    "500k": {
+      "arm_a_tokens": 500019,
+      "arm_b_tokens": 500008,
+      "gap_pct": 0.0022,
+      "matched_le_1pct": true
+    },
+    "2m": {
+      "arm_a_tokens": 1999980,
+      "arm_b_tokens": 1999907,
+      "gap_pct": 0.0037,
+      "matched_le_1pct": true
+    }
+  },
+  "ladder_packs": {
+    "arm_a_ordinary_sft": {
+      "100k": {
+        "target_supervised_tokens": 100000,
+        "actual_supervised_tokens": 99808,
+        "example_count": 883,
+        "unique_example_count": 844,
+        "supervised_tokens_by_domain": {
+          "statistical_assurance": 19862,
+          "recurrence": 19894,
+          "omega_zeta": 19922,
+          "tensor_geometry": 20153,
+          "compaction": 19977
+        },
+        "supervised_tokens_by_type": {
+          "parameterized_problem": 35459,
+          "concept_lemma_explanation": 31923,
+          "ordinary_verified_proof": 32426
+        },
+        "file_rel": "train_packs/arm_a_ordinary_sft_100k.jsonl",
+        "sha256": "6f72e1ae2acf0dc2dad9faf11165d9fdaa1811295f96610be30af97e0d125617",
+        "bytes": 1407770
+      },
+      "500k": {
+        "target_supervised_tokens": 500000,
+        "actual_supervised_tokens": 500019,
+        "example_count": 4330,
+        "unique_example_count": 3760,
+        "supervised_tokens_by_domain": {
+          "statistical_assurance": 99894,
+          "recurrence": 99929,
+          "omega_zeta": 99929,
+          "tensor_geometry": 99895,
+          "compaction": 100372
+        },
+        "supervised_tokens_by_type": {
+          "parameterized_problem": 173251,
+          "concept_lemma_explanation": 172633,
+          "ordinary_verified_proof": 154135
+        },
+        "file_rel": "train_packs/arm_a_ordinary_sft_500k.jsonl",
+        "sha256": "9e11532af4e6b25510c7f270bb2360be49c358bd5244af5e7b0fdb76bb0e38f4",
+        "bytes": 6915484
+      },
+      "2m": {
+        "target_supervised_tokens": 2000000,
+        "actual_supervised_tokens": 1999980,
+        "example_count": 17552,
+        "unique_example_count": 11097,
+        "supervised_tokens_by_domain": {
+          "statistical_assurance": 399985,
+          "recurrence": 399933,
+          "omega_zeta": 400075,
+          "tensor_geometry": 399961,
+          "compaction": 400026
+        },
+        "supervised_tokens_by_type": {
+          "parameterized_problem": 699361,
+          "concept_lemma_explanation": 700318,
+          "ordinary_verified_proof": 600301
+        },
+        "file_rel": "train_packs/arm_a_ordinary_sft_2m.jsonl",
+        "sha256": "4c5dddae604a6df3f4056206ac48e43f3796523aaf17471f864f4ee210603efb",
+        "bytes": 27943732
+      }
+    },
+    "arm_b_formal_curriculum": {
+      "100k": {
+        "target_supervised_tokens": 100000,
+        "actual_supervised_tokens": 99812,
+        "example_count": 1233,
+        "unique_example_count": 1170,
+        "supervised_tokens_by_domain": {
+          "statistical_assurance": 19962,
+          "recurrence": 19954,
+          "omega_zeta": 20001,
+          "tensor_geometry": 19972,
+          "compaction": 19923
+        },
+        "supervised_tokens_by_type": {
+          "lean_proof_state_step": 35743,
+          "parameterized_problem": 21546,
+          "negative_counterexample": 24823,
+          "concept_lemma_explanation": 17700
+        },
+        "file_rel": "train_packs/arm_b_formal_curriculum_100k.jsonl",
+        "sha256": "2453e6decf6780b2867bf0f0da4985fbcaf5cd29ae6fbcd72c85151f01119c31",
+        "bytes": 2174776
+      },
+      "500k": {
+        "target_supervised_tokens": 500000,
+        "actual_supervised_tokens": 500008,
+        "example_count": 6106,
+        "unique_example_count": 5066,
+        "supervised_tokens_by_domain": {
+          "statistical_assurance": 99996,
+          "recurrence": 99971,
+          "omega_zeta": 99999,
+          "tensor_geometry": 100043,
+          "compaction": 99999
+        },
+        "supervised_tokens_by_type": {
+          "lean_proof_state_step": 173419,
+          "parameterized_problem": 98056,
+          "negative_counterexample": 120959,
+          "concept_lemma_explanation": 107574
+        },
+        "file_rel": "train_packs/arm_b_formal_curriculum_500k.jsonl",
+        "sha256": "598fea71d191389a75e4d2c27ffa7c3c7d1fbbe2a0fea08369e36ee3e076c88a",
+        "bytes": 10741656
+      },
+      "2m": {
+        "target_supervised_tokens": 2000000,
+        "actual_supervised_tokens": 1999907,
+        "example_count": 24808,
+        "unique_example_count": 16124,
+        "supervised_tokens_by_domain": {
+          "statistical_assurance": 400015,
+          "recurrence": 399999,
+          "omega_zeta": 399963,
+          "tensor_geometry": 399994,
+          "compaction": 399936
+        },
+        "supervised_tokens_by_type": {
+          "lean_proof_state_step": 699504,
+          "parameterized_problem": 399829,
+          "negative_counterexample": 500325,
+          "concept_lemma_explanation": 400249
+        },
+        "file_rel": "train_packs/arm_b_formal_curriculum_2m.jsonl",
+        "sha256": "43f29dcfcecbcbb0316635ae85e9058d32ee562ff4c6be8b33472c15c0de9cbb",
+        "bytes": 43582175
+      }
+    }
+  },
+  "companion_files": {
+    "pins_manifest": "pins_manifest.json",
+    "prime_hubs_audit": "prime_hubs_audit.json",
+    "exclusion_ledger": "exclusion_ledger.json",
+    "source_lean_verification_receipts": "source_lean_verification_receipts.json",
+    "split_registry": "split_registry.json",
+    "verified_theorems": "verified_theorems.jsonl"
+  }
+}

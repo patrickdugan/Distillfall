@@ -1,0 +1,33 @@
+{
+  "schema": "inky_math_soak_01.eval_suites.v1",
+  "generated_at_utc": "2026-12-31T17:44:10Z",
+  "dev": {
+    "file_rel": "dev_suite.jsonl",
+    "sha256": "85bf86531636e30226330a27ff8510189840821aeb8e4df1dc8702541142375c",
+    "total_items": 155,
+    "unique_clusters": 11,
+    "items_by_track": {
+      "unseen_theorem_family": 25,
+      "equivalent_rewrite": 40,
+      "wrong_premise_rejection": 35,
+      "proof_completion_lean": 25,
+      "ordinary_numerical": 30
+    },
+    "gold_lean_proofs_kernel_verified": 25
+  },
+  "sealed_eval": {
+    "file_rel": "sealed_eval_suite.jsonl",
+    "sha256": "b2447bb175ef65296c28c696ed71c356fed69fc6542b8795adbd5e092899cd18",
+    "total_items": 147,
+    "unique_clusters": 12,
+    "items_by_track": {
+      "unseen_theorem_family": 23,
+      "equivalent_rewrite": 40,
+      "wrong_premise_rejection": 32,
+      "proof_completion_lean": 22,
+      "ordinary_numerical": 30
+    },
+    "gold_lean_proofs_kernel_verified": 22
+  },
+  "zero_dev_sealed_cluster_overlap": true
+}

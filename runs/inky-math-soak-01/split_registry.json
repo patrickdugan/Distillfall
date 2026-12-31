@@ -1,0 +1,1284 @@
+{
+  "schema": "inky_math_soak_01.split_registry.v1",
+  "generated_at_utc": "2026-12-31T17:43:49Z",
+  "dependency_graph_edges": {
+    "import": 24,
+    "statement_sha": 71
+  },
+  "zero_cross_split_cluster_overlap": true,
+  "zero_cross_split_module_overlap": true,
+  "zero_cross_split_statement_sha_overlap": true,
+  "theorem_counts_by_split_domain": {
+    "train": {
+      "statistical_assurance": 347,
+      "recurrence": 74,
+      "omega_zeta": 133,
+      "tensor_geometry": 421,
+      "compaction": 551
+    },
+    "dev": {
+      "statistical_assurance": 17,
+      "recurrence": 18,
+      "omega_zeta": 11,
+      "tensor_geometry": 36,
+      "compaction": 16
+    },
+    "sealed_eval": {
+      "statistical_assurance": 16,
+      "recurrence": 12,
+      "omega_zeta": 5,
+      "tensor_geometry": 41,
+      "compaction": 99
+    }
+  },
+  "cluster_counts_by_split_domain": {
+    "train": {
+      "statistical_assurance": 33,
+      "recurrence": 11,
+      "omega_zeta": 1,
+      "tensor_geometry": 4,
+      "compaction": 4
+    },
+    "dev": {
+      "statistical_assurance": 1,
+      "recurrence": 1,
+      "omega_zeta": 1,
+      "tensor_geometry": 1,
+      "compaction": 2
+    },
+    "sealed_eval": {
+      "statistical_assurance": 2,
+      "recurrence": 2,
+      "omega_zeta": 1,
+      "tensor_geometry": 1,
+      "compaction": 1
+    }
+  },
+  "module_to_split": {
+    "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/Admission.lean": "sealed_eval",
+    "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/AmendmentMemory.lean": "train",
+    "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/AnchorQuorum.lean": "train",
+    "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/Campaign.lean": "train",
+    "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/CertificateV2.lean": "train",
+    "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/Conditional.lean": "train",
+    "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/Foundations.lean": "sealed_eval",
+    "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/RootOrdering.lean": "train",
+    "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/Scope.lean": "train",
+    "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/WitnessQuorum.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/EnergyFiberRank.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/FiniteFiltration.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/GreedyRank.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/OptimalBasis.lean": "dev",
+    "bpd_main_theory::mechinterp/bpd/theory/pd04/PlantedCapacity.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/pd05/CountSeparation.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/pd06/RotatedSupportMass.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/pd07/ReadGateSeparation.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/pd09/PairMixCost.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/pd12/PairSearchBudget.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/pd13/PairOrderBudget.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/pd14/PairRestartBudget.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/pd15/NormWeightBudget.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/pd16/ShuffleBudget.lean": "train",
+    "bpd_main_theory::mechinterp/bpd/theory/pd17/SourceBudget.lean": "train",
+    "compact_main::research/aeg02_algebraic_locus/AEG02Algebraic.lean": "train",
+    "compact_main::research/cgc02_conditioning_locus/ConditioningLocus.lean": "train",
+    "compact_main::research/refutation_bench/fc14/FC14Certificates.lean": "train",
+    "hn_pr221_chs::research/compactness_height_synthesis_01/CompactnessHeight.lean": "train",
+    "hn_pr221_chs::research/compactness_height_synthesis_02/IdealDiscovery.lean": "train",
+    "compact_main::research/algernon/algebraic_machine/lean/Algernon/Semiconjugacy.lean": "dev",
+    "compact_main::research/canonization_bench_cb01/CB01/Canonical.lean": "dev",
+    "compact_main::research/canonization_bench_cb01/CB01/Core.lean": "dev",
+    "compact_main::research/cog07_trace_compression/FiniteCompression.lean": "train",
+    "compact_main::research/nor10b_separatrix_locus/SeparatrixLocus.lean": "train",
+    "compact_main::research/nor10c_heldout_separatrix/SaddleManifold.lean": "train",
+    "compact_main::research/shaft_compactification/lean/Shaft/BehaviorOnlyIdentification.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/CapacityMatched.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/CausalSufficiency.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/ClusterNoise.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/DepthTransfer.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/DiagnosticSchedule.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/FactorizedLatch.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/FiniteObservability.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/GaugeIdentifiability.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/HistoryAlphabet.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/HistoryProbe.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/NoisyGauge.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/Observability.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/PersistentLatch.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/PredictiveCode.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/TaskFactorial.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/TaskObservability.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/TemporalFamily.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/TemporalSupervision.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/TriggerIdentification.lean": "sealed_eval",
+    "compact_main::research/shaft_compactification/lean/Shaft/TriggerRule.lean": "sealed_eval",
+    "compact_pr345_pfaffian::research/gln_pfaffian_spectrum_01/formal/PfaffianSpectrum.lean": "train",
+    "compact_pr346_tight02::research/gln_pfaffian_tight_02/formal/TightPfaffianCapacity.lean": "train",
+    "dg_pr393_omega_zeta_lean::papers/mining/lean/RTA03.lean": "dev",
+    "dg_pr393_omega_zeta_lean::research/dom_rlt/FiniteWorld.lean": "sealed_eval",
+    "evalmath_main_rec::lean/FeedbackChannel/RSISpectralThreshold.lean": "train",
+    "evalmath_main_stat::lean/FeedbackChannel/FRCAdaptiveAudit.lean": "train",
+    "evalmath_main_stat::lean/FeedbackChannel/Signal.lean": "train",
+    "evalmath_main_stat::lean/FeedbackChannel/Judge.lean": "train",
+    "evalmath_main_stat::lean/FeedbackChannel/MultigenGate.lean": "train",
+    "evalmath_main_stat::lean/FeedbackChannel/MultigenHoeffding.lean": "train",
+    "evalmath_main_stat::lean/FeedbackChannel/MultigenRunningMax.lean": "train",
+    "evalmath_main_stat::lean/FeedbackChannel/PatchDP.lean": "train",
+    "evalmath_main_stat::lean/FeedbackChannel/Raters.lean": "train",
+    "evalmath_main_stat::lean/FeedbackChannel/RatersJacobian.lean": "train",
+    "evalmath_main_stat::lean/FeedbackChannel/TheoremFidelity.lean": "train",
+    "evalmath_main_stat::lean/FeedbackChannel/TrainingParanoia.lean": "train",
+    "evalmath_pr159_sbc01::lean/FeedbackChannel/SemanticBoundary.lean": "train",
+    "evalmath_pr160_ugcs04::lean/eval_unit_cluster_deff.lean": "train",
+    "evalmath_pr82_rh::lean/FeedbackChannel/RHCompactification.lean": "train",
+    "evalmath_pr82_rh::lean/FeedbackChannel/RHNumeratorStep.lean": "train",
+    "hn_pr219_shor_cert::research/hn_shor_cert_01/ShorCertTransfer.lean": "train",
+    "hn_pr221_chs::research/compactness_height_synthesis_03/FourQubitInvariants.lean": "train",
+    "hn_pr221_chs::research/compactness_height_synthesis_04/AsymptoticTensorBridge.lean": "train",
+    "looped_transformers_af::experiments/activation_funnel_af10/CausalCut.lean": "train",
+    "looped_transformers_af::experiments/activation_funnel_af11/BooleanInfluence.lean": "sealed_eval",
+    "looped_transformers_af::experiments/activation_funnel_af12/HornClosure.lean": "train",
+    "looped_transformers_af::experiments/activation_funnel_af13/AsyncClosure.lean": "sealed_eval",
+    "looped_transformers_af::experiments/activation_funnel_af15/RuleSoundness.lean": "train",
+    "looped_transformers_af::experiments/activation_funnel_af16/RulePriority.lean": "train",
+    "looped_transformers_af::experiments/activation_funnel_af17/BellmanGap.lean": "train",
+    "looped_transformers_af::experiments/lean_ram06/ExactCurriculum.lean": "dev",
+    "looped_transformers_af::research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af18/CausalCone.lean": "train",
+    "looped_transformers_af::research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af20/StopCalibration.lean": "train",
+    "looped_transformers_af::research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af21/GreedyStop.lean": "train",
+    "looped_transformers_af::research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af22/BellmanIteration.lean": "train",
+    "mathcan_pr366_gln::MathCan/GLNAsymptoticPreorder.lean": "train",
+    "mathcan_pr366_gln::MathCan/GLNGatesAndSwaps.lean": "dev",
+    "mathcan_pr366_gln::MathCan/GLNTensorSlopes.lean": "sealed_eval",
+    "mathcan_pr367_shtukas::MathCan/GLNShtukasATGBridge.lean": "train",
+    "tgr_pr10_ramanujan::research/TGR-RAMANUJAN-COVER-01/RamanujanCover.lean": "train",
+    "tgr_pr11_schur_kreiss::research/TGR-RAMANUJAN-REAL-02/SchurKreissEarlyExit.lean": "train"
+  },
+  "components": [
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c000",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 7
+      },
+      "modules": [
+        "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/Admission.lean"
+      ],
+      "theorem_count": 7,
+      "init_only_theorem_count": 7,
+      "tactic_theorem_count": 7,
+      "all_init_only": true,
+      "split": "sealed_eval"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c001",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 5
+      },
+      "modules": [
+        "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/AmendmentMemory.lean"
+      ],
+      "theorem_count": 5,
+      "init_only_theorem_count": 5,
+      "tactic_theorem_count": 5,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c002",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 4
+      },
+      "modules": [
+        "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/AnchorQuorum.lean"
+      ],
+      "theorem_count": 4,
+      "init_only_theorem_count": 4,
+      "tactic_theorem_count": 4,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c003",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 7
+      },
+      "modules": [
+        "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/Campaign.lean"
+      ],
+      "theorem_count": 7,
+      "init_only_theorem_count": 7,
+      "tactic_theorem_count": 3,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c004",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 7
+      },
+      "modules": [
+        "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/CertificateV2.lean"
+      ],
+      "theorem_count": 7,
+      "init_only_theorem_count": 7,
+      "tactic_theorem_count": 5,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c005",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 6
+      },
+      "modules": [
+        "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/Conditional.lean"
+      ],
+      "theorem_count": 6,
+      "init_only_theorem_count": 6,
+      "tactic_theorem_count": 6,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c006",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 9
+      },
+      "modules": [
+        "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/Foundations.lean"
+      ],
+      "theorem_count": 9,
+      "init_only_theorem_count": 9,
+      "tactic_theorem_count": 9,
+      "all_init_only": true,
+      "split": "sealed_eval"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c007",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 5
+      },
+      "modules": [
+        "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/RootOrdering.lean"
+      ],
+      "theorem_count": 5,
+      "init_only_theorem_count": 5,
+      "tactic_theorem_count": 4,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c008",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 5
+      },
+      "modules": [
+        "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/Scope.lean"
+      ],
+      "theorem_count": 5,
+      "init_only_theorem_count": 5,
+      "tactic_theorem_count": 3,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c009",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 4
+      },
+      "modules": [
+        "beyond_bayes_ace::archive/ace_v010_cq05/lean/ACE/WitnessQuorum.lean"
+      ],
+      "theorem_count": 4,
+      "init_only_theorem_count": 4,
+      "tactic_theorem_count": 4,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c010",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 5
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/EnergyFiberRank.lean"
+      ],
+      "theorem_count": 5,
+      "init_only_theorem_count": 5,
+      "tactic_theorem_count": 5,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c011",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 5
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/FiniteFiltration.lean"
+      ],
+      "theorem_count": 5,
+      "init_only_theorem_count": 5,
+      "tactic_theorem_count": 5,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c012",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 3
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/GreedyRank.lean"
+      ],
+      "theorem_count": 3,
+      "init_only_theorem_count": 3,
+      "tactic_theorem_count": 1,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c013",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 17
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/OptimalBasis.lean"
+      ],
+      "theorem_count": 17,
+      "init_only_theorem_count": 17,
+      "tactic_theorem_count": 17,
+      "all_init_only": true,
+      "split": "dev"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c014",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 5
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/pd04/PlantedCapacity.lean"
+      ],
+      "theorem_count": 5,
+      "init_only_theorem_count": 5,
+      "tactic_theorem_count": 5,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c015",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 5
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/pd05/CountSeparation.lean"
+      ],
+      "theorem_count": 5,
+      "init_only_theorem_count": 5,
+      "tactic_theorem_count": 5,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c016",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 6
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/pd06/RotatedSupportMass.lean"
+      ],
+      "theorem_count": 6,
+      "init_only_theorem_count": 6,
+      "tactic_theorem_count": 6,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c017",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 5
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/pd07/ReadGateSeparation.lean"
+      ],
+      "theorem_count": 5,
+      "init_only_theorem_count": 5,
+      "tactic_theorem_count": 5,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c018",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 7
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/pd09/PairMixCost.lean"
+      ],
+      "theorem_count": 7,
+      "init_only_theorem_count": 7,
+      "tactic_theorem_count": 7,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c019",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 6
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/pd12/PairSearchBudget.lean"
+      ],
+      "theorem_count": 6,
+      "init_only_theorem_count": 6,
+      "tactic_theorem_count": 6,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c020",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 6
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/pd13/PairOrderBudget.lean"
+      ],
+      "theorem_count": 6,
+      "init_only_theorem_count": 6,
+      "tactic_theorem_count": 6,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c021",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 4
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/pd14/PairRestartBudget.lean"
+      ],
+      "theorem_count": 4,
+      "init_only_theorem_count": 4,
+      "tactic_theorem_count": 4,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c022",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 5
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/pd15/NormWeightBudget.lean"
+      ],
+      "theorem_count": 5,
+      "init_only_theorem_count": 5,
+      "tactic_theorem_count": 5,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c023",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 5
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/pd16/ShuffleBudget.lean"
+      ],
+      "theorem_count": 5,
+      "init_only_theorem_count": 5,
+      "tactic_theorem_count": 4,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c024",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 6
+      },
+      "modules": [
+        "bpd_main_theory::mechinterp/bpd/theory/pd17/SourceBudget.lean"
+      ],
+      "theorem_count": 6,
+      "init_only_theorem_count": 6,
+      "tactic_theorem_count": 6,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::compaction::c025",
+      "domain": "compaction",
+      "domain_theorem_counts": {
+        "compaction": 147,
+        "tensor_geometry": 94
+      },
+      "modules": [
+        "compact_main::research/aeg02_algebraic_locus/AEG02Algebraic.lean",
+        "compact_main::research/cgc02_conditioning_locus/ConditioningLocus.lean",
+        "compact_main::research/refutation_bench/fc14/FC14Certificates.lean",
+        "hn_pr221_chs::research/compactness_height_synthesis_01/CompactnessHeight.lean",
+        "hn_pr221_chs::research/compactness_height_synthesis_02/IdealDiscovery.lean"
+      ],
+      "theorem_count": 241,
+      "init_only_theorem_count": 241,
+      "tactic_theorem_count": 205,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::compaction::c026",
+      "domain": "compaction",
+      "domain_theorem_counts": {
+        "compaction": 8
+      },
+      "modules": [
+        "compact_main::research/algernon/algebraic_machine/lean/Algernon/Semiconjugacy.lean"
+      ],
+      "theorem_count": 8,
+      "init_only_theorem_count": 8,
+      "tactic_theorem_count": 8,
+      "all_init_only": true,
+      "split": "dev"
+    },
+    {
+      "closure_cluster_id": "closure::compaction::c027",
+      "domain": "compaction",
+      "domain_theorem_counts": {
+        "compaction": 8
+      },
+      "modules": [
+        "compact_main::research/canonization_bench_cb01/CB01/Canonical.lean",
+        "compact_main::research/canonization_bench_cb01/CB01/Core.lean"
+      ],
+      "theorem_count": 8,
+      "init_only_theorem_count": 8,
+      "tactic_theorem_count": 8,
+      "all_init_only": true,
+      "split": "dev"
+    },
+    {
+      "closure_cluster_id": "closure::compaction::c028",
+      "domain": "compaction",
+      "domain_theorem_counts": {
+        "compaction": 3
+      },
+      "modules": [
+        "compact_main::research/cog07_trace_compression/FiniteCompression.lean"
+      ],
+      "theorem_count": 3,
+      "init_only_theorem_count": 3,
+      "tactic_theorem_count": 3,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::compaction::c029",
+      "domain": "compaction",
+      "domain_theorem_counts": {
+        "compaction": 175
+      },
+      "modules": [
+        "compact_main::research/nor10b_separatrix_locus/SeparatrixLocus.lean",
+        "compact_main::research/nor10c_heldout_separatrix/SaddleManifold.lean"
+      ],
+      "theorem_count": 175,
+      "init_only_theorem_count": 175,
+      "tactic_theorem_count": 137,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::compaction::c030",
+      "domain": "compaction",
+      "domain_theorem_counts": {
+        "compaction": 99
+      },
+      "modules": [
+        "compact_main::research/shaft_compactification/lean/Shaft/BehaviorOnlyIdentification.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/CapacityMatched.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/CausalSufficiency.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/ClusterNoise.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/DepthTransfer.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/DiagnosticSchedule.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/FactorizedLatch.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/FiniteObservability.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/GaugeIdentifiability.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/HistoryAlphabet.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/HistoryProbe.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/NoisyGauge.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/Observability.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/PersistentLatch.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/PredictiveCode.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/TaskFactorial.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/TaskObservability.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/TemporalFamily.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/TemporalSupervision.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/TriggerIdentification.lean",
+        "compact_main::research/shaft_compactification/lean/Shaft/TriggerRule.lean"
+      ],
+      "theorem_count": 99,
+      "init_only_theorem_count": 99,
+      "tactic_theorem_count": 97,
+      "all_init_only": true,
+      "split": "sealed_eval"
+    },
+    {
+      "closure_cluster_id": "closure::compaction::c031",
+      "domain": "compaction",
+      "domain_theorem_counts": {
+        "compaction": 132
+      },
+      "modules": [
+        "compact_pr345_pfaffian::research/gln_pfaffian_spectrum_01/formal/PfaffianSpectrum.lean",
+        "compact_pr346_tight02::research/gln_pfaffian_tight_02/formal/TightPfaffianCapacity.lean"
+      ],
+      "theorem_count": 132,
+      "init_only_theorem_count": 132,
+      "tactic_theorem_count": 110,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::omega_zeta::c032",
+      "domain": "omega_zeta",
+      "domain_theorem_counts": {
+        "omega_zeta": 11
+      },
+      "modules": [
+        "dg_pr393_omega_zeta_lean::papers/mining/lean/RTA03.lean"
+      ],
+      "theorem_count": 11,
+      "init_only_theorem_count": 11,
+      "tactic_theorem_count": 11,
+      "all_init_only": true,
+      "split": "dev"
+    },
+    {
+      "closure_cluster_id": "closure::omega_zeta::c033",
+      "domain": "omega_zeta",
+      "domain_theorem_counts": {
+        "omega_zeta": 5
+      },
+      "modules": [
+        "dg_pr393_omega_zeta_lean::research/dom_rlt/FiniteWorld.lean"
+      ],
+      "theorem_count": 5,
+      "init_only_theorem_count": 5,
+      "tactic_theorem_count": 3,
+      "all_init_only": true,
+      "split": "sealed_eval"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c034",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 4
+      },
+      "modules": [
+        "evalmath_main_rec::lean/FeedbackChannel/RSISpectralThreshold.lean"
+      ],
+      "theorem_count": 4,
+      "init_only_theorem_count": 0,
+      "tactic_theorem_count": 4,
+      "all_init_only": false,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c035",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 38
+      },
+      "modules": [
+        "evalmath_main_stat::lean/FeedbackChannel/FRCAdaptiveAudit.lean",
+        "evalmath_main_stat::lean/FeedbackChannel/Signal.lean"
+      ],
+      "theorem_count": 38,
+      "init_only_theorem_count": 0,
+      "tactic_theorem_count": 28,
+      "all_init_only": false,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c036",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 8
+      },
+      "modules": [
+        "evalmath_main_stat::lean/FeedbackChannel/Judge.lean"
+      ],
+      "theorem_count": 8,
+      "init_only_theorem_count": 0,
+      "tactic_theorem_count": 8,
+      "all_init_only": false,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c037",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 6
+      },
+      "modules": [
+        "evalmath_main_stat::lean/FeedbackChannel/MultigenGate.lean"
+      ],
+      "theorem_count": 6,
+      "init_only_theorem_count": 0,
+      "tactic_theorem_count": 5,
+      "all_init_only": false,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c038",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 38
+      },
+      "modules": [
+        "evalmath_main_stat::lean/FeedbackChannel/MultigenHoeffding.lean",
+        "evalmath_main_stat::lean/FeedbackChannel/MultigenRunningMax.lean"
+      ],
+      "theorem_count": 38,
+      "init_only_theorem_count": 0,
+      "tactic_theorem_count": 35,
+      "all_init_only": false,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c039",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 35
+      },
+      "modules": [
+        "evalmath_main_stat::lean/FeedbackChannel/PatchDP.lean"
+      ],
+      "theorem_count": 35,
+      "init_only_theorem_count": 0,
+      "tactic_theorem_count": 28,
+      "all_init_only": false,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c040",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 52
+      },
+      "modules": [
+        "evalmath_main_stat::lean/FeedbackChannel/Raters.lean"
+      ],
+      "theorem_count": 52,
+      "init_only_theorem_count": 0,
+      "tactic_theorem_count": 36,
+      "all_init_only": false,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c041",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 3
+      },
+      "modules": [
+        "evalmath_main_stat::lean/FeedbackChannel/RatersJacobian.lean"
+      ],
+      "theorem_count": 3,
+      "init_only_theorem_count": 0,
+      "tactic_theorem_count": 3,
+      "all_init_only": false,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c042",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 7
+      },
+      "modules": [
+        "evalmath_main_stat::lean/FeedbackChannel/TheoremFidelity.lean"
+      ],
+      "theorem_count": 7,
+      "init_only_theorem_count": 0,
+      "tactic_theorem_count": 7,
+      "all_init_only": false,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c043",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 9
+      },
+      "modules": [
+        "evalmath_main_stat::lean/FeedbackChannel/TrainingParanoia.lean"
+      ],
+      "theorem_count": 9,
+      "init_only_theorem_count": 0,
+      "tactic_theorem_count": 9,
+      "all_init_only": false,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c044",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 20
+      },
+      "modules": [
+        "evalmath_pr159_sbc01::lean/FeedbackChannel/SemanticBoundary.lean"
+      ],
+      "theorem_count": 20,
+      "init_only_theorem_count": 0,
+      "tactic_theorem_count": 18,
+      "all_init_only": false,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::statistical_assurance::c045",
+      "domain": "statistical_assurance",
+      "domain_theorem_counts": {
+        "statistical_assurance": 15
+      },
+      "modules": [
+        "evalmath_pr160_ugcs04::lean/eval_unit_cluster_deff.lean"
+      ],
+      "theorem_count": 15,
+      "init_only_theorem_count": 0,
+      "tactic_theorem_count": 15,
+      "all_init_only": false,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c046",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 44
+      },
+      "modules": [
+        "evalmath_pr82_rh::lean/FeedbackChannel/RHCompactification.lean",
+        "evalmath_pr82_rh::lean/FeedbackChannel/RHNumeratorStep.lean"
+      ],
+      "theorem_count": 44,
+      "init_only_theorem_count": 36,
+      "tactic_theorem_count": 44,
+      "all_init_only": false,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::tensor_geometry::c047",
+      "domain": "tensor_geometry",
+      "domain_theorem_counts": {
+        "tensor_geometry": 113
+      },
+      "modules": [
+        "hn_pr219_shor_cert::research/hn_shor_cert_01/ShorCertTransfer.lean"
+      ],
+      "theorem_count": 113,
+      "init_only_theorem_count": 113,
+      "tactic_theorem_count": 104,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::tensor_geometry::c048",
+      "domain": "tensor_geometry",
+      "domain_theorem_counts": {
+        "tensor_geometry": 208
+      },
+      "modules": [
+        "hn_pr221_chs::research/compactness_height_synthesis_03/FourQubitInvariants.lean",
+        "hn_pr221_chs::research/compactness_height_synthesis_04/AsymptoticTensorBridge.lean"
+      ],
+      "theorem_count": 208,
+      "init_only_theorem_count": 208,
+      "tactic_theorem_count": 190,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c049",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 4
+      },
+      "modules": [
+        "looped_transformers_af::experiments/activation_funnel_af10/CausalCut.lean"
+      ],
+      "theorem_count": 4,
+      "init_only_theorem_count": 4,
+      "tactic_theorem_count": 4,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c050",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 6
+      },
+      "modules": [
+        "looped_transformers_af::experiments/activation_funnel_af11/BooleanInfluence.lean"
+      ],
+      "theorem_count": 6,
+      "init_only_theorem_count": 6,
+      "tactic_theorem_count": 6,
+      "all_init_only": true,
+      "split": "sealed_eval"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c051",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 4
+      },
+      "modules": [
+        "looped_transformers_af::experiments/activation_funnel_af12/HornClosure.lean"
+      ],
+      "theorem_count": 4,
+      "init_only_theorem_count": 4,
+      "tactic_theorem_count": 4,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c052",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 6
+      },
+      "modules": [
+        "looped_transformers_af::experiments/activation_funnel_af13/AsyncClosure.lean"
+      ],
+      "theorem_count": 6,
+      "init_only_theorem_count": 6,
+      "tactic_theorem_count": 6,
+      "all_init_only": true,
+      "split": "sealed_eval"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c053",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 3
+      },
+      "modules": [
+        "looped_transformers_af::experiments/activation_funnel_af15/RuleSoundness.lean"
+      ],
+      "theorem_count": 3,
+      "init_only_theorem_count": 3,
+      "tactic_theorem_count": 3,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c054",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 3
+      },
+      "modules": [
+        "looped_transformers_af::experiments/activation_funnel_af16/RulePriority.lean"
+      ],
+      "theorem_count": 3,
+      "init_only_theorem_count": 3,
+      "tactic_theorem_count": 3,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c055",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 3
+      },
+      "modules": [
+        "looped_transformers_af::experiments/activation_funnel_af17/BellmanGap.lean"
+      ],
+      "theorem_count": 3,
+      "init_only_theorem_count": 3,
+      "tactic_theorem_count": 2,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c056",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 18
+      },
+      "modules": [
+        "looped_transformers_af::experiments/lean_ram06/ExactCurriculum.lean"
+      ],
+      "theorem_count": 18,
+      "init_only_theorem_count": 18,
+      "tactic_theorem_count": 18,
+      "all_init_only": true,
+      "split": "dev"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c057",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 2
+      },
+      "modules": [
+        "looped_transformers_af::research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af18/CausalCone.lean"
+      ],
+      "theorem_count": 2,
+      "init_only_theorem_count": 2,
+      "tactic_theorem_count": 2,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c058",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 3
+      },
+      "modules": [
+        "looped_transformers_af::research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af20/StopCalibration.lean"
+      ],
+      "theorem_count": 3,
+      "init_only_theorem_count": 3,
+      "tactic_theorem_count": 3,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c059",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 2
+      },
+      "modules": [
+        "looped_transformers_af::research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af21/GreedyStop.lean"
+      ],
+      "theorem_count": 2,
+      "init_only_theorem_count": 2,
+      "tactic_theorem_count": 1,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::recurrence::c060",
+      "domain": "recurrence",
+      "domain_theorem_counts": {
+        "recurrence": 2
+      },
+      "modules": [
+        "looped_transformers_af::research/activation-funnel/af18-33/snapshot/experiments/activation_funnel_af22/BellmanIteration.lean"
+      ],
+      "theorem_count": 2,
+      "init_only_theorem_count": 2,
+      "tactic_theorem_count": 1,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::tensor_geometry::c061",
+      "domain": "tensor_geometry",
+      "domain_theorem_counts": {
+        "tensor_geometry": 27
+      },
+      "modules": [
+        "mathcan_pr366_gln::MathCan/GLNAsymptoticPreorder.lean"
+      ],
+      "theorem_count": 27,
+      "init_only_theorem_count": 27,
+      "tactic_theorem_count": 14,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::tensor_geometry::c062",
+      "domain": "tensor_geometry",
+      "domain_theorem_counts": {
+        "tensor_geometry": 36
+      },
+      "modules": [
+        "mathcan_pr366_gln::MathCan/GLNGatesAndSwaps.lean"
+      ],
+      "theorem_count": 36,
+      "init_only_theorem_count": 36,
+      "tactic_theorem_count": 19,
+      "all_init_only": true,
+      "split": "dev"
+    },
+    {
+      "closure_cluster_id": "closure::tensor_geometry::c063",
+      "domain": "tensor_geometry",
+      "domain_theorem_counts": {
+        "tensor_geometry": 41
+      },
+      "modules": [
+        "mathcan_pr366_gln::MathCan/GLNTensorSlopes.lean"
+      ],
+      "theorem_count": 41,
+      "init_only_theorem_count": 41,
+      "tactic_theorem_count": 30,
+      "all_init_only": true,
+      "split": "sealed_eval"
+    },
+    {
+      "closure_cluster_id": "closure::tensor_geometry::c064",
+      "domain": "tensor_geometry",
+      "domain_theorem_counts": {
+        "tensor_geometry": 73
+      },
+      "modules": [
+        "mathcan_pr367_shtukas::MathCan/GLNShtukasATGBridge.lean"
+      ],
+      "theorem_count": 73,
+      "init_only_theorem_count": 73,
+      "tactic_theorem_count": 43,
+      "all_init_only": true,
+      "split": "train"
+    },
+    {
+      "closure_cluster_id": "closure::omega_zeta::c065",
+      "domain": "omega_zeta",
+      "domain_theorem_counts": {
+        "omega_zeta": 133
+      },
+      "modules": [
+        "tgr_pr10_ramanujan::research/TGR-RAMANUJAN-COVER-01/RamanujanCover.lean",
+        "tgr_pr11_schur_kreiss::research/TGR-RAMANUJAN-REAL-02/SchurKreissEarlyExit.lean"
+      ],
+      "theorem_count": 133,
+      "init_only_theorem_count": 133,
+      "tactic_theorem_count": 123,
+      "all_init_only": true,
+      "split": "train"
+    }
+  ],
+  "parameterized_subfamily_splits": {
+    "cmp_approx_compact_loss": {
+      "domain": "compaction",
+      "split": "dev"
+    },
+    "cmp_banach_contraction": {
+      "domain": "compaction",
+      "split": "train"
+    },
+    "cmp_exceptional_locus_det": {
+      "domain": "compaction",
+      "split": "sealed_eval"
+    },
+    "cmp_pfaffian_4x4": {
+      "domain": "compaction",
+      "split": "train"
+    },
+    "cmp_shaft_quotient": {
+      "domain": "compaction",
+      "split": "train"
+    },
+    "oz_dyadic_omega_zeta": {
+      "domain": "omega_zeta",
+      "split": "sealed_eval"
+    },
+    "oz_jordan_transient": {
+      "domain": "omega_zeta",
+      "split": "train"
+    },
+    "oz_ramanujan_disc": {
+      "domain": "omega_zeta",
+      "split": "train"
+    },
+    "oz_schur_kreiss_exit": {
+      "domain": "omega_zeta",
+      "split": "dev"
+    },
+    "oz_selberg_quarter": {
+      "domain": "omega_zeta",
+      "split": "train"
+    },
+    "rec_af_bellman_gap": {
+      "domain": "recurrence",
+      "split": "dev"
+    },
+    "rec_collatz_step": {
+      "domain": "recurrence",
+      "split": "train"
+    },
+    "rec_rh_affine_orbit": {
+      "domain": "recurrence",
+      "split": "train"
+    },
+    "rec_rh_prefix_glue": {
+      "domain": "recurrence",
+      "split": "sealed_eval"
+    },
+    "rec_rsi_spectral": {
+      "domain": "recurrence",
+      "split": "train"
+    },
+    "stat_ace_quorum": {
+      "domain": "statistical_assurance",
+      "split": "dev"
+    },
+    "stat_bpd_commutation": {
+      "domain": "statistical_assurance",
+      "split": "sealed_eval"
+    },
+    "stat_sbc_fa_bound": {
+      "domain": "statistical_assurance",
+      "split": "train"
+    },
+    "stat_theysing_score": {
+      "domain": "statistical_assurance",
+      "split": "train"
+    },
+    "stat_ugcs_deff": {
+      "domain": "statistical_assurance",
+      "split": "train"
+    },
+    "tg_farey_weil_height": {
+      "domain": "tensor_geometry",
+      "split": "train"
+    },
+    "tg_four_qubit_det": {
+      "domain": "tensor_geometry",
+      "split": "sealed_eval"
+    },
+    "tg_gaussian_choi_norm": {
+      "domain": "tensor_geometry",
+      "split": "train"
+    },
+    "tg_interface_rank": {
+      "domain": "tensor_geometry",
+      "split": "train"
+    },
+    "tg_singleton_mds_code": {
+      "domain": "tensor_geometry",
+      "split": "dev"
+    }
+  }
+}
