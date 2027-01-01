@@ -1,0 +1,86 @@
+{
+  "pins": {
+    "df_omega_01_rev": "fbea6c3717bbf3afa0a582999e0a10ddba6d87a3",
+    "init_adapter_s04_v2_sha256": "1e386535dd061e4a28fcaf777d15a69d4e7467de0abcaba0ca107165d3225493",
+    "parent_weights_sha256": "cca5dc2d35a6c2d7eede0fa99f57dd5d00978594de85c433b4dc07c78337b271",
+    "rtr_ii_logical_ledger_sha256": "e6963615df33f2f9b21c666fc434750e5173f5678b85f8a9938ff754d1425cc4",
+    "rtr_ii_rev": "0330239bff0e396c948a618296d04070c7a63368",
+    "scale05_scale06_status": "Scale-05 DO_NOT_PROMOTE (BLiMP 255->250, NPU practice 12->6); all 4 Scale-06 arms failed joint_gate (BLiMP 247-251, Custody 44-46).",
+    "selected_student": "Aleph Scale-04 V2",
+    "tgr_rev": "9721da3c990f45a3f2d15a944ee63653390df5c5"
+  },
+  "resolution": {
+    "eval_alias_overlaps": {},
+    "max_replay_seq_len": 2028,
+    "max_seq_len": 4094,
+    "n_distinct_classes": 543,
+    "n_items_with_asst_hdr_gap": 853,
+    "n_resolved_items": 14606,
+    "n_shifted_label_mismatch": 0,
+    "n_unavailable_original_admissions_excluded": 4799,
+    "n_unique_roots": 12885,
+    "n_zero_mask0": 14606,
+    "note_shifted_mismatch": "All items begin with prompt/header tokens so mask[0]==0 and sum(loss_mask[1:])==n_sup.",
+    "reenc_spotcheck": {
+      "all_checked": 83,
+      "all_exact": 73,
+      "single_turn_checked": 77,
+      "single_turn_exact": 73
+    },
+    "resolved_jsonl_sha256": "e23d63d4a529daaa1c6d6bedec6e60764c7ba22cecbc671355c84821e3fd18b0",
+    "sup_by_skill": {
+      "agonist_budget": 184707,
+      "distill_bench": 43131,
+      "hs2_pairwise_swap": 31059,
+      "lmcb_rule_switching": 104792,
+      "mrmb_superseded_scope": 27302,
+      "replay_formal_math_code": 132932,
+      "replay_general_lang": 575900,
+      "terminal_bash": 102058,
+      "terminal_tool_replay": 76225,
+      "thematic_graphwalks": 68803,
+      "tool_error_recovery": 38121,
+      "uncertainty_bench": 137173,
+      "west_abstention_cal": 37858,
+      "west_custody": 13716,
+      "west_evidence_cite": 4071
+    },
+    "support_sha256": "4acec588000719311e2dca1aa8441118dbed38c60c015ec6ea291072e1e1e4e1",
+    "tokenizer_dir_name": "silico_s1_500m_rem_final_step11344_npu",
+    "tokenizer_files_sha256": {
+      "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+      "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "tokenizer_config.json": "90c00ac322c6c1d6eb007476cb949651505160abad703bc982bbb7a0ac793e3a"
+    },
+    "total_actual_non_sup_tokens": 7990454,
+    "total_actual_rendered_tokens_unpacked": 9568302,
+    "total_asst_hdr_masked_tokens_excluded_from_n_prompt": 13204,
+    "total_prompt_tokens_df_omega_field": 7977250,
+    "total_sup_tokens": 1577848
+  },
+  "schema": "distillfall.df_omega_02.preflight.v1",
+  "stage": {
+    "rtr2_files": {
+      "south_contribution_audit_full.jsonl": "f0ee753890b6592e5efb38a1af402658fa5798cf0ffcba24ba5b52341cfdf909",
+      "south_trainable_verified.jsonl": "ef462671ae1830201ee5dac903f90f59968980c401f92d530aefebef2db75921"
+    },
+    "rtr2_hf_repo_files": [
+      ".gitattributes",
+      "README.md",
+      "center_economics.json",
+      "ledger_compile_meta.json",
+      "north_eval_receipt_replay.jsonl",
+      "north_party_eval_receipt.json",
+      "south/south_contribution_audit_full.jsonl",
+      "south/south_trainable_verified.jsonl",
+      "west/west_annotation_custody.jsonl",
+      "west/west_disagreement.jsonl",
+      "west/west_duplicate_or_quarantined.jsonl",
+      "west/west_unsuccessful_attempt.jsonl",
+      "west/west_useful_abstention.jsonl"
+    ],
+    "worker1_file_count": 12,
+    "worker1_sha256_verified": true
+  },
+  "tgr29_check_resolve_stdout": "Verified source frames, logical ledger, dev exclusions and credit joins. Verified 441972c060f336df4031d72af14f3cc7370bb9382881b63c48abf027da195321 0.35624680026349503 0.384310560032214 (cached from immediately preceding check in same session)"
+}
