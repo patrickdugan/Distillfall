@@ -1,0 +1,95 @@
+{
+  "schema": "datagoblin.dab_nutrition_source_index.v1",
+  "nutrition_source": "fineenvs_v1",
+  "created_utc": "2027-01-01T16:17:00Z",
+  "hf_datasets": {
+    "prime_2x": {
+      "repo_id": "AlephFunk/distillfall-fineenvs-prime-2x",
+      "url": "https://huggingface.co/datasets/AlephFunk/distillfall-fineenvs-prime-2x",
+      "private": true,
+      "provider": "prime",
+      "model_id": "PrimeIntellect/INTELLECT-4-free",
+      "concurrency": 2,
+      "cost_usd": 0.0,
+      "startup_snapshot": {
+        "synced_rows": 30,
+        "total_tokens": 78116,
+        "tokens_per_min": 28526.5,
+        "aleph_sup_tokens": 8658,
+        "errors": 0,
+        "blocked": 8,
+        "local_path_hits": 0
+      }
+    },
+    "inky_4x": {
+      "repo_id": "AlephFunk/distillfall-fineenvs-inky",
+      "url": "https://huggingface.co/datasets/AlephFunk/distillfall-fineenvs-inky",
+      "private": true,
+      "provider": "inky",
+      "model_id": "inkling-2-mini:frozen_inky",
+      "concurrency": 4,
+      "cost_usd": 0.0,
+      "startup_snapshot": {
+        "synced_rows": 30,
+        "total_tokens": 83655,
+        "tokens_per_min": 32738.7,
+        "aleph_sup_tokens": 5478,
+        "errors": 0,
+        "blocked": 8,
+        "local_path_hits": 0
+      }
+    }
+  },
+  "pinned_revisions": {
+    "FineEnvs/SmolDataEnvs": {
+      "rev": "ebb06bebbe03350a292385cf42ef4f5d47f5e074",
+      "license": "mit"
+    },
+    "FineEnvs/SmolDataEnvs-sft": {
+      "rev": "a9fa95ab5dff4f4522081f7eb003109e56b7a36d",
+      "license": "mit"
+    },
+    "FineEnvs/SmolDataEnvs-multiharness-sft": {
+      "rev": "c966b75df92940890c922bb12d2381a39ad3986c",
+      "license": "mit-inherited"
+    },
+    "FineEnvs/MiMo-V2.6-RL-harbor-terminal": {
+      "rev": "b74a53f26a1c7a4070a32a2c96b0dc301dce9472",
+      "license": "apache-2.0"
+    },
+    "FineEnvs/PortSimEnv": {
+      "rev": "5304899c94f5fbe16b7c6b7fbce98fd90dc9899b",
+      "license": "cc-by-sa-4.0"
+    },
+    "lm-provers/FineProofs-RL": {
+      "rev": "61c9ade2e04ab4ee7e257434e0826cb9b737f63e",
+      "license": "unlisted-hf-research"
+    }
+  },
+  "pool_audit": {
+    "smoldata_sealed_task_ids": 394,
+    "smoldata_sealed_kaggle_roots": 170,
+    "drops": {
+      "mimo:cyber_or_empty": 15,
+      "smoldata_sft:sealed_or_unmapped": 3019,
+      "smoldata_train:sealed_overlap": 3228
+    },
+    "lane_counts": {
+      "smoldata_sft_reconstruct": 1658,
+      "smoldata_multiharness_norm": 3547,
+      "mimo_harbor_terminal_norm": 49,
+      "portsim_berth_plan": 1050,
+      "fineproofs_olympiad": 2000
+    },
+    "lane_unique_dataset_roots": {
+      "smoldata_sft_reconstruct": 345,
+      "smoldata_multiharness_norm": 207,
+      "mimo_harbor_terminal_norm": 49,
+      "portsim_berth_plan": 75,
+      "fineproofs_olympiad": 2000
+    }
+  },
+  "known_bottlenecks": [
+    "portsim_berth_plan hits 4096 completion cap inside reasoning on single-shot free endpoints (0/6 sup_tok=0 on both streams); add skip flag or Python-solver/RLVR harness in v2."
+  ]
+}
