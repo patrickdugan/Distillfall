@@ -1,0 +1,32 @@
+{
+  "winner_id": "arm_r2_no_formal_ctrl_50k",
+  "durable_winning_sampler_uri": "tinker://51c64715-8905-5f3a-9f4e-1c17bfa99436:train:0/sampler_weights/inky-math-soak-02-winner-arm_r2_no_formal_ctrl_50k-r16-s20270101",
+  "reproduction_receipt": {
+    "steps_run": 25,
+    "global_step_end": 25,
+    "rows_trained": 243,
+    "supervised_tokens_trained": 50028,
+    "total_input_tokens_trained": 101988,
+    "wall_s": 283.47,
+    "supervised_tps": 176.48,
+    "first_step_metrics": {
+      "e_max_violation:mean": 8.448740005493164,
+      "clock_cycle:unique": 4396967.0,
+      "e_min_violation:mean": -0.9975522756576538,
+      "loss:sum": 2961.982711791992,
+      "e_frac_with_tokens:mean": 0.9539388418197632,
+      "e_frac_oversubscribed:mean": 0.2820638120174408,
+      "e_max_violation:max": 15.0
+    },
+    "last_step_metrics": {
+      "e_max_violation:mean": 8.46198844909668,
+      "clock_cycle:unique": 4397015.0,
+      "e_frac_oversubscribed:mean": 0.2828776240348816,
+      "e_min_violation:mean": -0.9981725215911865,
+      "loss:sum": 147.92593805491924,
+      "e_frac_with_tokens:mean": 0.9523112177848816,
+      "e_max_violation:max": 15.0
+    }
+  },
+  "saved_at_utc": "2027-01-01T09:30:53Z"
+}
