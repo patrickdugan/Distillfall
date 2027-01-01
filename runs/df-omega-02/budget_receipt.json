@@ -1,0 +1,118 @@
+{
+  "schema": "distillfall.df_omega_02.budget_receipt.v1",
+  "status": "PACKS_VALIDATED_READY_TO_LAUNCH_GPU_BUSY",
+  "created_utc": "2027-01-01T23:32:30Z",
+  "hardware_snapshot": {
+    "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "total_mib": 16003,
+    "in_use_mib": 10483,
+    "reserved_mib": 1810,
+    "headroom_mib": 512,
+    "available_mib": 3198,
+    "blocking_leases": [
+      {
+        "lease": "d62b0ee0",
+        "state": "pending",
+        "vram_mib": 8192,
+        "using_mib": 6821,
+        "owner": "aleph_loop08_refq4_base"
+      },
+      {
+        "lease": "fa397058",
+        "state": "admitted",
+        "vram_mib": 4096,
+        "using_mib": 3657,
+        "owner": "caterpillar-cache-01-p0"
+      },
+      {
+        "lease": "ee14b123",
+        "state": "deferred",
+        "vram_mib": 8192,
+        "after": "owner:aleph_loop08_refq4_base",
+        "owner": "aleph_loop08_b1_train"
+      }
+    ],
+    "note": "Bench lease a1d8bf70 (12,288 MiB) was cancelled immediately upon seeing active/queued jobs so no active training was blocked or disrupted."
+  },
+  "student_selection_audit": {
+    "selected_student": "Aleph Scale-04 V2",
+    "selected_adapter_sha256": "1e386535dd061e4a28fcaf777d15a69d4e7467de0abcaba0ca107165d3225493",
+    "parent_weights_sha256": "cca5dc2d35a6c2d7eede0fa99f57dd5d00978594de85c433b4dc07c78337b271",
+    "scale04_v2_historical_dev_ref": {
+      "label": "EXISTING_HISTORICAL_DEV_RECEIPT_NOT_FRESH_HELDOUT",
+      "blimp_300": 255,
+      "cooldown_disjoint_200_bpb": 0.67326,
+      "of10k_val_59_bpb": 0.97488,
+      "practice_dev_14": 9,
+      "mrmb_dev_18": 15,
+      "distillbench_dev_16": 13,
+      "lmcb_dev_16": 12,
+      "account_inky_dev_8": 1,
+      "nl_custody_gate_v1": 47,
+      "nl_custody_false_admit": 5
+    },
+    "scale05_verdict": "DO_NOT_PROMOTE (BLiMP 255->250, NPU practice 12->6, Custody 47->44, FA 5->6)",
+    "scale06_verdict": "ALL_4_ARMS_FAILED_JOINT_GATE (ordinary_5m, ordinary_5m_qar, targeted_3m, targeted_5m: BLiMP 247-251, Custody 44-46, FA 5-7)"
+  },
+  "compute_budget_matched_arms": {
+    "seq_len": 4096,
+    "per_wave_sup_tokens": 512000,
+    "per_wave_task_sup_tokens": 307200,
+    "per_wave_replay_sup_tokens": 204800,
+    "total_sup_tokens_per_arm": 2048000,
+    "prompt_ceiling_tgr": 10533267,
+    "arms": {
+      "arm_a_uniform": {
+        "packs": 3668,
+        "rendered_positions": 15024128,
+        "padding_positions": 2046629,
+        "padding_frac": 0.136223,
+        "prompt_tokens_df_omega_field": 10909427,
+        "prompt_vs_ceiling": "+376160 (+3.57%)",
+        "est_fwd_bwd_flops_frozen_base": 94213990288195584,
+        "cum_credited_roots": [2270, 4375, 8727, 9044],
+        "unique_items": 14606,
+        "total_item_exposures": 19028
+      },
+      "arm_b_frozen_deficit": {
+        "packs": 3652,
+        "rendered_positions": 14958592,
+        "padding_positions": 1788490,
+        "padding_frac": 0.119563,
+        "prompt_tokens_df_omega_field": 11104542,
+        "prompt_vs_ceiling": "+571275 (+5.42%)",
+        "est_fwd_bwd_flops_frozen_base": 93806621230104576,
+        "cum_credited_roots": [3709, 7098, 9038, 9044],
+        "unique_items": 14606
+      },
+      "arm_c_omega22": {
+        "packs": 3379,
+        "rendered_positions": 13840384,
+        "padding_positions": 1565076,
+        "padding_frac": 0.11308,
+        "prompt_tokens_df_omega_field": 10211040,
+        "prompt_vs_ceiling": "-322227 (-3.06%, within ceiling)",
+        "est_fwd_bwd_flops_frozen_base": 86855886676426752,
+        "cum_credited_roots": [5690, 8910, 9034, 9044],
+        "min_sharp_pooled_margin": 3663,
+        "unique_items": 14606
+      },
+      "arm_d_omega23_private": {
+        "status": "PACKED_PRIVATE_UNTIL_EVAL_LOCKED",
+        "draw_sha256_committed": "a0af83e5526ba866",
+        "prompt_within_ceiling": true,
+        "note": "Exact draw, rendered positions, and wave hashes held strictly outside git until evaluation is locked."
+      }
+    }
+  },
+  "estimated_wall_time_rtx5080": {
+    "reference_scale06_ord5m_pos_per_s": 2076,
+    "train_est_per_arm_min_at_gc_true": 115,
+    "train_est_4_arms_hr_conservative": 7.7,
+    "eval_est_per_ckpt_min": 6,
+    "eval_est_17_ckpts_hr": 1.7,
+    "note": "Conservative estimate from Scale-06 8K gc=True (2,076 pos/s); 4K packs with mbs=2, gc=False may run faster once GPU is idle."
+  },
+  "materialized_packs_total_files": 64,
+  "materialized_packs_total_mb": 166.86
+}

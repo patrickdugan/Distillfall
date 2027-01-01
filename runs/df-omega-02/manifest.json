@@ -1,0 +1,47 @@
+{
+  "schema": "distillfall.df_omega_02.manifest.v1",
+  "experiment": "DF-OMEGA-02",
+  "branch": "research/df-omega-02-neural-transfer",
+  "status": "PRETRAINING_LOCKED_AND_PACKED_AWAITING_IDLE_GPU",
+  "pins": {
+    "df_omega_01_commit": "fbea6c3717bbf3afa0a582999e0a10ddba6d87a3",
+    "rtr_ii_hf_repo": "AlephFunk/distillfall-rtr-ii-offline-ledger-v1",
+    "rtr_ii_hf_revision": "0330239bff0e396c948a618296d04070c7a63368",
+    "rtr_ii_logical_ledger_sha256": "e6963615df33f2f9b21c666fc434750e5173f5678b85f8a9938ff754d1425cc4",
+    "worker1_curricula_hf_repo": "AlephFunk/df-omega-01-curricula",
+    "worker1_curricula_hf_revision": "92fd4d843491e2cdb66e6e4765eacda900348bc3",
+    "transcendgram_reals_commit": "9721da3c990f45a3f2d15a944ee63653390df5c5",
+    "tgr22_receipt_sha256": "9d11a45fc4621a83f0872eb7d3de1841d065c569a89130b78720dfd7a7b7fa0b",
+    "tgr23_receipt_sha256": "1d16e4d48c74d5df17e2af216a436bc2f8fc3717de4e3acee1aadd16a4bddb56",
+    "tgr29_receipt_sha256": "441972c060f336df4031d72af14f3cc7370bb9382881b63c48abf027da195321",
+    "support_sha256": "4acec588000719311e2dca1aa8441118dbed38c60c015ec6ea291072e1e1e4e1",
+    "parent_weights_sha256": "cca5dc2d35a6c2d7eede0fa99f57dd5d00978594de85c433b4dc07c78337b271",
+    "frozen_student_scale04_v2_sha256": "1e386535dd061e4a28fcaf777d15a69d4e7467de0abcaba0ca107165d3225493",
+    "tokenizer_files_sha256": {
+      "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+      "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "tokenizer_config.json": "90c00ac322c6c1d6eb007476cb949651505160abad703bc982bbb7a0ac793e3a"
+    }
+  },
+  "pre_training_lock_commit": "ce752e943f00a8c5e671e3854245c2869266e3bf",
+  "omega23_draw_status": "PRIVATE_COMMITTED_OUTSIDE_GIT_UNTIL_EVAL_LOCKED",
+  "artifacts": [
+    "runs/df-omega-02/preflight_receipt.json",
+    "runs/df-omega-02/schedule_lock.json",
+    "runs/df-omega-02/pack_receipt.json",
+    "runs/df-omega-02/budget_receipt.json",
+    "runs/df-omega-02/run_df_omega_02.ps1",
+    "runs/df-omega-02/REPORT.md"
+  ],
+  "verification": {
+    "tgr29_check_resolve": "PASS",
+    "tgr23_check": "PASS",
+    "tgr22_check": "PASS",
+    "pytest_df_omega02": "4 passed in 1.66s",
+    "ruff_df_omega02": "All checks passed!",
+    "eval_alias_overlaps": {},
+    "shifted_label_mismatches_across_14606": 0
+  },
+  "neural_outcomes": null,
+  "default_promotion": false
+}
