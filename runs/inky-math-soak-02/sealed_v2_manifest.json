@@ -1,0 +1,43 @@
+{
+  "schema": "inky_math_soak_02.sealed_v2_manifest.v1",
+  "generated_at_utc": "2027-01-01T08:27:41Z",
+  "total_items": 141,
+  "by_track": {
+    "unseen_theorem_family": 16,
+    "equivalent_rewrite": 40,
+    "wrong_premise_rejection": 35,
+    "proof_completion_lean": 20,
+    "ordinary_numerical": 30
+  },
+  "by_domain": {
+    "statistical_assurance": 31,
+    "recurrence": 27,
+    "tensor_geometry": 31,
+    "compaction": 31,
+    "omega_zeta": 21
+  },
+  "lean_by_domain": {
+    "statistical_assurance": 5,
+    "recurrence": 5,
+    "tensor_geometry": 5,
+    "compaction": 5
+  },
+  "mcq_by_domain": {
+    "statistical_assurance": 5,
+    "recurrence": 1,
+    "tensor_geometry": 5,
+    "compaction": 5
+  },
+  "unique_clusters": 12,
+  "new_parameterized_subfamilies": {
+    "v2_stat_kish_neff": "statistical_assurance",
+    "v2_rec_damped_fixed_pt": "recurrence",
+    "v2_oz_euler_two_prime": "omega_zeta",
+    "v2_tg_kronecker_frob2": "tensor_geometry",
+    "v2_cmp_two_stage_radius": "compaction"
+  },
+  "zero_overlap_with_train_dev": true,
+  "zero_lean_or_mcq_uid_overlap_with_sealed_v1": true,
+  "all_gold_lean_proofs_cpu_kernel_verified": 20,
+  "sha256": "d856915570b77caa365a1418e96d146d5821e5bbd6da3f49bc1307968ad35847"
+}

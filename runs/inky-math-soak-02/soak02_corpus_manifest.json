@@ -1,0 +1,129 @@
+{
+  "schema": "inky_math_soak_02.corpus_manifest.v1",
+  "generated_at_utc": "2027-01-01T08:27:18Z",
+  "parent_adapter_uri": "tinker://1256ee8d-0130-593e-ab15-e082ac1c0d82:train:0/sampler_weights/inky-math-soak-01-winner-arm_b_100k-r16-s20261231",
+  "train_worked_subfamilies": {
+    "train_wk_stat_pooled_var": "statistical_assurance",
+    "train_wk_stat_sbc_budget": "statistical_assurance",
+    "train_wk_stat_weighted_mix": "statistical_assurance",
+    "train_wk_rec_affine_two_step": "recurrence",
+    "train_wk_rec_geometric_sum": "recurrence",
+    "train_wk_rec_ratio_quotient": "recurrence",
+    "train_wk_oz_squared_power_sum": "omega_zeta",
+    "train_wk_oz_harmonic_pair": "omega_zeta",
+    "train_wk_oz_discriminant_frac": "omega_zeta",
+    "train_wk_tg_bilinear_norm": "tensor_geometry",
+    "train_wk_tg_det_ratio": "tensor_geometry",
+    "train_wk_tg_slope_combine": "tensor_geometry",
+    "train_wk_cmp_nested_quotient": "compaction",
+    "train_wk_cmp_series_tail": "compaction",
+    "train_wk_cmp_contraction_product": "compaction"
+  },
+  "arm_r1_weights": {
+    "worked_rational_arithmetic": 0.45,
+    "mcq_format_anchor": 0.15,
+    "lean_proof_state_step": 0.25,
+    "negative_counterexample": 0.15
+  },
+  "arm_r2_weights": {
+    "worked_rational_arithmetic": 0.75,
+    "mcq_format_anchor": 0.25,
+    "lean_proof_state_step": 0.0,
+    "negative_counterexample": 0.0
+  },
+  "packs": {
+    "arm_r1_targeted_anchored": {
+      "50k": {
+        "target_supervised_tokens": 50000,
+        "actual_supervised_tokens": 50010,
+        "example_count": 441,
+        "unique_example_count": 441,
+        "tokens_by_domain": {
+          "tensor_geometry": 9464,
+          "statistical_assurance": 9018,
+          "recurrence": 8953,
+          "compaction": 10462,
+          "omega_zeta": 12113
+        },
+        "tokens_by_type": {
+          "worked_rational_arithmetic": 24066,
+          "lean_proof_state_step": 11528,
+          "negative_counterexample": 6738,
+          "mcq_format_anchor": 7678
+        },
+        "sha256": "0ebfb08c3925f18a0c983a2a457624a4529aa0963804611803ea3ebdd545e2d4"
+      },
+      "100k": {
+        "target_supervised_tokens": 100000,
+        "actual_supervised_tokens": 101864,
+        "example_count": 895,
+        "unique_example_count": 895,
+        "tokens_by_domain": {
+          "statistical_assurance": 20265,
+          "recurrence": 20561,
+          "omega_zeta": 20361,
+          "tensor_geometry": 20252,
+          "compaction": 20425
+        },
+        "tokens_by_type": {
+          "worked_rational_arithmetic": 45981,
+          "mcq_format_anchor": 15358,
+          "lean_proof_state_step": 25320,
+          "negative_counterexample": 15205
+        },
+        "sha256": "9e2871b49bea395c3436e5ecc5f81f8c0eb03b8bd20d03b14c8fffce3923d506"
+      }
+    },
+    "arm_r2_arith_format_only": {
+      "50k": {
+        "target_supervised_tokens": 50000,
+        "actual_supervised_tokens": 50028,
+        "example_count": 243,
+        "unique_example_count": 243,
+        "tokens_by_domain": {
+          "tensor_geometry": 9092,
+          "omega_zeta": 9364,
+          "statistical_assurance": 10321,
+          "recurrence": 10885,
+          "compaction": 10366
+        },
+        "tokens_by_type": {
+          "worked_rational_arithmetic": 38167,
+          "mcq_format_anchor": 11861
+        },
+        "sha256": "cc94a88c4876e079fd205ff6f4e237fdbf8303a67f7b2beeb4e02c4480280b92"
+      },
+      "100k": {
+        "target_supervised_tokens": 100000,
+        "actual_supervised_tokens": 100845,
+        "example_count": 493,
+        "unique_example_count": 493,
+        "tokens_by_domain": {
+          "statistical_assurance": 20073,
+          "recurrence": 20261,
+          "omega_zeta": 20124,
+          "tensor_geometry": 20245,
+          "compaction": 20142
+        },
+        "tokens_by_type": {
+          "worked_rational_arithmetic": 75639,
+          "mcq_format_anchor": 25206
+        },
+        "sha256": "94e8968a7e1f88adebd9cdec398f7f09f5d67b0b58ed58769f4ff6e942e6743e"
+      }
+    }
+  },
+  "arm_parity_checks": {
+    "50k": {
+      "arm_r1_tokens": 50010,
+      "arm_r2_tokens": 50028,
+      "gap_pct": 0.036
+    },
+    "100k": {
+      "arm_r1_tokens": 101864,
+      "arm_r2_tokens": 100845,
+      "gap_pct": 1.0004
+    }
+  },
+  "strict_train_only_verified": true
+}
