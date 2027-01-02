@@ -1,0 +1,25 @@
+{
+  "schema": "inky_compose_02.mrmb_fresh_v2_manifest.v1",
+  "generated_at_utc": "2027-01-02T09:27:10Z",
+  "all6_count": 96,
+  "all6_projects": 8,
+  "all6_by_family": {
+    "post_compaction_reopen": 16,
+    "superseded_scope": 16,
+    "missing_or_unauthorized": 16,
+    "equal_authority_conflict": 16,
+    "constructive_continuation": 16,
+    "multi_shard_mesh_replay": 16
+  },
+  "ss_pairs_count": 64,
+  "ss_pairs_clean": 32,
+  "ss_pairs_indirect": 32,
+  "ss_pairs_new_last_frac": 0.5,
+  "overlap_audit": {
+    "confirmation_sealed_untouched": true,
+    "prior_v1_max_3gram_jaccard_all6": 0.3,
+    "prior_v1_max_3gram_jaccard_ss": 0.0
+  },
+  "all6_sha256": "156bb109033b269d4ad4967a85ce21853c027180dc545cb53aa52d5bcbca9108",
+  "ss_pairs_sha256": "98eeea3ec9310e96eeee0a6e1f4b9258ac326bcf41e6bbd63d5a9797290e00b8"
+}

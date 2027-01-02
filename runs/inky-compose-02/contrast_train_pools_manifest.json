@@ -1,0 +1,18 @@
+{
+  "schema": "inky_compose_02.contrast_train_pools_manifest.v1",
+  "generated_at_utc": "2027-01-02T09:27:10Z",
+  "pool_counts": {
+    "native_json_ss_pos": 128,
+    "native_json_ss_neg": 128,
+    "native_json_cont_pos": 64,
+    "native_json_cont_neg": 64,
+    "native_math_wp_pos": 96,
+    "native_math_wp_neg": 96,
+    "cross_math_ss_pos": 128,
+    "cross_math_ss_neg": 128,
+    "cross_json_wp_pos": 96,
+    "cross_json_wp_neg": 96
+  },
+  "total_examples": 1024,
+  "sha256": "ba6a6384232cae8c1ba157f50ca7a10b4131e0bd80f48c8f01e5fdb0dfa5b018"
+}
