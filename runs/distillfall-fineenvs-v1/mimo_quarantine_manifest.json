@@ -1,0 +1,53 @@
+{
+  "schema": "distillfall.fineenvs_v1.mimo_quarantine_manifest.v1",
+  "quarantined_utc": "2027-01-02T10:13:00Z",
+  "lane": "mimo_harbor_terminal_norm",
+  "status": "QUARANTINED_DO_NOT_TRAIN",
+  "eligible_for_training": false,
+  "audit_receipt": "runs/distillfall-fineenvs-v1/mimo_audit_receipt.json",
+  "audit_finding": "FORMAT_CONTRACT_ARTIFACT_NOT_CAPABILITY_GAP",
+  "reason": "Inky's logged 48/48 vs Int-4's 1/48 on mimo_harbor_terminal_norm was driven by opposite single-shot parser artifacts: 33/48 Int-4 rows passed schema_ok/ref-file checks but omitted top-level `done` (14/48 emitted turn-1 interactive prose); 48/48 Inky rows emitted invalid trailing `}}` (0/48 strict json.loads without raw_decode repair) and were mostly read-only ls/cat stubs with 0/48 verification commands. Zero rows executed in a real Harbor/Docker sandbox.",
+  "source_dataset": {
+    "repo_id": "FineEnvs/MiMo-V2.6-RL-harbor-terminal",
+    "revision": "b74a53f26a1c7a4070a32a2c96b0dc301dce9472",
+    "license": "apache-2.0"
+  },
+  "quarantined_artifacts": {
+    "prime_2x": {
+      "hf_repo_id": "AlephFunk/distillfall-fineenvs-prime-2x",
+      "shard_path": "shards/mimo_harbor_terminal_norm_0000.jsonl",
+      "local_raw_rows": 48,
+      "local_raw_bytes": 242567,
+      "local_raw_sha256": "c630077ffb8a9459f0dce61d1a44b105711b5d87a03c715adeec3d2bc3970324",
+      "hf_staged_rows": 47,
+      "hf_staged_bytes": 236675,
+      "hf_staged_sha256": "32ec67245477e90b483ec5e3a7b9970429fd9ed05500bef886c74156c69273f4",
+      "as_logged_all_pass": 1,
+      "strict_json_pass": 1,
+      "sandbox_execution_verified": 0,
+      "aleph_sup_tokens_quarantined": 5687
+    },
+    "inky_4x": {
+      "hf_repo_id": "AlephFunk/distillfall-fineenvs-inky",
+      "shard_path": "shards/mimo_harbor_terminal_norm_0000.jsonl",
+      "local_raw_rows": 48,
+      "local_raw_bytes": 242290,
+      "local_raw_sha256": "2f5f07e855ecfdd246f2de808fc0e193f68d10cee33d5e2a8dc64d64bfa1c928",
+      "hf_staged_rows": 46,
+      "hf_staged_bytes": 231481,
+      "hf_staged_sha256": "fd7d6643f5c47b89acd865f9df1a6d054543b1de2a7fdb5196ceefe018edbc41",
+      "as_logged_all_pass": 48,
+      "strict_json_pass": 0,
+      "sandbox_execution_verified": 0,
+      "aleph_sup_tokens_quarantined": 5904
+    }
+  },
+  "release_criteria": [
+    "strict_json_loads_without_brace_repair == true",
+    "real_harbor_or_docker_sandbox_execution_verified == true",
+    "non_empty_edit_and_verification_steps_recorded == true",
+    "cyberscreen_and_secret_scrub_clean == true"
+  ],
+  "historical_raw_shards_preserved": true,
+  "downstream_pack_action": "EXCLUDE lane == 'mimo_harbor_terminal_norm' from fineenvs_v1 until re-harvested under release_criteria."
+}

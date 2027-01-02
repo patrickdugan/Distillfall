@@ -40,11 +40,13 @@ Free-tier (`$0.00`) streaming harvester targeting **FineEnvs** as a distinct Dat
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | `smoldata_sft_reconstruct` | `1,239 / 1,658` (`74.7%`) | `942,492` | `1,533 / 1,658` (`92.5%`) | `608,533` | `0` |
 | `smoldata_multiharness_norm` | `2,360 / 2,597` (`90.9%`) | `493,108` | `2,333 / 2,597` (`89.8%`) | `354,708` | `950` |
-| `mimo_harbor_terminal_norm` | `1 / 48` (`2.1%`) | `5,687` | `48 / 48` (`100.0%`) | `5,904` | `1` |
+| `mimo_harbor_terminal_norm` | `1 / 48`\* (`QUARANTINED`) | `5,687` (quarantined) | `48 / 48`\* (`QUARANTINED`) | `5,904` (quarantined) | `1` |
 | `fineproofs_olympiad` | `667 / 1,981` (`33.7%`) | `1,066,211` | `482 / 1,981` (`24.3%`) | `365,246` | `19` |
 | `portsim_berth_plan` | `0 / 769` (`0.0%`) | `1,670` | `0 / 769` (`0.0%`) | `0` | `281` |
 
-> **Confirmed bottleneck (`portsim_berth_plan`):** Both single-shot free endpoints exhausted the `4,096`-token completion cap inside reasoning (`0 / 1,538` combined feasible; `9.50M` raw tokens for `1,670` Aleph sup tokens). Replaced by our deterministic zero-oracle CPU solver below.
+> **QUARANTINED (`mimo_harbor_terminal_norm`):** \*Logged counts reflect single-shot parser artifacts and are **excluded from training** (`eligible_for_training=false`). See [`mimo_quarantine_manifest.json`](mimo_quarantine_manifest.json) (also uploaded to both private HF datasets: `AlephFunk/distillfall-fineenvs-prime-2x` @ `5aacf1d6` and `AlephFunk/distillfall-fineenvs-inky` @ `19526be5`). Release requires strict `json.loads` (no trailing-`}}` repair), real Harbor/Docker sandbox execution, and edit+verify steps.
+>
+> **Confirmed bottleneck (`portsim_berth_plan`):** Both single-shot free endpoints exhausted the `4,096`-token completion cap inside reasoning (`0 / 1,538` combined feasible; `9.50M` raw tokens for `1,670` Aleph sup tokens). Replaced by frozen deterministic zero-oracle teacher `portsim_solver_v1` below.
 
 ## MiMo `48/48` (`Inky`) vs `1/48` (`Int-4`) Audit
 
@@ -81,6 +83,21 @@ Source: [`prime_agent/portsim_solver.py`](../../prime_agent/portsim_solver.py) �
 
 - **Elapsed:** **`182.83 s`** CPU-only (`0` GPU VRAM, `0` API tokens, `$0.00`).
 - **Cost gaps:** **`mean_gap_vs_greedy = -620.4`**, `mean_gap_to_opt = 139.6` (`1,046 / 1,050` beat or tie greedy).
+- **Teacher class & freeze:** **`STRONG_DETERMINISTIC_TEACHER_NOT_OPTIMAL_SOLVER`** — frozen verbatim at SHA-256 `b0197dcd64fe9ee74a03a1fc4d8befe4c1e3591bc5aae3ec728eff9af61dbde3` ([`portsim_frozen_v1_manifest.json`](portsim_frozen_v1_manifest.json)). Train plans (`portsim_train_1050_solved.jsonl`) are held pending review after fresh evaluation below.
+
+### Fresh Held-Out Validation (`tasks/eval.parquet`, `n=50`, `0` `(quay, week)` / `task_id` overlap)
+
+Source: [`prime_agent/portsim_eval_fresh.py`](../../prime_agent/portsim_eval_fresh.py) · Receipt: [`portsim_fresh_eval_receipt.json`](portsim_fresh_eval_receipt.json) (`eval_plans_exported_for_training=false`, all `reference`/`optimal_*`/`greedy_*`/`naive_*` fields stripped prior to solver call).
+
+| Split | Tasks | Feasible | Beat Greedy | Tie / Lose | Beat Naive | Exact Optimal | Mean Gap vs Opt | Mean Gap vs Greedy | Reward Est. (`unav_lb` – `unav_0`) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `standard` | `9` | `9` (`100%`) | `9` | `0 / 0` | `9` | `3` (`33.3%`) | `31.56` | `-293.67` | `0.7696` – `0.8189` |
+| `busy` | `15` | `15` (`100%`) | `15` | `0 / 0` | `15` | `3` (`20.0%`) | `67.67` | `-365.27` | `0.7328` – `0.8217` |
+| `storm` | `13` | `13` (`100%`) | `13` | `0 / 0` | `13` | `2` (`15.4%`) | `126.69` | `-610.54` | `0.6607` – `0.7459` |
+| `extreme` | `13` | `13` (`100%`) | `13` | `0 / 0` | `13` | `1` (`7.7%`) | `125.00` | `-382.77` | `0.6957` – `0.8219` |
+| **Total** | **`50`** | **`50` (`100.0%`)** | **`50` (`100.0%`)** | **`0 / 0`** | **`50` (`100.0%`)** | **`9` (`18.0%`)** | **`91.42`** | **`-420.70`** | **`0.7111` – `0.8015`** |
+
+- **Elapsed:** `8.07 s` total (`median = 127.85 ms`, `p95 = 341.59 ms`), `50/50` `proven_optimal` reference optima. Note: parquet omits the exact hidden `unavoidable` constant, so both conservative lower-bound and `unavoidable=0` reward estimates are reported alongside exact cost gaps. Published frontier reference on the same 50-task split: `GPT-6.1 Sol 0.888`, `Claude Sonnet 5.5 0.782`, `GLM-5.3-Flash 0.470`, `Qwen3.8-2.4T 0.380`, `Qwen3.8-27B 0.211`.
 
 ## Contracts & Safeguards Fixed Before Launch
 

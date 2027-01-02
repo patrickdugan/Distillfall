@@ -34,7 +34,7 @@
         "lanes": {
           "smoldata_sft_reconstruct": { "rows": 1658, "all_pass": 1239, "aleph_sup_tokens": 942492, "tokens": 1983976, "blocked": 0 },
           "smoldata_multiharness_norm": { "rows": 2597, "all_pass": 2360, "aleph_sup_tokens": 493108, "tokens": 2645796, "blocked": 950 },
-          "mimo_harbor_terminal_norm": { "rows": 48, "all_pass": 1, "aleph_sup_tokens": 5687, "tokens": 42256, "blocked": 1 },
+          "mimo_harbor_terminal_norm": { "rows": 48, "as_logged_all_pass": 1, "all_pass": null, "strict_json_pass": 1, "sandbox_execution_verified": false, "quarantined": true, "eligible_for_training": false, "status": "QUARANTINED_PARSER_ARTIFACT", "aleph_sup_tokens": 5687, "tokens": 42256, "blocked": 1 },
           "fineproofs_olympiad": { "rows": 1981, "all_pass": 667, "aleph_sup_tokens": 1066211, "tokens": 9851677, "blocked": 19 },
           "portsim_berth_plan": { "rows": 769, "all_pass": 0, "aleph_sup_tokens": 1670, "tokens": 4709026, "blocked": 281 }
         }
@@ -71,7 +71,7 @@
         "lanes": {
           "smoldata_sft_reconstruct": { "rows": 1658, "all_pass": 1533, "aleph_sup_tokens": 608533, "tokens": 1909980, "blocked": 0 },
           "smoldata_multiharness_norm": { "rows": 2597, "all_pass": 2333, "aleph_sup_tokens": 354708, "tokens": 4969965, "blocked": 950 },
-          "mimo_harbor_terminal_norm": { "rows": 48, "all_pass": 48, "aleph_sup_tokens": 5904, "tokens": 47606, "blocked": 1 },
+          "mimo_harbor_terminal_norm": { "rows": 48, "as_logged_all_pass": 48, "all_pass": null, "strict_json_pass": 0, "sandbox_execution_verified": false, "quarantined": true, "eligible_for_training": false, "status": "QUARANTINED_PARSER_ARTIFACT", "aleph_sup_tokens": 5904, "tokens": 47606, "blocked": 1 },
           "fineproofs_olympiad": { "rows": 1981, "all_pass": 482, "aleph_sup_tokens": 365246, "tokens": 11483983, "blocked": 19 },
           "portsim_berth_plan": { "rows": 769, "all_pass": 0, "aleph_sup_tokens": 0, "tokens": 4788391, "blocked": 281 }
         }

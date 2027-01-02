@@ -710,6 +710,16 @@ def grade_fineenvs_output(item: dict[str, Any], content: str) -> dict[str, Any]:
 
     if lane in ("smoldata_sft_reconstruct", "smoldata_multiharness_norm", "mimo_harbor_terminal_norm"):
         rendered, meta = render_tool_call_bash_v1(clean)
+        strict_json_parsed = False
+        try:
+            strict_clean = clean
+            m_fence = re.search(r"```(?:json)?\s*([\[{].*?[\]}])\s*```", strict_clean, flags=re.DOTALL)
+            if m_fence:
+                strict_clean = m_fence.group(1).strip()
+            strict_obj = json.loads(strict_clean)
+            strict_json_parsed = isinstance(strict_obj, dict) and isinstance(strict_obj.get("steps"), list)
+        except (json.JSONDecodeError, TypeError, ValueError):
+            strict_json_parsed = False
         mentions_ref = True
         if lane == "smoldata_sft_reconstruct" and item.get("ref_files"):
             hay = (rendered or clean).lower()
@@ -721,13 +731,32 @@ def grade_fineenvs_output(item: dict[str, Any], content: str) -> dict[str, Any]:
             and meta["max_cmd_chars"] <= 760
             and rendered is not None
         )
+        as_logged_pass = bool(schema_ok and meta["has_done"] and mentions_ref)
+        if lane == "mimo_harbor_terminal_norm":
+            return {
+                "parsed": meta["valid_tool_calls"] >= 1,
+                "strict_json_parsed": strict_json_parsed,
+                "schema_ok": schema_ok,
+                **meta,
+                "mentions_ref_file": mentions_ref,
+                "execution_verified": False,  # No Docker/Harbor sandbox executed
+                "label_quarantined": True,
+                "eligible_for_training": False,
+                "quarantine_reason": (
+                    "FORMAT_CONTRACT_ARTIFACT_NOT_CAPABILITY_GAP: single-shot `done` key vs "
+                    "trailing-`}}` raw_decode repair and read-only stubs without sandbox execution"
+                ),
+                "as_logged_contract_pass": as_logged_pass,
+                "all_pass": False,  # Quarantined until strict JSON + real sandbox execution verify completion
+            }
         return {
             "parsed": meta["valid_tool_calls"] >= 1,
+            "strict_json_parsed": strict_json_parsed,
             "schema_ok": schema_ok,
             **meta,
             "mentions_ref_file": mentions_ref,
             "execution_verified": False,  # Honest: no Kaggle/Docker sandbox executed
-            "all_pass": bool(schema_ok and meta["has_done"] and mentions_ref),
+            "all_pass": as_logged_pass,
         }
 
     if lane == "fineproofs_olympiad":

@@ -149,3 +149,40 @@ def test_deterministic_portsim_solver_beats_greedy_and_verifies() -> None:
         res = solve_portsim_deterministic(task_obj)
         assert res["feasible"] is True, f"{row['task_id']} infeasible: {res.get('violations')}"
         assert res["cost"] < float(row["greedy_cost"]), f"{row['task_id']} cost={res['cost']} >= greedy={row['greedy_cost']}"
+
+
+def test_mimo_labels_are_quarantined_and_require_strict_json_and_sandbox() -> None:
+    extra_brace = '{"steps":[{"name":"bash","arguments":{"cmd":"ls /workspace/input"}}],"done":"Inspected files."}}'
+    g = grade_fineenvs_output({"lane": "mimo_harbor_terminal_norm", "ref_files": []}, extra_brace)
+    assert g["strict_json_parsed"] is False
+    assert g["label_quarantined"] is True
+    assert g["eligible_for_training"] is False
+    assert g["execution_verified"] is False
+    assert g["all_pass"] is False
+    assert g["as_logged_contract_pass"] is True
+
+
+def test_portsim_eval_fresh_freezes_sha_and_strips_reference_fields() -> None:
+    import pathlib
+
+    from prime_agent.portsim_eval_fresh import (
+        FROZEN_SOLVER_V1_SHA256,
+        _sanitize_public_task,
+        _sha256_file,
+    )
+
+    solver_path = pathlib.Path(__file__).resolve().parents[1] / "prime_agent" / "portsim_solver.py"
+    assert _sha256_file(solver_path) == FROZEN_SOLVER_V1_SHA256
+    dirty = {
+        "ships": [],
+        "rules": {},
+        "blocks": [],
+        "first_section": 0,
+        "last_section": 4,
+        "reference": {"optimal_cost": 0},
+        "optimal_plan": [],
+        "greedy_cost": 99,
+    }
+    clean = _sanitize_public_task(dirty)
+    assert "reference" not in clean and "optimal_plan" not in clean and "greedy_cost" not in clean
+    assert set(clean.keys()) == {"ships", "rules", "blocks", "first_section", "last_section"}

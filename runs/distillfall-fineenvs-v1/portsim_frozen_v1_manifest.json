@@ -1,0 +1,62 @@
+{
+  "schema": "distillfall.fineenvs_v1.portsim_frozen_solver_manifest.v1",
+  "frozen_utc": "2027-01-02T10:12:00Z",
+  "solver_id": "portsim_solver_v1",
+  "solver_path": "prime_agent/portsim_solver.py",
+  "solver_sha256": "b0197dcd64fe9ee74a03a1fc4d8befe4c1e3591bc5aae3ec728eff9af61dbde3",
+  "teacher_class": "STRONG_DETERMINISTIC_TEACHER_NOT_OPTIMAL_SOLVER",
+  "zero_oracle": true,
+  "allowed_input_fields": [
+    "ships",
+    "rules",
+    "blocks",
+    "first_section",
+    "last_section"
+  ],
+  "forbidden_input_fields": [
+    "reference",
+    "optimal_plan",
+    "optimal_cost",
+    "greedy_cost",
+    "naive_plan",
+    "naive_cost"
+  ],
+  "source_dataset": {
+    "repo_id": "FineEnvs/PortSimEnv",
+    "revision": "5304899c94f5fbe16b7c6b7fbce98fd90dc9899b",
+    "license": "cc-by-sa-4.0"
+  },
+  "train_benchmark_receipt": "runs/distillfall-fineenvs-v1/portsim_solver_benchmark.json",
+  "train_solved_artifact_local_sha256": "bf872e6b5b213f4f54e05c7cd6520418521b76e23ce5616ef4febaefad6c120d",
+  "train_summary": {
+    "n_tasks": 1050,
+    "feasible": 1050,
+    "beats_greedy": 1042,
+    "ties_greedy": 4,
+    "beats_naive": 1050,
+    "exact_optimal": 182,
+    "mean_gap_vs_greedy": -620.4,
+    "mean_gap_to_opt": 139.6,
+    "elapsed_s": 182.83
+  },
+  "fresh_eval_split": "tasks/eval.parquet (50 held-out real-week tasks, 0 (quay, week) overlap with train)",
+  "fresh_eval_receipt": "runs/distillfall-fineenvs-v1/portsim_fresh_eval_receipt.json",
+  "fresh_eval_summary": {
+    "n_tasks": 50,
+    "proven_optimal_tasks": 50,
+    "feasible": 50,
+    "beats_greedy": 50,
+    "ties_greedy": 0,
+    "loses_greedy": 0,
+    "beats_naive": 50,
+    "exact_optimal": 9,
+    "mean_gap_to_opt": 91.42,
+    "mean_gap_vs_greedy": -420.7,
+    "mean_reward_unav_lb_est": 0.7111,
+    "mean_reward_unav_zero_est": 0.8015,
+    "wall_ms_median": 127.85,
+    "wall_ms_p95": 341.59,
+    "elapsed_s": 8.07
+  },
+  "training_trajectory_export_gate": "FRESH_EVAL_PASSED_AWAITING_EXPORT_APPROVAL_EVAL_PERMANENTLY_EXCLUDED"
+}
