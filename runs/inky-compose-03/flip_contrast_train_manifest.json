@@ -1,0 +1,9 @@
+{
+  "schema": "inky_compose_03.flip_contrast_train_manifest.v1",
+  "generated_at_utc": "2027-01-02T11:11:22Z",
+  "num_flip_couplets": 160,
+  "indirect_couplets": 128,
+  "num_hard_passive_singletons": 128,
+  "total_json_examples": 608,
+  "sha256": "11ecc35c14362f2fd122f24888f851a2c2ef77f305c81a54c05973df44cac06f"
+}
