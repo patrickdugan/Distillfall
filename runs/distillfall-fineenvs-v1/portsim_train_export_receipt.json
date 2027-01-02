@@ -1,0 +1,99 @@
+{
+  "by_difficulty": {
+    "busy": {
+      "beats_greedy": 258,
+      "beats_naive": 260,
+      "exact_opt": 41,
+      "n": 260,
+      "sup_tokens": 175874,
+      "ties_greedy": 2
+    },
+    "extreme": {
+      "beats_greedy": 261,
+      "beats_naive": 262,
+      "exact_opt": 13,
+      "n": 262,
+      "sup_tokens": 264641,
+      "ties_greedy": 0
+    },
+    "standard": {
+      "beats_greedy": 262,
+      "beats_naive": 266,
+      "exact_opt": 106,
+      "n": 266,
+      "sup_tokens": 127084,
+      "ties_greedy": 2
+    },
+    "storm": {
+      "beats_greedy": 261,
+      "beats_naive": 262,
+      "exact_opt": 22,
+      "n": 262,
+      "sup_tokens": 241017,
+      "ties_greedy": 0
+    }
+  },
+  "created_utc": "2027-01-02T14:38:45Z",
+  "disjointness_verified": {
+    "eval_rows_checked": 50,
+    "quay_week_overlap": 0,
+    "task_id_overlap": 0,
+    "train_rows_exported": 1050,
+    "unique_dataset_roots": 75
+  },
+  "eval_permanently_excluded": true,
+  "export_shard": {
+    "bytes": 11262857,
+    "filename": "shards/portsim_berth_plan_teacher_v1_0000.jsonl",
+    "rows": 1050,
+    "sha256": "eb3419302537fdf22e2421b36fbadb2d293ebd9dc68608b475fa97c36d6b378b"
+  },
+  "hf_upload": {
+    "dropped_safety": 286,
+    "dropped_safety_reason": "conservative _PII_RE numeric matches (e.g. container move counts '1120', '1099'); 0 credential hits",
+    "private": true,
+    "readme_commit_url": "https://huggingface.co/datasets/AlephFunk/distillfall-fineenvs-portsim-solver-v1/commit/a7b58ce33265dce6ca4b09116662a3b22901f8ce",
+    "repo_id": "AlephFunk/distillfall-fineenvs-portsim-solver-v1",
+    "revision": "",
+    "snapshot_aleph_prompt_tokens": 1863149,
+    "snapshot_aleph_sup_tokens": 568041,
+    "snapshot_files": [
+      {
+        "bytes": 8025819,
+        "file": "shards/portsim_berth_plan_teacher_v1_0000.jsonl",
+        "rows": 764,
+        "sha256": "0b2fdf184b9556d547434bd01b358b7aa7b2338d07c5c402c738a148a58f1dd4"
+      }
+    ],
+    "snapshot_rows": 764,
+    "url": "https://huggingface.co/datasets/AlephFunk/distillfall-fineenvs-portsim-solver-v1"
+  },
+  "input_solved_jsonl_sha256": "bf872e6b5b213f4f54e05c7cd6520418521b76e23ce5616ef4febaefad6c120d",
+  "is_optimal_solver": false,
+  "license_tag": "cc-by-sa-4.0",
+  "metrics": {
+    "beats_greedy": 1042,
+    "beats_naive": 1050,
+    "est_aleph_prompt_tokens_total": 2622529,
+    "est_aleph_sup_tokens_total": 808616,
+    "exact_optimal": 182,
+    "feasible": 1050,
+    "loses_greedy": 4,
+    "sup_yield_pct": 23.57,
+    "ties_greedy": 4,
+    "total_tokens": 3431145
+  },
+  "schema": "distillfall.fineenvs_v1.portsim_train_export_receipt.v1",
+  "solver_id": "portsim_solver_v1",
+  "solver_sha256": "b0197dcd64fe9ee74a03a1fc4d8befe4c1e3591bc5aae3ec728eff9af61dbde3",
+  "source_repo": "FineEnvs/PortSimEnv",
+  "source_revision": "5304899c94f5fbe16b7c6b7fbce98fd90dc9899b",
+  "split": "train",
+  "teacher_class": "STRONG_DETERMINISTIC_TEACHER_NOT_OPTIMAL_SOLVER",
+  "tokenizer_dir_name": "silico_s1_500m_rem_final_step11344_npu",
+  "tokenizer_files_sha256": {
+    "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "tokenizer_config.json": "90c00ac322c6c1d6eb007476cb949651505160abad703bc982bbb7a0ac793e3a"
+  }
+}

@@ -76,6 +76,27 @@
           "portsim_berth_plan": { "rows": 769, "all_pass": 0, "aleph_sup_tokens": 0, "tokens": 4788391, "blocked": 281 }
         }
       }
+    },
+    "portsim_solver_v1": {
+      "repo_id": "AlephFunk/distillfall-fineenvs-portsim-solver-v1",
+      "url": "https://huggingface.co/datasets/AlephFunk/distillfall-fineenvs-portsim-solver-v1",
+      "private": true,
+      "provider": "deterministic_cpu_teacher",
+      "model_id": "portsim_solver_v1:b0197dcd64fe",
+      "teacher_class": "STRONG_DETERMINISTIC_TEACHER_NOT_OPTIMAL_SOLVER",
+      "is_optimal_solver": false,
+      "split": "train",
+      "eval_permanently_excluded": true,
+      "cost_usd": 0.0,
+      "local_verified_rows": 1050,
+      "local_aleph_prompt_tokens": 2622529,
+      "local_aleph_sup_tokens": 808616,
+      "hf_snapshot_rows": 764,
+      "hf_snapshot_aleph_prompt_tokens": 1863149,
+      "hf_snapshot_aleph_sup_tokens": 568041,
+      "dropped_safety": 286,
+      "dropped_safety_reason": "conservative _PII_RE numeric matches (e.g. '1120', '1099'); 0 credential hits",
+      "export_receipt": "runs/distillfall-fineenvs-v1/portsim_train_export_receipt.json"
     }
   },
   "pinned_revisions": {

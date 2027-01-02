@@ -58,5 +58,15 @@
     "wall_ms_p95": 341.59,
     "elapsed_s": 8.07
   },
-  "training_trajectory_export_gate": "FRESH_EVAL_PASSED_AWAITING_EXPORT_APPROVAL_EVAL_PERMANENTLY_EXCLUDED"
+  "training_trajectory_export_gate": "EXPORTED_TRAIN_ONLY_EVAL_PERMANENTLY_EXCLUDED",
+  "train_export_receipt": "runs/distillfall-fineenvs-v1/portsim_train_export_receipt.json",
+  "train_export_hf_repo": "https://huggingface.co/datasets/AlephFunk/distillfall-fineenvs-portsim-solver-v1",
+  "train_export_counts": {
+    "local_verified_rows": 1050,
+    "local_aleph_sup_tokens": 808616,
+    "hf_scrubbed_rows": 764,
+    "hf_aleph_sup_tokens": 568041,
+    "dropped_safety": 286,
+    "eval_overlap": 0
+  }
 }

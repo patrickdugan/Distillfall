@@ -83,7 +83,10 @@ Source: [`prime_agent/portsim_solver.py`](../../prime_agent/portsim_solver.py) �
 
 - **Elapsed:** **`182.83 s`** CPU-only (`0` GPU VRAM, `0` API tokens, `$0.00`).
 - **Cost gaps:** **`mean_gap_vs_greedy = -620.4`**, `mean_gap_to_opt = 139.6` (`1,046 / 1,050` beat or tie greedy).
-- **Teacher class & freeze:** **`STRONG_DETERMINISTIC_TEACHER_NOT_OPTIMAL_SOLVER`** — frozen verbatim at SHA-256 `b0197dcd64fe9ee74a03a1fc4d8befe4c1e3591bc5aae3ec728eff9af61dbde3` ([`portsim_frozen_v1_manifest.json`](portsim_frozen_v1_manifest.json)). Train plans (`portsim_train_1050_solved.jsonl`) are held pending review after fresh evaluation below.
+- **Teacher class & freeze:** **`STRONG_DETERMINISTIC_TEACHER_NOT_OPTIMAL_SOLVER`** — frozen verbatim at SHA-256 `b0197dcd64fe9ee74a03a1fc4d8befe4c1e3591bc5aae3ec728eff9af61dbde3` ([`portsim_frozen_v1_manifest.json`](portsim_frozen_v1_manifest.json)).
+- **Train-only trajectory export (exported):** [`prime_agent/portsim_export_train.py`](../../prime_agent/portsim_export_train.py) · Receipt: [`portsim_train_export_receipt.json`](portsim_train_export_receipt.json) · Private HF dataset: https://huggingface.co/datasets/AlephFunk/distillfall-fineenvs-portsim-solver-v1 (`train` split only, `0` `task_id` / `0` `(quay, week)` overlap vs `tasks/eval.parquet`, zero fake CoT).
+  - Local verified shard (`1,050` rows, `75` roots, SHA-256 `eb3419302537fdf22e2421b36fbadb2d293ebd9dc68608b475fa97c36d6b378b`): `2,622,529` Aleph prompt + **`808,616` Aleph supervised** (`3,431,145` total, `23.57%` yield).
+  - Scrubbed private HF snapshot (`764` rows, `286` dropped by conservative `_PII_RE` numeric matches such as `1120`/`1099`, `0` credential hits): `1,863,149` prompt + **`568,041` Aleph supervised**.
 
 ### Fresh Held-Out Validation (`tasks/eval.parquet`, `n=50`, `0` `(quay, week)` / `task_id` overlap)
 

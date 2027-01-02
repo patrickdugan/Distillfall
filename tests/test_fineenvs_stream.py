@@ -186,3 +186,25 @@ def test_portsim_eval_fresh_freezes_sha_and_strips_reference_fields() -> None:
     clean = _sanitize_public_task(dirty)
     assert "reference" not in clean and "optimal_plan" not in clean and "greedy_cost" not in clean
     assert set(clean.keys()) == {"ships", "rules", "blocks", "first_section", "last_section"}
+
+
+def test_portsim_export_train_pins_and_eval_exclusion() -> None:
+    import pathlib
+
+    from prime_agent.portsim_export_train import (
+        FROZEN_SOLVER_V1_SHA256,
+        FROZEN_TRAIN_SOLVED_SHA256,
+        TEACHER_CLASS,
+    )
+
+    assert TEACHER_CLASS == "STRONG_DETERMINISTIC_TEACHER_NOT_OPTIMAL_SOLVER"
+    assert len(FROZEN_SOLVER_V1_SHA256) == 64 and len(FROZEN_TRAIN_SOLVED_SHA256) == 64
+    rcpt = pathlib.Path(__file__).resolve().parents[1] / "runs" / "distillfall-fineenvs-v1" / "portsim_train_export_receipt.json"
+    if rcpt.is_file():
+        d = json.loads(rcpt.read_text(encoding="utf-8"))
+        assert d["split"] == "train"
+        assert d["eval_permanently_excluded"] is True
+        assert d["is_optimal_solver"] is False
+        assert d["disjointness_verified"]["task_id_overlap"] == 0
+        assert d["disjointness_verified"]["quay_week_overlap"] == 0
+        assert d["metrics"]["feasible"] == d["disjointness_verified"]["train_rows_exported"] == 1050
