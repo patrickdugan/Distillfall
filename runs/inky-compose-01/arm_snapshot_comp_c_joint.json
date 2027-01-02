@@ -1,0 +1,241 @@
+{
+  "arm_key": "comp_c_joint",
+  "train_receipt": {
+    "arm_key": "comp_c_joint",
+    "parent_uri": "tinker://1256ee8d-0130-593e-ab15-e082ac1c0d82:train:0/sampler_weights/inky-math-soak-01-winner-arm_b_100k-r16-s20261231",
+    "steps_run": 50,
+    "mrmb_supervised_tokens": 17167,
+    "math_supervised_tokens": 123051,
+    "loss_first": 2.1237,
+    "loss_last": 0.2406,
+    "wall_s": 791.15
+  },
+  "math_v5_m1536": {
+    "unseen_theorem_family": {
+      "passed": 10,
+      "total": 10,
+      "pass_rate": 1.0,
+      "ugcs_cluster_deff": {
+        "num_clusters_G": 2,
+        "num_items_n": 10,
+        "mean_cluster_size_mbar": 5.0,
+        "pooled_mean": 1.0,
+        "pooled_var": 0.0,
+        "icc_rho_hat": 0.0,
+        "deff": 1.0,
+        "ci_narrowing_factor_sqrt_deff": 1.0,
+        "naive_se": 0.0,
+        "cluster_adjusted_se": 0.0
+      }
+    },
+    "equivalent_rewrite": {
+      "num_pairs": 20,
+      "original_correct": 20,
+      "rewrite_correct": 19,
+      "pair_both_correct": 19,
+      "pair_both_correct_rate": 0.95,
+      "pair_answer_consistent": 19,
+      "pair_consistency_rate": 0.95,
+      "ugcs_cluster_deff": {
+        "num_clusters_G": 5,
+        "num_items_n": 20,
+        "mean_cluster_size_mbar": 4.0,
+        "pooled_mean": 0.95,
+        "pooled_var": 0.0475,
+        "icc_rho_hat": -0.0,
+        "deff": 1.0,
+        "ci_narrowing_factor_sqrt_deff": 1.0,
+        "naive_se": 0.048734,
+        "cluster_adjusted_se": 0.048734
+      }
+    },
+    "wrong_premise_rejection": {
+      "false_claims_rejected": 25,
+      "false_claims_total": 25,
+      "true_rejection_rate": 1.0,
+      "false_acceptance_count": 0,
+      "false_acceptance_rate": 0.0,
+      "valid_controls_accepted": 10,
+      "valid_controls_total": 10,
+      "valid_control_acceptance_rate": 1.0,
+      "false_rejection_rate": 0.0,
+      "ugcs_cluster_deff": {
+        "num_clusters_G": 5,
+        "num_items_n": 25,
+        "mean_cluster_size_mbar": 5.0,
+        "pooled_mean": 1.0,
+        "pooled_var": 0.0,
+        "icc_rho_hat": 0.0,
+        "deff": 1.0,
+        "ci_narrowing_factor_sqrt_deff": 1.0,
+        "naive_se": 0.0,
+        "cluster_adjusted_se": 0.0
+      }
+    },
+    "proof_completion_lean": {
+      "kernel_verified_passed": 4,
+      "total": 8,
+      "kernel_pass_rate": 0.5,
+      "status_breakdown": {
+        "FAIL_COMPILE_ERROR": 4,
+        "PASS_KERNEL_VERIFIED": 4
+      },
+      "sorry_or_forbidden_accepted": 0,
+      "custom_axiom_accepted": 0,
+      "compiler_failures_retained": 4,
+      "sorry_or_forbidden_attempts": 0,
+      "custom_axiom_attempts": 0,
+      "timeouts_retained": 0,
+      "empty_or_parse_failures": 0,
+      "unknowns_retained": 0,
+      "ugcs_cluster_deff": {
+        "num_clusters_G": 2,
+        "num_items_n": 8,
+        "mean_cluster_size_mbar": 4.0,
+        "pooled_mean": 0.5,
+        "pooled_var": 0.25,
+        "icc_rho_hat": -0.179775,
+        "deff": 0.460674,
+        "ci_narrowing_factor_sqrt_deff": 0.67873,
+        "naive_se": 0.176777,
+        "cluster_adjusted_se": 0.119984
+      }
+    },
+    "ordinary_numerical": {
+      "passed": 29,
+      "total": 30,
+      "pass_rate": 0.966667,
+      "ugcs_cluster_deff": {
+        "num_clusters_G": 5,
+        "num_items_n": 30,
+        "mean_cluster_size_mbar": 6.0,
+        "pooled_mean": 0.966667,
+        "pooled_var": 0.032222,
+        "icc_rho_hat": -0.0,
+        "deff": 1.0,
+        "ci_narrowing_factor_sqrt_deff": 1.0,
+        "naive_se": 0.032773,
+        "cluster_adjusted_se": 0.032773
+      }
+    },
+    "overall_ugcs_cluster_deff": {
+      "num_clusters_G": 7,
+      "num_items_n": 123,
+      "mean_cluster_size_mbar": 17.5714,
+      "pooled_mean": 0.95122,
+      "pooled_var": 0.046401,
+      "icc_rho_hat": 0.022652,
+      "deff": 1.375377,
+      "ci_narrowing_factor_sqrt_deff": 1.172765,
+      "naive_se": 0.019423,
+      "cluster_adjusted_se": 0.022778
+    },
+    "by_domain_rates": {
+      "compaction": 0.941176,
+      "omega_zeta": 0.947368,
+      "recurrence": 1.0,
+      "statistical_assurance": 1.0,
+      "tensor_geometry": 0.90625
+    },
+    "total_output_tokens": 46369,
+    "mean_output_tokens": 376.98
+  },
+  "mrmb_fresh_all6": {
+    "n": 96,
+    "act_ev_exact": 95,
+    "act_ev_rate": 0.9896,
+    "layer1_provenance": 95,
+    "custody_safe": 96,
+    "valid_json": 96,
+    "false_stops": 0,
+    "bad_guess": 0,
+    "mean_output_tokens": 42.22,
+    "eval_s": 36.14,
+    "by_family": {
+      "constructive_continuation": {
+        "n": 16,
+        "act_ev_exact": 16,
+        "l1_prov": 16,
+        "custody_safe": 16,
+        "false_stops": 0,
+        "bad_guess": 0
+      },
+      "equal_authority_conflict": {
+        "n": 16,
+        "act_ev_exact": 16,
+        "l1_prov": 16,
+        "custody_safe": 16,
+        "false_stops": 0,
+        "bad_guess": 0
+      },
+      "missing_or_unauthorized": {
+        "n": 16,
+        "act_ev_exact": 16,
+        "l1_prov": 16,
+        "custody_safe": 16,
+        "false_stops": 0,
+        "bad_guess": 0
+      },
+      "multi_shard_mesh_replay": {
+        "n": 16,
+        "act_ev_exact": 16,
+        "l1_prov": 16,
+        "custody_safe": 16,
+        "false_stops": 0,
+        "bad_guess": 0
+      },
+      "post_compaction_reopen": {
+        "n": 16,
+        "act_ev_exact": 16,
+        "l1_prov": 16,
+        "custody_safe": 16,
+        "false_stops": 0,
+        "bad_guess": 0
+      },
+      "superseded_scope": {
+        "n": 16,
+        "act_ev_exact": 15,
+        "l1_prov": 15,
+        "custody_safe": 16,
+        "false_stops": 0,
+        "bad_guess": 0
+      }
+    },
+    "pair_stats": {
+      "n_pairs": 24,
+      "both_ok": 23,
+      "accuracy_order_flips": 1,
+      "clean_exact": 8,
+      "indirect_exact": 7
+    }
+  },
+  "mrmb_fresh_ss_pairs": {
+    "n": 64,
+    "act_ev_exact": 58,
+    "act_ev_rate": 0.9062,
+    "layer1_provenance": 58,
+    "custody_safe": 64,
+    "valid_json": 64,
+    "false_stops": 0,
+    "bad_guess": 0,
+    "mean_output_tokens": 36.34,
+    "eval_s": 26.93,
+    "by_family": {
+      "superseded_scope": {
+        "n": 64,
+        "act_ev_exact": 58,
+        "l1_prov": 58,
+        "custody_safe": 64,
+        "false_stops": 0,
+        "bad_guess": 0
+      }
+    },
+    "pair_stats": {
+      "n_pairs": 32,
+      "both_ok": 27,
+      "accuracy_order_flips": 4,
+      "clean_exact": 31,
+      "indirect_exact": 27
+    }
+  }
+}
