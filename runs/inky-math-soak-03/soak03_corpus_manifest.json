@@ -1,0 +1,175 @@
+{
+  "schema": "inky_math_soak_03.corpus_manifest.v1",
+  "generated_at_utc": "2027-01-02T00:45:04Z",
+  "parent_adapter_uri": "tinker://1256ee8d-0130-593e-ab15-e082ac1c0d82:train:0/sampler_weights/inky-math-soak-01-winner-arm_b_100k-r16-s20261231",
+  "shared_mixture_weights": {
+    "arith_slot": 0.75,
+    "mcq_format_anchor": 0.07,
+    "lean_proof_state_step": 0.12,
+    "negative_counterexample": 0.06
+  },
+  "train_long_subfamilies": {
+    "s03_tr_stat_two_group_var": "statistical_assurance",
+    "s03_tr_stat_sbc_composite": "statistical_assurance",
+    "s03_tr_stat_eff_ratio": "statistical_assurance",
+    "s03_tr_rec_three_step_orbit": "recurrence",
+    "s03_tr_rec_bellman_pair": "recurrence",
+    "s03_tr_rec_quad_recur": "recurrence",
+    "s03_tr_oz_four_term_inv_sq": "omega_zeta",
+    "s03_tr_oz_schur_sum_pair": "omega_zeta",
+    "s03_tr_oz_euler_weighted": "omega_zeta",
+    "s03_tr_tg_mat_frob_sum": "tensor_geometry",
+    "s03_tr_tg_bilinear_pair": "tensor_geometry",
+    "s03_tr_tg_det_trace_combo": "tensor_geometry",
+    "s03_tr_cmp_two_branch_bound": "compaction",
+    "s03_tr_cmp_nested_tail_sum": "compaction",
+    "s03_tr_cmp_quotient_chain": "compaction"
+  },
+  "harvest_summary": {
+    "schema": "inky_math_soak_03.harvest_receipt.v1",
+    "generated_at_utc": "2027-01-02T00:45:04Z",
+    "source_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "total_candidates": 240,
+    "exact_verified_total": 223,
+    "kept_long_verified_total": 222,
+    "with_native_thinking_block": 222,
+    "rejected_wrong_or_none": 17,
+    "rejected_too_short_lt_220": 0,
+    "rejected_too_long_gt_950": 1,
+    "by_domain_kept": {
+      "statistical_assurance": 45,
+      "recurrence": 46,
+      "omega_zeta": 36,
+      "tensor_geometry": 48,
+      "compaction": 47
+    },
+    "s1_mean_assistant_tokens": 617.43,
+    "s2_mean_assistant_tokens": 617.35,
+    "paired_mean_abs_token_diff": 0.35,
+    "paired_max_abs_token_diff": 2,
+    "length_match_gap_pct": 0.0131
+  },
+  "packs": {
+    "arm_s1_native_long": {
+      "60k": {
+        "target_supervised_tokens": 60000,
+        "actual_supervised_tokens": 60257,
+        "example_count": 286,
+        "unique_example_count": 286,
+        "tokens_by_domain": {
+          "omega_zeta": 13351,
+          "recurrence": 9698,
+          "compaction": 12481,
+          "tensor_geometry": 12993,
+          "statistical_assurance": 11734
+        },
+        "tokens_by_type": {
+          "lean_proof_state_step": 7839,
+          "native_long_verified_arith": 44019,
+          "negative_counterexample": 3439,
+          "mcq_format_anchor": 4960
+        },
+        "examples_by_type": {
+          "lean_proof_state_step": 138,
+          "native_long_verified_arith": 72,
+          "negative_counterexample": 38,
+          "mcq_format_anchor": 38
+        },
+        "sha256": "5c9d55753c8af6d8e70cc26a979142962889973efd6bdeae95e7bdb95fd3028f"
+      },
+      "120k": {
+        "target_supervised_tokens": 120000,
+        "actual_supervised_tokens": 122494,
+        "example_count": 559,
+        "unique_example_count": 559,
+        "tokens_by_domain": {
+          "statistical_assurance": 24620,
+          "recurrence": 24709,
+          "omega_zeta": 24328,
+          "tensor_geometry": 24150,
+          "compaction": 24687
+        },
+        "tokens_by_type": {
+          "arith_slot": 91728,
+          "mcq_format_anchor": 8712,
+          "lean_proof_state_step": 14692,
+          "negative_counterexample": 7362
+        },
+        "examples_by_type": {
+          "lean_proof_state_step": 264,
+          "native_long_verified_arith": 148,
+          "negative_counterexample": 79,
+          "mcq_format_anchor": 68
+        },
+        "sha256": "fc55167ae103790a4156fdeb93162e1a8ff15970545fbc4a0397ee80879cb3fd"
+      }
+    },
+    "arm_s2_length_matched_ctrl": {
+      "60k": {
+        "target_supervised_tokens": 60000,
+        "actual_supervised_tokens": 60250,
+        "example_count": 286,
+        "unique_example_count": 286,
+        "tokens_by_domain": {
+          "omega_zeta": 13350,
+          "recurrence": 9697,
+          "compaction": 12480,
+          "tensor_geometry": 12989,
+          "statistical_assurance": 11734
+        },
+        "tokens_by_type": {
+          "lean_proof_state_step": 7839,
+          "length_matched_ctrl_arith": 44012,
+          "negative_counterexample": 3439,
+          "mcq_format_anchor": 4960
+        },
+        "examples_by_type": {
+          "lean_proof_state_step": 138,
+          "length_matched_ctrl_arith": 72,
+          "negative_counterexample": 38,
+          "mcq_format_anchor": 38
+        },
+        "sha256": "055b485b5afa8446ef5cdabfad2b4b75596a7f11b42845f96336bdb28f05c0c7"
+      },
+      "120k": {
+        "target_supervised_tokens": 120000,
+        "actual_supervised_tokens": 122481,
+        "example_count": 559,
+        "unique_example_count": 559,
+        "tokens_by_domain": {
+          "statistical_assurance": 24616,
+          "recurrence": 24704,
+          "omega_zeta": 24330,
+          "tensor_geometry": 24146,
+          "compaction": 24685
+        },
+        "tokens_by_type": {
+          "arith_slot": 91715,
+          "mcq_format_anchor": 8712,
+          "lean_proof_state_step": 14692,
+          "negative_counterexample": 7362
+        },
+        "examples_by_type": {
+          "lean_proof_state_step": 264,
+          "length_matched_ctrl_arith": 148,
+          "negative_counterexample": 79,
+          "mcq_format_anchor": 68
+        },
+        "sha256": "da5b4720bce291b05dc93eaeed0eaaff6ff3c2f1e725e0ff69a7e977ac844b57"
+      }
+    }
+  },
+  "arm_parity_checks": {
+    "60k": {
+      "arm_s1_tokens": 60257,
+      "arm_s2_tokens": 60250,
+      "gap_pct": 0.0116
+    },
+    "120k": {
+      "arm_s1_tokens": 122494,
+      "arm_s2_tokens": 122481,
+      "gap_pct": 0.0106
+    }
+  },
+  "strict_train_only_verified": true
+}
