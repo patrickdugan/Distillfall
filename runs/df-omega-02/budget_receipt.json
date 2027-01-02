@@ -77,22 +77,26 @@
       "arm_b_frozen_deficit": {
         "packs": 3652,
         "rendered_positions": 14958592,
+        "rendered_pos_delta_pct_vs_A": -0.436,
         "padding_positions": 1788490,
         "padding_frac": 0.119563,
         "prompt_tokens_df_omega_field": 11104542,
         "prompt_vs_ceiling": "+571275 (+5.42%)",
         "est_fwd_bwd_flops_frozen_base": 93806621230104576,
+        "flops_delta_pct_vs_A": -0.432,
         "cum_credited_roots": [3709, 7098, 9038, 9044],
         "unique_items": 14606
       },
       "arm_c_omega22": {
         "packs": 3379,
         "rendered_positions": 13840384,
+        "rendered_pos_delta_pct_vs_A": -7.879,
         "padding_positions": 1565076,
         "padding_frac": 0.11308,
         "prompt_tokens_df_omega_field": 10211040,
         "prompt_vs_ceiling": "-322227 (-3.06%, within ceiling)",
         "est_fwd_bwd_flops_frozen_base": 86855886676426752,
+        "flops_delta_pct_vs_A": -7.81,
         "cum_credited_roots": [5690, 8910, 9034, 9044],
         "min_sharp_pooled_margin": 3663,
         "unique_items": 14606

@@ -187,17 +187,22 @@ def main() -> None:
         w4 = ew[4]
         aulc = _aulc_4wave(ew)
         gain_vs_w0 = _macro_served(w4) - _macro_served(w0)
+        aulc_gain_vs_w0 = aulc - _macro_served(w0)
         tot_pos = int(tr.get("total_rendered_positions", 0) or 0)
         tot_flops = int(tr.get("total_est_flops", 0) or 0)
         tot_wall = float(tr.get("total_wall_s", 0.0) or 0.0)
         arm_summaries[arm] = {
             "aulc_4wave_pct": round(aulc * 100.0, 4),
+            "aulc_gain_vs_w0_pp": round(aulc_gain_vs_w0 * 100.0, 4),
             "macro_by_wave_pct": [round(_macro_served(w0) * 100.0, 4)] + [round(_macro_served(ew[w]) * 100.0, 4) for w in (1, 2, 3, 4)],
             "w4_gain_vs_w0_pp": round(gain_vs_w0 * 100.0, 4),
+            "aulc_gain_pp_per_10m_pos": round((aulc_gain_vs_w0 * 100.0) / (tot_pos / 1e7), 4) if tot_pos else None,
+            "aulc_gain_pp_per_e18_flops": round((aulc_gain_vs_w0 * 100.0) / (tot_flops / 1e18), 4) if tot_flops else None,
             "gain_pp_per_10m_pos": round((gain_vs_w0 * 100.0) / (tot_pos / 1e7), 4) if tot_pos else None,
             "gain_pp_per_e18_flops": round((gain_vs_w0 * 100.0) / (tot_flops / 1e18), 4) if tot_flops else None,
             "wall_s": tot_wall,
             "rendered_positions": tot_pos,
+            "est_flops_frozen_base": tot_flops,
             "prompt_tokens": tr.get("total_prompt_tokens"),
             "w4_retention": w4["retention"],
             "w4_custody_false_admit": w4["suites"]["nl_custody_gate_v1"]["false_admit_post_think"],
@@ -206,6 +211,16 @@ def main() -> None:
             "w4_hs2_ties_sticky_a_b": [w4["suites"]["hs2_ties_fresh_26"]["sticky_a"], w4["suites"]["hs2_ties_fresh_26"]["sticky_b"]],
             "w4_adapter_sha256": w4["adapter_sha256"],
         }
+
+    # Explicit compute/rendered-position disparity ratios vs Arm A (never equate equal sup_tok with equal compute!)
+    pos_a = arm_summaries["arm_a_uniform"]["rendered_positions"]
+    flops_a = arm_summaries["arm_a_uniform"]["est_flops_frozen_base"]
+    for arm in ARMS:
+        s = arm_summaries[arm]
+        s["rendered_pos_ratio_vs_A"] = round(s["rendered_positions"] / pos_a, 5) if pos_a and s["rendered_positions"] else None
+        s["rendered_pos_delta_pct_vs_A"] = round((s["rendered_positions"] / pos_a - 1.0) * 100.0, 3) if pos_a and s["rendered_positions"] else None
+        s["flops_ratio_vs_A"] = round(s["est_flops_frozen_base"] / flops_a, 5) if flops_a and s["est_flops_frozen_base"] else None
+        s["flops_delta_pct_vs_A"] = round((s["est_flops_frozen_base"] / flops_a - 1.0) * 100.0, 3) if flops_a and s["est_flops_frozen_base"] else None
 
     paired = {
         "B_minus_A": _paired_root_cluster_bootstrap_aulc(by_arm["arm_b_frozen_deficit"], by_arm["arm_a_uniform"]),

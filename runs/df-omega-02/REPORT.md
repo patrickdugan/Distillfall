@@ -65,7 +65,12 @@ All `16` wave packs (`64` files, `166.86 MB`) passed `tests/test_df_omega02.py` 
 | **C (`omega22_det`)** | `3,379` | `2,048,000` | `10,211,040` | `-322,227 (-3.06%)` | `13,840,384` | `11.31%` | `8.69e16` | `[5690, 8910, 9034, 9044]` (`min_margin=3,663`) |
 | **D (`omega23_private`)** | *private* | `2,048,000` | *within ceiling* | `<= 10,533,267` | *private* | *private* | *private* | `PRIVATE` (draw SHA prefix `a0af83e5526ba866`) |
 
-\*`est_fwd_bwd_flops_frozen_base = 4 * 1,553,989,632 * rendered_positions + 4 * 100,663,296 * shifted_sup_tokens` (frozen base, 24 loop visits of `ALEPH_SCHEDULE_R2`; LoRA ~3% extra). Note Arms A & B naturally read `+6.8%` and `+8.7%` more prompt tokens than Arm C, so `df_omega02/analyze.py` reports **both** raw AULC and compute-normalized gains (`pp / 10M pos`, `pp / 1e18 FLOPs`).
+\*`est_fwd_bwd_flops_frozen_base = 4 * 1,553,989,632 * rendered_positions + 4 * 100,663,296 * shifted_sup_tokens` (frozen base, 24 loop visits of `ALEPH_SCHEDULE_R2`; LoRA ~3% extra).
+
+> **Explicit compute / rendered-position disparity (equal supervised tokens ≠ equal compute):**
+> - `C (omega22_det)` processes **`13,840,384` rendered positions** vs `A (uniform)` **`15,024,128`** (**`-1,183,744` positions / `-7.88%`**, and **`8.69e16` vs `9.42e16` FLOPs = `-7.81%`**), and `-7.47%` fewer rendered positions (`-7.41%` FLOPs) than `B (frozen_deficit)`.
+> - `A` & `B` also read `+6.8%` and `+8.7%` more prompt tokens (`n_prompt`) than `C`.
+> - Therefore `df_omega02/analyze.py` explicitly emits **both** raw AULC / Wave-4 deltas **and** compute-normalized metrics (`aulc_gain_pp_per_10m_pos`, `aulc_gain_pp_per_e18_flops`, `gain_pp_per_10m_pos`, `gain_pp_per_e18_flops`, plus `rendered_pos_delta_pct_vs_A` and `flops_delta_pct_vs_A`). Do not interpret equal-supervised-token outcomes as equal-FLOP outcomes.
 
 ---
 
