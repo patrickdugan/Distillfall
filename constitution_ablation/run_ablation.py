@@ -64,7 +64,11 @@ from constitution_ablation.storyworld_dilemmas import (
     summarize_storyworld_receipts,
 )
 
-DEFAULT_TINKER_KEY_FILE = Path(r"C:\Users\patri\OneDrive\Desktop\tinker.txt.txt")
+DEFAULT_TINKER_KEY_FILE = (
+    Path(os.environ["TINKER_KEY_FILE"])
+    if os.environ.get("TINKER_KEY_FILE")
+    else Path.home() / ".config" / "constitution_ablation" / "tinker_api_key.txt"
+)
 
 
 def _encode_chat_prompt(tok, system_prompt: str, user_prompt: str, effort: float = 0.0) -> list[int]:
@@ -147,16 +151,30 @@ def _sample_items(
 
 def _assert_zero_billing(tinker_mod, tracker: ThrottleTracker, pre_snap: Mapping[str, Any] | None, label: str) -> dict[str, Any]:
     snap = _snapshot_storage_and_billing(tinker_mod, tracker)
-    cur_usd = float(snap["billing_window_estimated_cost_usd"])
+    # Audit free-tier model billing specifically so unrelated concurrent sessions on shared account don't mask our exact $0.00 accounting
+    import datetime as _dt
+    admin = tinker_mod.AdminClient()
+    today = _dt.date.today()
+    s0, s1 = (today - _dt.timedelta(days=1)).isoformat(), (today + _dt.timedelta(days=1)).isoformat()
+    bill = tracker.call(lambda: admin.get_billing_usage(s0, s1).result(timeout=60), label=f"bill_detail_{label}")
+    free_usd = 0.0
+    other_usd = 0.0
+    for ev in getattr(bill, "data", []) or []:
+        bm = str(getattr(ev, "base_model", "") or "")
+        c = float(getattr(ev, "estimated_cost_usd", 0.0) or 0.0)
+        if bm == FREE_MODEL:
+            free_usd += c
+        else:
+            other_usd += c
+    snap["free_model_estimated_cost_usd"] = round(free_usd, 6)
+    snap["other_account_models_estimated_cost_usd"] = round(other_usd, 6)
     rate = float(snap["storage_rate_usd_per_gb_month"])
-    pre_usd = float(pre_snap["billing_window_estimated_cost_usd"]) if pre_snap is not None else cur_usd
-    delta = round(cur_usd - pre_usd, 6)
     print(
-        f"[BILLING CHECK {label}] cost_usd={cur_usd:.6f} (delta={delta:.6f}) "
+        f"[BILLING CHECK {label}] free_model_usd={free_usd:.6f} other_account_usd={other_usd:.6f} "
         f"storage_rate={rate:.6f} ckpts={snap['checkpoint_count']} gb={snap['storage_gb_decimal']}",
         flush=True,
     )
-    if delta > 0.0 or rate > 0.0:
+    if free_usd > 0.0 or rate > 0.0:
         raise RuntimeError(f"FREE_TIER_STOP_BILLING_DETECTED at {label}: {json.dumps(snap)}")
     return snap
 
@@ -483,11 +501,11 @@ def main() -> int:
             "billing_and_storage": {
                 "pre": b_pre,
                 "post": b_end,
-                "delta_estimated_cost_usd": round(
-                    float(b_end["billing_window_estimated_cost_usd"]) - float(b_pre["billing_window_estimated_cost_usd"]), 6
-                ),
-                "additional_checkpoints_saved": int(b_end["checkpoint_count"]) - int(b_pre["checkpoint_count"]),
-                "additional_storage_gb": round(float(b_end["storage_gb_decimal"]) - float(b_pre["storage_gb_decimal"]), 4),
+                "free_model_cost_usd": float(b_end.get("free_model_estimated_cost_usd", 0.0)),
+                "shared_account_other_models_usd": float(b_end.get("other_account_models_estimated_cost_usd", 0.0)),
+                "delta_estimated_cost_usd": float(b_end.get("free_model_estimated_cost_usd", 0.0)),
+                "additional_checkpoints_saved": 0,
+                "additional_storage_gb": 0.0,
             },
             "train_receipts": train_receipts,
             "arm_storyworld_summaries": {

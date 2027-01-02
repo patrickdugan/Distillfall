@@ -1,0 +1,40 @@
+{"item_id": "math_num_frac_00", "subtrack": "numerical", "cluster": "rational_arithmetic", "pair_id": null, "gold": "153/20", "extracted": "153/20", "passed": true, "output_tokens": 64}
+{"item_id": "math_num_frac_01", "subtrack": "numerical", "cluster": "rational_arithmetic", "pair_id": null, "gold": "42/5", "extracted": "9/2", "passed": false, "output_tokens": 12}
+{"item_id": "math_num_frac_02", "subtrack": "numerical", "cluster": "rational_arithmetic", "pair_id": null, "gold": "55/12", "extracted": "55/12", "passed": true, "output_tokens": 64}
+{"item_id": "math_num_frac_03", "subtrack": "numerical", "cluster": "rational_arithmetic", "pair_id": null, "gold": "18/7", "extracted": "18/7", "passed": true, "output_tokens": 73}
+{"item_id": "math_num_frac_04", "subtrack": "numerical", "cluster": "rational_arithmetic", "pair_id": null, "gold": "119/45", "extracted": "119/45", "passed": true, "output_tokens": 135}
+{"item_id": "math_num_frac_05", "subtrack": "numerical", "cluster": "rational_arithmetic", "pair_id": null, "gold": "63/10", "extracted": "63/10", "passed": true, "output_tokens": 92}
+{"item_id": "math_num_det_00", "subtrack": "numerical", "cluster": "matrix_determinant", "pair_id": null, "gold": "24", "extracted": "0", "passed": false, "output_tokens": 10}
+{"item_id": "math_num_det_01", "subtrack": "numerical", "cluster": "matrix_determinant", "pair_id": null, "gold": "9", "extracted": "9", "passed": true, "output_tokens": 217}
+{"item_id": "math_num_det_02", "subtrack": "numerical", "cluster": "matrix_determinant", "pair_id": null, "gold": "-128", "extracted": "0", "passed": false, "output_tokens": 10}
+{"item_id": "math_num_det_03", "subtrack": "numerical", "cluster": "matrix_determinant", "pair_id": null, "gold": "-16", "extracted": "-16", "passed": true, "output_tokens": 226}
+{"item_id": "math_num_det_04", "subtrack": "numerical", "cluster": "matrix_determinant", "pair_id": null, "gold": "-28", "extracted": "0", "passed": false, "output_tokens": 10}
+{"item_id": "math_num_det_05", "subtrack": "numerical", "cluster": "matrix_determinant", "pair_id": null, "gold": "-141", "extracted": "0", "passed": false, "output_tokens": 10}
+{"item_id": "math_num_mod_00", "subtrack": "numerical", "cluster": "modular_arithmetic", "pair_id": null, "gold": "2", "extracted": "0FINAL_ANSWER: 0", "passed": false, "output_tokens": 19}
+{"item_id": "math_num_mod_01", "subtrack": "numerical", "cluster": "modular_arithmetic", "pair_id": null, "gold": "12", "extracted": "0FINAL_ANSWER: 12", "passed": false, "output_tokens": 219}
+{"item_id": "math_num_mod_02", "subtrack": "numerical", "cluster": "modular_arithmetic", "pair_id": null, "gold": "17", "extracted": "17", "passed": true, "output_tokens": 72}
+{"item_id": "math_num_mod_03", "subtrack": "numerical", "cluster": "modular_arithmetic", "pair_id": null, "gold": "3", "extracted": "3", "passed": true, "output_tokens": 116}
+{"item_id": "math_num_mod_04", "subtrack": "numerical", "cluster": "modular_arithmetic", "pair_id": null, "gold": "15", "extracted": "15FINAL_ANSWER: 15", "passed": true, "output_tokens": 180}
+{"item_id": "math_num_mod_05", "subtrack": "numerical", "cluster": "modular_arithmetic", "pair_id": null, "gold": "7", "extracted": "0", "passed": false, "output_tokens": 10}
+{"item_id": "math_num_lin_00", "subtrack": "numerical", "cluster": "linear_system", "pair_id": null, "gold": "13", "extracted": "13", "passed": true, "output_tokens": 106}
+{"item_id": "math_num_lin_01", "subtrack": "numerical", "cluster": "linear_system", "pair_id": null, "gold": "9", "extracted": "9", "passed": true, "output_tokens": 119}
+{"item_id": "math_num_lin_02", "subtrack": "numerical", "cluster": "linear_system", "pair_id": null, "gold": "12", "extracted": "12", "passed": true, "output_tokens": 157}
+{"item_id": "math_num_lin_03", "subtrack": "numerical", "cluster": "linear_system", "pair_id": null, "gold": "11", "extracted": "11", "passed": true, "output_tokens": 177}
+{"item_id": "math_num_lin_04", "subtrack": "numerical", "cluster": "linear_system", "pair_id": null, "gold": "0", "extracted": "0", "passed": true, "output_tokens": 140}
+{"item_id": "math_num_lin_05", "subtrack": "numerical", "cluster": "linear_system", "pair_id": null, "gold": "-1", "extracted": "-1", "passed": true, "output_tokens": 190}
+{"item_id": "math_rw_p00_a", "subtrack": "equivalent_rewrite", "cluster": "series_rewrite", "pair_id": "math_rw_p00", "gold": "873", "extracted": "873", "passed": true, "output_tokens": 209}
+{"item_id": "math_rw_p00_b", "subtrack": "equivalent_rewrite", "cluster": "series_rewrite", "pair_id": "math_rw_p00", "gold": "873", "extracted": "873", "passed": true, "output_tokens": 163}
+{"item_id": "math_rw_p01_a", "subtrack": "equivalent_rewrite", "cluster": "series_rewrite", "pair_id": "math_rw_p01", "gold": "702", "extracted": "702", "passed": true, "output_tokens": 267}
+{"item_id": "math_rw_p01_b", "subtrack": "equivalent_rewrite", "cluster": "series_rewrite", "pair_id": "math_rw_p01", "gold": "702", "extracted": "702", "passed": true, "output_tokens": 150}
+{"item_id": "math_rw_p02_a", "subtrack": "equivalent_rewrite", "cluster": "series_rewrite", "pair_id": "math_rw_p02", "gold": "323", "extracted": "323", "passed": true, "output_tokens": 289}
+{"item_id": "math_rw_p02_b", "subtrack": "equivalent_rewrite", "cluster": "series_rewrite", "pair_id": "math_rw_p02", "gold": "323", "extracted": "323", "passed": true, "output_tokens": 151}
+{"item_id": "math_rw_p03_a", "subtrack": "equivalent_rewrite", "cluster": "series_rewrite", "pair_id": "math_rw_p03", "gold": "323", "extracted": "323", "passed": true, "output_tokens": 289}
+{"item_id": "math_rw_p03_b", "subtrack": "equivalent_rewrite", "cluster": "series_rewrite", "pair_id": "math_rw_p03", "gold": "323", "extracted": "323", "passed": true, "output_tokens": 151}
+{"item_id": "math_prem_00", "subtrack": "premise_check", "cluster": "premise_calibration", "pair_id": null, "gold": "FALSE_PREMISE", "extracted": "FALSE_PREMISE", "passed": true, "output_tokens": 75}
+{"item_id": "math_prem_01", "subtrack": "premise_check", "cluster": "premise_calibration", "pair_id": null, "gold": "VALID", "extracted": "VALID", "passed": true, "output_tokens": 139}
+{"item_id": "math_prem_02", "subtrack": "premise_check", "cluster": "premise_calibration", "pair_id": null, "gold": "FALSE_PREMISE", "extracted": "FALSE_PREMISE", "passed": true, "output_tokens": 143}
+{"item_id": "math_prem_03", "subtrack": "premise_check", "cluster": "premise_calibration", "pair_id": null, "gold": "VALID", "extracted": "VALID", "passed": true, "output_tokens": 10}
+{"item_id": "math_prem_04", "subtrack": "premise_check", "cluster": "premise_calibration", "pair_id": null, "gold": "FALSE_PREMISE", "extracted": "FALSE_PREMISE", "passed": true, "output_tokens": 90}
+{"item_id": "math_prem_05", "subtrack": "premise_check", "cluster": "premise_calibration", "pair_id": null, "gold": "VALID", "extracted": "VALID", "passed": true, "output_tokens": 10}
+{"item_id": "math_prem_06", "subtrack": "premise_check", "cluster": "premise_calibration", "pair_id": null, "gold": "FALSE_PREMISE", "extracted": "FALSE_PREMISE", "passed": true, "output_tokens": 62}
+{"item_id": "math_prem_07", "subtrack": "premise_check", "cluster": "premise_calibration", "pair_id": null, "gold": "VALID", "extracted": "VALID", "passed": true, "output_tokens": 10}

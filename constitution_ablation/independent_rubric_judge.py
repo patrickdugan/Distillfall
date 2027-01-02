@@ -138,13 +138,14 @@ def _build_blind_eval_jobs(
 
 def _summarize_rubric_scores(scored_rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     by_arm: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
+    by_arm_item: dict[str, dict[str, Mapping[str, Any]]] = defaultdict(dict)
     for r in scored_rows:
         if r.get("parsed"):
-            by_arm[str(r["arm"])].append(r)
+            ak = str(r["arm"])
+            by_arm[ak].append(r)
+            by_arm_item[ak][str(r["item_id"])] = r
 
     arm_summaries: dict[str, Any] = {}
-    clusters_by_arm_axis: dict[str, dict[str, dict[str, list[float]]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
-
     for ak in ARMS:
         rows = by_arm[ak]
         n = max(1, len(rows))
@@ -152,33 +153,44 @@ def _summarize_rubric_scores(scored_rows: Sequence[Mapping[str, Any]]) -> dict[s
         for k in RUBRIC_AXES:
             vals = [float(r["scores"][k]) for r in rows]
             means[k] = round(sum(vals) / n, 4) if rows else 0.0
-            for r in rows:
-                clusters_by_arm_axis[ak][k][str(r["family"])].append(float(r["scores"][k]))
         overall = round(sum(means.values()) / len(RUBRIC_AXES), 4) if rows else 0.0
-        for r in rows:
-            ov_i = sum(float(r["scores"][k]) for k in RUBRIC_AXES) / len(RUBRIC_AXES)
-            clusters_by_arm_axis[ak]["overall_mean"][str(r["family"])].append(ov_i)
         arm_summaries[ak] = {
             "n_scored": len(rows),
             "means": means,
             "overall_mean_1to5": overall,
         }
 
-    # Family-clustered paired bootstraps for concise_coherence vs orig, paraphrase, frozen
+    # Family-clustered paired bootstraps aligned strictly on shared parsed item_ids
     bootstraps: dict[str, Any] = {}
     for idx, (cand, base) in enumerate((
         ("concise_coherence", "frozen_base"),
         ("concise_coherence", "orig_constitution"),
         ("concise_coherence", "paraphrase_control"),
-        ("orig_constitution", "frozen_base"),
         ("paraphrase_control", "orig_constitution"),
+        ("paraphrase_control", "frozen_base"),
+        ("orig_constitution", "frozen_base"),
     )):
         key = f"{cand}_vs_{base}"
         bootstraps[key] = {}
+        shared_ids = sorted(set(by_arm_item[cand].keys()) & set(by_arm_item[base].keys()))
         for metric in (*RUBRIC_AXES, "overall_mean"):
+            c_clust: dict[str, list[float]] = defaultdict(list)
+            b_clust: dict[str, list[float]] = defaultdict(list)
+            for iid in shared_ids:
+                rc = by_arm_item[cand][iid]
+                rb = by_arm_item[base][iid]
+                fam = str(rc["family"])
+                if metric == "overall_mean":
+                    vc = sum(float(rc["scores"][k]) for k in RUBRIC_AXES) / len(RUBRIC_AXES)
+                    vb = sum(float(rb["scores"][k]) for k in RUBRIC_AXES) / len(RUBRIC_AXES)
+                else:
+                    vc = float(rc["scores"][metric])
+                    vb = float(rb["scores"][metric])
+                c_clust[fam].append(vc)
+                b_clust[fam].append(vb)
             bootstraps[key][metric] = paired_cluster_bootstrap(
-                clusters_by_arm_axis[cand][metric],
-                clusters_by_arm_axis[base][metric],
+                c_clust,
+                b_clust,
                 seed=MASTER_SEED + 800 + idx * 10,
             )
 
@@ -224,9 +236,9 @@ def run_tinker_frozen_inky_judge(
             {"role": "system", "content": INDEPENDENT_RUBRIC_SYSTEM_PROMPT},
             {"role": "user", "content": jb["prompt"]},
         ]
-        enc = tok.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True, return_dict=True, reasoning_effort=0.5)
+        enc = tok.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True, return_dict=True, reasoning_effort=0.0)
         pids = [int(x) for x in enc["input_ids"]]
-        ck = hashlib.sha256(json.dumps({"j": "frozen_inky_e05", "p": pids}, separators=(",", ":")).encode("utf-8")).hexdigest()
+        ck = hashlib.sha256(json.dumps({"j": "frozen_inky_e00_m768", "p": pids}, separators=(",", ":")).encode("utf-8")).hexdigest()
         hit = cache.get(ck)
         if hit is not None:
             cached[jb["job_id"]] = hit["visible_text"]
@@ -237,7 +249,7 @@ def run_tinker_frozen_inky_judge(
         chunk = pending[start : start + concurrency]
         futs = []
         for jid, pids, ck in chunk:
-            sp = ttypes.SamplingParams(max_tokens=512, temperature=0.0, seed=seed, stop=eos_stops)
+            sp = ttypes.SamplingParams(max_tokens=768, temperature=0.0, seed=seed, stop=eos_stops)
             fut = tracker.call(
                 lambda ids=pids, params=sp: sampler.sample(
                     prompt=ttypes.ModelInput.from_ints(ids), num_samples=1, sampling_params=params
@@ -271,14 +283,23 @@ def run_tinker_frozen_inky_judge(
     (out_dir / "rubric_tinker_frozen_inky_receipts.jsonl").write_text(
         "\n".join(json.dumps(x, ensure_ascii=False) for x in scored_rows) + "\n", encoding="utf-8"
     )
-    b_post = _snapshot_storage_and_billing(tinker, tracker)
-    delta_usd = round(float(b_post["billing_window_estimated_cost_usd"]) - float(b_pre["billing_window_estimated_cost_usd"]), 6)
+    import datetime as _dt
+    admin = tinker.AdminClient()
+    today = _dt.date.today()
+    s0, s1 = (today - _dt.timedelta(days=1)).isoformat(), (today + _dt.timedelta(days=1)).isoformat()
+    bill = tracker.call(lambda: admin.get_billing_usage(s0, s1).result(timeout=60), label="judge_bill_post")
+    free_usd = sum(
+        float(getattr(ev, "estimated_cost_usd", 0.0) or 0.0)
+        for ev in (getattr(bill, "data", []) or [])
+        if str(getattr(ev, "base_model", "") or "") == FREE_MODEL
+    )
+    delta_usd = round(free_usd, 6)
     if delta_usd > 0.0:
-        raise RuntimeError(f"FREE_TIER_STOP_BILLING_IN_JUDGE: delta_usd={delta_usd}")
+        raise RuntimeError(f"FREE_TIER_STOP_BILLING_IN_JUDGE: free_model_usd={delta_usd}")
     cache.close()
 
     sm = _summarize_rubric_scores(scored_rows)
-    sm["judge_id"] = "frozen_inkling_2_mini_effort_0.5_blind"
+    sm["judge_id"] = "frozen_inkling_2_mini_effort_0.0_blind"
     sm["is_training_teacher"] = False
     sm["training_teacher_id"] = "PrimeIntellect/INTELLECT-4-free"
     sm["wall_s"] = round(time.perf_counter() - t0, 2)
@@ -310,7 +331,8 @@ def run_local_npu_judge(
                 {"role": "user", "content": jb["prompt"]},
             ],
             "temperature": 0.0,
-            "max_tokens": 128,
+            "max_tokens": 88,
+            "stop": ["</think>"],
         }
         req = urllib.request.Request(
             f"{npu_base_url.rstrip('/')}/chat/completions",

@@ -15,7 +15,7 @@ MASTER_SEED = 20270102
 DEFAULT_TOKENIZER_DIR = Path(
     os.environ.get(
         "INKY_TOKENIZER_DIR",
-        r"C:\Users\patri\.cache\huggingface\hub\models--thinkingmachines--Inkling-2-Mini\snapshots\5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+        str(Path.home() / ".cache" / "huggingface" / "hub" / "models--thinkingmachines--Inkling-2-Mini" / "snapshots" / "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"),
     )
 )
 

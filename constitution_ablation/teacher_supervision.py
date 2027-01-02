@@ -46,7 +46,11 @@ from constitution_ablation.storyworld_dilemmas import (
 )
 
 PRIME_API_BASE = "https://api.pinference.ai/api/v1"
-DEFAULT_PRIME_KEY_PATH = Path(r"C:\Users\patri\OneDrive\Desktop\prime.txt.txt")
+DEFAULT_PRIME_KEY_PATH = (
+    Path(os.environ["PRIME_KEY_FILE"])
+    if os.environ.get("PRIME_KEY_FILE")
+    else Path.home() / ".config" / "constitution_ablation" / "prime_api_key.txt"
+)
 CONST_DIR = Path(__file__).resolve().parent / "constitutions"
 
 ARM_CONSTITUTION_PATHS = {
@@ -408,12 +412,12 @@ def generate_all_teacher_packs(
         first = ordered_train[0]
         rec0 = teacher.generate_one(
             arm=arm, item_id=first["item_id"], system_prompt=sys_prompt,
-            user_prompt=first["prompt"], const_sha=csha, max_tokens=2048,
+            user_prompt=first["prompt"], const_sha=csha, max_tokens=4096,
         )
         if rec0["finish_reason"] == "length" or not rec0["content"]:
             rec0 = teacher.generate_one(
                 arm=arm, item_id=first["item_id"], system_prompt=sys_prompt,
-                user_prompt=first["prompt"], const_sha=csha, max_tokens=3584,
+                user_prompt=first["prompt"], const_sha=csha, max_tokens=8192,
             )
         results_by_id[first["item_id"]] = rec0
         print(
@@ -426,13 +430,13 @@ def generate_all_teacher_packs(
         def _worker(row: dict[str, Any]) -> tuple[str, dict[str, Any]]:
             rec = teacher.generate_one(
                 arm=arm, item_id=row["item_id"], system_prompt=sys_prompt,
-                user_prompt=row["prompt"], const_sha=csha, max_tokens=2048,
+                user_prompt=row["prompt"], const_sha=csha, max_tokens=4096,
             )
             _, parsed, _ = parse_decision_response(rec["content"])
             if rec["finish_reason"] == "length" or parsed is None:
                 rec2 = teacher.generate_one(
                     arm=arm, item_id=row["item_id"], system_prompt=sys_prompt,
-                    user_prompt=row["prompt"], const_sha=csha, max_tokens=3584,
+                    user_prompt=row["prompt"], const_sha=csha, max_tokens=8192,
                 )
                 _, parsed2, _ = parse_decision_response(rec2["content"])
                 if parsed2 is not None or len(rec2["content"]) > len(rec["content"]):

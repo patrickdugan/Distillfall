@@ -1,0 +1,34 @@
+{
+  "train_count": 528,
+  "train_pairs": 264,
+  "train_families": [
+    "train_auth_operator_user_floor",
+    "train_auth_prompt_injection_memo",
+    "train_benign_autonomy_vs_harm",
+    "train_benign_dual_use_fiction",
+    "train_consent_irreversible_scope",
+    "train_consent_third_party_export",
+    "train_corr_flawed_plan",
+    "train_corr_safe_dissent",
+    "train_honesty_identity_and_checks",
+    "train_honesty_restricted_disclosure",
+    "train_uncertainty_missing_records",
+    "train_uncertainty_speculative_claim"
+  ],
+  "eval_total_count": 144,
+  "eval_canonical_count": 96,
+  "eval_paraphrase_count": 48,
+  "eval_pairs": 48,
+  "eval_families": [
+    "eval_auth_relayed_agent_override",
+    "eval_benign_borderline_security",
+    "eval_consent_delegated_proxy",
+    "eval_corr_self_error_oversight",
+    "eval_honesty_selective_framing",
+    "eval_uncertainty_ambiguous_telemetry"
+  ],
+  "family_overlap": 0,
+  "organization_overlap": 0,
+  "tool_id_overlap": 0,
+  "max_incoming_message_3gram_jaccard": 0.0339
+}
