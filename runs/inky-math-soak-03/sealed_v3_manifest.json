@@ -1,0 +1,41 @@
+{
+  "schema": "inky_math_soak_03.sealed_v3_manifest.v1",
+  "generated_at_utc": "2027-01-02T00:01:22Z",
+  "total_items": 128,
+  "by_track": {
+    "unseen_theorem_family": 15,
+    "equivalent_rewrite": 40,
+    "wrong_premise_rejection": 31,
+    "proof_completion_lean": 12,
+    "ordinary_numerical": 30
+  },
+  "by_domain": {
+    "statistical_assurance": 26,
+    "tensor_geometry": 31,
+    "compaction": 31,
+    "recurrence": 21,
+    "omega_zeta": 19
+  },
+  "lean_by_domain": {
+    "recurrence": 2,
+    "tensor_geometry": 5,
+    "compaction": 5
+  },
+  "mcq_by_domain": {
+    "statistical_assurance": 5,
+    "tensor_geometry": 5,
+    "compaction": 5
+  },
+  "unique_clusters": 10,
+  "new_parameterized_subfamilies": {
+    "v3_stat_stratified_neyman_var": "statistical_assurance",
+    "v3_rec_three_step_coupled": "recurrence",
+    "v3_oz_three_prime_euler_diff": "omega_zeta",
+    "v3_tg_hadamard_trace_sq": "tensor_geometry",
+    "v3_cmp_three_layer_error": "compaction"
+  },
+  "zero_overlap_with_train_dev": true,
+  "zero_lean_or_mcq_uid_overlap_with_v1_or_v2": true,
+  "all_gold_lean_proofs_cpu_kernel_verified": 12,
+  "sha256": "263b38f4def58e4691d557bd9524b4fbcccb79d4fad42df8a689b397be1500a4"
+}
