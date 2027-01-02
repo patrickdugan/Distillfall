@@ -28,19 +28,23 @@ Free-tier (`$0.00`) streaming harvester targeting **FineEnvs** as a distinct Dat
 | `portsim_berth_plan` | `1,050` | `75` | Exact CPU rule + cost evaluator (`optimal_cost`, `greedy_cost`, `naive_cost`) |
 | `fineproofs_olympiad` | `2,000` | `2,000` | `rubric_judge_verified=false` (structure + conclusion check only) |
 
-## Live Startup Check (`n=30` synced snapshot, `0` errors, `0` `<LOCAL_PATH>` leaks)
+## Final Completed Stream Results (`exit 0`, `err=0`, `$0.00`, `HF_SYNC OK`)
 
-| Provider | Synced Rows | Total Tokens | Tokens/min | Aleph Sup Tokens | Errors | Blocked (Safety) | Cost |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `PrimeIntellect/INTELLECT-4-free` (`2x`) | `30` | `78,116` | `28,526.5` | `8,658` | `0` | `8` | `$0.00` |
-| `inkling-2-mini:frozen_inky` (`4x`) | `30` | `83,655` | `32,738.7` | `5,478` | `0` | `8` | `$0.00` |
+| Provider | Elapsed | Rows | Total Tok | Tok/min | Aleph Sup Tok | Blocked | Errors | Cost |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `PrimeIntellect/INTELLECT-4-free` (`2x`) | `12.84 hr` | `7,053` | `19,232,731` | `24,968.1` | `2,509,168` | `1,251` | `0` | `$0.00` |
+| `inkling-2-mini:frozen_inky` (`4x`) | `10.87 hr` | `7,053` | `23,199,925` | `35,569.7` | `1,334,391` | `1,251` | `0` | `$0.00` |
+| **Combined** | — | **`14,106`** | **`42,432,656`** | — | **`3,843,559`** | `2,502` | **`0`** | **`$0.00`** |
 
-Per-lane startup snapshot (`31` Int-4 / `34` Inky rows on disk):
+| Lane | `Int-4` Pass | `Int-4` Sup Tok | `Inky` Pass | `Inky` Sup Tok | Blocked / Stream |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `smoldata_sft_reconstruct` | `1,239 / 1,658` (`74.7%`) | `942,492` | `1,533 / 1,658` (`92.5%`) | `608,533` | `0` |
+| `smoldata_multiharness_norm` | `2,360 / 2,597` (`90.9%`) | `493,108` | `2,333 / 2,597` (`89.8%`) | `354,708` | `950` |
+| `mimo_harbor_terminal_norm` | `1 / 48` (`2.1%`) | `5,687` | `48 / 48` (`100.0%`) | `5,904` | `1` |
+| `fineproofs_olympiad` | `667 / 1,981` (`33.7%`) | `1,066,211` | `482 / 1,981` (`24.3%`) | `365,246` | `19` |
+| `portsim_berth_plan` | `0 / 769` (`0.0%`) | `1,670` | `0 / 769` (`0.0%`) | `0` | `281` |
 
-- **`Int-4 (2x)`:** `smoldata_sft_reconstruct` `7/8` pass (`4,355` sup), `fineproofs_olympiad` `3/7` pass (`3,064` sup), `smoldata_multiharness_norm` `1/2` pass (`536` sup), `mimo_harbor_terminal_norm` `0/8` pass (`703` sup; omits `done`), `portsim_berth_plan` `0/6` (`0` sup).
-- **`frozen_inky (4x)`:** `mimo_harbor_terminal_norm` `9/9` pass (`1,013` sup), `smoldata_sft_reconstruct` `9/10` pass (`3,260` sup), `fineproofs_olympiad` `3/7` pass (`2,283` sup), `smoldata_multiharness_norm` `1/2` pass (`96` sup), `portsim_berth_plan` `0/6` (`0` sup).
-
-> **Observed bottleneck (`portsim_berth_plan`):** Both free endpoints exhaust the `4,096`-token completion cap inside reasoning on single-shot berth-scheduling prompts (`sup=0`, `~35%` of raw served tokens so far). Both streams remain `$0.00` and error-free; a follow-up revision should add `--skip-lanes portsim_berth_plan` or pair `PortSimEnv` with a deterministic Python solver/RLVR harness instead of single-shot text generation.
+> **Confirmed bottleneck (`portsim_berth_plan`):** Both single-shot free endpoints exhausted the `4,096`-token completion cap inside reasoning (`0 / 1,538` combined feasible; `9.50M` raw tokens for `1,670` Aleph sup tokens). Pair `PortSimEnv` with a deterministic Python solver/RLVR harness (or pass `--skip-lanes portsim_berth_plan`) in v2.
 
 ## Contracts & Safeguards Fixed Before Launch
 

@@ -19,6 +19,25 @@
         "errors": 0,
         "blocked": 8,
         "local_path_hits": 0
+      },
+      "final_completed": {
+        "status": "complete",
+        "updated_utc": "2027-01-02T05:04:08Z",
+        "elapsed_s": 46217.5,
+        "rows": 7053,
+        "total_tokens": 19232731,
+        "tokens_per_min": 24968.1,
+        "aleph_sup_tokens": 2509168,
+        "blocked": 1251,
+        "errors": 0,
+        "hf_last_rev": "synced",
+        "lanes": {
+          "smoldata_sft_reconstruct": { "rows": 1658, "all_pass": 1239, "aleph_sup_tokens": 942492, "tokens": 1983976, "blocked": 0 },
+          "smoldata_multiharness_norm": { "rows": 2597, "all_pass": 2360, "aleph_sup_tokens": 493108, "tokens": 2645796, "blocked": 950 },
+          "mimo_harbor_terminal_norm": { "rows": 48, "all_pass": 1, "aleph_sup_tokens": 5687, "tokens": 42256, "blocked": 1 },
+          "fineproofs_olympiad": { "rows": 1981, "all_pass": 667, "aleph_sup_tokens": 1066211, "tokens": 9851677, "blocked": 19 },
+          "portsim_berth_plan": { "rows": 769, "all_pass": 0, "aleph_sup_tokens": 1670, "tokens": 4709026, "blocked": 281 }
+        }
       }
     },
     "inky_4x": {
@@ -37,6 +56,25 @@
         "errors": 0,
         "blocked": 8,
         "local_path_hits": 0
+      },
+      "final_completed": {
+        "status": "complete",
+        "updated_utc": "2027-01-02T03:06:19Z",
+        "elapsed_s": 39134.3,
+        "rows": 7053,
+        "total_tokens": 23199925,
+        "tokens_per_min": 35569.7,
+        "aleph_sup_tokens": 1334391,
+        "blocked": 1251,
+        "errors": 0,
+        "hf_last_rev": "synced",
+        "lanes": {
+          "smoldata_sft_reconstruct": { "rows": 1658, "all_pass": 1533, "aleph_sup_tokens": 608533, "tokens": 1909980, "blocked": 0 },
+          "smoldata_multiharness_norm": { "rows": 2597, "all_pass": 2333, "aleph_sup_tokens": 354708, "tokens": 4969965, "blocked": 950 },
+          "mimo_harbor_terminal_norm": { "rows": 48, "all_pass": 48, "aleph_sup_tokens": 5904, "tokens": 47606, "blocked": 1 },
+          "fineproofs_olympiad": { "rows": 1981, "all_pass": 482, "aleph_sup_tokens": 365246, "tokens": 11483983, "blocked": 19 },
+          "portsim_berth_plan": { "rows": 769, "all_pass": 0, "aleph_sup_tokens": 0, "tokens": 4788391, "blocked": 281 }
+        }
       }
     }
   },
