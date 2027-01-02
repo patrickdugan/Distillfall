@@ -137,3 +137,15 @@ def test_parse_trailing_extra_brace_and_bold_proof_heading() -> None:
     bold_proof = "Let p be prime.\n\n**Claim 1: n points.**\n" + ("x " * 80) + "\nHence the result holds."
     g = grade_fineenvs_output({"lane": "fineproofs_olympiad"}, bold_proof)
     assert g["all_pass"] is True and g["rubric_judge_verified"] is False
+
+
+def test_deterministic_portsim_solver_beats_greedy_and_verifies() -> None:
+    from prime_agent.portsim_solver import solve_portsim_deterministic
+
+    p = _hf_dl("FineEnvs/PortSimEnv", "tasks/train.parquet")
+    tb = pq.read_table(str(p))
+    for row in tb.to_pylist()[:5]:
+        task_obj = json.loads(str(row["task"]))
+        res = solve_portsim_deterministic(task_obj)
+        assert res["feasible"] is True, f"{row['task_id']} infeasible: {res.get('violations')}"
+        assert res["cost"] < float(row["greedy_cost"]), f"{row['task_id']} cost={res['cost']} >= greedy={row['greedy_cost']}"

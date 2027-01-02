@@ -1,0 +1,54 @@
+{
+  "schema": "distillfall.fineenvs_v1.mimo_format_audit.v1",
+  "audit_finding": "FORMAT_CONTRACT_ARTIFACT_NOT_CAPABILITY_GAP",
+  "summary": "Inky's 48/48 vs Int-4's 1/48 on mimo_harbor_terminal_norm is driven by two opposite formatting artifacts: (a) 33/48 Int-4 rows passed schema_ok and ref-file checks with 0 invalid calls but omitted the required top-level `done` key (and 14/48 emitted turn-1 interactive prose); (b) 48/48 Inky rows emitted an invalid extra trailing `}}` (scoring 0/48 strict JSON without raw_decode repair) and were pure read-only ls/cat stubs with 0/48 verification keywords.",
+  "n_paired_tasks": 48,
+  "int4": {
+    "all_pass_as_logged": 1,
+    "schema_ok_and_ref_ok_sans_done": 34,
+    "strict_json_without_brace_repair": 1,
+    "fail_reasons": {
+      "missing_done_only": 33,
+      "interactive_prose_unparsed": 14
+    },
+    "extra_trailing_brace_count": 0,
+    "ge_3_steps_count": 8,
+    "mutating_or_exec_rows": 14,
+    "verify_keyword_rows": 1,
+    "valid_tool_calls_mean": 1.77,
+    "valid_tool_calls_median": 2.0,
+    "valid_tool_calls_max": 8,
+    "max_cmd_chars_median": 94.0,
+    "max_cmd_chars_max": 338,
+    "aleph_sup_tokens_sum": 5687,
+    "aleph_sup_tokens_median": 114.5,
+    "done_chars_median": 387,
+    "all_lanes_yield_pct": 13.05,
+    "re_parse_done_mismatch": 0
+  },
+  "inky": {
+    "all_pass_as_logged": 48,
+    "schema_ok_and_ref_ok_sans_done": 48,
+    "strict_json_without_brace_repair": 0,
+    "fail_reasons": {},
+    "extra_trailing_brace_count": 48,
+    "ge_3_steps_count": 17,
+    "mutating_or_exec_rows": 4,
+    "verify_keyword_rows": 0,
+    "valid_tool_calls_mean": 2.29,
+    "valid_tool_calls_median": 2.0,
+    "valid_tool_calls_max": 5,
+    "max_cmd_chars_median": 79.5,
+    "max_cmd_chars_max": 147,
+    "aleph_sup_tokens_sum": 5904,
+    "aleph_sup_tokens_median": 116.5,
+    "done_chars_median": 53.0,
+    "all_lanes_yield_pct": 5.75
+  },
+  "combined_all_lanes_yield": {
+    "raw_tokens": 42432656,
+    "aleph_sup_tokens": 3843559,
+    "yield_pct": 9.06
+  },
+  "recommended_v2_fix": "Evaluate and harvest MiMo inside an actual multi-turn sandbox (or require non-empty edit + verify steps and forbid trailing `}}` under strict json.loads), rather than grading single-shot `done` key presence."
+}

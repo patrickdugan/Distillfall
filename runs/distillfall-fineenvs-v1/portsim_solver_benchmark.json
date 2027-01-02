@@ -1,0 +1,48 @@
+{
+  "beats_greedy": 1042,
+  "beats_naive": 1050,
+  "beats_or_ties_greedy": 1046,
+  "by_difficulty": {
+    "busy": {
+      "beats_greedy": 258,
+      "beats_naive": 260,
+      "exact_opt": 41,
+      "feasible": 260,
+      "n": 260,
+      "ties_greedy": 2
+    },
+    "extreme": {
+      "beats_greedy": 261,
+      "beats_naive": 262,
+      "exact_opt": 13,
+      "feasible": 262,
+      "n": 262
+    },
+    "standard": {
+      "beats_greedy": 262,
+      "beats_naive": 266,
+      "exact_opt": 106,
+      "feasible": 266,
+      "n": 266,
+      "ties_greedy": 2
+    },
+    "storm": {
+      "beats_greedy": 261,
+      "beats_naive": 262,
+      "exact_opt": 22,
+      "feasible": 262,
+      "n": 262
+    }
+  },
+  "elapsed_s": 182.83,
+  "exact_optimal": 182,
+  "exact_optimal_rate": 0.1733,
+  "feasible": 1050,
+  "feasible_rate": 1.0,
+  "mean_gap_to_opt": 139.6,
+  "mean_gap_vs_greedy": -620.4,
+  "n_tasks": 1050,
+  "schema": "distillfall.fineenvs_v1.portsim_solver_benchmark.v1",
+  "ties_greedy": 4,
+  "zero_oracle": true
+}

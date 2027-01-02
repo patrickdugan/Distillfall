@@ -44,7 +44,43 @@ Free-tier (`$0.00`) streaming harvester targeting **FineEnvs** as a distinct Dat
 | `fineproofs_olympiad` | `667 / 1,981` (`33.7%`) | `1,066,211` | `482 / 1,981` (`24.3%`) | `365,246` | `19` |
 | `portsim_berth_plan` | `0 / 769` (`0.0%`) | `1,670` | `0 / 769` (`0.0%`) | `0` | `281` |
 
-> **Confirmed bottleneck (`portsim_berth_plan`):** Both single-shot free endpoints exhausted the `4,096`-token completion cap inside reasoning (`0 / 1,538` combined feasible; `9.50M` raw tokens for `1,670` Aleph sup tokens). Pair `PortSimEnv` with a deterministic Python solver/RLVR harness (or pass `--skip-lanes portsim_berth_plan`) in v2.
+> **Confirmed bottleneck (`portsim_berth_plan`):** Both single-shot free endpoints exhausted the `4,096`-token completion cap inside reasoning (`0 / 1,538` combined feasible; `9.50M` raw tokens for `1,670` Aleph sup tokens). Replaced by our deterministic zero-oracle CPU solver below.
+
+## MiMo `48/48` (`Inky`) vs `1/48` (`Int-4`) Audit
+
+Source: [`mimo_audit_receipt.json`](mimo_audit_receipt.json) — **`FORMAT_CONTRACT_ARTIFACT_NOT_CAPABILITY_GAP`**.
+
+| Metric (`n=48` paired tasks) | `Int-4 (2x)` | `frozen_inky (4x)` |
+| :--- | ---: | ---: |
+| `all_pass` (as logged, `raw_decode` enabled) | `1 / 48` (`2.1%`) | `48 / 48` (`100.0%`) |
+| `strict_json` **without** trailing-`}` repair | `1 / 48` (`2.1%`) | **`0 / 48` (`0.0%`)** |
+| `schema_ok` + ref-file **sans `done`** | **`34 / 48` (`70.8%`)** | `48 / 48` (`100.0%`) |
+| Failed **solely** on `missing_done` | `33 / 48` | `0 / 48` |
+| Unparsed turn-1 interactive prose | `14 / 48` | `0 / 48` |
+| Extra trailing closing brace `}}` | **`0 / 48`** | **`48 / 48`** |
+| `>= 3` steps (requested `3–8`) | `8 / 48` | `17 / 48` |
+| Mutating / exec-keyword rows | **`14 / 48`** | `4 / 48` |
+| Verify-keyword rows (`pytest`/`test`/`assert`/etc.) | `1 / 48` | **`0 / 48`** |
+| `valid_tool_calls` (mean / median / max) | `1.77 / 2.0 / 8` | `2.29 / 2.0 / 5` |
+| `done` chars median | `387` | `53` (boilerplate `"Inspect workspace..."`) |
+| Total `est_aleph_sup_tokens` | `5,687` | `5,904` |
+
+`Inky` is **not** genuinely stronger at `MiMo`: every `Inky` row needed single-trailing-`}` repair and emitted read-only `ls`/`cat` inspection stubs with `0/48` verification commands, while `33/48` `Int-4` rows passed `schema_ok` and failed only on omitting `"done"` (`re_parse_done_mismatch=0`). Harvest `MiMo` inside a real multi-turn sandbox (and enforce strict `json.loads` + edit/verify requirements) in v2.
+
+## Deterministic Zero-Oracle `PortSimEnv` CPU Solver
+
+Source: [`prime_agent/portsim_solver.py`](../../prime_agent/portsim_solver.py) · Benchmark: [`portsim_solver_benchmark.json`](portsim_solver_benchmark.json). Reads only public task constraints (never `optimal_plan`, `optimal_cost`, or `greedy_cost`), runs multi-order constructive dispatch + exact single-ship relocate/crane optimization + windowed ruin-and-recreate, and verifies every output through `verify_portsim_plan`.
+
+| Split | Tasks | Feasible | Beat Greedy | Tie Greedy | Beat Naive | Exact Optimal |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `standard` | `266` | `266` (`100%`) | `262` | `2` | `266` | `106` (`39.8%`) |
+| `busy` | `260` | `260` (`100%`) | `258` | `2` | `260` | `41` (`15.8%`) |
+| `storm` | `262` | `262` (`100%`) | `261` | `0` | `262` | `22` (`8.4%`) |
+| `extreme` | `262` | `262` (`100%`) | `261` | `0` | `262` | `13` (`5.0%`) |
+| **Total** | **`1,050`** | **`1,050` (`100.0%`)** | **`1,042` (`99.2%`)** | `4` | **`1,050` (`100.0%`)** | **`182` (`17.3%`)** |
+
+- **Elapsed:** **`182.83 s`** CPU-only (`0` GPU VRAM, `0` API tokens, `$0.00`).
+- **Cost gaps:** **`mean_gap_vs_greedy = -620.4`**, `mean_gap_to_opt = 139.6` (`1,046 / 1,050` beat or tie greedy).
 
 ## Contracts & Safeguards Fixed Before Launch
 
