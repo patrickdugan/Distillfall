@@ -1,0 +1,31 @@
+{
+  "credential_hits": 0,
+  "dropped_rows_audited": 286,
+  "general_pii_scrub_modified": false,
+  "held_back_details": [],
+  "held_back_rows": 0,
+  "hf_scrubbed_rows": 764,
+  "included_in_primary_764_pilot": false,
+  "local_shard_sha256": "eb3419302537fdf22e2421b36fbadb2d293ebd9dc68608b475fa97c36d6b378b",
+  "local_total_rows": 1050,
+  "matched_numeric_value_histogram": {
+    "1040": 3,
+    "1099": 3,
+    "1120": 316
+  },
+  "matched_upstream_field_histogram": {
+    "derived:ships[].handling_x_std_cranes_x_crane_rate": 315,
+    "derived:ships[].workload_x_rules.crane_rate": 315,
+    "train_parquet.greedy_cost": 1,
+    "train_parquet.naive_cost": 5,
+    "train_parquet.optimal_cost": 1,
+    "verifier.greedy_cost": 1,
+    "verifier.naive_cost": 5,
+    "verifier.optimal_cost": 1
+  },
+  "provenance_verified_numeric_only_rows": 286,
+  "provenance_verified_sup_tokens": 240575,
+  "provenance_verified_unique_roots": 27,
+  "recovery_policy": "Primary PORTSIM-DISTILL-01 pilot trains strictly on the 764-row HF scrubbed snapshot. Provenance-verified numeric-only rows remain staged separately for a follow-up ablation only if the 764-row pilot clears generalization gates.",
+  "schema": "distillfall.portsim_distill_01.provenance_recovery_audit.v1"
+}

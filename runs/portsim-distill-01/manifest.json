@@ -1,0 +1,38 @@
+{
+  "schema": "distillfall.portsim_distill_01.manifest.v1",
+  "experiment": "PORTSIM-DISTILL-01",
+  "branch": "research/portsim-distill-01",
+  "status": "PREPARED_VALIDATED_GPU_BUSY",
+  "pins": {
+    "distillfall_commit": "71c46d31e1e30f4f29ebbcbd5012d189003dd657",
+    "hf_repo_id": "AlephFunk/distillfall-fineenvs-portsim-solver-v1",
+    "hf_revision": "c237f23375baf0484bf64f322b4860f6b98d8682",
+    "hf_shard_sha256": "0b2fdf184b9556d547434bd01b358b7aa7b2338d07c5c402c738a148a58f1dd4",
+    "portsim_solver_v1_sha256": "b0197dcd64fe9ee74a03a1fc4d8befe4c1e3591bc5aae3ec728eff9af61dbde3",
+    "parent_weights_sha256": "cca5dc2d35a6c2d7eede0fa99f57dd5d00978594de85c433b4dc07c78337b271",
+    "init_adapter_sha256": "1e386535dd061e4a28fcaf777d15a69d4e7467de0abcaba0ca107165d3225493",
+    "tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "official_eval_tasks_50_status": "SEALED_NEVER_OPENED",
+  "general_pii_scrub_modified": false,
+  "provenance_recovery_286": {
+    "audited": 286,
+    "verified_numeric_only": 286,
+    "held_back": 0,
+    "sup_tokens_staged": 240575,
+    "included_in_primary_764_pilot": false
+  },
+  "artifacts": [
+    "portsim_distill_01/__init__.py",
+    "portsim_distill_01/prepare.py",
+    "portsim_distill_01/train.py",
+    "portsim_distill_01/evaluate.py",
+    "runs/portsim-distill-01/split_manifest.json",
+    "runs/portsim-distill-01/provenance_recovery_audit_286.json",
+    "runs/portsim-distill-01/run_portsim_distill_01.ps1",
+    "runs/portsim-distill-01/REPORT.md",
+    "tests/test_portsim_distill_01.py"
+  ],
+  "neural_outcomes": null,
+  "default_promotion": false
+}
