@@ -1,0 +1,14 @@
+{
+  "captured_utc": "2027-01-02T03:02:32Z",
+  "billing_window": [
+    "2027-01-01",
+    "2027-01-03"
+  ],
+  "billing_events_count": 116,
+  "billing_window_estimated_cost_usd": 0.0,
+  "storage_rate_usd_per_gb_month": 0.0,
+  "checkpoint_count": 93,
+  "storage_bytes": 97778703424,
+  "storage_gib": 91.0635,
+  "storage_gb_decimal": 97.7787
+}
