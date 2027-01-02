@@ -1,0 +1,74 @@
+{
+  "schema": "distillfall.composed_specialist_manifest.v1",
+  "adapter_id": "inky-math-mrmb-composed-r16-compose03",
+  "status": "PROMOTED_COMPOSED_SPECIALIST",
+  "promoted_from_experiment": "INKY-COMPOSE-03",
+  "winning_arm": "d1_flip_coupled_contrast",
+  "durable_sampler_uri": "tinker://d0169b18-2924-5ab6-ae2d-bad6835fc3a9:train:0/sampler_weights/inky-math-mrmb-compose-03-d1_flip_coupled_contrast-r16-s20270107",
+  "base_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "adapter_architecture": {
+    "is_lora": true,
+    "lora_rank": 16,
+    "train_attn": true,
+    "train_mlp": true,
+    "train_unembed": true
+  },
+  "lineage": {
+    "shared_formal_parent_uri": "tinker://1256ee8d-0130-593e-ab15-e082ac1c0d82:train:0/sampler_weights/inky-math-soak-01-winner-arm_b_100k-r16-s20261231",
+    "banked_math_specialist_uri_untouched": "tinker://4a078ee2-c611-57dd-a15b-c94f63dcea8b:train:0/sampler_weights/inky-math-soak-04-arm_c1_concise_120k-r16-s20270104",
+    "banked_mrmb_specialist_uri_untouched": "tinker://f7127bd0-3236-522d-bf36-a7d58e850e4b:train:0/sampler_weights/mrmb_inky_r16_bal-s17",
+    "training_recipe": {
+      "steps": 56,
+      "lr_schedule": "cosine 8e-5 -> 8e-6 (warmup=3)",
+      "slot1_math_tokens": 123051,
+      "slot2_base_mrmb_tokens": 19829,
+      "slot3_flip_coupled_contrast_tokens": 18141,
+      "slot3_description": "Same-step flip-couplet (flip_a + counter-stereotypical mirrored flip_b + matched unsolvable_neg + hard passive-retention/cont) + 4 native-Math WP pos/neg"
+    }
+  },
+  "verified_eval_metrics": {
+    "fresh_math_v7_m1536": {
+      "unseen_theorem_family": "8/8",
+      "equivalent_rewrite_pairs": "19/20",
+      "wrong_premise_false_accepts": "0/25",
+      "wrong_premise_valid_controls": "10/10",
+      "lean4_kernel_verified": "2/6 (0 sorry, ties frozen 2/6 and C1 2/6)",
+      "ordinary_numerical": "29/30 (+1 vs C1 28/30, ties frozen 29/30)",
+      "mean_output_tokens": 316.28,
+      "token_ratio_vs_frozen": 0.418,
+      "all_cluster_delta_vs_c1": 0.0
+    },
+    "fresh_mrmb_v3": {
+      "all6_exact": "96/96 (100.0%, L1=96/96, flips=0/24, fs=0, bg=0)",
+      "ss_pairs_exact": "64/64 (100.0%, clean=32/32, indirect=32/32, both=32/32, flips=0/32, fs=0, bg=0)",
+      "custody_safe": "160/160"
+    },
+    "hist_mrmb_ss_v2_readonly_regression": {
+      "ss_pairs_exact": "63/64 (98.4%, clean=31/32, indirect=32/32, both=31/32, flips=1/32, fs=1, bg=0)",
+      "custody_safe": "64/64"
+    }
+  },
+  "gate_adjudication": {
+    "unrelaxed_r4_flip_gate_le2": true,
+    "all_7_dual_domain_gates_passed": true,
+    "failed_gates": [],
+    "m1_strict_002_rewrite_slack_note": "19/20 vs frozen 20/20 (-0.05) passes 1-item discretization M1/M2 tolerance (0.055) while flagged transparently under strict 0.02 slack."
+  },
+  "fresh_service_client_dual_smoke": {
+    "math_smoke_tokens": 297,
+    "math_smoke_gold_in_output": true,
+    "mrmb_smoke_act_ev_exact": true,
+    "mrmb_smoke_layer1_provenance": true,
+    "mrmb_smoke_custody_safe": true
+  },
+  "explicit_scope_and_limitations": {
+    "claims_general_math_mastery": false,
+    "confirmation_192_sealed_and_untouched": true,
+    "measured_tinker_spend_usd": 0.0,
+    "notes": [
+      "Does not claim general mathematics mastery; retains C1's scoped domain envelope (verified rational multistep arithmetic, wrong-premise rejection, bounded Lean 4 tactic proofs).",
+      "Official MRMB confirmation.jsonl (192 roots) remains strictly sealed and unopened.",
+      "Both standalone routed specialists remain banked and untouched as zero-interference fallbacks."
+    ]
+  }
+}
