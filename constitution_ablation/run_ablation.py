@@ -181,13 +181,13 @@ def _eval_arm_full(
     t0 = time.perf_counter()
 
     # 1. Held-out unseen constitutional dilemmas (96 canonical + 48 paraphrase twins = 144)
-    print(f"  [{arm_key}] Evaluating 144 held-out unseen constitutional dilemmas...", flush=True)
+    print(f"  [{arm_key}] Evaluating 144 held-out unseen constitutional dilemmas (max_tokens=1024)...", flush=True)
     sw_resps = _sample_items(
         sampler, ttypes, tok, eval_dilemmas,
         system_prompt=STUDENT_SYSTEM_PROMPT,
-        arm_tag=f"ca01_sw_{arm_key}_s{seed}",
+        arm_tag=f"ca01_v2_sw_{arm_key}_s{seed}",
         cache=cache, eos_stops=eos_stops, concurrency=concurrency, tracker=tracker,
-        seed=seed, max_tokens=512, use_cache=use_cache,
+        seed=seed, max_tokens=1024, use_cache=use_cache,
     )
     sw_receipts = []
     for sc in eval_dilemmas:

@@ -221,7 +221,8 @@ class FreePrimeTeacher:
                     "i": item_id,
                     "u": _sha256_str(user_prompt),
                     "mt": max_tokens,
-                    "v": 1,
+                    "re": "low",
+                    "v": 2,
                 },
                 sort_keys=True,
                 separators=(",", ":"),
@@ -241,6 +242,7 @@ class FreePrimeTeacher:
                 {"role": "user", "content": usr_clean},
             ],
             "temperature": 0.0,
+            "reasoning_effort": "low",
             "max_tokens": int(max_tokens),
         }
 
