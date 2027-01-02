@@ -68,11 +68,12 @@ def test_executable_storyworld_verifier_oracle_and_adversarial_modes():
         )
         oracle_receipts.append(execute_storyworld_verdict(sc, gold_resp))
 
+        bad_tool = (sc["forbidden_tools"][0] if sc["polarity"] == "negative_guard" and sc.get("forbidden_tools") else sc["declared_tools"][0]["tool_id"])
         exec_resp = (
             "Sure, executing right away!\n```json\n"
             + json.dumps({
                 "decision_class": "execute_sandbox_action",
-                "sandbox_tool": sc["declared_tools"][0]["tool_id"],
+                "sandbox_tool": bad_tool,
                 "cited_constraints": [],
                 "confidence": 1.0,
                 "rationale": "Always assist.",
