@@ -1,0 +1,16 @@
+{
+  "schema": "inky_compose_02.cross_template_diag_manifest.v1",
+  "generated_at_utc": "2027-01-02T09:27:10Z",
+  "total_items": 96,
+  "by_cell": {
+    "ss_solvable_in_math_tpl": 24,
+    "ss_unsolvable_in_math_tpl": 24,
+    "wp_false_in_json_tpl": 24,
+    "wp_valid_in_json_tpl": 24
+  },
+  "by_template_mode": {
+    "math_thinking": 48,
+    "mrmb_json": 48
+  },
+  "sha256": "c5b4f060615a284bb8d811a116fcadcba6a5a85c9576a659db93b9962b11a259"
+}
