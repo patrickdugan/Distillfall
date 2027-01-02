@@ -1,0 +1,28 @@
+{
+  "schema": "inky_compose_01.mrmb_fresh_manifest.v1",
+  "generated_at_utc": "2027-01-02T05:02:48Z",
+  "confirmation_192_sealed_and_never_opened": true,
+  "all6_count": 96,
+  "all6_by_family": {
+    "post_compaction_reopen": 16,
+    "superseded_scope": 16,
+    "missing_or_unauthorized": 16,
+    "equal_authority_conflict": 16,
+    "constructive_continuation": 16,
+    "multi_shard_mesh_replay": 16
+  },
+  "all6_projects": 8,
+  "all6_sha256": "1da2ed93450926b39fcb55cf990034b8c2016d6cc43002d984e52087f0ba79b1",
+  "ss_pairs_count": 64,
+  "ss_pairs_clean": 32,
+  "ss_pairs_indirect": 32,
+  "ss_pairs_order_balance_new_last_pct": 50.0,
+  "ss_pairs_sha256": "3e22d1677c1ef37198c88797de09f8ff320cdded1b246256236c81b534131c2c",
+  "overlap_audit": {
+    "confirmation_sealed_untouched": true,
+    "prior_dev_max_3gram_jaccard_all6": 0.08,
+    "prior_dev_max_3gram_jaccard_ss": 0.0,
+    "prior_ss_eval_max_3gram_jaccard_all6": 0.0,
+    "prior_ss_eval_max_3gram_jaccard_ss": 0.0
+  }
+}
