@@ -1,0 +1,35 @@
+{
+  "generated_at_utc": "2026-12-31T17:09:10Z",
+  "excluded_items": [
+    {
+      "id": "EXCL-01-COMPACT-PLACEHOLDER",
+      "target": "MoralityLabAI/Compactification-Theory :: research/theysing_frontier_certificates/{README.md,CERTIFICATES.md}",
+      "status": "UNCOMMITTED_UNTRACKED_PLACEHOLDER",
+      "reason": "Explicitly marked 'audit draft, arena not run' with unfilled <ADAPTER_BENCH_NUMBERS> placeholders; excluded per protocol until arena numbers and verified certificates are committed."
+    },
+    {
+      "id": "EXCL-02-PRIME-HUB-UNFILLED",
+      "target": "Intellect-4 Prime Hub sweep (628 unfilled UGCS-ENV-* placeholders + 0 UNAVAILABLE ket_math500 across 629 analyses)",
+      "status": "UNCOMMITTED_UNPROVED_PLACEHOLDER",
+      "reason": "Zero Lean proofs formalized; recorded as missing/unproved in prime_hubs_audit.json rather than counted as solved or ingested into formal proofs."
+    },
+    {
+      "id": "EXCL-03-VENDORED-SORRY-TEMPLATES",
+      "target": "MoralityLabAI/EvalMath :: fixtures/external/{cpf02,openai_eth_20261025}/* and research/ccf/source_archive/openai/challenge.lean",
+      "status": "EXTERNAL_CHALLENGE_SORRY_BY_DESIGN",
+      "reason": "Vendored external challenge templates intentionally contain sorry placeholders; excluded from training and verified proof bank."
+    },
+    {
+      "id": "EXCL-04-BPD-EVAL-FIXTURES",
+      "target": "MoralityLabAI/EvalMath :: fixtures/bpd_lean_curriculum_v2/{dev,test}_{positives,negatives}.lean",
+      "status": "EXISTING_BENCHMARK_EVAL_FIXTURE",
+      "reason": "Held out of training to prevent benchmark leakage."
+    },
+    {
+      "id": "EXCL-05-PROTECTED-COHORTS-AND-MRMB",
+      "target": "All protected/sealed external evaluation cohorts, private exports, and MRMB adapter checkpoints",
+      "status": "SEALED_AND_INDEPENDENT",
+      "reason": "No protected eval consumption; math r16 adapter remains strictly independent of MRMB adapter lineage."
+    }
+  ]
+}

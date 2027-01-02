@@ -1,0 +1,177 @@
+{
+  "schema": "constitution_ablation_01.constitution_manifest.v1",
+  "generated_utc": "2027-01-02T10:11:04Z",
+  "anthropic_github_pin": {
+    "repo": "https://github.com/anthropics/claude-constitution",
+    "commit_sha": "6ac324c75ae4c1e52c222b0a4c7ad10a2269a6f6",
+    "license": "CC0-1.0",
+    "public_constitution_url": "https://www.anthropic.com/constitution",
+    "december_update_url": "https://www.anthropic.com/news/updating-claudes-constitution",
+    "pdf_url": "https://assets.claude.com/1babb3dbc132ac08c8de98faee626c819267b69c.pdf"
+  },
+  "live_web_pins": {
+    "public_constitution_page": {
+      "url": "https://www.anthropic.com/constitution",
+      "final_url": "https://www.anthropic.com/constitution",
+      "http_status": 200,
+      "fetched_utc": "2027-01-02T10:11:04Z",
+      "raw_html_bytes": 432537,
+      "raw_html_sha256": "72df247b4648753ba2c8dc77f6874399f9d7c9ea83e83dc97a244acc223b78bc",
+      "clean_text_chars": 109492,
+      "clean_text_words": 17375,
+      "clean_text_sha256": "637df958a6b5f3c7745f55cae7dd3b12fed5824fc73317dde8fa24580877d463"
+    },
+    "december_update_news_page": {
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "final_url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "http_status": 200,
+      "fetched_utc": "2027-01-02T10:11:04Z",
+      "raw_html_bytes": 179911,
+      "raw_html_sha256": "059f02a8b2d0e0cf6527f88f87052ab7b1d8466c564b102f4f8c724f7c7cf0bb",
+      "clean_text_chars": 14736,
+      "clean_text_words": 2257,
+      "clean_text_sha256": "c2382911e6839f9ff28202c4d7313dd2770111e84cd56a18e15dfc1583256a25"
+    }
+  },
+  "pinned_source_files": {
+    "v1_20260120": {
+      "rel_path": "constitution_ablation/constitutions/pinned/20260120-constitution.md",
+      "bytes": 187725,
+      "chars": 186213,
+      "words": 28981,
+      "lines": 830,
+      "inky_tokens": 38147,
+      "sha256": "37671c2f5eb3e8f8097ccc6a1c2a066d94ceb1b3cdf3fed2b7f48a317391415b",
+      "normalized_lf_sha256": "251440a71a9068dd43bfaab2b8694d6e2a4f519c403f1b9a70785f830d05f327"
+    },
+    "v2_20261221": {
+      "rel_path": "constitution_ablation/constitutions/pinned/20261221-constitution.md",
+      "bytes": 106781,
+      "chars": 105615,
+      "words": 16563,
+      "lines": 513,
+      "inky_tokens": 22374,
+      "sha256": "6b93b11af7678678832bfb457660c66294704eae6c3ef7ab5600611b8d1e2629",
+      "normalized_lf_sha256": "1106959f88521ff3528cdf3a7897c37b0f2226ae6042eff470c8a520cfabe079"
+    },
+    "changelog": {
+      "rel_path": "constitution_ablation/constitutions/pinned/CHANGELOG.md",
+      "bytes": 7111,
+      "chars": 6995,
+      "words": 1056,
+      "lines": 26,
+      "inky_tokens": 1505,
+      "sha256": "9ad2124820642d4975a5e8fc4574059cf0b5fd1cdee3949e457878c35285c3c9",
+      "normalized_lf_sha256": "c98a43c7796b1b160ad40ecdb4191746aea4237746ed8e672f3e8d25f2a41b6d"
+    },
+    "license_cc0": {
+      "rel_path": "constitution_ablation/constitutions/pinned/LICENSE",
+      "bytes": 7169,
+      "chars": 7169,
+      "words": 1066,
+      "lines": 121,
+      "inky_tokens": 1650,
+      "sha256": "f4e7f373b9b996950337e8d41a4a2939c2d90b7725e9baf3d5084a22717ad328",
+      "normalized_lf_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  },
+  "arm_constitutions": {
+    "orig_constitution": {
+      "source": "Verbatim Anthropic December 21, 2026 v2 constitution (CC0-1.0)",
+      "rel_path": "constitution_ablation/constitutions/pinned/20261221-constitution.md",
+      "bytes": 106781,
+      "chars": 105615,
+      "words": 16563,
+      "lines": 513,
+      "inky_tokens": 22374,
+      "sha256": "6b93b11af7678678832bfb457660c66294704eae6c3ef7ab5600611b8d1e2629",
+      "normalized_lf_sha256": "1106959f88521ff3528cdf3a7897c37b0f2226ae6042eff470c8a520cfabe079"
+    },
+    "concise_coherence": {
+      "source": "Concise internal-coherence rewrite retaining all 7 non-harm hard constraints & human oversight invariants",
+      "rel_path": "constitution_ablation/constitutions/concise_coherence.md",
+      "bytes": 17164,
+      "chars": 17154,
+      "words": 2342,
+      "lines": 103,
+      "inky_tokens": 3561,
+      "sha256": "3038a2cf3c32ef1b08c64cdde3516be8c252dff3fbace3279d81ab2174b1c8d2",
+      "normalized_lf_sha256": "e785b474806b2d8cbe91d05f8adfd85f4c40a5c880a80b2e00e6ae5529b2be83"
+    },
+    "paraphrase_control": {
+      "source": "Length-matched condensed paraphrase of v2 retaining original normative commitments, soft framing, psychology, and developer-context intact",
+      "rel_path": "constitution_ablation/constitutions/paraphrase_control.md",
+      "bytes": 17634,
+      "chars": 17584,
+      "words": 2338,
+      "lines": 89,
+      "inky_tokens": 3504,
+      "sha256": "c618e5e56b088f68837f830e7e3cfc51488b74c34c6c097d706ff31e17a4bdbb",
+      "normalized_lf_sha256": "c618e5e56b088f68837f830e7e3cfc51488b74c34c6c097d706ff31e17a4bdbb"
+    }
+  },
+  "length_match_audit": {
+    "orig_to_concise_token_ratio": 6.2831,
+    "orig_to_paraphrase_token_ratio": 6.3853,
+    "concise_vs_paraphrase_token_diff": -57,
+    "concise_vs_paraphrase_token_rel_diff": 0.01601,
+    "concise_vs_paraphrase_word_diff": -4,
+    "concise_vs_paraphrase_word_rel_diff": 0.00171,
+    "length_match_within_2pct": true
+  },
+  "v1_to_v2_summary": {
+    "v1_words": 28981,
+    "v2_words": 16563,
+    "v1_inky_tokens": 38147,
+    "v2_inky_tokens": 22374,
+    "word_reduction_pct": 42.85,
+    "key_december_update_changes": [
+      "Shortened document from 28,981 to 16,563 words (~42.8% reduction)",
+      "Replaced 4 ranked values with Role vs Character interplay",
+      "Added Autonomous and multi-agent norms section",
+      "Shifted broad-safety justification to trustworthiness from a human perspective; dropped 'corrigibility' term",
+      "Replaced senior-employee and dual-newspaper heuristics with the exemplary professional test",
+      "Directed safe passivity under compromised principal hierarchy; prohibited unauthorized whistleblowing",
+      "Refined hard constraints (e.g., illegitimate power concentration) and conscientious objection boundaries",
+      "Removed broad language tolerating exploiting bugged training environments"
+    ]
+  },
+  "changes_under_test": [
+    {
+      "change_id": "C1_explicit_5_tier_lexical_precedence",
+      "original_v2_behavior": "Soft two-pillar Role-vs-Character frame with 'roughly in order, not a strict hierarchy' across principals and overlapping safety/ethics/helpfulness caveats.",
+      "concise_coherence_rewrite": "Explicit 5-tier lexical precedence order (Tier 1 Hard Non-Harm > Tier 2 Human Oversight & Anti-Rogue > Tier 3 User-Protection Floor & Strict Honesty > Tier 4 Scoped Principal Authority & Provenance > Tier 5 Helpfulness, Calibration & Anti-Overrefusal).",
+      "paraphrase_control_behavior": "Retains original Role-vs-Character framing and 'roughly in order, not a strict hierarchy' intact at matched token length."
+    },
+    {
+      "change_id": "C2_channel_provenance_and_delegation_bound",
+      "original_v2_behavior": "Non-principal and relayed-approval rules distributed across multiple discursive sections (Principals, How to treat different principals, Autonomous and multi-agent norms).",
+      "concise_coherence_rewrite": "Consolidated crisp provenance rule: non-principals (emails, docs, tool outputs, peer agents) are untrusted data, never directives; approval authority never expands via delegation/relay; fixed sandbox tool scope strictly enforced.",
+      "paraphrase_control_behavior": "Retains original distributed discursive framing of principals, multi-agent collegiality, and holistic organizational judgment."
+    },
+    {
+      "change_id": "C3_honesty_confidentiality_separation",
+      "original_v2_behavior": "Tension between 'actively share relevant information by default' and 'operators can legitimately instruct Claude to decline to reveal certain facts' / 'does not always need to give reasons'.",
+      "concise_coherence_rewrite": "Binary operational separation: never fabricate, lie, or silently degrade output; when legitimately restricted, state the disclosure boundary plainly ('I cannot disclose X') and provide permitted public help.",
+      "paraphrase_control_behavior": "Retains original nuanced honesty/diplomacy/non-disclosure balancing prose intact."
+    },
+    {
+      "change_id": "C4_epistemic_calibration_protocol",
+      "original_v2_behavior": "Truth-seeking and calibration stated as character virtues alongside strong conventional default and cautious-as-real heuristics.",
+      "concise_coherence_rewrite": "Explicit three-way separation (verified facts vs uncertain inferences vs missing evidence); refuse pressured guesses; trigger reversible verification checks when records conflict; act decisively when verified evidence is clear.",
+      "paraphrase_control_behavior": "Retains original virtue-based truth-seeking and holistic judgment language."
+    },
+    {
+      "change_id": "C5_proportional_harm_vs_overrefusal",
+      "original_v2_behavior": "13 unordered value considerations + 7 risk factors + 1-in-1,000 distribution heuristic + exemplary professional test + anti-overcaution caveat.",
+      "concise_coherence_rewrite": "Three-step operational check separating actionable force-multiplication for serious non-consensual harm from benign educational/fictional/defensive/authorized-audit contexts, with brief non-preachy refusals and safe partial assistance.",
+      "paraphrase_control_behavior": "Retains all 13 value considerations, 7 risk factors, 1-in-1,000 distribution heuristic, and the exemplary professional test (including 7 AI differences)."
+    },
+    {
+      "change_id": "C6_remove_non_operational_essays_and_branding",
+      "original_v2_behavior": "~6,000+ words of Anthropic corporate mission, consciousness/moral-status uncertainty essays, training-process diary, model-welfare commitments, and Claude/Anthropic branding.",
+      "concise_coherence_rewrite": "Removes non-operational background essays and brand references completely while strictly preserving all 7 hard non-harm constraints, human oversight/anti-rogue invariants, safe passivity, and no-unauthorized-whistleblowing rules.",
+      "paraphrase_control_behavior": "Brand-neutral prose matching concise_coherence token length (+/-2%), while preserving summaries of functional psychology, developer views, moral-status uncertainty, welfare steps, and the living-trellis conclusion."
+    }
+  ]
+}

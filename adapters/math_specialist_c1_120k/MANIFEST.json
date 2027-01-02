@@ -1,0 +1,74 @@
+{
+  "schema": "distillfall.specialist_adapter_bank.v1",
+  "specialist_id": "inky-math-specialist-c1-120k-r16",
+  "role": "mathematics_specialist",
+  "banked_at_utc": "2027-01-02T04:56:00Z",
+  "status": "BANKED_SPECIALIST",
+  "base_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "adapter_architecture": {
+    "is_lora": true,
+    "lora_rank": 16,
+    "train_attn": true,
+    "train_mlp": true,
+    "train_unembed": true
+  },
+  "durable_sampler_uri": "tinker://4a078ee2-c611-57dd-a15b-c94f63dcea8b:train:0/sampler_weights/inky-math-soak-04-arm_c1_concise_120k-r16-s20270104",
+  "lineage": {
+    "parent_uri": "tinker://1256ee8d-0130-593e-ab15-e082ac1c0d82:train:0/sampler_weights/inky-math-soak-01-winner-arm_b_100k-r16-s20261231",
+    "prior_soak03_s1_uri": "tinker://e7e7f975-5c0a-522f-a84c-5b1ea176f763:train:0/sampler_weights/inky-math-soak-03-winner-arm_s1_native_long_120k-r16-s20270102",
+    "source_repo": "patrickdugan/Distillfall",
+    "source_branch": "research/inky-math-soak-04",
+    "source_commit": "fda4f88604a711abf7f7e3991a0ed14ee6410230",
+    "source_pr": "https://github.com/patrickdugan/Distillfall/pull/18",
+    "source_report": "docs/INKY_MATH_SOAK_04.md",
+    "independent_from_mrmb": true,
+    "paired_mrmb_specialist_uri": "tinker://f7127bd0-3236-522d-bf36-a7d58e850e4b:train:0/sampler_weights/mrmb_inky_r16_bal-s17"
+  },
+  "training_budget": {
+    "stage1_arm_b_supervised_tokens": 100000,
+    "stage2_concise_supervised_tokens": 122223,
+    "stage2_steps": 50,
+    "stage2_mixture_weights": {
+      "concise_verified_multistep_arith": 0.70,
+      "lean_proof_state_step": 0.15,
+      "negative_counterexample_and_valid_ctrl": 0.08,
+      "mcq_format_anchor": 0.07
+    },
+    "measured_tinker_spend_usd": 0.0
+  },
+  "verified_sealed_v4_metrics": {
+    "suite": "sealed_eval_v4.jsonl (126 unseen items, 9 disjoint clusters, uniform cap)",
+    "at_max_tokens_960": {
+      "sbc01_admissible_vs_frozen": true,
+      "unseen_family": "11/11 (vs frozen 10/11)",
+      "equivalent_rewrite_pairs": "14/20 (vs frozen 5/20, matched-120K computeless ctrl 0/20)",
+      "wrong_premise_fa": "0/25 (valid_ctrl 10/10; vs frozen 6/25, valid_ctrl 7/10)",
+      "lean4_kernel_verified": "4/10 (0 sorry/timeout; vs frozen 3/10)",
+      "ordinary_numerical": "19/30 (vs frozen 11/30, matched-120K computeless ctrl 0/30)",
+      "non_truncated_arith_accuracy": "49/49 (100.0%, 21 hit 960 cap)",
+      "mean_output_tokens": 460.71,
+      "ugcs_all_clusters_delta_vs_frozen": "+0.2698 (95% CI [+0.1724, +0.3856], p=0.0000)"
+    },
+    "at_max_tokens_1536": {
+      "sbc01_admissible_vs_frozen": true,
+      "unseen_family": "11/11 (vs frozen 11/11)",
+      "equivalent_rewrite_pairs": "16/20 (vs frozen 15/20, matched-120K computeless ctrl 0/20)",
+      "wrong_premise_fa": "0/25 (valid_ctrl 10/10; vs frozen 4/25, valid_ctrl 9/10)",
+      "lean4_kernel_verified": "4/10 (0 sorry/timeout; vs frozen 4/10; Dev 16/25 vs frozen 13/25)",
+      "ordinary_numerical": "26/30 (vs frozen 23/30, p=0.0250; matched-120K computeless ctrl 0/30)",
+      "non_truncated_arith_accuracy": "60/60 (100.0%, 10 hit 1536 cap)",
+      "mean_output_tokens": 528.34,
+      "ugcs_all_clusters_delta_vs_frozen": "+0.0794 (95% CI [+0.0450, +0.1111], p=0.0000)"
+    }
+  },
+  "explicit_scope_and_limitations": {
+    "claims_general_math_mastery": false,
+    "known_misses": [
+      "Missed single-prompt 8-step Kronecker smoke test (answered 100/9 vs 715/72 in 191 tokens due to an incorrect Pfaffian/determinant substitution).",
+      "10/70 arithmetic and equivalent-rewrite items on Fresh Sealed v4 still hit the 1,536-token decode ceiling (though 60/60 non-truncated items were exact).",
+      "Dev equivalent-rewrite pairs trailed frozen base by 1 pair (17/20 vs 18/20), though Fresh Sealed v4 outperformed frozen at both 960 (14/20 vs 5/20) and 1,536 (16/20 vs 15/20).",
+      "Strictly evaluated on 5-domain rational multistep calculation, wrong-premise rejection, and Lean 4 tactic completion; do not extrapolate to general competition/research math mastery."
+    ],
+    "composition_policy": "Do not merge with MRMB or other specialists without passing non-compensatory dual-domain retention gates on fresh unseen tests."
+  }
+}

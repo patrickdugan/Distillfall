@@ -1,0 +1,30 @@
+{
+  "arm_id": "arm_s2_length_matched_ctrl_60k",
+  "reproduction_receipt": {
+    "steps_run": 25,
+    "global_step_end": 25,
+    "rows_trained": 286,
+    "supervised_tokens_trained": 60590,
+    "total_input_tokens_trained": 151754,
+    "wall_s": 392.73,
+    "supervised_tps": 154.28,
+    "first_step_metrics": {
+      "e_max_violation:mean": 9.058504104614258,
+      "e_frac_with_tokens:mean": 0.9679362177848816,
+      "e_min_violation:mean": -0.9969954490661621,
+      "e_frac_oversubscribed:mean": 0.27392578125,
+      "clock_cycle:unique": 3019049.0,
+      "loss:sum": 6817.2974227666855,
+      "e_max_violation:max": 15.0
+    },
+    "last_step_metrics": {
+      "loss:sum": 750.0738773345947,
+      "clock_cycle:unique": 3019097.0,
+      "e_min_violation:mean": -0.99443519115448,
+      "e_frac_oversubscribed:mean": 0.2841796875,
+      "e_frac_with_tokens:mean": 0.9697265625,
+      "e_max_violation:mean": 8.525932312011719,
+      "e_max_violation:max": 15.0
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "arm_id": "arm_c2_computeless_ctrl_120k",
+  "reproduction_receipt": {
+    "steps_run": 25,
+    "global_step_end": 50,
+    "rows_trained": 380,
+    "supervised_tokens_trained": 62203,
+    "total_input_tokens_trained": 176190,
+    "wall_s": 275.08,
+    "supervised_tps": 226.13,
+    "first_step_metrics": {
+      "loss:sum": 934.9198622703552,
+      "clock_cycle:unique": 3020353.0,
+      "e_frac_oversubscribed:mean": 0.2835286557674408,
+      "e_min_violation:mean": -0.9949893951416016,
+      "e_max_violation:mean": 8.711812973022461,
+      "e_frac_with_tokens:mean": 0.9710286855697632,
+      "e_max_violation:max": 15.0
+    },
+    "last_step_metrics": {
+      "e_max_violation:mean": 8.742732048034668,
+      "clock_cycle:unique": 3020401.0,
+      "e_frac_oversubscribed:mean": 0.287109375,
+      "loss:sum": 370.99704509973526,
+      "e_frac_with_tokens:mean": 0.9697265625,
+      "e_min_violation:mean": -0.9948397874832153,
+      "e_max_violation:max": 15.0
+    },
+    "cumulative_supervised_tokens_trained": 123038
+  }
+}

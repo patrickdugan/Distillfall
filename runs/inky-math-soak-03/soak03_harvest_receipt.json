@@ -1,0 +1,24 @@
+{
+  "schema": "inky_math_soak_03.harvest_receipt.v1",
+  "generated_at_utc": "2027-01-02T00:45:04Z",
+  "source_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "total_candidates": 240,
+  "exact_verified_total": 223,
+  "kept_long_verified_total": 222,
+  "with_native_thinking_block": 222,
+  "rejected_wrong_or_none": 17,
+  "rejected_too_short_lt_220": 0,
+  "rejected_too_long_gt_950": 1,
+  "by_domain_kept": {
+    "statistical_assurance": 45,
+    "recurrence": 46,
+    "omega_zeta": 36,
+    "tensor_geometry": 48,
+    "compaction": 47
+  },
+  "s1_mean_assistant_tokens": 617.43,
+  "s2_mean_assistant_tokens": 617.35,
+  "paired_mean_abs_token_diff": 0.35,
+  "paired_max_abs_token_diff": 2,
+  "length_match_gap_pct": 0.0131
+}
