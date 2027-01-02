@@ -67,6 +67,11 @@ All `16` wave packs (`64` files, `166.86 MB`) passed `tests/test_df_omega02.py` 
 
 \*`est_fwd_bwd_flops_frozen_base = 4 * 1,553,989,632 * rendered_positions + 4 * 100,663,296 * shifted_sup_tokens` (frozen base, 24 loop visits of `ALEPH_SCHEDULE_R2`; LoRA ~3% extra).
 
+> **Scope of the `10,533,267` prompt-token ceiling (Ω-specific, NOT a global cap on A/B):**
+> - In `TranscendgramReals` (`tgr22.py:54`, `tgr21.py:86`, `tgr20.py:78`), `10,533,267` is literally **`min(prompts)` across the four TGR-OMEGA-20 reference baselines** (`0llll = 10,533,267`, `1llll = 10,536,128`, `0zzzz = 10,544,271`, `1zzzz = 10,547,973`).
+> - It is a **one-sided anti-cheating dominance constraint imposed on the Ω-optimized arms** (`C = omega22_det` at `10,211,040 = -3.06%`, and `D = omega23_private` whose worst-case cyclic-shift upper bound is `<= 10,533,267`), preventing Ω from beating references by reading *more* prompt tokens.
+> - **It is NOT a preregistered cap on unconstrained baseline controls `A (uniform)` or `B (frozen_deficit)`**, which were never gated on `<= 10,533,267` in `df_omega02/schedules.py` or `schedule_lock.json` (`ce752e9`, kept untouched byte-for-byte). Both `A` (`+3.57%`) and `B` (`+5.42%`) spend *more* prompt tokens than `0llll` — and *more* than `C` (`+6.8%` and `+8.7%`) — so Ω is not winning via a prompt-token loophole. No rebuild of `A`/`B` is needed unless a future preregistration explicitly asks to cap baseline controls at `0llll` as well.
+>
 > **Explicit compute / rendered-position disparity (equal supervised tokens ≠ equal compute):**
 > - `C (omega22_det)` processes **`13,840,384` rendered positions** vs `A (uniform)` **`15,024,128`** (**`-1,183,744` positions / `-7.88%`**, and **`8.69e16` vs `9.42e16` FLOPs = `-7.81%`**), and `-7.47%` fewer rendered positions (`-7.41%` FLOPs) than `B (frozen_deficit)`.
 > - `A` & `B` also read `+6.8%` and `+8.7%` more prompt tokens (`n_prompt`) than `C`.

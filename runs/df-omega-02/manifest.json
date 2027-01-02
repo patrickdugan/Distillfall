@@ -24,6 +24,7 @@
     }
   },
   "pre_training_lock_commit": "ce752e943f00a8c5e671e3854245c2869266e3bf",
+  "prompt_ceiling_scope": "OMEGA_ARMS_ONLY_ONE_SIDED_DOMINANCE_VS_MIN_TGR_REF_0LLLL (10,533,267; enforced on C/D, informational on baseline controls A/B; schedule_lock.json byte-unchanged since ce752e9)",
   "omega23_draw_status": "PRIVATE_COMMITTED_OUTSIDE_GIT_UNTIL_EVAL_LOCKED",
   "artifacts": [
     "runs/df-omega-02/preflight_receipt.json",

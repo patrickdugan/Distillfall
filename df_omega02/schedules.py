@@ -6,7 +6,10 @@ All four arms share:
   - Exact same ordered replay subsequence in every wave (taken from Ω-22 / Ω-23).
   - All 15 skill floors met in every wave.
   - Full coverage of all 14,606 items across 4 waves, zero repeats within either 2-wave half.
-  - Prompt token ceiling check against 10,533,267 (exact per-arm prompt cost recorded).
+  - Prompt token ceiling check against 10,533,267 (`min(0llll, 1llll, 0zzzz, 1zzzz)` from TGR-OMEGA-20/21/22/23):
+    this one-sided anti-cheating dominance cap applies to the Ω-optimized arms (Arm C `omega22_det`,
+    Arm D `omega23_private`), NOT as a hard preregistered cap on unconstrained baseline controls
+    (Arm A `uniform`, Arm B `frozen_deficit`), whose exact prompt totals are recorded explicitly.
 
 Privacy guarantee for Arm D (`omega23_lottery`):
   - Uses `tgr23.draw` with `SystemRandom()` (exact rational ticket sampling + 44 cyclic shifts).

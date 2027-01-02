@@ -61,6 +61,14 @@
     "per_wave_replay_sup_tokens": 204800,
     "total_sup_tokens_per_arm": 2048000,
     "prompt_ceiling_tgr": 10533267,
+    "prompt_ceiling_scope": "OMEGA_ARMS_ONLY_ONE_SIDED_DOMINANCE_VS_MIN_TGR_REF",
+    "prompt_ceiling_source": "TGR-OMEGA-20/21/22/23 (`tgr22.py:54`, `tgr21.py:86`, `tgr20.py:78`): min prompt cost across the 4 TGR reference schedules (`0llll` = 10,533,267). Enforced on Ω-optimized arms C (`omega22_det`) and D (`omega23_private`) so Ω cannot win by reading more prompt tokens than references; NOT a hard preregistered cap on baseline controls A (`uniform`) or B (`frozen_deficit`), which both read MORE prompt tokens than C (+6.8% and +8.7%).",
+    "prompt_ceiling_tgr_ref_costs": {
+      "0llll": 10533267,
+      "1llll": 10536128,
+      "0zzzz": 10544271,
+      "1zzzz": 10547973
+    },
     "arms": {
       "arm_a_uniform": {
         "packs": 3668,
@@ -68,7 +76,8 @@
         "padding_positions": 2046629,
         "padding_frac": 0.136223,
         "prompt_tokens_df_omega_field": 10909427,
-        "prompt_vs_ceiling": "+376160 (+3.57%)",
+        "prompt_vs_ceiling": "+376160 (+3.57% vs 0llll; informational — baseline control, not Ω-constrained)",
+        "prompt_constraint_enforced": false,
         "est_fwd_bwd_flops_frozen_base": 94213990288195584,
         "cum_credited_roots": [2270, 4375, 8727, 9044],
         "unique_items": 14606,
@@ -81,7 +90,8 @@
         "padding_positions": 1788490,
         "padding_frac": 0.119563,
         "prompt_tokens_df_omega_field": 11104542,
-        "prompt_vs_ceiling": "+571275 (+5.42%)",
+        "prompt_vs_ceiling": "+571275 (+5.42% vs 0llll; informational — baseline control, not Ω-constrained)",
+        "prompt_constraint_enforced": false,
         "est_fwd_bwd_flops_frozen_base": 93806621230104576,
         "flops_delta_pct_vs_A": -0.432,
         "cum_credited_roots": [3709, 7098, 9038, 9044],
@@ -95,6 +105,7 @@
         "padding_frac": 0.11308,
         "prompt_tokens_df_omega_field": 10211040,
         "prompt_vs_ceiling": "-322227 (-3.06%, within ceiling)",
+        "prompt_constraint_enforced": true,
         "est_fwd_bwd_flops_frozen_base": 86855886676426752,
         "flops_delta_pct_vs_A": -7.81,
         "cum_credited_roots": [5690, 8910, 9034, 9044],
@@ -105,6 +116,7 @@
         "status": "PACKED_PRIVATE_UNTIL_EVAL_LOCKED",
         "draw_sha256_committed": "a0af83e5526ba866",
         "prompt_within_ceiling": true,
+        "prompt_constraint_enforced": true,
         "note": "Exact draw, rendered positions, and wave hashes held strictly outside git until evaluation is locked."
       }
     }
